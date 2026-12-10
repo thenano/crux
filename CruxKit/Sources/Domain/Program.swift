@@ -8,13 +8,19 @@ public struct ProgramPhase: Hashable, Codable, Sendable {
     public var items: [Prescription]
     /// When to move on ("pain ≤ 2/10 at full load").
     public var exitCriteria: String?
+    /// The Program's own deload; the Planner then won't add one before it.
+    public var deload: Bool
 
-    public init(name: String, weeks: Int, sessionsPerWeek: Int, items: [Prescription], exitCriteria: String? = nil) {
+    public init(
+        name: String, weeks: Int, sessionsPerWeek: Int, items: [Prescription], exitCriteria: String? = nil,
+        deload: Bool = false
+    ) {
         self.name = name
         self.weeks = weeks
         self.sessionsPerWeek = sessionsPerWeek
         self.items = items
         self.exitCriteria = exitCriteria
+        self.deload = deload
     }
 }
 

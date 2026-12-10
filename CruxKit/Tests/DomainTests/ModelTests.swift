@@ -39,7 +39,9 @@ struct ModelTests {
         let week = Week(sessions: [session])
         let plan = Plan(
             start: .distantPast,
-            blocks: [Block(focus: .strength, weeks: [week, week, week]), Block(focus: .deload, weeks: [week])]
+            blocks: [
+                Block(name: "Strength", weeks: [week, week, week]), Block(name: "Deload", deload: true, weeks: [week]),
+            ]
         )
         #expect(plan.weeks.count == 4)
         #expect(try Fixture.roundTrip(plan) == plan)

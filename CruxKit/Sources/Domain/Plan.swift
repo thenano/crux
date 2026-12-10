@@ -20,17 +20,15 @@ public struct Week: Hashable, Codable, Sendable {
     }
 }
 
-public enum BlockFocus: String, Codable, Sendable {
-    case base, strength, power, powerEndurance, performance, deload
-}
-
-/// 3–4 week mesocycle.
+/// Mesocycle: a primary Program phase, or a deload week.
 public struct Block: Hashable, Codable, Sendable {
-    public var focus: BlockFocus
+    public var name: String
+    public var deload: Bool
     public var weeks: [Week]
 
-    public init(focus: BlockFocus, weeks: [Week]) {
-        self.focus = focus
+    public init(name: String, deload: Bool = false, weeks: [Week]) {
+        self.name = name
+        self.deload = deload
         self.weeks = weeks
     }
 }

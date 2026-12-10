@@ -98,7 +98,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
 
 ## Milestones
 - **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. Left: app project (needs Xcode), personal team.*
-- **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment. Left: Planner.*
+- **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Deferred: outdoor fun days (needs onboarding input, M4).*
 - **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs.
 - **M3** Workout runner + logging.
 - **M4** Onboarding (free-text goals, on-demand equipment), Today/Plan, contexts.
