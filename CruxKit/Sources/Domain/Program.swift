@@ -1,0 +1,50 @@
+import Foundation
+
+/// A stage of a Program, e.g. a rehab phase or a strength block.
+public struct ProgramPhase: Hashable, Codable, Sendable {
+    public var name: String
+    public var weeks: Int
+    public var sessionsPerWeek: Int
+    public var items: [Prescription]
+    /// When to move on ("pain ≤ 2/10 at full load").
+    public var exitCriteria: String?
+
+    public init(name: String, weeks: Int, sessionsPerWeek: Int, items: [Prescription], exitCriteria: String? = nil) {
+        self.name = name
+        self.weeks = weeks
+        self.sessionsPerWeek = sessionsPerWeek
+        self.items = items
+        self.exitCriteria = exitCriteria
+    }
+}
+
+/// Researched answer to a goal or condition: exercises, dosing by phase, and the evidence behind them.
+public struct Program: Identifiable, Hashable, Codable, Sendable {
+    public let id: UUID
+    public var goal: String
+    public var exercises: [Exercise]
+    public var phases: [ProgramPhase]
+    public var claims: [Claim]
+    public var sources: [Source]
+
+    public init(
+        id: UUID, goal: String, exercises: [Exercise], phases: [ProgramPhase], claims: [Claim], sources: [Source]
+    ) {
+        self.id = id
+        self.goal = goal
+        self.exercises = exercises
+        self.phases = phases
+        self.claims = claims
+        self.sources = sources
+    }
+
+    /// Best grade among claims backing the exercise that cite at least one verified source.
+    public func grade(of exerciseID: Exercise.ID) -> EvidenceGrade {
+        let verified = Set(sources.filter(\.counts).map(\.id))
+        return
+            claims
+            .filter { $0.exerciseIDs.contains(exerciseID) && !verified.isDisjoint(with: $0.sourceIDs) }
+            .map(\.grade)
+            .max() ?? .unsupported
+    }
+}

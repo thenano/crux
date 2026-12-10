@@ -11,7 +11,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "Domain"),
-        .target(name: "Platform", dependencies: ["Domain"], resources: [.process("Resources")]),
+        .target(name: "Platform", dependencies: ["Domain"]),
         .target(name: "Features", dependencies: ["Domain", "Platform"]),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "PlatformTests", dependencies: ["Platform"]),

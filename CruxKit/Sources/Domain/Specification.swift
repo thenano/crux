@@ -24,9 +24,9 @@ public struct Specification<Candidate>: Sendable {
 }
 
 extension Specification where Candidate == Exercise {
-    /// Everything the exercise needs is available.
+    /// Some variant is doable with this equipment.
     public static func available(with equipment: Set<Equipment>) -> Self {
-        Self { $0.equipment.isSubset(of: equipment) }
+        Self { $0.variant(with: equipment) != nil }
     }
 
     public static func loads(_ region: Region) -> Self {

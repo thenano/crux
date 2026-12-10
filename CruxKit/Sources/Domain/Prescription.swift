@@ -12,6 +12,8 @@ public enum Load: Hashable, Codable, Sendable {
     case weight(Double)
     /// Hang on an edge of `mm` with added (positive) or assisted (negative) kg.
     case edge(mm: Int, kg: Double)
+    /// Band resistance; progresses by dose.
+    case band
 }
 
 /// One exercise in a session.

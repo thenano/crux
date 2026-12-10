@@ -7,7 +7,11 @@ enum Fixture {
 
     static let maxHang = Exercise(
         id: "max-hang", name: "Max hang", regions: [.fingers], demand: .neural, mode: .timed,
-        equipment: [.hangboard], contraindications: [.fingers], sided: true, cues: ["Shoulders engaged"],
+        variants: [
+            Variant(equipment: ["hangboard", "weight belt"], load: .weightedEdge),
+            Variant(equipment: ["hangboard"], load: .edge),
+        ],
+        contraindications: [.fingers], sided: true, cues: ["Shoulders engaged"],
         media: URL(string: "https://example.com/v")
     )
     static let pushUp = Exercise(

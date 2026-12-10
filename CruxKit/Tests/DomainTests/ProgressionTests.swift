@@ -69,8 +69,8 @@ struct ProgressionTests {
     }
 
     @Test func edgeWithoutWeightsMovesToNextAvailableEdge() {
-        let board = Location(id: Fixture.id, name: "Board", equipment: [.hangboard], edgesMM: [10, 15, 20, 25])
-        let s = RPEProgression(bodyweightKg: 70, location: board)
+        let board = Location(id: Fixture.id, name: "Board", equipment: ["hangboard"], edgesMM: [10, 15, 20, 25])
+        let s = RPEProgression(bodyweightKg: 70, location: board, variant: Variant(load: .edge))
         let p = rx(.edge(mm: 20, kg: 0))
         #expect(s.next(after: p, logs: [log(rpe: 6)]).prescription.load == .edge(mm: 15, kg: 0))
         #expect(s.next(after: p, logs: [log(rpe: 10)]).prescription.load == .edge(mm: 25, kg: 0))
@@ -81,6 +81,19 @@ struct ProgressionTests {
         let result = s.next(
             after: rx(.edge(mm: 20, kg: 0), dose: .time(.seconds(40))), logs: [log(.time(.seconds(40)), rpe: 6)])
         #expect(result.prescription == rx(.edge(mm: 20, kg: 0), dose: .time(.seconds(41))))
+    }
+
+    @Test func weightedEdgeVariantAddsKg() {
+        let board = Location(id: Fixture.id, name: "Board", equipment: ["hangboard"], edgesMM: [15, 20])
+        let s = RPEProgression(bodyweightKg: 70, location: board, variant: Variant(load: .weightedEdge))
+        #expect(
+            s.next(after: rx(.edge(mm: 20, kg: 10)), logs: [log(rpe: 6)]).prescription.load == .edge(mm: 20, kg: 12))
+    }
+
+    @Test func bandProgressesDose() {
+        #expect(
+            strategy.next(after: rx(.band, dose: .reps(10)), logs: [log(.reps(10), rpe: 6)]).prescription.dose
+                == .reps(11))
     }
 
     @Test func bodyweightProgressesReps() {

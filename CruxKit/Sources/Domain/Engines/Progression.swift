@@ -38,9 +38,9 @@ public struct RPEProgression: ProgressionStrategy {
         self.addsWeight = addsWeight
     }
 
-    /// Strategy for a location: its edges and whether weight can be added there.
-    public init(bodyweightKg: Double?, location: Location) {
-        self.init(bodyweightKg: bodyweightKg, edgesMM: location.edgesMM, addsWeight: location.addsWeight)
+    /// Strategy for a location's edges and the variant chosen there.
+    public init(bodyweightKg: Double?, location: Location, variant: Variant) {
+        self.init(bodyweightKg: bodyweightKg, edgesMM: location.edgesMM, addsWeight: variant.load == .weightedEdge)
     }
 
     public func next(after prescription: Prescription, logs: [SetLog]) -> Progression {
@@ -88,7 +88,7 @@ public struct RPEProgression: ProgressionStrategy {
             } else {
                 rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
             }
-        case .bodyweight:
+        case .bodyweight, .band:
             rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
         }
     }
@@ -104,7 +104,7 @@ public struct RPEProgression: ProgressionStrategy {
         return harder ? size : -size
     }
 
-    /// Bodyweight work progresses by dose: ±1 rep or ±pct time (≥ 1 s).
+    /// Bodyweight and band work progresses by dose: ±1 rep or ±pct time (≥ 1 s).
     static func scale(_ dose: Dose, harder: Bool, pct: Double) -> Dose {
         switch dose {
         case .reps(let n):
