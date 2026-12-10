@@ -88,7 +88,7 @@ Bundled JSON, ~150 exercises incl. mobility/flexibility and rehab, each with vid
 
 ## Milestones
 - **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. Left: app project (needs Xcode), personal team.*
-- **M1** Domain, library, Planner, Interleaver, Progression.
+- **M1** Domain, library, Planner, Interleaver, Progression. *Done: Domain models, Equipment, exercise Specification. Left: library JSON, engines.*
 - **M2** Workout runner + logging.
 - **M3** Onboarding, Today/Plan, contexts.
 - **M4** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.

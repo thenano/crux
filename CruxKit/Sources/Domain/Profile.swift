@@ -1,0 +1,40 @@
+public enum AgeBand: String, CaseIterable, Codable, Sendable {
+    case under18, adult, over40, over55
+}
+
+public enum Experience: String, CaseIterable, Codable, Sendable {
+    case new, intermediate, advanced
+}
+
+/// Stores the minimum: no name, email or birthdate. Sex, weight, cycle only when opted in.
+public struct Profile: Hashable, Codable, Sendable {
+    public var ageBand: AgeBand
+    public var experience: Experience
+    public var grades: [Grade]
+    public var days: Set<Weekday>
+    public var minutesPerSession: Int
+    public var locations: [Location]
+    public var weightKg: Double?
+    public var tracksCycle: Bool
+
+    public init(
+        ageBand: AgeBand, experience: Experience, grades: [Grade], days: Set<Weekday>,
+        minutesPerSession: Int, locations: [Location], weightKg: Double? = nil, tracksCycle: Bool = false
+    ) {
+        self.ageBand = ageBand
+        self.experience = experience
+        self.grades = grades
+        self.days = days
+        self.minutesPerSession = minutesPerSession
+        self.locations = locations
+        self.weightKg = weightKg
+        self.tracksCycle = tracksCycle
+    }
+}
+
+/// ISO weekday, Monday = 1.
+public enum Weekday: Int, CaseIterable, Codable, Sendable, Comparable {
+    case monday = 1, tuesday, wednesday, thursday, friday, saturday, sunday
+
+    public static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
+}

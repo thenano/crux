@@ -1,0 +1,64 @@
+import Foundation
+
+public struct SetLog: Hashable, Codable, Sendable {
+    public var exerciseID: Exercise.ID
+    public var side: Side
+    public var load: Load
+    public var dose: Dose
+    public var rpe: RPE?
+    public var pain: Pain?
+    public var skipped: Bool
+
+    public init(
+        exerciseID: Exercise.ID, side: Side = .both, load: Load, dose: Dose, rpe: RPE? = nil, pain: Pain? = nil,
+        skipped: Bool = false
+    ) {
+        self.exerciseID = exerciseID
+        self.side = side
+        self.load = load
+        self.dose = dose
+        self.rpe = rpe
+        self.pain = pain
+        self.skipped = skipped
+    }
+}
+
+/// Post-session volume answer.
+public enum VolumeFeel: String, Codable, Sendable {
+    case tooMuch, right, more
+}
+
+public struct SessionLog: Identifiable, Hashable, Codable, Sendable {
+    public let id: UUID
+    public var sessionID: Session.ID
+    public var date: Date
+    public var sets: [SetLog]
+    public var rpe: RPE?
+    /// 1–5 feel scale.
+    public var enjoyment: Int?
+    public var volume: VolumeFeel?
+    public var note: String?
+
+    public init(
+        id: UUID, sessionID: Session.ID, date: Date, sets: [SetLog] = [], rpe: RPE? = nil, enjoyment: Int? = nil,
+        volume: VolumeFeel? = nil, note: String? = nil
+    ) {
+        self.id = id
+        self.sessionID = sessionID
+        self.date = date
+        self.sets = sets
+        self.rpe = rpe
+        self.enjoyment = enjoyment
+        self.volume = volume
+        self.note = note
+    }
+}
+
+public enum FeedbackEvent: Hashable, Codable, Sendable {
+    case disliked(Exercise.ID)
+    case tooMuchDay, tooLittleDay, tooMuchWeek, tooLittleWeek
+    case pain(Region, Side, Pain)
+    case noTime
+    case travel(Location.ID)
+    case goalChanged(Goal.ID)
+}
