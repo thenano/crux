@@ -18,20 +18,20 @@ struct ProgressionTests {
     }
 
     @Test func noLogsHolds() {
-        let p = rx(.kg(10))
+        let p = rx(.addedKg(10))
         #expect(strategy.next(after: p, logs: []) == Progression(decision: .hold, prescription: p))
     }
 
     @Test func onTargetHolds() {
-        #expect(strategy.next(after: rx(.kg(10)), logs: [log(rpe: 8), log(rpe: 7.5)]).decision == .hold)
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: 8), log(rpe: 7.5)]).decision == .hold)
     }
 
     @Test func noRPEHolds() {
-        #expect(strategy.next(after: rx(.kg(10)), logs: [log(rpe: nil)]).decision == .hold)
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: nil)]).decision == .hold)
     }
 
     @Test func painOverThresholdFreezes() {
-        let p = rx(.kg(10))
+        let p = rx(.addedKg(10))
         let result = strategy.next(after: p, logs: [log(rpe: 6, pain: 4)])
         #expect(result == Progression(decision: .freeze, prescription: p))
         #expect(strategy.next(after: p, logs: [log(rpe: 8, pain: 3)]).decision == .hold)
@@ -39,26 +39,48 @@ struct ProgressionTests {
 
     @Test func easyIncreasesAddedLoadByPercentOfSystemMass() {
         // (70 + 10) × 2.5% = 2 kg.
-        let result = strategy.next(after: rx(.kg(10)), logs: [log(rpe: 6.5), log(rpe: 7)])
-        #expect(result.decision == .increase && result.prescription.load == .kg(12))
+        let result = strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: 6.5), log(rpe: 7)])
+        #expect(result.decision == .increase && result.prescription.load == .addedKg(12))
     }
 
     @Test func hardOrMissedDecreases() {
         // (70 + 10) × 7.5% = 6 kg.
-        #expect(strategy.next(after: rx(.kg(10)), logs: [log(rpe: 9.5)]).prescription.load == .kg(4))
-        #expect(strategy.next(after: rx(.kg(10)), logs: [log(rpe: 8, skipped: true)]).decision == .decrease)
-        #expect(strategy.next(after: rx(.kg(10)), logs: [log(.time(.seconds(7)))]).decision == .decrease)
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: 9.5)]).prescription.load == .addedKg(4))
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: 8, skipped: true)]).decision == .decrease)
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(.time(.seconds(7)))]).decision == .decrease)
+    }
+
+    @Test func externalWeightIgnoresBodyweight() {
+        // 40 × 2.5% = 1 kg up; 40 × 7.5% = 3 kg down; never below zero.
+        #expect(strategy.next(after: rx(.weight(40)), logs: [log(rpe: 6)]).prescription.load == .weight(41))
+        #expect(strategy.next(after: rx(.weight(40)), logs: [log(rpe: 10)]).prescription.load == .weight(37))
+        #expect(strategy.next(after: rx(.weight(0)), logs: [log(rpe: 10)]).prescription.load == .weight(0))
     }
 
     @Test func assistedLoadMovesTowardLessAssistance() {
-        let result = RPEProgression().next(after: rx(.kg(-20)), logs: [log(rpe: 5)])
-        #expect(result.prescription.load == .kg(-19.5))
+        let result = RPEProgression().next(after: rx(.addedKg(-20)), logs: [log(rpe: 5)])
+        #expect(result.prescription.load == .addedKg(-19.5))
     }
 
-    @Test func edgeShrinksByOneAndGrowsByPercent() {
-        #expect(strategy.next(after: rx(.edgeMM(20)), logs: [log(rpe: 6)]).prescription.load == .edgeMM(19))
-        #expect(strategy.next(after: rx(.edgeMM(1)), logs: [log(rpe: 6)]).prescription.load == .edgeMM(1))
-        #expect(strategy.next(after: rx(.edgeMM(20)), logs: [log(rpe: 10)]).prescription.load == .edgeMM(22))
+    @Test func edgeWithWeightsChangesAddedKg() {
+        let p = rx(.edge(mm: 20, kg: 10))
+        #expect(strategy.next(after: p, logs: [log(rpe: 6)]).prescription.load == .edge(mm: 20, kg: 12))
+        #expect(strategy.next(after: p, logs: [log(rpe: 10)]).prescription.load == .edge(mm: 20, kg: 4))
+    }
+
+    @Test func edgeWithoutWeightsMovesToNextAvailableEdge() {
+        let board = Location(id: Fixture.id, name: "Board", equipment: [.hangboard], edgesMM: [10, 15, 20, 25])
+        let s = RPEProgression(bodyweightKg: 70, location: board)
+        let p = rx(.edge(mm: 20, kg: 0))
+        #expect(s.next(after: p, logs: [log(rpe: 6)]).prescription.load == .edge(mm: 15, kg: 0))
+        #expect(s.next(after: p, logs: [log(rpe: 10)]).prescription.load == .edge(mm: 25, kg: 0))
+    }
+
+    @Test func edgeWithNoSmallerEdgeProgressesTime() {
+        let s = RPEProgression(edgesMM: [20], addsWeight: false)
+        let result = s.next(
+            after: rx(.edge(mm: 20, kg: 0), dose: .time(.seconds(40))), logs: [log(.time(.seconds(40)), rpe: 6)])
+        #expect(result.prescription == rx(.edge(mm: 20, kg: 0), dose: .time(.seconds(41))))
     }
 
     @Test func bodyweightProgressesReps() {

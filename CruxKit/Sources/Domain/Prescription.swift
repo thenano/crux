@@ -6,9 +6,12 @@ public enum Dose: Hashable, Codable, Sendable {
 
 public enum Load: Hashable, Codable, Sendable {
     case bodyweight
-    /// Added (positive) or assisted (negative) kg.
-    case kg(Double)
-    case edgeMM(Int)
+    /// Bodyweight exercise with added (positive) or assisted (negative) kg.
+    case addedKg(Double)
+    /// External weight only (press, row, squat).
+    case weight(Double)
+    /// Hang on an edge of `mm` with added (positive) or assisted (negative) kg.
+    case edge(mm: Int, kg: Double)
 }
 
 /// One exercise in a session.

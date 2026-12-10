@@ -14,7 +14,7 @@ enum Fixture {
         id: "push-up", name: "Push-up", regions: [.push, .core], demand: .strength, mode: .reps)
 
     static let prescription = Prescription(
-        exerciseID: maxHang.id, sets: 5, dose: .time(.seconds(10)), load: .kg(10), rest: .seconds(180),
+        exerciseID: maxHang.id, sets: 5, dose: .time(.seconds(10)), load: .addedKg(10), rest: .seconds(180),
         targetRPE: RPE(8)
     )
 

@@ -41,4 +41,25 @@ public struct Exercise: Identifiable, Hashable, Codable, Sendable {
         self.cues = cues
         self.media = media
     }
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, regions, demand, mode, equipment, contraindications, sided, cues, media
+    }
+
+    /// Optional keys default so library entries stay short.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(String.self, forKey: .id),
+            name: try c.decode(String.self, forKey: .name),
+            regions: try c.decode(Set<Region>.self, forKey: .regions),
+            demand: try c.decode(Demand.self, forKey: .demand),
+            mode: try c.decode(StepMode.self, forKey: .mode),
+            equipment: try c.decodeIfPresent(Set<Equipment>.self, forKey: .equipment) ?? [],
+            contraindications: try c.decodeIfPresent(Set<Region>.self, forKey: .contraindications) ?? [],
+            sided: try c.decodeIfPresent(Bool.self, forKey: .sided) ?? false,
+            cues: try c.decodeIfPresent([String].self, forKey: .cues) ?? [],
+            media: try c.decodeIfPresent(URL.self, forKey: .media)
+        )
+    }
 }

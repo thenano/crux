@@ -13,10 +13,16 @@ struct ExerciseTests {
         #expect(try Fixture.roundTrip(Fixture.maxHang) == Fixture.maxHang)
     }
 
+    @Test func decodesWithOptionalKeysMissing() throws {
+        let json = #"{"id":"push-up","name":"Push-up","regions":["push","core"],"demand":"strength","mode":"reps"}"#
+        #expect(try JSONDecoder().decode(Exercise.self, from: Data(json.utf8)) == Fixture.pushUp)
+    }
+
     @Test func locationKeepsEquipment() throws {
         let home = Location(id: Fixture.id, name: "Home board", equipment: [.hangboard])
         #expect(try Fixture.roundTrip(home) == home)
-        #expect(home.name == "Home board")
+        #expect(home.name == "Home board" && home.edgesMM.isEmpty && !home.addsWeight)
+        #expect(Location(id: Fixture.id, name: "Gym", equipment: [.dumbbells]).addsWeight)
     }
 }
 

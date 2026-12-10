@@ -46,7 +46,7 @@ struct ModelTests {
     }
 
     @Test func logsRoundTrip() throws {
-        let set = SetLog(exerciseID: "max-hang", load: .edgeMM(20), dose: .reps(5))
+        let set = SetLog(exerciseID: "max-hang", load: .edge(mm: 20, kg: 0), dose: .reps(5))
         #expect(set.side == .both && set.rpe == nil && set.pain == nil && !set.skipped)
         let log = SessionLog(id: Fixture.id, sessionID: Fixture.id, date: .distantPast, sets: [set])
         #expect(log.rpe == nil && log.enjoyment == nil && log.volume == nil && log.note == nil)

@@ -15,18 +15,32 @@ public protocol ProgressionStrategy: Sendable {
 }
 
 /// RPE autoregulation: easy → harder, on target → hold, missed or RPE ≥ 9.5 → easier, pain → freeze.
+/// Edge hangs change added kg; without weights, the next available edge; with none left, the hang time.
 public struct RPEProgression: ProgressionStrategy {
     public var bodyweightKg: Double?
     public var up: Double
     public var down: Double
     /// Smallest load change.
     public var incrementKg: Double
+    /// Edge depths on hand. Used when weight can't be added.
+    public var edgesMM: [Int]
+    public var addsWeight: Bool
 
-    public init(bodyweightKg: Double? = nil, up: Double = 0.025, down: Double = 0.075, incrementKg: Double = 0.5) {
+    public init(
+        bodyweightKg: Double? = nil, up: Double = 0.025, down: Double = 0.075, incrementKg: Double = 0.5,
+        edgesMM: [Int] = [], addsWeight: Bool = true
+    ) {
         self.bodyweightKg = bodyweightKg
         self.up = up
         self.down = down
         self.incrementKg = incrementKg
+        self.edgesMM = edgesMM
+        self.addsWeight = addsWeight
+    }
+
+    /// Strategy for a location: its edges and whether weight can be added there.
+    public init(bodyweightKg: Double?, location: Location) {
+        self.init(bodyweightKg: bodyweightKg, edgesMM: location.edgesMM, addsWeight: location.addsWeight)
     }
 
     public func next(after prescription: Prescription, logs: [SetLog]) -> Progression {
@@ -61,15 +75,33 @@ public struct RPEProgression: ProgressionStrategy {
     func adjust(_ rx: inout Prescription, harder: Bool) {
         let pct = harder ? up : down
         switch rx.load {
-        case .kg(let kg):
-            let base = abs(kg) + (bodyweightKg ?? 0)
-            let step = max(incrementKg, (base * pct / incrementKg).rounded() * incrementKg)
-            rx.load = .kg(kg + (harder ? step : -step))
-        case .edgeMM(let mm):
-            rx.load = .edgeMM(harder ? max(1, mm - 1) : mm + max(1, Int((Double(mm) * pct).rounded())))
+        case .addedKg(let kg):
+            rx.load = .addedKg(shift(kg, harder: harder, pct: pct))
+        case .weight(let kg):
+            rx.load = .weight(max(0, kg + step(kg, harder: harder, pct: pct)))
+        case .edge(let mm, let kg) where addsWeight:
+            rx.load = .edge(mm: mm, kg: shift(kg, harder: harder, pct: pct))
+        case .edge(let mm, let kg):
+            let size = harder ? edgesMM.filter { $0 < mm }.max() : edgesMM.filter { $0 > mm }.min()
+            if let size {
+                rx.load = .edge(mm: size, kg: kg)
+            } else {
+                rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
+            }
         case .bodyweight:
             rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
         }
+    }
+
+    /// Added kg ± pct of system mass (body + added).
+    func shift(_ kg: Double, harder: Bool, pct: Double) -> Double {
+        kg + step(abs(kg) + (bodyweightKg ?? 0), harder: harder, pct: pct)
+    }
+
+    /// ± pct of `base`, rounded to the increment, at least one increment.
+    func step(_ base: Double, harder: Bool, pct: Double) -> Double {
+        let size = max(incrementKg, (base * pct / incrementKg).rounded() * incrementKg)
+        return harder ? size : -size
     }
 
     /// Bodyweight work progresses by dose: ±1 rep or ±pct time (≥ 1 s).
