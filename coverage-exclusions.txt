@@ -1,0 +1,1 @@
+# Paths (substring match) excluded from the 100% gate. Keep near-empty; justify each.

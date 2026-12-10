@@ -1,0 +1,31 @@
+import SwiftUI
+import Testing
+
+@testable import Features
+
+struct TokensTests {
+    @Test(
+        arguments: [
+            (Palette.bg, 0x0B0C0E), (Palette.surface, 0x16181C), (Palette.surface2, 0x1F2227),
+            (Palette.line, 0x2A2E35), (Palette.text, 0xF4F3EE), (Palette.muted, 0x8B9099),
+            (Palette.accent, 0xC8FF3D), (Palette.ghost, 0x4A4F57), (Palette.rest, 0x5AC8FA),
+            (Palette.rehab, 0x3DD6C6), (Palette.alert, 0xFF6B4A), (Palette.cycle, 0xC58BFF),
+        ] as [(Color, Int)])
+    func paletteMatchesDesign(_ color: Color, _ hex: Int) {
+        let resolved = color.resolve(in: EnvironmentValues())
+        #expect(Int((resolved.red * 255).rounded()) == (hex >> 16) & 0xFF)
+        #expect(Int((resolved.green * 255).rounded()) == (hex >> 8) & 0xFF)
+        #expect(Int((resolved.blue * 255).rounded()) == hex & 0xFF)
+    }
+
+    @Test func spacingScaleAscends() {
+        let scale = [Space.xs, Space.s, Space.m, Space.l, Space.xl, Space.xxl]
+        #expect(scale == scale.sorted())
+        #expect(Radius.s < Radius.m && Radius.m < Radius.l)
+    }
+
+    @Test func workoutTargetsAreLarger() {
+        #expect(Target.standard == 44)
+        #expect(Target.workout == 64)
+    }
+}
