@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux — designs</title>
+<style>
+/* ===== Tokens (source of truth for the app) ===== */
+:root{
+  --bg:#0B0C0E; --surface:#16181C; --surface-2:#1F2227; --line:#2A2E35;
+  --text:#F4F3EE; --muted:#8B9099;
+  --accent:#C8FF3D;   /* send / primary */
+  --ghost:#4A4F57;   /* logo, upcoming */
+  --rest:#5AC8FA;     /* rest intervals */
+  --rehab:#3DD6C6;    /* rehab / healing */
+  --alert:#FF6B4A;    /* pain / warning */
+  --cycle:#C58BFF;    /* cycle features */
+  --r-s:10px; --r-m:16px; --r-l:28px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --font:-apple-system,"SF Pro Display",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050506;color:var(--text);font-family:var(--font);padding:40px;}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:6px 0 32px}
+.grid{display:flex;flex-wrap:wrap;gap:36px}
+.cap{color:var(--muted);font-size:13px;margin-top:10px;text-align:center;width:300px}
+.phone{width:300px;height:620px;background:var(--bg);border-radius:44px;border:2px solid #222;padding:44px 18px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:var(--s3)}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:26px;background:#000;border-radius:14px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:600}
+.title{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
+.card{background:var(--surface);border-radius:var(--r-m);padding:var(--s4)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.pill.a{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.pill.r{background:color-mix(in srgb,var(--rehab) 18%,transparent);color:var(--rehab)}
+.pill.x{background:color-mix(in srgb,var(--alert) 18%,transparent);color:var(--alert)}
+.pill.c{background:color-mix(in srgb,var(--cycle) 18%,transparent);color:var(--cycle)}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+.ibtn{width:56px;height:56px;border-radius:50%;background:var(--surface-2);color:var(--text);display:flex;align-items:center;justify-content:center;flex:none}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:99px;padding:3px;font-size:12px;font-weight:700}.seg span{padding:4px 10px;border-radius:99px;color:var(--muted)}.seg .on{background:var(--rest);color:#000}
+.thumb{position:relative;width:76px;height:50px;border-radius:10px;flex:none;background:linear-gradient(135deg,#3a3f47,#16181c);display:flex;align-items:center;justify-content:center;color:var(--text)}.thumb i{position:absolute;right:5px;bottom:3px;font-style:normal;font-size:10px;font-weight:600;color:var(--text);opacity:.85}
+.qbtn{flex:1;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;background:var(--surface);border:1px solid var(--line);color:var(--muted)}.qbtn.x{background:color-mix(in srgb,var(--alert) 14%,transparent);border-color:color-mix(in srgb,var(--alert) 40%,transparent);color:var(--alert)}
+.bank{background:var(--surface);border-radius:12px;padding:10px 12px;font-size:13px}.bank .bar{margin-top:8px}.bank .bar i{background:var(--rest)}
+.vp{width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:8px}
+.btn{white-space:nowrap;background:var(--accent);color:#0B0C0E;font-weight:800;font-size:17px;border-radius:var(--r-l);padding:18px;text-align:center}
+.btn.ghost{background:var(--surface-2);color:var(--text)}
+.sm{font-size:13px;color:var(--muted)}
+.ex{display:flex;align-items:center;gap:var(--s3);padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ex:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.spacer{flex:1}
+.tabbar{display:flex;justify-content:space-around;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.tabbar b{color:var(--accent);font-weight:600}
+.ring{width:210px;height:210px;margin:6px auto;position:relative}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-family:var(--mono);font-size:56px;font-weight:700;letter-spacing:-2px}
+.ctrls{display:flex;justify-content:center;gap:18px;align-items:center}
+.cbtn{width:64px;height:64px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:22px}
+.cbtn.main{width:84px;height:84px;background:var(--accent);color:#000;font-size:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:99px;background:var(--surface);font-size:14px;border:1px solid var(--line)}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.rpe{display:flex;gap:4px}
+.rpe span{flex:1;text-align:center;padding:12px 0;border-radius:8px;background:var(--surface-2);font-weight:700;font-size:14px}
+.rpe span.on{background:var(--accent);color:#000}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border-radius:var(--r-s);padding:14px}
+.step b{font-size:28px;font-family:var(--mono)}
+.bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px}
+.week div{padding:10px 0;border-radius:8px;background:var(--surface)}
+.week .on{background:var(--accent);color:#000;font-weight:700}
+.week .out{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent)}
+.week .reh{background:color-mix(in srgb,var(--rehab) 22%,transparent);color:var(--rehab)}
+.diff{font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.diff s{color:var(--muted)} .diff em{color:var(--accent);font-style:normal}
+.body{display:flex;justify-content:center}
+.icons{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+.icn{display:flex;flex-direction:column;gap:4px;width:130px;font-size:12px}.icn b{font-size:13px}.icn span{color:var(--muted)}
+.tok{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.sw{width:110px;font-size:11px;color:var(--muted)}
+.sw div{height:54px;border-radius:12px;margin-bottom:6px;border:1px solid #222}
+.tg{width:44px;height:26px;border-radius:13px;background:var(--surface-2);position:relative;flex:none}.tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--muted)}
+.icons2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px;margin-bottom:44px}.icn2 b{display:block;font-size:14px}.icn2 span{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6z" fill="currentColor"/><path d="M6 6v12"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6z" fill="currentColor"/><path d="M18 6v12"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5v-2L13 9V4.5a1.5 1.5 0 0 0-3 0V9l-8 4.5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="currentColor" stroke="none"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.8 9.4l4.4 5.2" transform="rotate(0)"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></symbol><symbol id="i-gym" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-crag" viewBox="0 0 24 24"><path d="M3 19l6-11 4 6 2.5-3.5L21 19z"/></symbol></svg>
+<div style="width:260px;margin-left:-14px"><svg xmlns="http://www.w3.org/2000/svg" width="260" height="78" viewBox="0 0 400 120"><g transform="translate(22 16) scale(.55)"><path d="M104 74 L122 96 L160 30" fill="none" stroke="#4A4F57" stroke-width="12" stroke-linejoin="miter"/><path d="M16 148 L48 112 L66 130 L104 74" fill="none" stroke="#C8FF3D" stroke-width="12" stroke-linejoin="miter"/></g><text x="122" y="82" font-family="'Avenir Next',Avenir,sans-serif" font-weight="500" font-size="56" letter-spacing="0" fill="#F4F3EE">crux</text></svg></div>
+<p class="sub">Dark-first, one primary action per screen, ≥64pt targets in workout.</p>
+
+<!-- Icon -->
+<p class="sm" style="margin-bottom:24px">Logo: <a href="logo.html" style="color:inherit">logo.html</a> · files in brand/</p>
+<div class="tok">
+  <div class="sw"><div style="background:var(--bg)"></div>bg #0B0C0E</div>
+  <div class="sw"><div style="background:var(--surface)"></div>surface #16181C</div>
+  <div class="sw"><div style="background:var(--text)"></div>text #F4F3EE</div>
+  <div class="sw"><div style="background:var(--accent)"></div>accent #C8FF3D</div>
+  <div class="sw"><div style="background:var(--rest)"></div>rest #5AC8FA</div>
+  <div class="sw"><div style="background:var(--rehab)"></div>rehab #3DD6C6</div>
+  <div class="sw"><div style="background:var(--alert)"></div>pain #FF6B4A</div>
+  <div class="sw"><div style="background:var(--cycle)"></div>cycle #C58BFF</div>
+</div>
+
+<div class="grid">
+
+<!-- 1 Onboarding -->
+<div><div class="phone">
+  <div class="bar"><i style="width:30%"></i></div>
+  <div class="eyebrow">2 of 7</div>
+  <div class="title">What's the goal?</div>
+  <div class="chips">
+    <span class="chip on">Send a new grade</span><span class="chip">Project a route</span><span class="chip">Comp</span><span class="chip">Get stronger</span>
+  </div>
+  <div class="card"><div class="sm">Target</div><div class="row" style="margin-top:6px"><b style="font-size:22px">7b+</b><span class="pill a">by Oct 2027</span></div></div>
+  <div class="eyebrow" style="margin-top:6px">Side goals</div>
+  <div class="chips"><span class="chip on">Finger rehab</span><span class="chip on">Back pain</span><span class="chip">Six-pack</span><span class="chip" aria-label="Say it"><svg class="ic" width="16" height="16"><use href="#i-mic"/></svg></span></div>
+  <div class="spacer"></div>
+  <div class="btn">Next</div>
+</div><p class="cap">Onboarding — chips, no typing. Mic for anything else.</p></div>
+
+<!-- 2 Today -->
+<div><div class="phone">
+  <div class="row"><div class="eyebrow">Wed · Block 2, week 3</div><span class="pill c">Follicular</span></div>
+  <div class="title">Finger strength<br>+ pull</div>
+  <div class="row"><span class="pill a">55 min</span><span class="pill">Home board</span><span class="pill r">Finger rehab</span></div>
+  <div class="card">
+    <div class="ex"><span class="dot"></span>Max hangs · 6×10s<span class="spacer"></span><span class="sm">+2kg</span><span class="vp" aria-label="Watch video"><svg class="ic" width="12" height="12"><use href="#i-play"/></svg></span></div>
+    <div class="ex" style="padding:6px 0"><span class="dot" style="background:var(--rest)"></span>↳ Hip openers in rest<span class="spacer"></span><span class="vp" aria-label="Watch video"><svg class="ic" width="12" height="12"><use href="#i-play"/></svg></span></div>
+    <div class="ex"><span class="dot"></span>Pull-ups · 4×5<span class="spacer"></span><span class="sm">+2.5kg</span><span class="vp" aria-label="Watch video"><svg class="ic" width="12" height="12"><use href="#i-play"/></svg></span></div>
+    
+    <div class="ex"><span class="dot" style="background:var(--rehab)"></span>Finger isometrics<span class="spacer"></span><span class="vp" aria-label="Watch video"><svg class="ic" width="12" height="12"><use href="#i-play"/></svg></span></div>
+  </div>
+  <div class="card row" style="padding:12px"><span class="sm"><svg class="ic" width="16" height="16"><use href="#i-pill"/></svg> Collagen + vit C now</span><span class="pill a">Done</span></div>
+  <div class="spacer"></div>
+  <div class="btn">Start</div>
+  <div class="tabbar"><b>Today</b><span>Plan</span><span>Progress</span><span>Fuel</span></div>
+</div><p class="cap">Today — one button. Videos here, before training. Context pill switches gym/travel.</p></div>
+
+<!-- 3a Workout: work -->
+<div><div class="phone">
+  <div class="row"><span class="eyebrow" style="color:var(--accent)">Set 3 of 6</span><span class="sm">52 min left</span></div>
+  <div class="row" style="gap:5px"><span class="pill" style="color:var(--accent);opacity:.55">A1</span><span class="pill" style="color:var(--rest);opacity:.55">B1</span><span class="pill" style="color:var(--accent);opacity:.55">A2</span><span class="pill" style="color:var(--rest);opacity:.55">B2</span><span class="pill" style="border:1px solid var(--accent);color:var(--accent)">A3</span><span class="pill">B3</span><span class="pill">A4</span></div>
+  <div class="title" style="font-size:22px">Max hang · 20mm</div>
+  <div class="ring" style="width:180px;height:180px">
+    <svg width="180" height="180" viewBox="0 0 210 210"><circle cx="105" cy="105" r="94" stroke="#1F2227" stroke-width="14" fill="none"/><circle cx="105" cy="105" r="94" stroke="#C8FF3D" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="590" stroke-dashoffset="236" transform="rotate(-90 105 105)"/></svg>
+    <div class="t"><span class="eyebrow" style="color:#C8FF3D">Hang</span><span class="big" style="font-size:48px">06</span><span class="sm">+12 kg · 4 of 6 reps</span></div>
+  </div>
+  <div class="card row" style="padding:12px"><div><div class="eyebrow">Next · in rest</div><b>90/90 hip switch</b></div></div>
+  <div class="spacer"></div>
+  <div class="ctrls"><div class="cbtn"><svg class="ic" width="24" height="24"><use href="#i-back"/></svg></div><div class="cbtn main"><svg class="ic" width="30" height="30"><use href="#i-pause"/></svg></div><div class="cbtn"><svg class="ic" width="24" height="24"><use href="#i-fwd"/></svg></div></div>
+</div><p class="cap">Workout · work state — intervals prebuilt, circuit on top. Nothing to tap mid-set.</p></div>
+
+<!-- 3b Workout: circuit filler -->
+<div><div class="phone">
+  <div class="row"><span class="eyebrow" style="color:var(--rest)">Circuit · B3</span><span class="sm">51 min left</span></div>
+  <div class="row" style="gap:5px"><span class="pill" style="color:var(--accent);opacity:.55">A1</span><span class="pill" style="color:var(--rest);opacity:.55">B1</span><span class="pill" style="color:var(--accent);opacity:.55">A2</span><span class="pill" style="color:var(--rest);opacity:.55">B2</span><span class="pill" style="color:var(--accent);opacity:.55">A3</span><span class="pill" style="border:1px solid var(--rest);color:var(--rest)">B3</span><span class="pill" style="">A4</span></div>
+  <div class="title" style="font-size:22px">90/90 hip switch</div>
+  <div style="text-align:center;margin:6px 0 4px"><span class="big" style="font-size:60px">8</span><span class="sm" style="font-size:16px"> / side</span></div>
+  <div style="text-align:center"><span class="seg"><span class="on">Left</span><span>Right</span></span></div>
+  <div class="card row" style="padding:12px;margin-top:10px"><div><div class="eyebrow">How to</div><b>Hips only</b></div></div>
+  <div class="bank"><div class="row"><span>Max hang ready in</span><b style="font-family:var(--mono)">1:40</b></div><div class="bar"><i style="width:45%"></i></div></div>
+  <div class="spacer"></div>
+  <div class="ctrls"><div class="cbtn"><svg class="ic" width="24" height="24"><use href="#i-back"/></svg></div><div class="cbtn main"><svg class="ic" width="32" height="32"><use href="#i-check"/></svg></div><div class="cbtn"><svg class="ic" width="24" height="24"><use href="#i-fwd"/></svg></div></div>
+</div><p class="cap">Workout · circuit filler — reps shown, not counted; tap done once. Bar = recovery left for the main exercise.</p></div>
+
+<!-- 4 Log set -->
+<div><div class="phone">
+  <div class="eyebrow">Set 3 done</div>
+  <div class="title">How was it?</div>
+  <div class="step"><span class="cbtn" style="width:48px;height:48px">−</span><div style="text-align:center"><b>12</b><div class="sm">kg added</div></div><span class="cbtn" style="width:48px;height:48px">+</span></div>
+  <div class="eyebrow">Effort</div>
+  <div class="rpe"><span>5</span><span>6</span><span>7</span><span class="on">8</span><span>9</span><span>10</span></div>
+  <div class="row sm"><span>easy</span><span>max</span></div>
+  <div class="spacer"></div>
+  <div class="row" style="gap:10px"><span class="ibtn" aria-label="Say it"><svg class="ic" width="22" height="22"><use href="#i-mic"/></svg></span><span class="ibtn" style="color:var(--alert);background:color-mix(in srgb,var(--alert) 14%,transparent)" aria-label="Report pain"><svg class="ic" width="22" height="22"><use href="#i-alert"/></svg></span><div class="btn" style="flex:1">Log</div></div>
+</div><p class="cap">Log — prefilled; one tap. Mic: “3 at 20 kilos”. Pain reported here, tied to the exercise.</p></div>
+
+<!-- 5 Pain intake -->
+<div><div class="phone">
+  <div class="eyebrow" style="color:var(--alert)">Pain report · 1 of 3</div>
+  <div class="title">Where?</div>
+  <div class="body"><svg width="140" height="180" viewBox="0 0 150 200"><g fill="#1F2227"><circle cx="75" cy="22" r="16"/><rect x="50" y="42" width="50" height="70" rx="14"/><rect x="22" y="46" width="22" height="80" rx="10"/><rect x="106" y="46" width="22" height="80" rx="10"/><rect x="54" y="114" width="18" height="80" rx="9"/><rect x="78" y="114" width="18" height="80" rx="9"/></g><circle cx="117" cy="56" r="11" fill="#FF6B4A" opacity=".85"/></svg></div>
+  <div class="chips"><span class="chip on">Right shoulder</span><span class="chip">Fingers</span><span class="chip">Elbow</span><span class="chip">Back</span></div>
+  <div class="eyebrow">How bad?</div>
+  <div class="rpe"><span>1</span><span>2</span><span>3</span><span class="on" style="background:var(--alert)">4</span><span>5</span><span>6+</span></div>
+  <div class="spacer"></div>
+  <div class="btn" style="background:var(--alert)">Next</div>
+  <p class="sm" style="text-align:center">Red flags → see a physio first. Not medical advice.</p>
+</div><p class="cap">Pain — body map, 3 questions, rehab starts now.</p></div>
+
+<!-- 6 Plan adjust -->
+<div><div class="phone">
+  <div class="eyebrow">Adjust plan</div>
+  <div class="title">Tell me what's off</div>
+  <div class="chips"><span class="chip">Too much</span><span class="chip">Too little</span><span class="chip on">Didn't like it</span><span class="chip">It hurt</span><span class="chip">Travelling</span><span class="chip">New goal</span></div>
+  <div class="card row" style="padding:12px;gap:10px"><span class="sm">“Repeaters bore me, and Thursday is too long.”</span><span class="ibtn" style="width:44px;height:44px" aria-label="Say it"><svg class="ic" width="20" height="20"><use href="#i-mic"/></svg></span></div>
+  <div class="eyebrow">3 changes · on-device</div>
+  <div class="card">
+    <div class="diff"><s>Repeaters 7:3</s> → <em>Density hangs</em></div>
+    <div class="diff"><s>Thu 90 min</s> → <em>Thu 60 min</em></div>
+    <div class="diff" style="border:0">+ <em>Sat core 15 min</em></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="row" style="gap:10px"><div class="btn ghost" style="flex:1">Undo</div><div class="btn" style="flex:1">Apply</div></div>
+</div><p class="cap">Feedback → AI proposes a diff, safety-checked; user applies.</p></div>
+
+<!-- 7 Plan week -->
+<div><div class="phone">
+  <div class="eyebrow">Block 2 · Strength</div>
+  <div class="row"><div class="title">This week</div><span class="pill a" style="padding:8px 12px">Adjust</span></div>
+  <div class="week"><div class="on">M</div><div>T</div><div class="on">W</div><div class="reh">T</div><div>F</div><div class="out">S</div><div class="out">S</div></div>
+  <div class="card"><div class="row"><b>Sat–Sun</b><span class="pill a">Outside</span></div><p class="sm" style="margin-top:6px">Peak in 9 days. Rest Friday, then go crush.</p></div>
+  <div class="eyebrow">Block</div>
+  <div class="row" style="gap:4px"><div class="bar" style="flex:1"><i style="width:100%"></i></div><div class="bar" style="flex:1"><i style="width:100%"></i></div><div class="bar" style="flex:1"><i style="width:40%"></i></div><div class="bar" style="flex:1;opacity:.5"></div></div>
+  <div class="row sm"><span>wk1</span><span>wk2</span><span>wk3</span><span>deload</span></div>
+  <div class="card row"><span><svg class="ic" width="16" height="16"><use href="#i-plane"/></svg> Lisbon 12–19 Jan</span><span class="pill">Bands + hangboard</span></div>
+  <div class="spacer"></div>
+  <div class="tabbar"><span>Today</span><b>Plan</b><span>Progress</span><span>Fuel</span></div>
+</div><p class="cap">Plan — week, block, outdoor days, travel. “Adjust” opens feedback.</p></div>
+
+<!-- 8 Progress -->
+<div><div class="phone">
+  <div class="eyebrow">Progress</div>
+  <div class="title">Fingers +14%</div>
+  <div class="card">
+    <div class="sm">Max hang 20mm · % bodyweight</div>
+    <svg width="100%" height="110" viewBox="0 0 260 110"><polyline points="0,90 40,84 80,78 120,70 160,66 200,52 240,40" fill="none" stroke="#C8FF3D" stroke-width="3" stroke-linejoin="round"/><circle cx="240" cy="40" r="5" fill="#C8FF3D"/></svg>
+    <div class="row sm"><span>Sep</span><span>Dec</span></div>
+  </div>
+  <div class="row" style="gap:10px">
+    <div class="card" style="flex:1"><div class="sm">Sessions</div><b style="font-size:22px">38</b></div>
+    <div class="card" style="flex:1"><div class="sm">To 7b+</div><b style="font-size:22px">302d</b></div>
+  </div>
+  <div class="card"><div class="row"><span>L ring finger</span><span class="pill r">phase 3 / 5</span></div><div class="bar" style="margin-top:10px"><i style="width:60%;background:var(--rehab)"></i></div></div>
+  <div class="spacer"></div>
+  <div class="tabbar"><span>Today</span><span>Plan</span><b>Progress</b><span>Fuel</span></div>
+</div><p class="cap">Progress — strength trend, goal countdown, rehab phase.</p></div>
+
+<!-- 9 Fuel -->
+<div><div class="phone">
+  <div class="eyebrow">Fuel · optional</div>
+  <div class="title">Protein 92 / 130g</div>
+  <div class="bar"><i style="width:71%"></i></div>
+  <div class="card">
+    <div class="ex"><span class="dot"></span>Collagen + vit C<span class="spacer"></span><span class="sm">17:15 · pre</span></div>
+    <div class="ex"><span class="dot"></span>Creatine 5g<span class="spacer"></span><span class="pill a"><svg class="ic" width="14" height="14"><use href="#i-check"/></svg></span></div>
+    <div class="ex"><span class="dot"></span>Protein 30g<span class="spacer"></span><span class="sm">19:30 · post</span></div>
+  </div>
+  <div class="chips"><span class="chip">+ Shake</span><span class="chip">+ Eggs</span><span class="chip">+ Yoghurt</span></div>
+  <div class="spacer"></div>
+  <div class="row" style="justify-content:flex-end;gap:10px"><span class="ibtn" aria-label="Photo"><svg class="ic" width="22" height="22"><use href="#i-camera"/></svg></span><span class="ibtn" aria-label="Say it"><svg class="ic" width="22" height="22"><use href="#i-mic"/></svg></span></div>
+  <div class="tabbar"><span>Today</span><span>Plan</span><span>Progress</span><b>Fuel</b></div>
+</div><p class="cap">Fuel — timed to sessions, photo/voice/one-tap logging.</p></div>
+
+
+<!-- 10 Context switch -->
+<div><div class="phone">
+  <div class="eyebrow">Where are you today?</div>
+  <div class="title">Location</div>
+  <div class="card">
+    <div class="ex"><svg class="ic" width="20" height="20"><use href="#i-gym"/></svg> Full gym<span class="spacer"></span></div>
+    <div class="ex"><svg class="ic" width="20" height="20"><use href="#i-home"/></svg> Home board<span class="spacer"></span></div>
+    <div class="ex" style="color:var(--accent)"><svg class="ic" width="20" height="20"><use href="#i-plane"/></svg> Travel kit<span class="spacer"></span><svg class="ic" width="20" height="20"><use href="#i-check"/></svg></div>
+    <div class="ex"><svg class="ic" width="20" height="20"><use href="#i-crag"/></svg> Crag<span class="spacer"></span></div>
+  </div>
+  <div class="eyebrow">Travel kit has</div>
+  <div class="chips"><span class="chip on">Hangboard</span><span class="chip on">Bands</span><span class="chip">Rings</span></div>
+  <div class="eyebrow">Today becomes · 45 min</div><div class="card" style="padding:4px 16px"><div class="diff"><s>Pull-ups</s> → <em>Band rows</em></div><div class="diff" style="border:0"><s>Board 20mm</s> → <em>Portable 20mm</em></div></div>
+  <div class="spacer"></div>
+  <div class="btn">Use this</div>
+</div><p class="cap">Context — swaps today only; remembered per trip.</p></div>
+
+<!-- 12 Post-session -->
+<div><div class="phone">
+  <div class="eyebrow">Done · 52 min</div>
+  <div class="title">Nice. 2 PRs.</div>
+  <div class="row" style="gap:10px">
+    <div class="card" style="flex:1"><div class="sm">Max hang</div><b>+12 kg</b></div>
+    <div class="card" style="flex:1"><div class="sm">Pull-up</div><b>+7.5 kg</b></div>
+  </div>
+  <div class="eyebrow">How was it?</div>
+  <div class="rpe" style="font-size:22px"><span>😫</span><span>😐</span><span class="on">🙂</span><span>😄</span><span>🤩</span></div>
+  <div class="eyebrow">Amount</div>
+  <div class="chips"><span class="chip">Too much</span><span class="chip on">Right</span><span class="chip">Want more</span></div>
+  <div class="eyebrow" style="color:var(--alert)">Right shoulder · set 3</div>
+  <div class="chips"><span class="chip">Better</span><span class="chip on">Same</span><span class="chip">Worse</span></div>
+  <div class="spacer"></div>
+  <div class="btn">Save</div>
+</div><p class="cap">Post-session — feel + volume. Pain from set log gets a follow-up; else “Anything hurt?”.</p></div>
+
+<!-- 13 Cycle check-in -->
+<div><div class="phone">
+  <div class="row"><span class="eyebrow">Check-in</span><span class="pill c">Day 24 · late luteal</span></div>
+  <div class="title">How do you feel?</div>
+  <div class="chips"><span class="chip">Great</span><span class="chip">OK</span><span class="chip on" style="border-color:var(--cycle);color:var(--cycle)">Flat</span><span class="chip">Cramps</span><span class="chip">Bloated</span><span class="chip">Poor sleep</span><span class="chip" aria-label="Say it"><svg class="ic" width="16" height="16"><use href="#i-mic"/></svg></span></div>
+  <div class="card">
+    <div class="eyebrow" style="color:var(--cycle)">Adjusted today</div>
+    <div class="diff"><s>Max hangs 6×10s</s> → <em>Technique boulders</em></div>
+    <div class="diff" style="border:0"><s>Pull 4×5</s> → <em>Pull 3×5</em></div>
+  </div>
+  <div class="card row"><span class="sm">Period started?</span><span class="pill c">Log today</span></div>
+  <div class="spacer"></div>
+  <div class="row" style="gap:10px"><div class="btn ghost" style="flex:1">Keep</div><div class="btn" style="flex:1">Apply</div></div>
+</div><p class="cap">Cycle (opt-in) — how you feel wins over phase.</p></div>
+
+<!-- 14 Calendar -->
+<div><div class="phone">
+  <div class="eyebrow">Next week</div>
+  <div class="title">Block time?</div>
+  <div class="card">
+    <div class="ex">Mon 18:00–19:00<span class="spacer"></span><span class="pill a">free</span></div>
+    <div class="ex">Wed 18:00–19:00<span class="spacer"></span><span class="pill a">free</span></div>
+    <div class="ex">Thu 07:00–07:20<span class="spacer"></span><span class="pill r">rehab</span></div>
+    <div class="ex"><s class="sm">Fri 18:00</s> → Sat 09:00<span class="spacer"></span><span class="pill x">clash</span></div>
+  </div>
+  <div class="card sm">Fri clashes with “Dinner”. Moved outside your usual days — OK?</div>
+  <div class="spacer"></div>
+  <div class="btn">Add 4 to Calendar</div>
+  <p class="sm" style="text-align:center">Writes to a “Crux” calendar only.</p>
+</div><p class="cap">Calendar — finds free slots, asks before going off-schedule.</p></div>
+
+<!-- 15 Settings / AI -->
+<div><div class="phone">
+  <div class="eyebrow">Settings</div>
+  <div class="title">Coach brain</div>
+  <div class="card">
+    <div class="ex" style="color:var(--accent)">On-device<span class="spacer"></span><span class="sm">free · private</span><svg class="ic" width="20" height="20"><use href="#i-check"/></svg></div>
+    <div class="ex">Claude · your key<span class="spacer"></span><span class="sm">¢ / replan</span></div>
+    <div class="ex">Ask in Claude app<span class="spacer"></span><span class="sm">copy/paste</span></div>
+    <div class="ex">Local (Ollama)<span class="spacer"></span><span class="sm">Mac</span></div>
+  </div>
+  <div class="card row"><span style="font-size:14px">Send health details to cloud AI</span><span class="tg"></span></div>
+  <div class="card">
+    <div class="ex">Export my data<span class="spacer"></span>›</div>
+    <div class="ex">Share usage stats<span class="spacer"></span>›</div>
+    <div class="ex" style="color:var(--alert)">Delete everything<span class="spacer"></span>›</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="tabbar"><span>Today</span><span>Plan</span><span>Progress</span><span>Fuel</span></div>
+</div><p class="cap">Settings — AI provider, privacy toggle, export/delete.</p></div>
+
+</div>
+</body>
+</html>
