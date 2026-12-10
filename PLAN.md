@@ -5,7 +5,8 @@ Climbing-first training planner + workout runner. iPhone. Each user = own instal
 ## Decisions
 - **Platform:** iOS native.
 - **Storage:** on-device; optional CloudKit private sync. No backend.
-- **AI:** rules engine → on-device Foundation Models → optional BYO key / Claude-app handoff.
+- **Research-first:** every exercise and program comes from cited, reviewed research (see Research). Nothing hand-authored, climbing included.
+- **AI:** research needs a remote model with web search (BYO key) or Claude-app handoff. On-device Foundation Models parse input and make small edits.
 - **Distribution:** TestFlight → App Store, under a **personal** developer account (see Setup).
 - Claude Pro/Max sign-in isn't allowed in third-party apps; hence BYO key or handoff.
 
@@ -18,36 +19,45 @@ Climbing-first training planner + workout runner. iPhone. Each user = own instal
 
 6. Xcode Cloud: in Xcode → Integrate → Create Workflow (personal team). Start condition: push to any branch → Test; merge to `main` → Archive → TestFlight. `ci_scripts/ci_post_clone.sh` runs the same gate.
 
-Free (unpaid) team works for early dev on your own phone but lacks TestFlight, CloudKit and 7-day expiry → enroll before M2.
+Free (unpaid) team works for early dev on your own phone but lacks TestFlight, CloudKit and 7-day expiry → enroll before M3.
 
 ## Domain
-- **Profile:** age band, experience, grades, days/hours, locations, equipment; opt-in sex/cycle, weight.
-- **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals (rehab, back, core, mobility). Type, date, metric, priority.
+- **Profile:** age band, experience, grades, days/hours, locations; opt-in sex/cycle, weight.
+- **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals, free text ("tennis elbow", "knee OA range", "surf pop-up"). Each resolves to a Program. Date, metric, priority.
 - **Condition:** injury/pain — region, side, mechanism, pain 0–10, red flags, phase (acute → protected → loading → return → healed).
 - **Context:** location + equipment (gym, home board, travel kit, nothing, crag). Switching re-resolves today only.
 - **Plan:** macro (to goal) → 3–4 wk blocks + deload → week → session → exercise prescription (sets, reps/time, load, rest, RPE).
-- **Exercise:** regions loaded, demand type, equipment, contraindications, video/image, cues, `sided` (runner splits into left/right steps).
-- **Equipment:** fixed `Equipment` enum in `Domain`, shipped with the exercise library (each exercise lists what it needs). We maintain it; users can't add items.
-- **Location:** user preset = name + equipment toggles from that enum (Home board, Travel kit…). Created in onboarding, edited in Settings › Locations.
+- **Program:** research output for a goal or condition — exercises, dosing, phase progression, citations, evidence grade.
+- **Exercise:** regions loaded, demand type, contraindications, video/image, cues, `sided` (runner splits into left/right steps), **variants**: each an equipment option + load type (squat: barbell | dumbbells | band | bodyweight). Runner picks the best variant the location has.
+- **Equipment:** open vocabulary (normalized ids from research output), not a fixed list. Asked on demand: "Do you have access to a band?" when a Program needs it; answer saved to the location.
+- **Location:** user preset = name + answered equipment + edge sizes (Home board, Travel kit…). Edited in Settings › Locations.
 - **Fixed lists** (symptoms, feedback): toggles map to engine rules; anything else by voice.
 - **Log:** per set (load, reps/time, RPE, pain, skipped); per session (RPE, enjoyment, note).
 - **Feedback events:** disliked, too much/little (day/week), pain, no time, travel, goal changed.
 
 ## Engines (pure, unit-tested)
-1. **Planner** — periodisation per Anderson (4-3-2-1), Bechtel (undulating), López (MaxHangs/IntHangs), Lattice/Tom Randall (repeaters, assessments), Tyler Nelson (isometrics, tendon loading, density/min-edge hangs). Deload every 3–4 wks. Fits requested days/hours; proposes outside them only with consent. Reserves outdoor fun days.
+1. **Planner** — composes Programs into blocks/weeks/sessions. Periodisation itself is a researched Program (Anderson 4-3-2-1, Bechtel undulating, López MaxHangs/IntHangs, Lattice/Randall, Nelson/Camp4 isometrics and tendon loading, Hörst). Deload every 3–4 wks. Fits requested days/hours; proposes outside them only with consent. Reserves outdoor fun days.
 2. **Interleaver** — pairs sets so one exercise's rest holds another with disjoint regions and fitting duration. Neural work (max hangs, limit bouldering) first, paired only with mobility/antagonists.
-3. **Progression** — RPE/RIR autoregulation: hit target easily → +2–5% (or −1 mm edge); match → hold; miss/RPE ≥ 9.5 → −5–10%; pain → freeze + rehab. Periodic assessments recalibrate.
+3. **Progression** — RPE/RIR autoregulation: hit target easily → +2–5% (added kg, else next available edge, else time); match → hold; miss/RPE ≥ 9.5 → −5–10%; pain → freeze + rehab. Periodic assessments recalibrate.
 4. **Safety filter** — drops/regresses exercises contraindicated by active conditions; re-admits as phase advances. Pain rule: ≤ 3/10 and settled next morning = OK.
-5. **Rehab** — templates for pulleys, flexors/lumbricals, elbows, shoulder, low back, knee (Hooper's Beta, MacLeod, Nelson, Schöffl). Red flags → see a professional first. "Not medical advice."
+5. **Rehab** — Programs for any condition (pulleys, tennis/golfer's elbow, biceps, knee OA…) from research (Hooper's Beta, MacLeod, Nelson, Schöffl, clinical literature). Red flags → see a professional first. "Not medical advice."
 6. **Cycle** (opt-in) — phase from logs or HealthKit; symptom check-in overrides (evidence is individual — McNulty 2020; Sims).
 7. **Nutrition** (opt-in) — protein 1.6–2.2 g/kg/day; creatine 3–5 g; collagen + vit C 30–60 min pre-finger session (Shaw/Baar 2017); post-session protein. Timed nudges.
 8. **Motivation** — phase messages ("peak week — go crush"), PRs, weekly recap, gentle streaks, goal countdown.
+
+## Research
+`Researcher` strategy → Program + sources → source review → safety → user reviews (sources shown) → stored, reused.
+- **Generate:** remote model with web search, asked for exercises, dosing, progression and the sources behind each claim. Practitioner sources (Camp4/Nelson, Lattice, López, Anderson, Hooper's Beta) allowed, labelled as such.
+- **Verify (deterministic):** DOI/URL resolves; Crossref title/authors/year match; retraction notice → reject. Sends only DOIs/URLs.
+- **Review (separate model call):** per source — type (systematic review, RCT, cohort, case, expert/practitioner, opinion), peer review, sample size, conflicts, whether it supports the claim. Grades each claim; unsupported or bogus → dropped.
+- **Gate:** no source or only rejected sources → Program rejected. Evidence grade shown per exercise.
+- **Seed:** bundled Programs (climbing core, common rehab) made by the same pipeline at dev time, for offline use.
 
 ## AI
 `PlanAdvisor` strategy → `[PlanEdit]` → safety check → diff → user applies (undoable).
 - **Rules:** swaps, volume cuts, pain routing.
 - **On-device:** Foundation Models guided generation; parses voice/free text, small edits.
-- **Remote (BYO key):** Anthropic (Haiku tweaks, Sonnet replans) or OpenAI-compatible (incl. local Ollama).
+- **Remote (BYO key):** Anthropic (web search for research; Haiku tweaks, Sonnet replans) or OpenAI-compatible incl. local Ollama (edits only unless it can search).
 - **Handoff:** copy prompt → Claude app → paste JSON back.
 
 ## Input
@@ -84,16 +94,17 @@ Modes:
 ~2 min, chips not typing: goal, grade, date, side goals, pains (body map), days/hours, equipment, opt-ins, AI provider → plan preview → add to calendar.
 
 ## Exercise library
-Bundled JSON, ~150 exercises incl. mobility/flexibility and rehab, each with video (Lattice, Hooper's Beta, Camp4, López) or image. Separate CI link check.
+No fixed library: exercises arrive inside Programs. Bundled seed Programs ship offline. Media links from sources; separate CI link check.
 
 ## Milestones
 - **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. Left: app project (needs Xcode), personal team.*
-- **M1** Domain, library, Planner, Interleaver, Progression. *Done: Domain models, Equipment, exercise Specification, Interleaver, Progression, library (52, no media yet). Left: Planner, library to ~150 + media.*
-- **M2** Workout runner + logging.
-- **M3** Onboarding, Today/Plan, contexts.
-- **M4** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
-- **M5** Safety/rehab, cycle, nutrition, notifications, calendar.
-- **M6** Progress, motivation, remote AI/handoff, voice/photo, sync, TestFlight.
+- **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression. Left: Program, Citation, variants, open equipment (replaces enum + hand-written 52-exercise JSON), Planner.*
+- **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs.
+- **M3** Workout runner + logging.
+- **M4** Onboarding (free-text goals, on-demand equipment), Today/Plan, contexts.
+- **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
+- **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
+- **M7** Progress, motivation, voice/photo, sync, TestFlight.
 - **Every milestone** Ship usage counters with each new control; prune by usage.
 
 ## Later
