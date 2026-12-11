@@ -14,6 +14,8 @@ public struct TodayPlan: Equatable, Sendable {
         case swap(Swap)
         case remove(slot: Exercise.ID)
         case restore(slot: Exercise.ID)
+        /// The current place doesn't have this after all.
+        case lacks(Equipment)
     }
 
     public struct Row: Equatable, Sendable {
@@ -27,6 +29,8 @@ public struct TodayPlan: Equatable, Sendable {
         public var swap: Swap? = nil
         /// The plan slot this row fills, to remove it.
         public var slot: Exercise.ID? = nil
+        /// What this exercise uses here, beyond household items.
+        public var needs: [Equipment] = []
     }
 
     public var title: String
@@ -37,7 +41,8 @@ public struct TodayPlan: Equatable, Sendable {
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
         media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: Swap] = [:],
-        slots: [Exercise.ID: Exercise.ID] = [:], timing: SessionTiming = SessionTiming()
+        slots: [Exercise.ID: Exercise.ID] = [:], needs: [Exercise.ID: [Equipment]] = [:],
+        timing: SessionTiming = SessionTiming()
     ) {
         self.title = title
         self.location = location
@@ -59,7 +64,7 @@ public struct TodayPlan: Equatable, Sendable {
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
                 load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
-                video: media[id], swap: swaps[id], slot: slots[id])
+                video: media[id], swap: swaps[id], slot: slots[id], needs: needs[id] ?? [])
         }
     }
 

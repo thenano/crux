@@ -87,6 +87,9 @@ public final class TodayModel {
         case .restore(let slot):
             setup.removed.remove(slot)
             await usage.record(.exerciseRestored)
+        case .lacks(let item):
+            setup.lacks(item)
+            await usage.record(.equipmentLacking)
         }
         (plan, library, title) = Self.schedule(setup, programs)
         await save()
@@ -201,10 +204,13 @@ public final class TodayModel {
             }
         }
         let slots = session.items.reduce(into: [Exercise.ID: Exercise.ID]()) { $0[$1.exerciseID] = $1.slot }
+        let needs = library.mapValues { exercise in
+            (exercise.variant(with: location.available)?.equipment ?? []).subtracting(Equipment.everyday).sorted()
+        }
         let plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
             media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
-            slots: slots)
+            slots: slots, needs: needs)
         return (built.steps, names, plan)
     }
 

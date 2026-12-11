@@ -47,6 +47,12 @@ public struct Setup: Hashable, Codable, Sendable {
         locationID = id
     }
 
+    /// The current place turns out not to have `item`.
+    public mutating func lacks(_ item: Equipment) {
+        guard let id = location?.id, let k = profile.locations.firstIndex(where: { $0.id == id }) else { return }
+        profile.locations[k].equipment.remove(item)
+    }
+
     /// Everything the user has at any place they train, household items included.
     public var equipment: Set<Equipment> { Set(profile.locations.flatMap(\.equipment)).union(Equipment.everyday) }
 

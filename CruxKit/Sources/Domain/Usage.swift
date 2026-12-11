@@ -5,7 +5,7 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case sessionFeel, sessionAmount, sessionSaved
     case onboardingNext, onboardingBack, onboardingGoal, onboardingCondition, onboardingEquipment, onboardingFinished
     case locationChanged, trainedOnRestDay, planDayOpened, planBlockOpened, videoOpened, exerciseSwapped,
-        exerciseRemoved, exerciseRestored
+        exerciseRemoved, exerciseRestored, equipmentLacking
     case dataExported
     case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater
     case planEdited

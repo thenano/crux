@@ -102,8 +102,21 @@ struct TodayModelTests {
         #expect(changes == [.restore(slot: "hang")])
         await m.change(.restore(slot: "hang"))
         #expect(m.today?.plan.rows.contains { $0.name == "Max hang" } == true && m.removed.isEmpty)
+        let pull = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" })
+        #expect(pull.needs == ["pull-up-bar"] && hang.needs == ["hangboard"])
+        await m.change(.lacks("pull-up-bar"))
+        #expect(m.today?.plan.rows.contains { $0.name == "Pull-up" } == false)
+        #expect(await store.stored?.location?.equipment == ["hangboard"])
+        let lacking = TodayRow(
+            row: .init(name: "Max hang", dose: "", load: "", inRest: false, needs: ["hangboard"]), played: {},
+            change: { changes.append($0) })
+        #expect(ImageRenderer(content: lacking.menu()).cgImage != nil)
+        lacking.lack("hangboard")()
+        #expect(changes.last == .lacks("hangboard"))
         let events = await usage.events
-        #expect(events.contains(.exerciseRemoved) && events.contains(.exerciseRestored))
+        #expect(
+            events.contains(.exerciseRemoved) && events.contains(.exerciseRestored)
+                && events.contains(.equipmentLacking))
         var swapped: [TodayPlan.Change] = []
         let view = TodayRow(
             row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swap: first, slot: "pull"), played: {},

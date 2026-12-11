@@ -193,7 +193,14 @@ struct TodayRow: View {
         if let slot = row.slot { change(.remove(slot: slot)) }
     }
 
+    func lack(_ item: Equipment) -> () -> Void {
+        { change(.lacks(item)) }
+    }
+
     @ViewBuilder func menu() -> some View {
+        ForEach(row.needs, id: \.self) { item in
+            Button("No \(Equipment.label(item).lowercased()) here", systemImage: "xmark.circle", action: lack(item))
+        }
         if row.slot != nil {
             Button("Remove from plan", systemImage: "minus.circle", role: .destructive, action: remove)
         }

@@ -92,9 +92,9 @@ struct AnthropicClientTests {
 
     @Test func stopsAfterTooManyPauses() async {
         let pause = AIFixture.response("", stop: "pause_turn")
-        let http = FakeHTTP([(200, pause), (200, pause)])
+        let http = FakeHTTP(Array(repeating: (200, pause), count: 4))
         await #expect(throws: AIError.tooManyPauses) {
-            try await client(http, maxPauses: 1).answer(system: "s", prompt: "p", schema: schema)
+            try await client(http, maxPauses: 3).answer(system: "s", prompt: "p", schema: schema)
         }
     }
 

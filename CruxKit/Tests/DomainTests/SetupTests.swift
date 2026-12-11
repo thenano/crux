@@ -15,6 +15,17 @@ struct SetupTests {
             goals: [], locationID: locationID, start: Date(timeIntervalSince1970: 0))
     }
 
+    @Test func lackingAnItemTakesItFromTheCurrentPlaceOnly() {
+        var s = setup(gym.id)
+        s.lacks("campus-board")
+        #expect(s.location?.equipment == ["hangboard", "weight-belt"])
+        #expect(s.profile.locations[0].equipment == ["hangboard"])
+        var none = setup(nil)
+        none.profile.locations = []
+        none.lacks("hangboard")
+        #expect(none.profile.locations.isEmpty)
+    }
+
     @Test func locationIsStickyAndFallsBackToTheFirst() {
         #expect(setup(gym.id).location == gym)
         #expect(setup(nil).location == home)
