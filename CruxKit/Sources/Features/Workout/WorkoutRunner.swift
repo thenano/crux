@@ -26,6 +26,14 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var resting: Bool
     public var next: Upcoming?
     public var recovery: RecoveryBar?
+    /// The set just done, rateable during its rest.
+    public var rating: SetRating?
+}
+
+public struct SetRating: Equatable, Sendable {
+    public var set: Int
+    public var rpe: RPE?
+    public var pain: Pain?
 }
 
 /// The next different exercise, and whether it runs inside the current rest.
@@ -126,10 +134,37 @@ public final class WorkoutRunner {
         record(.workoutBack)
     }
 
-    /// Effort for the set just finished.
+    /// Effort for the set whose rest is running.
     public func rate(_ rpe: RPE) {
-        workout.amendLast { $0.rpe = rpe }
+        guard let set = rateable else { return }
+        workout.amend(set: set.set, of: set.exerciseID) { $0.rpe = rpe }
         record(.setRated)
+    }
+
+    /// Pain during the set whose rest is running.
+    public func reportPain(_ pain: Pain) {
+        askingPain = false
+        guard let set = rateable else { return }
+        workout.amend(set: set.set, of: set.exerciseID) { $0.pain = pain }
+        record(.painReported)
+    }
+
+    /// The pain scale replaces the effort row until a level is picked.
+    public private(set) var askingPain = false
+
+    public func togglePain() { askingPain.toggle() }
+
+    public func rate(level: Int) { rate(RPE(Double(level))) }
+
+    public func reportPain(level: Int) { reportPain(Pain(level)) }
+
+    /// The main set whose rest is running, unless it was skipped or only one side is done.
+    var rateable: Step? {
+        guard case .resting = workout.state, let main = mainStep, let current = workout.current,
+            current.exerciseID != main.exerciseID || current.set != main.set,
+            let log = workout.log(set: main.set, of: main.exerciseID), !log.skipped
+        else { return nil }
+        return main
     }
 
     func finishIfDone() {
@@ -173,6 +208,11 @@ public final class WorkoutRunner {
             screen.primary = .skip
             screen.progress = Self.fraction(1 - left / length)
             screen.resting = true
+            screen.rating = rateable.flatMap { set in
+                workout.log(set: set.set, of: set.exerciseID).map {
+                    SetRating(set: set.set, rpe: $0.rpe, pain: $0.pain)
+                }
+            }
             return screen
         }
         if case .reps(let n) = step.dose { screen.big = "\(n)" }

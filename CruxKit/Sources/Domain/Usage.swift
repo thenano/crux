@@ -1,7 +1,7 @@
 /// A counted control, screen or feature. No health data, no ids: the raw value is all that is stored.
 public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case workoutStarted, workoutFinished
-    case workoutPause, workoutResume, workoutDone, workoutSkip, workoutBack, setRated
+    case workoutPause, workoutResume, workoutDone, workoutSkip, workoutBack, setRated, painReported
 }
 
 /// On-device counters. They leave only through the user's own share.

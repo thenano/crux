@@ -37,6 +37,18 @@ struct WorkoutViewTests {
         #expect(render([], after: []) != nil)
     }
 
+    @Test func rendersTheRatingRowsAndChipsSelect() {
+        let runner = WorkoutRunner(
+            sessionID: UUID(), steps: [], names: [:], logs: FakeLogs(), usage: FakeUsage(),
+            now: { [clock] in clock.now })
+        let rating = SetRating(set: 1, rpe: RPE(8), pain: nil)
+        #expect(ImageRenderer(content: RatingView(rating: rating, askingPain: false, runner: runner)).cgImage != nil)
+        #expect(ImageRenderer(content: RatingView(rating: rating, askingPain: true, runner: runner)).cgImage != nil)
+        var picked: [Int] = []
+        ChoiceRow(values: [5, 6], selected: nil, tint: Palette.accent, columns: 2) { picked.append($0) }.action(6)()
+        #expect(picked == [6])
+    }
+
     @Test(arguments: [
         (WorkoutScreen.Primary.pause, "pause.fill", "Pause"), (.resume, "play.fill", "Resume"),
         (.done, "checkmark", "Done"), (.skip, "forward.end.fill", "Skip rest"),

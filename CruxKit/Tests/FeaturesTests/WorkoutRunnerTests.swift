@@ -165,11 +165,32 @@ struct WorkoutRunnerTests {
         #expect(saved[0].date == clock.now)
     }
 
-    @Test func amendingTheLastSetUpdatesTheLog() {
-        let r = runner([step("hang"), step("hang", set: 2)])
+    @Test func theRestAsksAboutTheSetJustDone() async {
+        let r = runner([
+            step("hang", side: .left, recovery: 10), step("hang", side: .right, recovery: 60), step("hang", set: 2),
+        ])
+        r.rate(RPE(7))
+        #expect(r.screen.rating == nil && r.workout.logs.isEmpty)
         advance(10, r)
-        r.rate(RPE(8))
-        #expect(r.workout.logs[0].rpe == RPE(8))
+        #expect(r.screen.label == "Switch" && r.screen.rating == nil)
+        advance(10, r)
+        advance(10, r)
+        #expect(r.screen.rating == SetRating(set: 1, rpe: nil, pain: nil))
+        r.rate(level: 8)
+        r.togglePain()
+        #expect(r.askingPain)
+        r.reportPain(level: 4)
+        #expect(!r.askingPain)
+        #expect(r.screen.rating == SetRating(set: 1, rpe: RPE(8), pain: Pain(4)))
+        #expect(r.workout.logs.map(\.rpe) == [RPE(8), RPE(8)])
+        await r.pending?.value
+        #expect(await usage.events.suffix(2) == [.setRated, .painReported])
+    }
+
+    @Test func skippedSetsAreNotRated() {
+        let r = runner([step("hang", recovery: 60), step("hang", set: 2)])
+        r.skip()
+        #expect(r.screen.phase == .rest && r.screen.rating == nil)
     }
 
     @Test(arguments: [

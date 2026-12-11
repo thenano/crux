@@ -114,16 +114,23 @@ struct WorkoutTests {
         #expect(w.logs.map(\.side) == [.left, .right] && w.state == .finished)
     }
 
-    @Test func amendLastSetsWhatTheUserLogged() {
-        var w = Workout(steps: [step("hang"), step("hang", set: 2)], now: t0)
-        w.amendLast { $0.rpe = RPE(8) }
+    @Test func amendingASetReachesBothSidesPastItsFillers() {
+        var w = Workout(
+            steps: [
+                step("lift", side: .left), step("lift", side: .right, recovery: 120),
+                step("hips", dose: .reps(8), fills: "lift"), step("lift", set: 2, side: .left),
+            ], now: t0)
+        w.amend(set: 1, of: "lift") { $0.rpe = RPE(9) }
         #expect(w.logs.isEmpty)
         w.tick(at(10))
-        w.amendLast {
+        w.tick(at(20))
+        w.done(at(30))
+        w.amend(set: 1, of: "lift") {
             $0.rpe = RPE(8)
-            $0.load = .addedKg(2)
+            $0.pain = Pain(2)
         }
-        #expect(w.logs[0].rpe == RPE(8) && w.logs[0].load == .addedKg(2))
+        #expect(w.logs.map(\.rpe) == [RPE(8), RPE(8), nil] && w.logs[1].pain == Pain(2))
+        #expect(w.log(set: 1, of: "lift")?.rpe == RPE(8) && w.log(set: 2, of: "lift") == nil)
     }
 
     @Test func finishedIgnoresInput() {

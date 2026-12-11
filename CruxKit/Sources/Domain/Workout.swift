@@ -105,10 +105,14 @@ public struct Workout: Equatable, Sendable {
         state = .working(started: now, banked: banked)
     }
 
-    /// The set log screen: RPE, pain or a corrected load for the last finished step.
-    public mutating func amendLast(_ change: (inout SetLog) -> Void) {
-        guard !logs.isEmpty else { return }
-        change(&logs[logs.count - 1])
+    /// RPE, pain or a corrected load for a finished set: every side of it. Log `k` is step `k`'s.
+    public mutating func amend(set: Int, of exerciseID: Exercise.ID, _ change: (inout SetLog) -> Void) {
+        for k in logs.indices where steps[k].exerciseID == exerciseID && steps[k].set == set { change(&logs[k]) }
+    }
+
+    /// The first finished log of a set.
+    public func log(set: Int, of exerciseID: Exercise.ID) -> SetLog? {
+        logs.indices.first { steps[$0].exerciseID == exerciseID && steps[$0].set == set }.map { logs[$0] }
     }
 
     mutating func complete(at time: Date, dose: Dose, skipped: Bool = false) {

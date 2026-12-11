@@ -34,6 +34,9 @@ public struct WorkoutView: View {
                     .padding(.horizontal, Space.l).padding(.vertical, Space.s)
                     .background(Palette.surface2, in: Capsule())
             }
+            if let rating = screen.rating {
+                RatingView(rating: rating, askingPain: runner.askingPain, runner: runner)
+            }
             if let next = screen.next {
                 Card(label: next.label, value: next.name)
             }
@@ -70,6 +73,71 @@ struct Dial: View {
         }
         .frame(width: 220, height: 220)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Effort (or pain) for the set whose rest is running: one tap, prefilled with what was picked.
+struct RatingView: View {
+    let rating: SetRating
+    let askingPain: Bool
+    let runner: WorkoutRunner
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            HStack {
+                Text(askingPain ? "Pain in set \(rating.set)" : "Set \(rating.set) effort")
+                    .font(.caption.weight(.semibold)).foregroundStyle(askingPain ? Palette.alert : Palette.muted)
+                Spacer()
+                Button(action: runner.togglePain) {
+                    Image(systemName: askingPain ? "xmark" : "exclamationmark.triangle.fill")
+                        .frame(width: Target.standard, height: Target.standard)
+                        .foregroundStyle(Palette.alert)
+                        .background(Palette.alert.opacity(0.14), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(askingPain ? "Cancel pain report" : "Report pain")
+            }
+            if askingPain {
+                ChoiceRow(
+                    values: Array(1...10), selected: rating.pain?.value, tint: Palette.alert, columns: 5,
+                    select: runner.reportPain(level:))
+            } else {
+                ChoiceRow(
+                    values: Array(5...10), selected: rating.rpe.map { Int($0.value) }, tint: Palette.accent,
+                    columns: 6, select: runner.rate(level:))
+            }
+        }
+        .padding(Space.m)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+}
+
+/// A row of numbered chips, ≥ 44 pt each.
+struct ChoiceRow: View {
+    let values: [Int]
+    let selected: Int?
+    let tint: Color
+    let columns: Int
+    let select: (Int) -> Void
+
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s), count: columns), spacing: Space.s)
+        {
+            ForEach(values, id: \.self) { value in
+                Button(action: action(value)) {
+                    Text("\(value)").font(.headline.monospacedDigit())
+                        .frame(maxWidth: .infinity, minHeight: Target.standard)
+                        .foregroundStyle(value == selected ? Palette.bg : Palette.text)
+                        .background(
+                            value == selected ? tint : Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    func action(_ value: Int) -> () -> Void {
+        { select(value) }
     }
 }
 
