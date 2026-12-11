@@ -100,6 +100,15 @@ struct PlannerTests {
         #expect(s.tradeoffs == [Tradeoff(week: 0, programID: knee.id, items: [item("Knee")], reason: .time)])
     }
 
+    @Test func higherRolesClaimSessionTimeFirst() {
+        let primary = program([phase("Climb", weeks: 1)])
+        let aerobic = program([phase("Aerobic", weeks: 1)])
+        let elbow = program([phase("Elbow", weeks: 1)])
+        let s = plan([(primary, .primary), (aerobic, .secondary), (elbow, .rehab)], minutes: 2)
+        #expect(ids(s) == [["Climb", "Elbow"]])
+        #expect(s.tradeoffs.map(\.programID) == [aerobic.id])
+    }
+
     @Test func accessoryOnlyJoinsExistingSessions() {
         let primary = program([phase("Climb", weeks: 1)])
         let abs = program([phase("Abs", weeks: 1, sessions: 2)])
@@ -119,13 +128,16 @@ struct PlannerTests {
     }
 
     @Test func sameMovementMergesAndTheHigherRoleDoseWins() {
-        let hang = exercise("max-hangs", "Max hangs", regions: [.fingers], demand: .neural)
-        let hang2 = exercise("half-crimp-max-hang", "Half-crimp max hang", regions: [.fingers], demand: .neural)
+        var hang = exercise("max-hangs", "Max hangs", regions: [.fingers], demand: .neural)
+        hang.contraindications = [.shoulders]
+        var hang2 = exercise("half-crimp-max-hang", "Half-crimp max hang", regions: [.fingers], demand: .neural)
+        hang2.contraindications = [.fingers]
         let send = program([phase("Send", weeks: 1, items: [item("max-hangs", sets: 5)])], exercises: [hang])
         let pulley = program(
             [phase("Pulley", weeks: 1, items: [item("half-crimp-max-hang", sets: 2)])], exercises: [hang2])
         let s = plan([(send, .primary), (pulley, .rehab)])
-        #expect(s.library.keys.sorted() == ["max-hangs"])
+        #expect(s.library.keys.sorted() == ["half-crimp-max-hang"])
+        #expect(s.library["half-crimp-max-hang"]?.contraindications == [.fingers, .shoulders])
         #expect(s.plan.weeks[0].sessions[0].items.map(\.sets) == [2])
     }
 

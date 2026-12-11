@@ -1,13 +1,15 @@
 extension Planner {
-    /// One library for all Programs, in input order: the same movement keeps the first id it was given; a
-    /// different exercise reusing a taken id is renamed `id-2`, `id-3`…. Items are re-pointed to match.
-    static func merge(_ goals: [PlannedProgram]) -> ([Exercise.ID: Exercise], [PlannedProgram]) {
+    /// One library for all Programs, given in priority order: the same movement keeps the highest role's exercise
+    /// (its id, cues, variants) with every merged contraindication; a different exercise reusing a taken id is
+    /// renamed `id-2`, `id-3`…. Items are re-pointed to match.
+    static func merge(_ programs: [PlannedProgram]) -> ([Exercise.ID: Exercise], [PlannedProgram]) {
         var library: [Exercise.ID: Exercise] = [:]
         var order: [Exercise.ID] = []
-        let programs = goals.map { planned in
+        let merged = programs.map { planned in
             var rename: [Exercise.ID: Exercise.ID] = [:]
             for exercise in planned.program.exercises {
                 if let match = order.first(where: { sameMovement(library[$0]!, exercise) }) {
+                    library[match]!.contraindications.formUnion(exercise.contraindications)
                     rename[exercise.id] = match
                     continue
                 }
@@ -32,7 +34,7 @@ extension Planner {
             }
             return PlannedProgram(program: program, role: planned.role)
         }
-        return (library, programs)
+        return (library, merged)
     }
 
     /// Same regions, demand and mode, and names sharing at least half their words ("max hangs" ~ "half-crimp max
