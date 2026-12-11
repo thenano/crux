@@ -51,6 +51,15 @@ struct WorkoutViewTests {
         #expect(picked == [6])
     }
 
+    @Test(arguments: [true, false])
+    func rendersTheLiveActivity(_ running: Bool) {
+        let now = Date(timeIntervalSince1970: 0)
+        let state = LiveState(
+            title: "Repeaters", label: "On", big: running ? "" : "8", detail: "Rep 1 of 6", from: now,
+            ends: running ? now.addingTimeInterval(7) : nil, resting: !running)
+        #expect(ImageRenderer(content: LiveActivityView(state: state)).cgImage != nil)
+    }
+
     @Test func rendersThePostSessionScreen() {
         let runner = WorkoutRunner(
             sessionID: UUID(), steps: [], names: [:], logs: FakeLogs(), usage: FakeUsage(),

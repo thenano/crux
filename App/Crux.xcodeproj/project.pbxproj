@@ -8,6 +8,115 @@
 		A1D0000000000000000000D1 /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = A1D0000000000000000000D2 /* Domain */; };
 		A1D0000000000000000000E1 /* Platform in Frameworks */ = {isa = PBXBuildFile; productRef = A1D0000000000000000000E2 /* Platform */; };
 		C9F9D7DD806CF4122041837A /* Features in Frameworks */ = {isa = PBXBuildFile; productRef = 2254342BECCEAFBD04538E0A /* Features */; };
+		B1C000000000000000000001 /* CruxLive.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CruxLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1C000000000000000000002 /* CruxLive */ = {isa = PBXFileSystemSynchronizedRootGroup; path = CruxLive; sourceTree = "<group>"; };
+		B1C000000000000000000003 /* CruxLive-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CruxLive-Info.plist"; sourceTree = "<group>"; };
+		B1C000000000000000000009 /* Features in Frameworks */ = {isa = PBXBuildFile; productRef = B1C000000000000000000008 /* Features */; };
+		B1C00000000000000000000E /* CruxLive.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1C000000000000000000001 /* CruxLive.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B1C000000000000000000005 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		B1C000000000000000000006 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( B1C000000000000000000009 /* Features in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+		B1C000000000000000000007 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		B1C00000000000000000000D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B1C00000000000000000000E /* CruxLive.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1C000000000000000000010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B1C000000000000000000004;
+			remoteInfo = CruxLive;
+		};
+		B1C00000000000000000000F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B1C000000000000000000004 /* CruxLive */;
+			targetProxy = B1C000000000000000000010 /* PBXContainerItemProxy */;
+		};
+		B1C000000000000000000004 /* CruxLive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1C00000000000000000000A /* Build configuration list for PBXNativeTarget "CruxLive" */;
+			buildPhases = (
+				B1C000000000000000000005 /* Sources */,
+				B1C000000000000000000006 /* Frameworks */,
+				B1C000000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B1C000000000000000000002 /* CruxLive */,
+			);
+			name = CruxLive;
+			packageProductDependencies = (
+				B1C000000000000000000008 /* Features */,
+			);
+			productName = CruxLive;
+			productReference = B1C000000000000000000001 /* CruxLive.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B1C00000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 06CF9B5775BCF621072FED01 /* Signing.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/CruxLive-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Crux;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CRUX_BUNDLE_PREFIX).crux.live";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B1C00000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 06CF9B5775BCF621072FED01 /* Signing.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/CruxLive-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Crux;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CRUX_BUNDLE_PREFIX).crux.live";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B1C00000000000000000000A /* Build configuration list for PBXNativeTarget "CruxLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1C00000000000000000000B /* Debug */,
+				B1C00000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1C000000000000000000008 /* Features */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Features;
+		};
 		D2A57DC1D883FD21FB995169 /* Crux.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Crux.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06CF9B5775BCF621072FED01 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		2C81697AF5651A4E4BE730D0 /* Crux */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Crux; sourceTree = "<group>"; };
@@ -25,6 +134,7 @@
 			isa = PBXGroup;
 			children = (
 				2C81697AF5651A4E4BE730D0 /* Crux */,
+				B1C000000000000000000002 /* CruxLive */,
 				2245023265AE4CF87D02C8B6 /* Config */,
 				86024CAD1E83101D97359D73 /* Products */,
 			);
@@ -34,6 +144,7 @@
 			isa = PBXGroup;
 			children = (
 				06CF9B5775BCF621072FED01 /* Signing.xcconfig */,
+				B1C000000000000000000003 /* CruxLive-Info.plist */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -42,6 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				D2A57DC1D883FD21FB995169 /* Crux.app */,
+				B1C000000000000000000001 /* CruxLive.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -53,10 +165,12 @@
 				F2AB5FB218DA8B84623F4557 /* Sources */,
 				4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */,
 				55B558C7EF820E6E00E5993B /* Resources */,
+				B1C00000000000000000000D /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B1C00000000000000000000F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2C81697AF5651A4E4BE730D0 /* Crux */,
@@ -96,6 +210,7 @@
 			projectRoot = "";
 			targets = (
 				42AEFBAE01D2DFD981F7DA7D /* Crux */,
+				B1C000000000000000000004 /* CruxLive */,
 			);
 		};
 		55B558C7EF820E6E00E5993B /* Resources */ = {
@@ -159,6 +274,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Crux;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -184,6 +300,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Crux;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

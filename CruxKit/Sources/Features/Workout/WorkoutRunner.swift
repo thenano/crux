@@ -28,6 +28,8 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var recovery: RecoveryBar?
     /// The set just done, rateable during its rest.
     public var rating: SetRating?
+    /// Time left on what `big` counts down; nil for reps.
+    public var left: Duration?
 }
 
 public struct SetRating: Equatable, Sendable {
@@ -65,6 +67,8 @@ public final class WorkoutRunner {
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     let cues: (any CuePlayer)?
+    let live: (any LivePresenter)?
+    var liveKey = ""
     /// Identity of the last cue played; observed so the view can pair it with a haptic.
     public private(set) var cueKey = ""
     let started: Date
@@ -76,9 +80,11 @@ public final class WorkoutRunner {
     public init(
         sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
-        makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil
+        makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil,
+        live: (any LivePresenter)? = nil
     ) {
         self.cues = cues
+        self.live = live
         self.sessionID = sessionID
         self.names = names
         self.logs = logs
@@ -106,6 +112,34 @@ public final class WorkoutRunner {
         workout.tick(read())
         finishIfDone()
         cue()
+        showLive()
+    }
+
+    /// Updates the lock screen when the phase changes or the timer stops or starts; it counts down by itself.
+    func showLive() {
+        guard let state = liveState(at: date) else { return }
+        let key = "\(cueKey)|\(state.ends == nil)|\(state.big)"
+        guard key != liveKey else { return }
+        liveKey = key
+        live?.show(state)
+    }
+
+    /// Takes the Live Activity down when the workout is closed before the end.
+    public func endLive() {
+        live?.show(nil)
+        liveKey = ""
+    }
+
+    /// What the Live Activity shows now; nil when finished.
+    public func liveState(at t: Date) -> LiveState? {
+        let screen = screen(at: t)
+        guard screen.phase != .finished else { return nil }
+        var paused = false
+        if case .paused = workout.state { paused = true }
+        let ends = paused ? nil : screen.left.map { t.addingTimeInterval($0 / .seconds(1)) }
+        return LiveState(
+            title: screen.title, label: screen.label, big: ends == nil ? screen.big : "", detail: screen.detail,
+            from: t, ends: ends, resting: screen.resting)
     }
 
     /// Plays the cue for now unless it was already played.
@@ -204,6 +238,7 @@ public final class WorkoutRunner {
         guard workout.state == .finished, session == nil else { return }
         let log = SessionLog(id: makeID(), sessionID: sessionID, date: date, sets: workout.logs)
         session = log
+        live?.show(nil)
         chain { [logs] in try? await logs.save(log) }
         record(.workoutFinished)
     }
@@ -264,6 +299,7 @@ public final class WorkoutRunner {
             screen.label = switching ? "Switch" : "Rest"
             if switching { screen.detail = Self.hand(step.side) }
             screen.big = Self.countdown(left)
+            screen.left = left
             screen.primary = .skip
             screen.progress = Self.fraction(1 - left / length)
             screen.resting = true
@@ -279,10 +315,12 @@ public final class WorkoutRunner {
             if case .paused = workout.state { screen.primary = .resume } else { screen.primary = .pause }
             screen.label = "Go"
             screen.big = Self.countdown(length - elapsed)
+            screen.left = length - elapsed
             screen.progress = Self.fraction(elapsed / length)
             if let interval = step.dose.interval(after: elapsed), case .intervals(let reps, _, _) = step.dose {
                 screen.label = interval.on ? "On" : "Off"
                 screen.big = Self.countdown(interval.left)
+                screen.left = interval.left
                 screen.detail = "Rep \(interval.rep) of \(reps) · " + screen.detail
                 screen.progress = Self.fraction(1 - interval.left / interval.length)
                 screen.resting = !interval.on

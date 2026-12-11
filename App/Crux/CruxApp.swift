@@ -31,7 +31,10 @@ struct CruxApp: App {
             .fullScreenCover(item: $runner) { runner in
                 WorkoutView(runner: runner)
                     .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
-                    .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+                    .onDisappear {
+                        UIApplication.shared.isIdleTimerDisabled = false
+                        runner.endLive()
+                    }
                     .onChange(of: runner.closed) { self.runner = nil }
                     .overlay(alignment: .topTrailing) {
                         Button("Close", systemImage: "xmark") { self.runner = nil }
@@ -48,7 +51,8 @@ struct CruxApp: App {
         runner = WorkoutRunner(
             sessionID: program.id, steps: session.steps, names: session.names,
             logs: SwiftDataLogStore(modelContainer: container),
-            usage: SwiftDataUsageCounter(modelContainer: container), now: Date.init, cues: ToneCues())
+            usage: SwiftDataUsageCounter(modelContainer: container), now: Date.init, cues: ToneCues(),
+            live: LiveActivities())
     }
 }
 

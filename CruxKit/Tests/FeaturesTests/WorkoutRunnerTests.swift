@@ -17,6 +17,11 @@ actor FakeUsage: UsageCounter {
     func counts() -> [UsageEvent: Int] { events.reduce(into: [:]) { $0[$1, default: 0] += 1 } }
 }
 
+@MainActor final class Live: LivePresenter {
+    var shown: [LiveState?] = []
+    func show(_ state: LiveState?) { shown.append(state) }
+}
+
 @MainActor final class Cues: CuePlayer {
     var played: [Cue] = []
     func play(_ cue: Cue) { played.append(cue) }
@@ -259,6 +264,33 @@ struct WorkoutRunnerTests {
         let finished = runner([])
         finished.tick()
         #expect(finished.cueKey == "")
+    }
+
+    @Test func theLockScreenUpdatesOnlyWhenThePhaseOrTimerChanges() {
+        let live = Live()
+        let r = WorkoutRunner(
+            sessionID: id, steps: [step("hang", recovery: 5), step("pull", dose: .reps(5))], names: ["hang": "Hang"],
+            logs: logs, usage: usage, now: { [clock] in clock.now }, live: live)
+        r.tick()
+        advance(1, r)
+        #expect(live.shown.count == 1)
+        let first = live.shown[0]
+        #expect(first?.title == "Hang" && first?.label == "Go" && first?.big == "")
+        #expect(first?.ends == first?.from.addingTimeInterval(10))
+        r.primary()
+        r.tick()
+        #expect(live.shown.last??.ends == nil && live.shown.last??.big == "9")
+        r.primary()
+        advance(9, r)
+        #expect(live.shown.last??.label == "Rest" && live.shown.last??.resting == true)
+        advance(5, r)
+        #expect(live.shown.last??.big == "5" && live.shown.last??.ends == nil)
+        r.primary()
+        #expect(live.shown.last! == nil)
+        r.tick()
+        #expect(r.liveState(at: clock.now) == nil)
+        r.endLive()
+        #expect(live.shown.count == 6 && r.liveKey == "")
     }
 
     @Test func clockFormat() {
