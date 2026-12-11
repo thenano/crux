@@ -49,7 +49,7 @@ public struct Interleaver: Sendable {
             let main = queue[m]
             let fillers = queue.indices.filter { $0 != m && Self.canFill(main.exercise, with: queue[$0].exercise) }
             for number in main.item.sets - main.remaining + 1...main.item.sets {
-                steps += main.steps(set: number, recovery: main.item.rest)
+                steps += main.steps(set: number, recovery: main.item.rest, sideSwitch: timing.sideSwitch)
                 var budget = main.item.rest
                 for f in fillers where queue[f].remaining > 0 && cost(queue[f]) <= budget {
                     budget -= cost(queue[f])
@@ -86,12 +86,15 @@ public struct Interleaver: Sendable {
 
         var sided: Bool { SessionTiming.sides(item, exercise) == 2 }
 
-        func steps(set: Int, recovery: Duration? = nil, fills: Exercise.ID? = nil) -> [Step] {
+        /// Main sets rest `sideSwitch` between sides; fillers go straight on, inside the main rest.
+        func steps(
+            set: Int, recovery: Duration? = nil, sideSwitch: Duration? = nil, fills: Exercise.ID? = nil
+        ) -> [Step] {
             let sides: [Side] = sided ? [.left, .right] : [.both]
             return sides.enumerated().map { i, side in
                 Step(
                     exerciseID: item.exerciseID, set: set, side: side, dose: item.dose, load: item.load,
-                    recovery: i == sides.count - 1 ? recovery : nil, fills: fills
+                    recovery: i == sides.count - 1 ? recovery : sideSwitch, fills: fills
                 )
             }
         }

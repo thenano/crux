@@ -29,16 +29,22 @@ public struct Workout: Equatable, Sendable {
     /// Timed work or rest left; nil for reps and when finished.
     public func remaining(at now: Date) -> Duration? {
         switch state {
-        case .working(let started, let banked):
-            guard case .time(let length) = current?.dose else { return nil }
-            return length - banked - Self.duration(from: started, to: now)
-        case .paused(let banked):
-            guard case .time(let length) = current?.dose else { return nil }
-            return length - banked
+        case .working, .paused:
+            guard let length = current?.dose.length, let elapsed = elapsed(at: now) else { return nil }
+            return length - elapsed
         case .resting(let until):
             return Self.duration(from: now, to: until)
         case .finished:
             return nil
+        }
+    }
+
+    /// Time into the current step's work, pauses left out; nil while resting or finished.
+    public func elapsed(at now: Date) -> Duration? {
+        switch state {
+        case .working(let started, let banked): banked + Self.duration(from: started, to: now)
+        case .paused(let banked): banked
+        case .resting, .finished: nil
         }
     }
 
@@ -50,7 +56,7 @@ public struct Workout: Equatable, Sendable {
     public mutating func tick(_ now: Date) {
         switch state {
         case .working(let started, let banked):
-            guard case .time(let length) = current?.dose, let left = remaining(at: now), left <= .zero else { return }
+            guard let length = current?.dose.length, let left = remaining(at: now), left <= .zero else { return }
             complete(at: started.addingTimeInterval(Self.seconds(length - banked)), dose: current!.dose)
         case .resting(let until) where now >= until:
             recoveryUntil = nil
@@ -60,13 +66,10 @@ public struct Workout: Equatable, Sendable {
         }
     }
 
-    /// Reps done, or timed work ended early (logs the time actually done).
+    /// Reps done, or timed work ended early (logs the time held or the timed reps started).
     public mutating func done(_ now: Date) {
-        guard case .working(let started, let banked) = state, let step = current else { return }
-        switch step.dose {
-        case .reps: complete(at: now, dose: step.dose)
-        case .time: complete(at: now, dose: .time(banked + Self.duration(from: started, to: now)))
-        }
+        guard case .working = state, let step = current, let elapsed = elapsed(at: now) else { return }
+        complete(at: now, dose: step.dose.done(after: elapsed))
     }
 
     /// Skips the current step (logged as skipped) or the rest.
@@ -93,7 +96,7 @@ public struct Workout: Equatable, Sendable {
     }
 
     public mutating func pause(_ now: Date) {
-        guard case .working(let started, let banked) = state, case .time = current?.dose else { return }
+        guard case .working(let started, let banked) = state, current?.dose.length != nil else { return }
         state = .paused(banked: banked + Self.duration(from: started, to: now))
     }
 

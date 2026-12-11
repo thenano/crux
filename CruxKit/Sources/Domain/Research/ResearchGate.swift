@@ -96,14 +96,26 @@ public enum ResearchGate {
         switch dose {
         case .reps(let n): (1...100).contains(n)
         case .time(let t): t > .zero && t <= .seconds(3600)
+        case .intervals(let reps, let on, let off):
+            (1...100).contains(reps) && on > .zero && (.zero...Duration.seconds(600)).contains(off)
+                && on * reps + off * (reps - 1) <= .seconds(3600)
         }
     }
 
     /// Load bounds; finger hangs at most 60 s.
+    /// One continuous hang: the whole time, or one interval hold.
+    static func hold(_ dose: Dose) -> Duration? {
+        switch dose {
+        case .reps: nil
+        case .time(let t): t
+        case .intervals(_, let on, _): on
+        }
+    }
+
     static func isSane(_ load: Load, _ dose: Dose) -> Bool {
         if let mm = load.edgeMM {
             guard (6...40).contains(mm) else { return false }
-            if case .time(let t) = dose, t > .seconds(60) { return false }
+            if let hold = Self.hold(dose), hold > .seconds(60) { return false }
         }
         return switch load {
         case .bodyweight, .band: true

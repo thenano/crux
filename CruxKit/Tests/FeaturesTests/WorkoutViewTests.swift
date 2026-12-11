@@ -45,7 +45,12 @@ struct WorkoutViewTests {
         #expect(Controls.symbol(p) == symbol && Controls.label(p) == label)
     }
 
-    @Test func phasesTint() {
-        #expect(WorkoutView.tint(.work) == Palette.accent && WorkoutView.tint(.rest) == Palette.rest)
+    @Test func restingTintsBlue() {
+        var screen = WorkoutScreen(
+            phase: .work, eyebrow: "", title: "", label: "", big: "", detail: "", side: .both, primary: .pause,
+            progress: 0, resting: false)
+        #expect(WorkoutView.tint(screen) == Palette.accent)
+        screen.resting = true
+        #expect(WorkoutView.tint(screen) == Palette.rest)
     }
 }

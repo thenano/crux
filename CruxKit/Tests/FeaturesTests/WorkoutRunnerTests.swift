@@ -55,22 +55,62 @@ struct WorkoutRunnerTests {
         advance(4, r)
         let s = r.screen
         #expect(s.title == "Max hang" && s.eyebrow == "Set 1 of 2" && s.big == "6" && s.detail == "20 mm · +12 kg")
-        #expect(s.primary == .pause && s.phase == .work && s.progress == 0.4)
+        #expect(s.label == "Go" && s.primary == .pause && s.phase == .work && s.progress == 0.4 && !s.resting)
     }
 
-    @Test func restShowsTimeLeftAndWhatIsNext() {
+    @Test func restKeepsTheTitleAndShowsRestInTheDial() {
         let r = runner([step("hang", recovery: 60), step("hang", set: 2)])
         advance(10, r)
         advance(5, r)
-        #expect(r.screen.phase == .rest && r.screen.big == "0:55" && r.screen.eyebrow == "Up next · Set 2 of 2")
-        #expect(r.screen.next == "Max hang" && r.screen.primary == .skip)
+        let s = r.screen
+        #expect(s.phase == .rest && s.title == "Max hang" && s.eyebrow == "Set 2 of 2" && s.label == "Rest")
+        #expect(s.big == "55" && s.detail == "Bodyweight" && s.primary == .skip && s.resting)
         r.primary()
         #expect(r.screen.phase == .work && r.screen.progress == 0)
     }
 
-    @Test func longHoldsShowAClockAndUnknownNamesShowTheirID() {
-        let r = runner([step("plank", dose: .time(.seconds(90)))])
-        #expect(r.screen.big == "1:30" && r.screen.title == "plank")
+    @Test func intervalsCountHoldsAndPauses() {
+        let r = runner([
+            step("hang", dose: .intervals(reps: 6, on: .seconds(7), off: .seconds(3)), load: .edge(mm: 20, kg: 0))
+        ])
+        advance(8, r)
+        var s = r.screen
+        #expect(s.label == "Off" && s.big == "2" && s.detail == "Rep 1 of 6 · 20 mm" && s.resting)
+        #expect(abs(s.progress - 1.0 / 3) < 0.001 && s.primary == .pause)
+        advance(2, r)
+        s = r.screen
+        #expect(s.label == "On" && s.big == "7" && s.detail == "Rep 2 of 6 · 20 mm" && !s.resting)
+    }
+
+    @Test func sidesSwitchWithAShortRest() {
+        let r = runner([step("lift", side: .left, recovery: 10), step("lift", side: .right, recovery: 60)])
+        #expect(r.screen.side == .left && r.screen.next == nil)
+        advance(10, r)
+        advance(3, r)
+        let s = r.screen
+        #expect(s.phase == .rest && s.label == "Switch" && s.detail == "Right hand" && s.big == "7" && s.side == .right)
+    }
+
+    @Test func nextIsTheNextDifferentExercise() {
+        let r = runner([
+            step("hang", recovery: 120), step("hips", side: .left, dose: .reps(8), fills: "hang"),
+            step("hang", set: 2), step("pull-up", dose: .reps(5)),
+        ])
+        #expect(r.screen.next == Upcoming(label: "In this rest", name: "90/90 hip switch"))
+        advance(10, r)
+        #expect(r.screen.next == Upcoming(label: "Then", name: "Max hang"))
+        r.primary()
+        r.skip()
+        #expect(r.screen.title == "Max hang" && r.screen.next == Upcoming(label: "Then", name: "pull-up"))
+    }
+
+    @Test func aFillerAfterBothSidesRunsInThisRest() {
+        let r = runner([
+            step("hang", side: .left, recovery: 10), step("hang", side: .right, recovery: 120),
+            step("hips", dose: .reps(8), fills: "hang"),
+        ])
+        #expect(r.screen.next == Upcoming(label: "In this rest", name: "90/90 hip switch"))
+        #expect(WorkoutRunner.hand(.left) == "Left hand" && WorkoutRunner.hand(.both) == "Both hands")
     }
 
     @Test func fillerShowsRepsSideAndRecoveryBar() {
@@ -81,8 +121,18 @@ struct WorkoutRunnerTests {
         advance(10, r)
         advance(30, r)
         let s = r.screen
-        #expect(s.big == "8" && s.side == .left && s.primary == .done && s.phase == .filler)
+        #expect(s.big == "8" && s.label == "Reps" && s.side == .left && s.primary == .done && s.phase == .filler)
         #expect(s.recovery == RecoveryBar(label: "Max hang ready in", left: "1:30", fraction: 0.75))
+    }
+
+    @Test func longHoldsShowAClockAndUnknownNamesShowTheirID() {
+        let r = runner([step("plank", dose: .time(.seconds(90)))])
+        #expect(r.screen.big == "1:30" && r.screen.title == "plank")
+    }
+
+    @Test func screenIsContinuousBetweenTicks() {
+        let r = runner([step("hang")])
+        #expect(r.screen(at: clock.now.addingTimeInterval(2.5)).progress == 0.25)
     }
 
     @Test func controlsDriveTheWorkoutAndCountUsage() async {
@@ -120,7 +170,6 @@ struct WorkoutRunnerTests {
         advance(10, r)
         r.rate(RPE(8))
         #expect(r.workout.logs[0].rpe == RPE(8))
-        #expect(r.screen.next == nil)
     }
 
     @Test(arguments: [

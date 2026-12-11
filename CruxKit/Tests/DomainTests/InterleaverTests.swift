@@ -45,7 +45,7 @@ struct InterleaverTests {
                 "push-up1",
             ]
         )
-        #expect(steps[1].recovery == .seconds(180) && steps[0].recovery == nil)
+        #expect(steps[1].recovery == .seconds(180) && steps[0].recovery == .seconds(10))
         #expect(steps[2].fills == "max-hang" && steps[2].recovery == nil)
     }
 

@@ -68,6 +68,7 @@ public struct RPEProgression: ProgressionStrategy {
         switch (done, target) {
         case (.reps(let d), .reps(let t)): d < t
         case (.time(let d), .time(let t)): d < t
+        case (.intervals(let d, _, _), .intervals(let t, _, _)): d < t
         default: false
         }
     }
@@ -111,7 +112,7 @@ public struct RPEProgression: ProgressionStrategy {
         return harder ? size : -size
     }
 
-    /// Bodyweight and band work progresses by dose: ±1 rep or ±pct time (≥ 1 s).
+    /// Bodyweight and band work progresses by dose: ±1 rep (timed or not) or ±pct time (≥ 1 s).
     static func scale(_ dose: Dose, harder: Bool, pct: Double) -> Dose {
         switch dose {
         case .reps(let n):
@@ -120,6 +121,8 @@ public struct RPEProgression: ProgressionStrategy {
             let seconds = Double(t.components.seconds)
             let step = max(1, (seconds * pct).rounded())
             return .time(.seconds(max(1, seconds + (harder ? step : -step))))
+        case .intervals(let reps, let on, let off):
+            return .intervals(reps: max(1, reps + (harder ? 1 : -1)), on: on, off: off)
         }
     }
 }

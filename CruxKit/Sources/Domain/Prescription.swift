@@ -1,7 +1,50 @@
 /// Per-set work: a rep target or a hold/interval time.
 public enum Dose: Hashable, Codable, Sendable {
+    /// Untimed: the target is shown, one tap when done.
     case reps(Int)
     case time(Duration)
+    /// Timed reps (repeaters 7:3): `reps` holds of `on`, `off` between them.
+    case intervals(reps: Int, on: Duration, off: Duration)
+
+    /// Timed length of one set on one side; nil for untimed reps.
+    public var length: Duration? {
+        switch self {
+        case .reps: nil
+        case .time(let t): t
+        case .intervals(let reps, let on, let off): on * reps + off * (reps - 1)
+        }
+    }
+
+    /// Where in an interval set `elapsed` falls; nil for other doses. Past the end it stays on the last hold.
+    public func interval(after elapsed: Duration) -> Interval? {
+        guard case .intervals(let reps, let on, let off) = self else { return nil }
+        let cycle = on + off
+        let rep = min(reps, Int(elapsed / cycle) + 1)
+        let into = min(elapsed - cycle * (rep - 1), on)
+        if rep < reps, elapsed - cycle * (rep - 1) >= on {
+            return Interval(rep: rep, on: false, left: cycle * rep - elapsed, length: off)
+        }
+        return Interval(rep: rep, on: true, left: on - into, length: on)
+    }
+
+    /// What was done when a timed set stops after `elapsed`: the time held, or the reps started.
+    public func done(after elapsed: Duration) -> Dose {
+        switch self {
+        case .reps: self
+        case .time: .time(elapsed)
+        case .intervals(let reps, let on, let off):
+            .intervals(reps: min(reps, Int(elapsed / (on + off)) + 1), on: on, off: off)
+        }
+    }
+}
+
+/// One hold or one pause inside an interval set.
+public struct Interval: Equatable, Sendable {
+    /// 1-based.
+    public let rep: Int
+    public let on: Bool
+    public let left: Duration
+    public let length: Duration
 }
 
 public enum Load: Hashable, Codable, Sendable {

@@ -9,17 +9,29 @@ public struct WorkoutScreen: Equatable, Sendable {
     public enum Primary: Equatable, Sendable { case pause, resume, done, skip }
 
     public var phase: Phase
+    /// Set number of the current or upcoming step.
     public var eyebrow: String
+    /// Current or upcoming exercise; stays put through its rests.
     public var title: String
-    /// Seconds or reps left, or the rest clock.
+    /// Above the big number: Go, On, Off, Rest, Switch, Reps.
+    public var label: String
+    /// Seconds left in the current hold or rest, or the reps to do.
     public var big: String
     public var detail: String
     public var side: Side
     public var primary: Primary
-    /// 0…1 of the current timed work or rest.
+    /// 0…1 of the current hold, pause or rest.
     public var progress: Double
-    public var next: String?
+    /// Rest colours: rests, side switches, interval pauses.
+    public var resting: Bool
+    public var next: Upcoming?
     public var recovery: RecoveryBar?
+}
+
+/// The next different exercise, and whether it runs inside the current rest.
+public struct Upcoming: Equatable, Sendable {
+    public var label: String
+    public var name: String
 }
 
 /// Recovery left for the main exercise while a filler runs.
@@ -139,47 +151,61 @@ public final class WorkoutRunner {
         }
     }
 
-    func screen(at t: Date) -> WorkoutScreen {
+    /// Pure in `t`, so the view can redraw it every frame for a continuous ring.
+    public func screen(at t: Date) -> WorkoutScreen {
         guard let step = workout.current else {
             return WorkoutScreen(
-                phase: .finished, eyebrow: "Done", title: "Session complete", big: "", detail: "", side: .both,
-                primary: .done, progress: 1)
+                phase: .finished, eyebrow: "Done", title: "Session complete", label: "", big: "", detail: "",
+                side: .both, primary: .done, progress: 1, resting: false)
         }
-        let title = name(of: step.exerciseID)
         let total = workout.steps.reduce(step.set) { $1.exerciseID == step.exerciseID ? max($0, $1.set) : $0 }
-        let following = workout.steps.indices.contains(workout.index + 1) ? workout.steps[workout.index + 1] : nil
         var screen = WorkoutScreen(
-            phase: step.fills == nil ? .work : .filler, eyebrow: "Set \(step.set) of \(total)", title: title, big: "",
-            detail: Self.describe(step.load), side: step.side, primary: .done, progress: 0,
-            next: following.map { name(of: $0.exerciseID) })
-        let left = workout.remaining(at: t) ?? .zero
-        switch step.dose {
-        case .reps(let n):
-            screen.big = "\(n)"
-        case .time(let length):
-            let seconds = Self.wholeSeconds(left)
-            screen.big = seconds < 60 ? "\(seconds)" : Self.clock(left)
-            if case .paused = workout.state { screen.primary = .resume } else { screen.primary = .pause }
-            screen.progress = 1 - left / length
-        }
-        if case .resting = workout.state, let length = mainRecovery {
+            phase: step.fills == nil ? .work : .filler, eyebrow: "Set \(step.set) of \(total)",
+            title: name(of: step.exerciseID), label: "Reps", big: "", detail: Self.describe(step.load), side: step.side,
+            primary: .done, progress: 0, resting: false, next: upcoming(after: step))
+        if case .resting(let until) = workout.state, let main = mainStep, let length = main.recovery {
+            let left = Duration.seconds(until.timeIntervalSince(t))
+            let switching = main.exerciseID == step.exerciseID && main.set == step.set
             screen.phase = .rest
-            screen.eyebrow = "Up next · " + screen.eyebrow
-            screen.title = "Rest"
-            screen.big = Self.clock(left)
-            screen.detail = ""
+            screen.label = switching ? "Switch" : "Rest"
+            if switching { screen.detail = Self.hand(step.side) }
+            screen.big = Self.countdown(left)
             screen.primary = .skip
-            screen.progress = 1 - left / length
-            screen.next = title
+            screen.progress = Self.fraction(1 - left / length)
+            screen.resting = true
+            return screen
         }
-        if screen.phase == .filler, let recoveryLeft = workout.recoveryLeft(at: t), let mainRecovery,
-            let main = mainStep
+        if case .reps(let n) = step.dose { screen.big = "\(n)" }
+        if let length = step.dose.length, let elapsed = workout.elapsed(at: t) {
+            if case .paused = workout.state { screen.primary = .resume } else { screen.primary = .pause }
+            screen.label = "Go"
+            screen.big = Self.countdown(length - elapsed)
+            screen.progress = Self.fraction(elapsed / length)
+            if let interval = step.dose.interval(after: elapsed), case .intervals(let reps, _, _) = step.dose {
+                screen.label = interval.on ? "On" : "Off"
+                screen.big = Self.countdown(interval.left)
+                screen.detail = "Rep \(interval.rep) of \(reps) · " + screen.detail
+                screen.progress = Self.fraction(1 - interval.left / interval.length)
+                screen.resting = !interval.on
+            }
+        }
+        if screen.phase == .filler, let recoveryLeft = workout.recoveryLeft(at: t), let main = mainStep,
+            let mainRecovery = main.recovery
         {
             screen.recovery = RecoveryBar(
                 label: "\(name(of: main.exerciseID)) ready in", left: Self.clock(recoveryLeft),
-                fraction: max(0, recoveryLeft / mainRecovery))
+                fraction: Self.fraction(recoveryLeft / mainRecovery))
         }
         return screen
+    }
+
+    /// The next different exercise. "In this rest" when it follows this set directly (a filler).
+    func upcoming(after step: Step) -> Upcoming? {
+        let later = workout.steps[(workout.index + 1)...]
+        guard let next = later.first(where: { $0.exerciseID != step.exerciseID }) else { return nil }
+        let direct = later.prefix { $0.exerciseID == step.exerciseID }.allSatisfy { $0.set == step.set }
+        let inRest = direct && next.fills == step.exerciseID
+        return Upcoming(label: inRest ? "In this rest" : "Then", name: name(of: next.exerciseID))
     }
 
     func name(of id: Exercise.ID) -> String { names[id] ?? id }
@@ -189,7 +215,21 @@ public final class WorkoutRunner {
         workout.steps[..<min(workout.index, workout.steps.count)].last { $0.fills == nil }
     }
 
-    var mainRecovery: Duration? { mainStep?.recovery }
+    public static func hand(_ side: Side) -> String {
+        switch side {
+        case .left: "Left hand"
+        case .right: "Right hand"
+        case .both: "Both hands"
+        }
+    }
+
+    static func fraction(_ x: Double) -> Double { min(1, max(0, x)) }
+
+    /// Plain seconds under a minute, m:ss above.
+    static func countdown(_ d: Duration) -> String {
+        let s = wholeSeconds(d)
+        return s < 60 ? "\(s)" : clock(d)
+    }
 
     static func wholeSeconds(_ d: Duration) -> Int {
         max(0, Int((d / .seconds(1)).rounded(.up)))

@@ -10,29 +10,8 @@ public struct WorkoutView: View {
     }
 
     public var body: some View {
-        let screen = runner.screen
-        VStack(spacing: Space.l) {
-            Text(screen.eyebrow.uppercased())
-                .font(.caption.weight(.semibold)).tracking(1.2)
-                .foregroundStyle(Self.tint(screen.phase))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Dial(screen: screen, tint: Self.tint(screen.phase))
-            if screen.side != .both {
-                Text(screen.side == .left ? "Left hand" : "Right hand")
-                    .font(.headline).foregroundStyle(Palette.text)
-                    .padding(.horizontal, Space.l).padding(.vertical, Space.s)
-                    .background(Palette.surface2, in: Capsule())
-            }
-            if let next = screen.next {
-                Card(label: "Next", value: next)
-            }
-            if let bar = screen.recovery {
-                RecoveryView(bar: bar)
-            }
-            Spacer(minLength: 0)
-            Controls(primary: screen.primary, finished: screen.phase == .finished, runner: runner)
+        TimelineView(.animation) { context in
+            content(runner.screen(at: context.date))
         }
         .padding(Space.xl)
         .background(Palette.bg)
@@ -40,14 +19,38 @@ public struct WorkoutView: View {
         .task(runner.run)
     }
 
-    static func tint(_ phase: WorkoutScreen.Phase) -> Color {
-        switch phase {
-        case .work, .finished: Palette.accent
-        case .filler, .rest: Palette.rest
+    func content(_ screen: WorkoutScreen) -> some View {
+        VStack(spacing: Space.l) {
+            Text(screen.eyebrow.uppercased())
+                .font(.caption.weight(.semibold)).tracking(1.2)
+                .foregroundStyle(Self.tint(screen))
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Dial(screen: screen, tint: Self.tint(screen))
+            if screen.side != .both {
+                Text(WorkoutRunner.hand(screen.side))
+                    .font(.headline).foregroundStyle(Palette.text)
+                    .padding(.horizontal, Space.l).padding(.vertical, Space.s)
+                    .background(Palette.surface2, in: Capsule())
+            }
+            if let next = screen.next {
+                Card(label: next.label, value: next.name)
+            }
+            if let bar = screen.recovery {
+                RecoveryView(bar: bar)
+            }
+            Spacer(minLength: 0)
+            Controls(primary: screen.primary, finished: screen.phase == .finished, runner: runner)
         }
+    }
+
+    static func tint(_ screen: WorkoutScreen) -> Color {
+        screen.resting || screen.phase == .filler ? Palette.rest : Palette.accent
     }
 }
 
+/// Ring with the current hold, pause or rest; label and big number centred inside.
 struct Dial: View {
     let screen: WorkoutScreen
     let tint: Color
@@ -59,6 +62,7 @@ struct Dial: View {
                 .stroke(tint, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             VStack(spacing: Space.xs) {
+                Text(screen.label.uppercased()).font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(tint)
                 Text(screen.big).font(.system(size: 64, weight: .bold).monospacedDigit())
                     .foregroundStyle(Palette.text).contentTransition(.numericText())
                 Text(screen.detail).font(.subheadline).foregroundStyle(Palette.muted)

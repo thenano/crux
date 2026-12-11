@@ -20,8 +20,8 @@ struct SessionTimingTests {
     }
 
     @Test func sidedAndOneHandedWorkCountsTwice() {
-        // 2 × (2 × 30 s + 50 s).
-        #expect(timing.length(of: item(), exercise: lift) == .seconds(220))
-        #expect(timing.length(of: item(load: .edgeLift(mm: 20, kg: 20)), exercise: nil) == .seconds(220))
+        // 2 × (2 × 30 s + 10 s switch + 50 s).
+        #expect(timing.length(of: item(), exercise: lift) == .seconds(240))
+        #expect(timing.length(of: item(load: .edgeLift(mm: 20, kg: 20)), exercise: nil) == .seconds(240))
     }
 }
