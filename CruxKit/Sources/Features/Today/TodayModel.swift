@@ -51,7 +51,11 @@ public final class TodayModel {
         self.now = now
         self.calendar = calendar
         let planned = setup.goals.compactMap { goal in
-            programs.first { $0.id == goal.programID }.map { PlannedProgram(program: $0, role: goal.role) }
+            programs.first { $0.id == goal.programID }.map {
+                PlannedProgram(
+                    program: Variety(start: setup.start, goal: goal.id).apply(to: $0, available: setup.equipment),
+                    role: goal.role)
+            }
         }
         title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
         let schedule = Planner(makeID: UUID.init).schedule(

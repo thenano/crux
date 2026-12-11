@@ -29,12 +29,15 @@ public struct Setup: Hashable, Codable, Sendable {
         profile.locations[k].answer(item, has: has)
     }
 
+    /// Everything the user has at any place they train.
+    public var equipment: Set<Equipment> { Set(profile.locations.flatMap(\.equipment)) }
+
     /// What a researcher is told about a typed goal: no conditions (health sharing isn't opted into), and the
     /// equipment of every place the user trains.
     public func researchRequest(for goal: Goal) -> ResearchRequest {
         .deidentified(
             goal: goal.text, profile: profile, conditions: [],
-            equipment: Set(profile.locations.flatMap(\.equipment)), shareHealth: false)
+            equipment: equipment, shareHealth: false)
     }
 
     /// Regions this user's rehab goals treat. Kept on device: research results are filtered against them locally.

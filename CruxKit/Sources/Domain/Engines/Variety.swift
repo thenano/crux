@@ -1,0 +1,57 @@
+import Foundation
+
+/// Picks one exercise per slot for each block of a Program, from the slot's exercise and its alternatives. The pick
+/// holds for the block and changes from the previous block's when another fits; options the equipment allows come
+/// first. Seeded per plan and goal: the same plan always gets the same picks, another plan likely different ones.
+public struct Variety: Sendable {
+    public let seed: UInt64
+
+    public init(seed: UInt64) {
+        self.seed = seed
+    }
+
+    /// Stable across launches: the plan's start day and the goal's id (never `hashValue`, which changes per run).
+    public init(start: Date, goal: UUID) {
+        let day = UInt64(bitPattern: Int64((start.timeIntervalSinceReferenceDate / 86_400).rounded(.down)))
+        let fnv = goal.uuidString.utf8.reduce(UInt64(0xcbf2_9ce4_8422_2325)) { ($0 ^ UInt64($1)) &* 0x100_0000_01b3 }
+        self.init(seed: fnv ^ (day &* 0x9E37_79B9_7F4A_7C15))
+    }
+
+    public func apply(to program: Program, available: Set<Equipment>) -> Program {
+        var rng = SplitMix64(state: seed)
+        var previous: [Set<Exercise.ID>: Exercise.ID] = [:]
+        var result = program
+        for p in result.phases.indices {
+            result.phases[p].items = result.phases[p].items.map { item in
+                let options = [item.exerciseID] + item.alternatives
+                let fitting = options.filter { id in
+                    program.exercises.contains {
+                        $0.id == id && $0.variants.contains { $0.equipment.isSubset(of: available) }
+                    }
+                }
+                let pool = fitting.isEmpty ? [item.exerciseID] : fitting
+                let fresh = pool.filter { $0 != previous[Set(options)] }
+                let from = fresh.isEmpty ? pool : fresh
+                var chosen = item
+                chosen.exerciseID = from[Int(rng.next() % UInt64(from.count))]
+                chosen.alternatives = []
+                previous[Set(options)] = chosen.exerciseID
+                return chosen
+            }
+        }
+        return result
+    }
+}
+
+/// Small deterministic generator (not for security), so picks can be replayed from the seed.
+struct SplitMix64: RandomNumberGenerator {
+    var state: UInt64
+
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
+}

@@ -107,13 +107,35 @@ public struct Prescription: Hashable, Codable, Sendable {
     public var load: Load
     public var rest: Duration
     public var targetRPE: RPE
+    /// Interchangeable exercises for this slot (same pattern, same dose); `Variety` picks one per block.
+    public var alternatives: [Exercise.ID]
 
-    public init(exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE) {
+    public init(
+        exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,
+        alternatives: [Exercise.ID] = []
+    ) {
         self.exerciseID = exerciseID
         self.sets = sets
         self.dose = dose
         self.load = load
         self.rest = rest
         self.targetRPE = targetRPE
+        self.alternatives = alternatives
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case exerciseID, sets, dose, load, rest, targetRPE, alternatives
+    }
+
+    /// Seeds and stores written before alternatives existed decode with none.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        exerciseID = try c.decode(Exercise.ID.self, forKey: .exerciseID)
+        sets = try c.decode(Int.self, forKey: .sets)
+        dose = try c.decode(Dose.self, forKey: .dose)
+        load = try c.decode(Load.self, forKey: .load)
+        rest = try c.decode(Duration.self, forKey: .rest)
+        targetRPE = try c.decode(RPE.self, forKey: .targetRPE)
+        alternatives = try c.decodeIfPresent([Exercise.ID].self, forKey: .alternatives) ?? []
     }
 }
