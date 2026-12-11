@@ -1,0 +1,2087 @@
+{
+  "claims" : [
+    {
+      "exerciseIDs" : [
+        "push-up",
+        "turkish-get-up",
+        "push-up-plus"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "kozin-2021"
+      ],
+      "statement" : "In an RCT of 84 student climbers, a programme of closed-kinetic-chain, eccentric and strength exercises cut shoulder injury rate from 3.18 to 0.5 per 1000 exposures; push-up, push-up plus and Turkish get-up are closed-chain or weight-bearing options in that spirit (exact protocol exercises not reported in the abstract)."
+    },
+    {
+      "exerciseIDs" : [
+        "push-up-plus",
+        "sidelying-external-rotation",
+        "prone-ytw"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "gronhaug-2018",
+        "saeterbakken-2024"
+      ],
+      "statement" : "Shoulders are the second most common chronic injury site in climbers (about 19%), which justifies year-round rotator cuff and scapular work such as side-lying external rotation, Y-T-W and push-up plus."
+    },
+    {
+      "exerciseIDs" : [
+        "push-up",
+        "sidelying-external-rotation",
+        "standing-dumbbell-press"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "lauersen-2014"
+      ],
+      "statement" : "Across 25 RCTs, strength training reduced sports injuries to about one third (RR 0.315) while stretching had no effect, so the plan uses loaded presses and cuff strengthening rather than stretching for resilience."
+    },
+    {
+      "exerciseIDs" : [
+        "band-external-rotation-90-90",
+        "sidelying-external-rotation",
+        "prone-ytw"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "andersson-2017"
+      ],
+      "statement" : "A cluster RCT in 660 elite handball players found a 3x\/week programme targeting external rotation strength and scapular muscle strength lowered shoulder problem risk by 28%; band 90\/90 external rotation, side-lying external rotation and prone Y-T-W train these qualities."
+    },
+    {
+      "exerciseIDs" : [
+        "band-external-rotation-90-90",
+        "sidelying-external-rotation"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "reinold-2004"
+      ],
+      "statement" : "Side-lying external rotation produced the highest infraspinatus (62% MVIC) and teres minor (67% MVIC) activity of seven external rotation exercises; standing external rotation at 90 degrees abduction was among the alternatives tested."
+    },
+    {
+      "exerciseIDs" : [
+        "prone-horizontal-abduction-er"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "reinold-2004"
+      ],
+      "statement" : "Prone horizontal abduction at 100 degrees with full external rotation gave the highest supraspinatus, middle and posterior deltoid activity."
+    },
+    {
+      "exerciseIDs" : [
+        "prone-horizontal-abduction-er",
+        "prone-ytw",
+        "bent-over-reverse-fly"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "ekstrom-2003"
+      ],
+      "statement" : "Prone overhead arm raise (Y) maximally activated lower trapezius and horizontal extension with external rotation maximally activated middle trapezius; the bent-over reverse fly reproduces that horizontal extension movement."
+    },
+    {
+      "exerciseIDs" : [
+        "scaption-raise"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "ekstrom-2003"
+      ],
+      "statement" : "Serratus anterior was most active in exercises with high scapular upward rotation, such as scapular-plane elevation above 120 degrees."
+    },
+    {
+      "exerciseIDs" : [
+        "push-up-plus"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "ludewig-2004"
+      ],
+      "statement" : "The standard push-up plus produced the highest serratus anterior activation (to 123% MVIC) with the lowest upper trapezius\/serratus ratios; wall versions had higher ratios, so the floor version is the default."
+    },
+    {
+      "exerciseIDs" : [
+        "push-up-plus",
+        "serratus-wall-slide",
+        "scaption-raise"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "hardwick-2006"
+      ],
+      "statement" : "The wall slide activated serratus anterior as much as the push-up plus and scapular-plane elevation at and above 90 degrees, making these interchangeable serratus options."
+    },
+    {
+      "exerciseIDs" : [
+        "bent-over-reverse-fly",
+        "band-external-rotation-90-90",
+        "face-pull",
+        "band-pull-apart"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "andersen-2010"
+      ],
+      "statement" : "Elastic tubing and dumbbells produced comparable prime-mover activation at 3RM, so band versions of external rotation, face pulls and pull-aparts are valid substitutes for weights."
+    },
+    {
+      "exerciseIDs" : [
+        "face-pull",
+        "band-external-rotation-90-90"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2020-er",
+        "hooper-2020-cuff"
+      ],
+      "statement" : "Face pulls train the external rotators and finish in the 90\/90 position relevant to climbing; strength-biased cuff work is 3-4 sets of about 8 reps, endurance-biased 3-4 sets of about 20."
+    },
+    {
+      "exerciseIDs" : [
+        "dumbbell-bench-press",
+        "push-up"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "calatayud-2015"
+      ],
+      "statement" : "Over 5 weeks, 6RM elastic-band push-ups and 6RM bench press gave similar strength gains in trained students, so loaded push-ups and dumbbell bench press are interchangeable main horizontal presses."
+    },
+    {
+      "exerciseIDs" : [
+        "standing-dumbbell-press",
+        "dips",
+        "push-up",
+        "dumbbell-bench-press",
+        "prone-ytw",
+        "reverse-wrist-curl"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-2021"
+      ],
+      "statement" : "For climbers' antagonist work, Lattice recommends one exercise per group (shoulder press; dips, press-ups or bench press; IYT or external rotations; forearm extensor curls) for 3 x 8-12 reps, twice weekly after climbing, including in the performance phase."
+    },
+    {
+      "exerciseIDs" : [
+        "barbell-overhead-press",
+        "seated-dumbbell-press",
+        "standing-dumbbell-press"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "saeterbakken-2013"
+      ],
+      "statement" : "Standing dumbbell press gave the highest deltoid activity of standing\/seated barbell\/dumbbell presses but lowest 1RM; seated dumbbell and barbell presses allow heavier loads, so they serve as overhead alternatives."
+    },
+    {
+      "exerciseIDs" : [
+        "turkish-get-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "st-onge-2019"
+      ],
+      "statement" : "Shoulder muscle demand in the Turkish get-up peaks in the press-to-elbow and leg-sweep stages, and both sides work, so it is a whole-body shoulder stability accessory."
+    },
+    {
+      "exerciseIDs" : [
+        "plyo-wall-push-up",
+        "plyo-push-up",
+        "med-ball-chest-pass"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "carter-2007",
+        "turgut-2019"
+      ],
+      "statement" : "Upper-extremity plyometrics (Ballistic Six) twice weekly for 8 weeks improved throwing velocity in baseball players, and over 12 weeks improved overhead medicine-ball throw and push-up performance in volleyball players, supporting a short plyometric push block in the peak phase."
+    },
+    {
+      "exerciseIDs" : [
+        "push-up",
+        "standing-dumbbell-press"
+      ],
+      "grade" : 1,
+      "sourceIDs" : [
+        "spiering-2021"
+      ],
+      "statement" : "Strength can be maintained up to 32 weeks with 1 session and 1 set per exercise per week if relative load is kept, which sets the maintenance phase dose."
+    },
+    {
+      "exerciseIDs" : [
+        "turkish-get-up",
+        "plyo-push-up",
+        "prone-ytw",
+        "reverse-wrist-curl"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "kassiano-2022",
+        "fonseca-2014"
+      ],
+      "statement" : "Systematic exercise variation can aid strength, but excessive random rotation hurts, so main presses and cuff basics are held while accessories (Y-T-W family, get-up, plyometrics, wrist extensors) rotate between blocks."
+    }
+  ],
+  "exercises" : [
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Body in one line, hands under shoulders",
+        "Lower chest to fist height, press away fully"
+      ],
+      "demand" : "strength",
+      "id" : "push-up",
+      "mode" : "reps",
+      "name" : "Push-up",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "weight-vest"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Shoulder blades set back and down",
+        "Elbows about 45 degrees from torso"
+      ],
+      "demand" : "strength",
+      "id" : "dumbbell-bench-press",
+      "mode" : "reps",
+      "name" : "Dumbbell bench press",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell",
+            "bench"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Lower only until shoulders are level with elbows",
+        "Keep shoulders down, away from ears"
+      ],
+      "demand" : "strength",
+      "id" : "dips",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/tricep-dips",
+      "mode" : "reps",
+      "name" : "Dips",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dip-bars"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "weight-belt",
+            "dip-bars"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "chair"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Brace trunk, ribs down",
+        "Press up and slightly back so biceps finish by ears"
+      ],
+      "demand" : "strength",
+      "id" : "standing-dumbbell-press",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/standing-dumbbell-shoulder-press",
+      "mode" : "reps",
+      "name" : "Standing dumbbell overhead press",
+      "regions" : [
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Back supported, feet planted",
+        "Full lockout overhead without arching"
+      ],
+      "demand" : "strength",
+      "id" : "seated-dumbbell-press",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/seated-dumbbell-shoulder-press",
+      "mode" : "reps",
+      "name" : "Seated dumbbell overhead press",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bench",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Bar path close to face",
+        "Squeeze glutes, do not lean back"
+      ],
+      "demand" : "strength",
+      "id" : "barbell-overhead-press",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/military-press",
+      "mode" : "reps",
+      "name" : "Barbell overhead press",
+      "regions" : [
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "barbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Towel between elbow and side, elbow at 90 degrees",
+        "Rotate forearm up slowly, 3 s lowering"
+      ],
+      "demand" : "rehab",
+      "id" : "sidelying-external-rotation",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-external-rotation",
+      "mode" : "reps",
+      "name" : "Side-lying external rotation",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Elbow at shoulder height, bent 90 degrees",
+        "Rotate up without letting elbow drop; slow return"
+      ],
+      "demand" : "rehab",
+      "id" : "band-external-rotation-90-90",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/resisted-shoulder-external-rotation-at-90-degrees-abduction",
+      "mode" : "reps",
+      "name" : "Band external rotation at 90\/90",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Anchor at chest to head height",
+        "Pull to face, squeeze shoulder blades, finish thumbs back in 90\/90"
+      ],
+      "demand" : "rehab",
+      "id" : "face-pull",
+      "media" : "https:\/\/www.youtube.com\/watch?v=beC-XvBpImY",
+      "mode" : "reps",
+      "name" : "Face pull",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Arm at about 100 degrees from body, thumb to ceiling",
+        "Lift by squeezing shoulder blade back, no shrug"
+      ],
+      "demand" : "rehab",
+      "id" : "prone-horizontal-abduction-er",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-horizontal-abduction",
+      "mode" : "reps",
+      "name" : "Prone horizontal abduction with external rotation (prone T, thumbs up)",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "bench",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "At top of the push-up, push floor away to round upper back",
+        "Hold the plus 1 s, keep elbows straight during the plus"
+      ],
+      "demand" : "rehab",
+      "id" : "push-up-plus",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/push-up-plus",
+      "mode" : "reps",
+      "name" : "Push-up plus",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "weight-vest"
+          ],
+          "load" : "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Forearms on wall, slide up past 90 degrees",
+        "Keep light pressure into wall, shoulders away from ears"
+      ],
+      "demand" : "rehab",
+      "id" : "serratus-wall-slide",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wall-slide-with-foam-roller",
+      "mode" : "reps",
+      "name" : "Serratus wall slide",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "foam-roller"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Arms 30 degrees forward of the side, thumbs up",
+        "Raise past 120 degrees if pain free, no shrug"
+      ],
+      "demand" : "rehab",
+      "id" : "scaption-raise",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/scaption",
+      "mode" : "reps",
+      "name" : "Scaption raise above 120 degrees",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down, thumbs up",
+        "Lead with shoulder blades down and back; pause 1 s at top"
+      ],
+      "demand" : "rehab",
+      "id" : "prone-ytw",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "mode" : "reps",
+      "name" : "Prone Y-T-W raises",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "bench",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Arms straight at shoulder height",
+        "Pull band to chest by squeezing shoulder blades, slow return"
+      ],
+      "demand" : "rehab",
+      "id" : "band-pull-apart",
+      "mode" : "reps",
+      "name" : "Band pull-apart",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hinge forward, flat back",
+        "Raise arm out to side with thumb up, no shrug"
+      ],
+      "demand" : "rehab",
+      "id" : "bent-over-reverse-fly",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/bent-over-reverse-fly",
+      "mode" : "reps",
+      "name" : "Bent-over reverse fly",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Eyes on the bell, arm locked vertical",
+        "Move slowly through each stage; reverse to the floor"
+      ],
+      "demand" : "strength",
+      "id" : "turkish-get-up",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/turkish-get-up",
+      "mode" : "reps",
+      "name" : "Turkish get-up",
+      "regions" : [
+        "core",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "shoe"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Drop and push explosively so hands leave the floor",
+        "Land soft with elbows slightly bent; full reset between reps"
+      ],
+      "demand" : "power",
+      "id" : "plyo-push-up",
+      "mode" : "reps",
+      "name" : "Plyometric push-up",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "box"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Fall into wall, catch and push off fast",
+        "Step feet back to make it harder"
+      ],
+      "demand" : "power",
+      "id" : "plyo-wall-push-up",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/plyometric-push-up",
+      "mode" : "reps",
+      "name" : "Plyometric wall push-up",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Throw as fast as possible from chest",
+        "Against a wall or to a partner; stop when speed drops"
+      ],
+      "demand" : "power",
+      "id" : "med-ball-chest-pass",
+      "mode" : "reps",
+      "name" : "Medicine ball chest pass",
+      "regions" : [
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "medicine-ball"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Forearm supported, palm down",
+        "Lift wrist up, lower over 3 s"
+      ],
+      "demand" : "strength",
+      "id" : "reverse-wrist-curl",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-extension-with-dumbbell",
+      "mode" : "reps",
+      "name" : "Reverse wrist curl (wrist extension)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    }
+  ],
+  "goal" : "Antagonist and shoulder resilience for climbers, periodised base to peak with a maintenance phase",
+  "id" : "DBB9255B-5077-44F3-8B47-05C03C693A2E",
+  "phases" : [
+    {
+      "deload" : false,
+      "exitCriteria" : "All prehab sets at RPE 7 with clean form; 3 x 12 push-ups; no shoulder pain above 3\/10 next morning",
+      "items" : [
+        {
+          "alternatives" : [
+            "dumbbell-bench-press",
+            "dips"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "push-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "seated-dumbbell-press",
+            "barbell-overhead-press"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "standing-dumbbell-press",
+          "load" : {
+            "weight" : {
+              "_0" : 8
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "band-external-rotation-90-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 2
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "scaption-raise"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "band-pull-apart",
+            "bent-over-reverse-fly",
+            "prone-horizontal-abduction-er"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "reverse-wrist-curl",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "base",
+      "sessionsPerWeek" : 2,
+      "weeks" : 6
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Main presses progressed 2-10% when top-end reps are hit; prehab pain free",
+      "items" : [
+        {
+          "alternatives" : [
+            "dumbbell-bench-press",
+            "dips"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "push-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "seated-dumbbell-press",
+            "barbell-overhead-press"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "standing-dumbbell-press",
+          "load" : {
+            "weight" : {
+              "_0" : 12
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "band-external-rotation-90-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "scaption-raise"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "addedKg" : {
+              "_0" : 5
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "band-pull-apart",
+            "bent-over-reverse-fly",
+            "prone-horizontal-abduction-er"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "weight" : {
+              "_0" : 1
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 2
+            }
+          },
+          "exerciseID" : "turkish-get-up",
+          "load" : {
+            "weight" : {
+              "_0" : 8
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "reverse-wrist-curl",
+          "load" : {
+            "weight" : {
+              "_0" : 5
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        }
+      ],
+      "name" : "strength",
+      "sessionsPerWeek" : 2,
+      "weeks" : 5
+    },
+    {
+      "deload" : true,
+      "items" : [
+        {
+          "alternatives" : [
+            "dumbbell-bench-press",
+            "dips"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "push-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "seated-dumbbell-press",
+            "barbell-overhead-press"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "standing-dumbbell-press",
+          "load" : {
+            "weight" : {
+              "_0" : 12
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "band-external-rotation-90-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "scaption-raise"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Power work stays fast (stop the set when speed drops); antagonist work done after climbing",
+      "items" : [
+        {
+          "alternatives" : [
+            "plyo-wall-push-up",
+            "med-ball-chest-pass"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "plyo-push-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "dumbbell-bench-press",
+            "dips"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "push-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "band-external-rotation-90-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "scaption-raise"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "band-pull-apart",
+            "bent-over-reverse-fly",
+            "prone-horizontal-abduction-er"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "weight" : {
+              "_0" : 1
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "peak",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "items" : [
+        {
+          "alternatives" : [
+            "dumbbell-bench-press",
+            "dips"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "push-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "seated-dumbbell-press",
+            "barbell-overhead-press"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "standing-dumbbell-press",
+          "load" : {
+            "weight" : {
+              "_0" : 12
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "band-external-rotation-90-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "scaption-raise"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "band-pull-apart",
+            "bent-over-reverse-fly",
+            "prone-horizontal-abduction-er"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "weight" : {
+              "_0" : 1
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "maintenance",
+      "sessionsPerWeek" : 1,
+      "weeks" : 8
+    }
+  ],
+  "sources" : [
+    {
+      "authors" : [
+        "Kozin S",
+        "Cretu M",
+        "Kozina Z",
+        "Chernozub A",
+        "Ryepko O",
+        "Shepelenko T",
+        "Sobko I",
+        "Oleksiuk M"
+      ],
+      "doi" : "10.37190\/abb-01828-2021-01",
+      "id" : "kozin-2021",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Application of closed kinematic chain exercises with eccentric and strength exercises for the shoulder injuries prevention in student rock climbers: a randomized controlled trial",
+      "url" : "https:\/\/reference-global.com\/article\/10.37190\/abb-01828-2021-01",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Grønhaug G"
+      ],
+      "doi" : "10.1136\/bmjsem-2018-000406",
+      "id" : "gronhaug-2018",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Self-reported chronic injuries in climbing: who gets injured when?",
+      "url" : "https:\/\/doi.org\/10.1136\/bmjsem-2018-000406",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Saeterbakken AH",
+        "Stien N",
+        "Pedersen H",
+        "Langer K",
+        "Scott S",
+        "Michailov ML",
+        "Gronhaug G",
+        "Baláš J",
+        "Solstad TEJ",
+        "Andersen V"
+      ],
+      "doi" : "10.1186\/s40798-024-00677-w",
+      "id" : "saeterbakken-2024",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "The Connection Between Resistance Training, Climbing Performance, and Injury Prevention",
+      "url" : "https:\/\/doi.org\/10.1186\/s40798-024-00677-w",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Lauersen JB",
+        "Bertelsen DM",
+        "Andersen LB"
+      ],
+      "doi" : "10.1136\/bjsports-2013-092538",
+      "id" : "lauersen-2014",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2013-092538",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "Andersson SH",
+        "Bahr R",
+        "Clarsen B",
+        "Myklebust G"
+      ],
+      "doi" : "10.1136\/bjsports-2016-096226",
+      "id" : "andersson-2017",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Preventing overuse shoulder injuries among throwing athletes: a cluster-randomised controlled trial in 660 elite handball players",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2016-096226",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Reinold MM",
+        "Wilk KE",
+        "Fleisig GS",
+        "Zheng N",
+        "Barrentine SW",
+        "Chmielewski T",
+        "Cody RC",
+        "Jameson GG",
+        "Andrews JR"
+      ],
+      "doi" : "10.2519\/jospt.2004.34.7.385",
+      "id" : "reinold-2004",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2004.34.7.385",
+      "verification" : "resolved",
+      "year" : 2004
+    },
+    {
+      "authors" : [
+        "Cools AM",
+        "Dewitte V",
+        "Lanszweert F",
+        "Notebaert D",
+        "Roets A",
+        "Soetens B",
+        "Cagnie B",
+        "Witvrouw EE"
+      ],
+      "doi" : "10.1177\/0363546507303560",
+      "id" : "cools-2007",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Rehabilitation of scapular muscle balance: which exercises to prescribe?",
+      "url" : "https:\/\/doi.org\/10.1177\/0363546507303560",
+      "verification" : "mismatch",
+      "year" : 2007
+    },
+    {
+      "authors" : [
+        "Ekstrom RA",
+        "Donatelli RA",
+        "Soderberg GL"
+      ],
+      "doi" : "10.2519\/jospt.2003.33.5.247",
+      "id" : "ekstrom-2003",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2003.33.5.247",
+      "verification" : "resolved",
+      "year" : 2003
+    },
+    {
+      "authors" : [
+        "Ludewig PM",
+        "Hoff MS",
+        "Osowski EE",
+        "Meschke SA",
+        "Rundquist PJ"
+      ],
+      "doi" : "10.1177\/0363546503258911",
+      "id" : "ludewig-2004",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises",
+      "url" : "https:\/\/doi.org\/10.1177\/0363546503258911",
+      "verification" : "resolved",
+      "year" : 2004
+    },
+    {
+      "authors" : [
+        "Hardwick DH",
+        "Beebe JA",
+        "McDonnell MK",
+        "Lang CE"
+      ],
+      "doi" : "10.2519\/jospt.2006.2306",
+      "id" : "hardwick-2006",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "A comparison of serratus anterior muscle activation during a wall slide exercise and other traditional exercises",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2006.2306",
+      "verification" : "resolved",
+      "year" : 2006
+    },
+    {
+      "authors" : [
+        "Andersen LL",
+        "Andersen CH",
+        "Mortensen OS",
+        "Poulsen OM",
+        "Bjørnlund IB",
+        "Zebis MK"
+      ],
+      "doi" : "10.2522\/ptj.20090167",
+      "id" : "andersen-2010",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance",
+      "url" : "https:\/\/doi.org\/10.2522\/ptj.20090167",
+      "verification" : "resolved",
+      "year" : 2010
+    },
+    {
+      "authors" : [
+        "Calatayud J",
+        "Borreani S",
+        "Colado JC",
+        "Martin F",
+        "Tella V",
+        "Andersen LL"
+      ],
+      "doi" : "10.1519\/JSC.0000000000000589",
+      "id" : "calatayud-2015",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Bench press and push-up at comparable levels of muscle activity results in similar strength gains",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000000589",
+      "verification" : "resolved",
+      "year" : 2015
+    },
+    {
+      "authors" : [
+        "Saeterbakken AH",
+        "Fimland MS"
+      ],
+      "doi" : "10.1519\/JSC.0b013e318276b873",
+      "id" : "saeterbakken-2013",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Effects of body position and loading modality on muscle activity and strength in shoulder presses",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0b013e318276b873",
+      "verification" : "resolved",
+      "year" : 2013
+    },
+    {
+      "authors" : [
+        "St-Onge E",
+        "Robb A",
+        "Beach TAC",
+        "Howarth SJ"
+      ],
+      "doi" : "10.1016\/j.jbmt.2018.01.013",
+      "id" : "st-onge-2019",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "A descriptive analysis of shoulder muscle activities during individual stages of the Turkish Get-Up exercise",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jbmt.2018.01.013",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Carter AB",
+        "Kaminski TW",
+        "Douex AT",
+        "Knight CA",
+        "Richards JG"
+      ],
+      "doi" : "10.1519\/00124278-200702000-00038",
+      "id" : "carter-2007",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of high volume upper extremity plyometric training on throwing velocity and functional strength ratios of the shoulder rotators in collegiate baseball players",
+      "url" : "https:\/\/doi.org\/10.1519\/00124278-200702000-00038",
+      "verification" : "resolved",
+      "year" : 2007
+    },
+    {
+      "authors" : [
+        "Turgut E",
+        "Cinar-Medeni O",
+        "Colakoglu FF",
+        "Baltaci G"
+      ],
+      "doi" : "10.1519\/JSC.0000000000002060",
+      "id" : "turgut-2019",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "\"Ballistic Six\" Upper-Extremity Plyometric Training for the Pediatric Volleyball Players",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000002060",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "American College of Sports Medicine"
+      ],
+      "doi" : "10.1249\/MSS.0b013e3181915670",
+      "id" : "acsm-2009",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults",
+      "url" : "https:\/\/doi.org\/10.1249\/MSS.0b013e3181915670",
+      "verification" : "mismatch",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Spiering BA",
+        "Mujika I",
+        "Sharp MA",
+        "Foulis SA"
+      ],
+      "doi" : "10.1519\/JSC.0000000000003964",
+      "id" : "spiering-2021",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000003964",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Kassiano W",
+        "Nunes JP",
+        "Costa B",
+        "Ribeiro AS",
+        "Schoenfeld BJ",
+        "Cyrino ES"
+      ],
+      "doi" : "10.1519\/JSC.0000000000004258",
+      "id" : "kassiano-2022",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000004258",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Fonseca RM",
+        "Roschel H",
+        "Tricoli V",
+        "de Souza EO",
+        "Wilson JM",
+        "Laurentino GC",
+        "Aihara AY",
+        "de Souza Leão AR",
+        "Ugrinowitsch C"
+      ],
+      "doi" : "10.1519\/JSC.0000000000000539",
+      "id" : "fonseca-2014",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Changes in exercises are more effective than in loading schemes to improve muscle strength",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000000539",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-2021",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "The Importance of Antagonist Training During Performance Phase",
+      "url" : "https:\/\/latticetraining.com\/blog\/training-tips-for-climbers-the-importance-of-antagonist-training-during-performance-phase",
+      "verification" : "reviewed",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Hooper J"
+      ],
+      "id" : "hooper-2020-er",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "25 External Rotator Exercises for Climbers (Hooper's Beta Ep. 68)",
+      "url" : "https:\/\/www.youtube.com\/watch?v=beC-XvBpImY",
+      "verification" : "reviewed",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Hooper J"
+      ],
+      "id" : "hooper-2020-cuff",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Top 6 Exercises for Rotator Cuffs | Strong Shoulders Pt. 1",
+      "url" : "https:\/\/www.youtube.com\/watch?v=qv9nQhyuKzk",
+      "verification" : "reviewed",
+      "year" : 2020
+    }
+  ]
+}

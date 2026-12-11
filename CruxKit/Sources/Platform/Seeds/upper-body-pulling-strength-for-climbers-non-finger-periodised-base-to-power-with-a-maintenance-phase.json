@@ -1,0 +1,2249 @@
+{
+  "claims" : [
+    {
+      "exerciseIDs" : [
+        "pull-up"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "stien-2023",
+        "saeterbakken-2024"
+      ],
+      "statement" : "In a meta-analysis of RCTs in climbers, adding resistance training to climbing improved climbing-specific test performance more than climbing alone (SDM 0.57); upper-body resistance programs improve climbing-specific tests mainly in lower- and intermediate-grade climbers, so pull-ups are the main vertical pulling lift here."
+    },
+    {
+      "exerciseIDs" : [
+        "pull-up",
+        "offset-pull-up",
+        "lock-off",
+        "offset-lock-off",
+        "archer-pull-up"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "langer-2023"
+      ],
+      "statement" : "A systematic review of controlled climbing trials found positive effects of strength training on upper-limb strength and power, with a trend favouring semi-specific exercises and mixing maximal-strength with hypertrophy work and static with dynamic exercise; this supports combining weighted pull-ups, lock-off holds and unilateral pulling variants."
+    },
+    {
+      "exerciseIDs" : [
+        "pull-up",
+        "band-assisted-pull-up"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-2023-pull-up-session",
+        "horst-2023-hypergravity-pull-ups"
+      ],
+      "statement" : "Practitioners prescribe weighted pull-ups at ~90% 1RM (RPE ~9) for 4-5 x 3-4, or 5 x 5 with at least 3 min rest, only after 10 strict bodyweight pull-ups; below that, assisted (band or spotter) pull-ups for 5 x 5-8 build toward the weighted protocol. This sets the base exit criterion and the band-assisted pull-up regression."
+    },
+    {
+      "exerciseIDs" : [
+        "pull-up"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-2026-diminishing-returns"
+      ],
+      "statement" : "Lattice assessment data (733 tests) show weighted pull-up 2RM rising with grade to ~145% bodyweight at V7-V8 in men, with diminishing returns above ~165% (men) \/ 135% (women); climbers already above these levels should shift time to other limiters, which is why this plan moves to a low-volume maintenance phase."
+    },
+    {
+      "exerciseIDs" : [
+        "chin-up",
+        "pull-up",
+        "explosive-chin-up",
+        "eccentric-chin-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "youdas-2010"
+      ],
+      "statement" : "Chin-ups and pronated pull-ups both activate latissimus dorsi strongly (117-130% MVIC); chin-ups load biceps and pectoralis major more and pull-ups the lower trapezius more, so they are interchangeable vertical pulls that shift emphasis."
+    },
+    {
+      "exerciseIDs" : [
+        "offset-pull-up",
+        "neutral-grip-pull-up",
+        "pull-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "dickie-2017"
+      ],
+      "statement" : "Supinated, pronated, neutral and rope grip pull-ups produce similar overall shoulder-arm-forearm activation, with pronated grip giving more middle trapezius than neutral; neutral-grip pull-ups are a valid alternative where pronated grip irritates the elbow or wrist."
+    },
+    {
+      "exerciseIDs" : [
+        "lat-pulldown",
+        "eccentric-lat-pulldown",
+        "chin-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "doma-2013"
+      ],
+      "statement" : "The lat pulldown activates latissimus dorsi most during the lowering phase, while chin-ups require more biceps and trunk activity and appear more functional; pulldowns are a load-adjustable substitute for vertical pulling when bodyweight pull-ups cannot be loaded or reduced precisely."
+    },
+    {
+      "exerciseIDs" : [
+        "lock-off",
+        "release-pull-up",
+        "eccentric-pull-up",
+        "explosive-pull-up"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "vigouroux-2024"
+      ],
+      "statement" : "In a 5-week RCT in advanced climbers (2 sessions\/week, 6 sets, 3 min rest), eccentric pull-ups (3 x 5 s lowerings at 95% 1RM), isometric lock-offs (7 s holds at 60\/90\/120 deg) and plyometric pull-ups all improved maximal pull-up strength, while eccentric and plyometric training also improved velocity and power; controls did not change."
+    },
+    {
+      "exerciseIDs" : [
+        "eccentric-pull-up",
+        "eccentric-chin-up",
+        "eccentric-lat-pulldown"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "douglas-2017"
+      ],
+      "statement" : "A systematic review found eccentric training produces greater, largely mode-specific strength gains than traditional training and superior improvements in power and stretch-shortening function, supporting slow negatives on the pull-up, chin-up and pulldown."
+    },
+    {
+      "exerciseIDs" : [
+        "assisted-one-arm-lock-off",
+        "lock-off",
+        "offset-lock-off"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "oranchuk-2019",
+        "lattice-2023-pull-up-session"
+      ],
+      "statement" : "Isometric training adaptations are joint-angle specific and greater with high-intensity, ballistic-intent contractions; Lattice trains two-arm lock-offs at the common wall angles of 90 and 120 deg (4 sets x 10 s at 80-90% 1RM) and avoids deep lock-offs for elbow health. Offset and assisted one-arm holds apply the same angle-specific stimulus unilaterally."
+    },
+    {
+      "exerciseIDs" : [
+        "release-pull-up",
+        "explosive-pull-up",
+        "explosive-chin-up"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "cormie-2011",
+        "lattice-2023-pull-up-session"
+      ],
+      "statement" : "Power training should combine heavy strength work with light-to-moderate loads moved with maximal intent; Lattice power pull-ups are 3-4 sets of the reps possible before velocity drops (usually 2-4), pulling explosively and lowering slowly."
+    },
+    {
+      "exerciseIDs" : [
+        "release-pull-up",
+        "explosive-pull-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "laffaye-2014",
+        "devise-2023"
+      ],
+      "statement" : "Explosive arm performance discriminates climbing level: an arm-jump board test separated novice, skilled and elite climbers, and body coordination in pull-up jump tests related to grade, supporting a dedicated power phase with explosive and release pull-ups."
+    },
+    {
+      "exerciseIDs" : [
+        "explosive-pull-up",
+        "pull-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "sas-nowosielski-2022"
+      ],
+      "statement" : "In 24 advanced climbers, a 5RM weighted pull-up conditioning set improved subsequent power-slap distance, power, velocity and force, whereas one-arm pull-ups did not; the power phase therefore places 2 x 5 heavy pull-ups before power pull-ups."
+    },
+    {
+      "exerciseIDs" : [
+        "one-arm-cable-row",
+        "band-assisted-pull-up",
+        "inverted-row",
+        "one-arm-dumbbell-row"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "schoenfeld-2017"
+      ],
+      "statement" : "Muscle gain shows a graded dose-response to weekly sets (each added set increased gains; 10+ weekly sets per muscle trended highest), so the base phase uses higher-volume row and pull-up work (3 x 8-10) before reducing volume for strength and power."
+    },
+    {
+      "exerciseIDs" : [
+        "one-arm-cable-row",
+        "inverted-row"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "fenwick-2009"
+      ],
+      "statement" : "Among rowing exercises the inverted row produced the highest latissimus dorsi and upper back activation with lower lumbar load than the bent-over row, and the one-arm cable row additionally challenged trunk anti-rotation; bent-over barbell rows had the highest spine load and are omitted."
+    },
+    {
+      "exerciseIDs" : [
+        "one-arm-dumbbell-row",
+        "inverted-row",
+        "scapular-ring-row"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "youdas-2016"
+      ],
+      "statement" : "Bodyweight inverted rows on a portable bar were analysed across pronated\/supinated and two-leg\/single-leg variants, recruiting latissimus dorsi, trapezius and posterior deltoid, with variants changing demand; inverted and dumbbell rows are interchangeable horizontal pulls."
+    },
+    {
+      "exerciseIDs" : [
+        "scapular-ring-row",
+        "straight-arm-pulldown",
+        "scapular-pull-up"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "gronhaug-2018",
+        "kozin-2021"
+      ],
+      "statement" : "Shoulders are the second most common chronic injury site in climbers (~19%), and an RCT in 84 student climbers found a program of closed-chain, eccentric and strength exercises reduced shoulder injury rate (0.5 vs 3.2 per 1000 exposures); scapular pull-ups and scapular rows are kept year-round as closed-chain shoulder basics."
+    },
+    {
+      "exerciseIDs" : [
+        "straight-arm-pulldown",
+        "scapular-pull-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "youdas-2010"
+      ],
+      "statement" : "Pull-ups recruit lower trapezius and infraspinatus substantially (45-79% MVIC), so straight-arm scapular work (scapular pull-ups, straight-arm pulldowns) is used as low-load prehab for the scapular muscles pulling relies on (inference from EMG, not an outcome trial)."
+    },
+    {
+      "exerciseIDs" : [
+        "inverted-row",
+        "pull-up",
+        "explosive-pull-up"
+      ],
+      "grade" : 1,
+      "sourceIDs" : [
+        "spiering-2021"
+      ],
+      "statement" : "Strength and muscle size can be maintained for up to 32 weeks with one session per week and as little as one set per exercise if relative load is kept high; the maintenance phase is 1 session\/week of 2 x 4 heavy pull-ups."
+    },
+    {
+      "exerciseIDs" : [
+        "offset-pull-up",
+        "inverted-row",
+        "pull-up",
+        "one-arm-cable-row",
+        "scapular-pull-up",
+        "archer-pull-up",
+        "one-arm-dumbbell-row"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "kassiano-2022"
+      ],
+      "statement" : "Systematic variation of exercises can maximise strength while excessive random variation may compromise gains, so the main pull-up and prehab basics are held across blocks and accessories (rows, lock-off variants, unilateral pulls) rotate between blocks."
+    },
+    {
+      "exerciseIDs" : [
+        "one-arm-dumbbell-row",
+        "inverted-row",
+        "scapular-pull-up",
+        "pull-up"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "bell-2023",
+        "rogerson-2024"
+      ],
+      "statement" : "Expert consensus and survey data describe deloads of about one week every 4-6 weeks that reduce volume (reps and sets) and effort while keeping frequency; deload weeks follow the base and strength blocks."
+    }
+  ],
+  "exercises" : [
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Pronated grip, shoulder width",
+        "Start from a dead hang with shoulders engaged",
+        "Chin over bar, no kipping",
+        "Lower under control"
+      ],
+      "demand" : "strength",
+      "id" : "pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7TLG1mHQHgw",
+      "mode" : "reps",
+      "name" : "Pull-up",
+      "regions" : [
+        "pull",
+        "shoulders",
+        "elbows"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "weight-belt"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "weight-belt",
+            "rings"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "band",
+            "pull-up-bar"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Supinated grip, shoulder width",
+        "Chest to bar",
+        "Full range, no kipping"
+      ],
+      "demand" : "strength",
+      "id" : "chin-up",
+      "mode" : "reps",
+      "name" : "Chin-up",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "weight-belt"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Palms facing each other",
+        "Elbows track forward",
+        "Full range"
+      ],
+      "demand" : "strength",
+      "id" : "neutral-grip-pull-up",
+      "mode" : "reps",
+      "name" : "Neutral-grip pull-up",
+      "regions" : [
+        "elbows",
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "weight-belt",
+            "parallel-bars"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "weight-belt",
+            "rings"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "parallel-bars"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Pull bar to upper chest, in front of the head",
+        "Torso still, slight lean back",
+        "Lower slowly"
+      ],
+      "demand" : "strength",
+      "id" : "lat-pulldown",
+      "mode" : "reps",
+      "name" : "Lat pulldown",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "anchor",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Band under feet or knees",
+        "Use the lightest band that allows clean reps",
+        "Band helps most at the bottom, least at the top"
+      ],
+      "demand" : "hypertrophy",
+      "id" : "band-assisted-pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ZtneBMDCUCU",
+      "mode" : "reps",
+      "name" : "Band-assisted pull-up",
+      "regions" : [
+        "elbows",
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "box",
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Step to the top from a box",
+        "Lower over 3-5 s to straight arms",
+        "Step back up; do not pull concentrically if loaded"
+      ],
+      "demand" : "strength",
+      "id" : "eccentric-pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7TLG1mHQHgw",
+      "mode" : "reps",
+      "name" : "Eccentric pull-up (negative)",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "box",
+            "weight-belt"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "box",
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Supinated grip, start at top from a box",
+        "Lower over 3-5 s",
+        "Stop if you cannot control the descent"
+      ],
+      "demand" : "strength",
+      "id" : "eccentric-chin-up",
+      "mode" : "reps",
+      "name" : "Eccentric chin-up",
+      "regions" : [
+        "elbows",
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "box",
+            "weight-belt"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "box",
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Pull down with both arms",
+        "Release one hand and lower over 3-5 s with the other",
+        "Alternate sides"
+      ],
+      "demand" : "strength",
+      "id" : "eccentric-lat-pulldown",
+      "mode" : "reps",
+      "name" : "Two-up one-down lat pulldown",
+      "regions" : [
+        "pull",
+        "shoulders",
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Hold at 90 or 120 degrees of elbow bend",
+        "Avoid deep (top) lock-offs",
+        "Use a box to get into position"
+      ],
+      "demand" : "strength",
+      "id" : "lock-off",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7TLG1mHQHgw",
+      "mode" : "timed",
+      "name" : "Two-arm lock-off hold",
+      "regions" : [
+        "shoulders",
+        "elbows",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "weight-belt"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "band",
+            "pull-up-bar"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "One hand on bar, other on a lower towel or sling",
+        "Bias load to the high hand",
+        "Hold at 90 degrees"
+      ],
+      "demand" : "strength",
+      "id" : "offset-lock-off",
+      "mode" : "timed",
+      "name" : "Offset lock-off hold",
+      "regions" : [
+        "shoulders",
+        "elbows",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "towel"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "sling",
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Feet on a band or pulley counterweight",
+        "Hold at 90 degrees",
+        "Shoulder packed, no twisting"
+      ],
+      "demand" : "strength",
+      "id" : "assisted-one-arm-lock-off",
+      "media" : "https:\/\/www.youtube.com\/watch?v=b5gp3QB3rMU",
+      "mode" : "timed",
+      "name" : "Assisted one-arm lock-off",
+      "regions" : [
+        "shoulders",
+        "elbows",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "weights",
+            "pulley"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Wide grip; pull toward one hand",
+        "Assisting arm stays nearly straight",
+        "Alternate sides"
+      ],
+      "demand" : "strength",
+      "id" : "archer-pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=b5gp3QB3rMU",
+      "mode" : "reps",
+      "name" : "Archer pull-up",
+      "regions" : [
+        "elbows",
+        "pull",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "One hand on bar, other on a towel hung lower",
+        "Pull mostly with the bar hand",
+        "Alternate sides"
+      ],
+      "demand" : "strength",
+      "id" : "offset-pull-up",
+      "mode" : "reps",
+      "name" : "Offset (towel) pull-up",
+      "regions" : [
+        "elbows",
+        "shoulders",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "towel",
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "sling"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Body straight, glutes tight",
+        "Pull chest to bar or rings",
+        "More horizontal = harder; elevate feet to progress"
+      ],
+      "demand" : "hypertrophy",
+      "id" : "inverted-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=TNmIC0slenQ",
+      "mode" : "reps",
+      "name" : "Inverted row",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rack",
+            "barbell"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "table"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "weight-vest",
+            "rings"
+          ],
+          "load" : "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Knee and hand on bench, back flat",
+        "Shoulder blade back and down, then elbow toward hip",
+        "No torso twist"
+      ],
+      "demand" : "hypertrophy",
+      "id" : "one-arm-dumbbell-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=PlxHFuOgtSc",
+      "mode" : "reps",
+      "name" : "One-arm dumbbell row",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "bench",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Staggered stance, resist trunk rotation",
+        "Lead with the shoulder blade, not the upper trap",
+        "Control the return"
+      ],
+      "demand" : "hypertrophy",
+      "id" : "one-arm-cable-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=iQ20Omg_JKs",
+      "mode" : "reps",
+      "name" : "One-arm cable row",
+      "regions" : [
+        "core",
+        "pull",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "anchor",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Pull as fast as possible toward the chest",
+        "Lower slowly",
+        "Stop the set when speed drops (usually 2-4 reps)"
+      ],
+      "demand" : "power",
+      "id" : "explosive-pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7TLG1mHQHgw",
+      "mode" : "reps",
+      "name" : "Power pull-up",
+      "regions" : [
+        "pull",
+        "shoulders",
+        "elbows"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Explosive pull; hands leave the bar briefly at the top",
+        "Regrip and lower under control",
+        "Use large jugs or a bar; stop when velocity drops"
+      ],
+      "demand" : "power",
+      "id" : "release-pull-up",
+      "mode" : "reps",
+      "name" : "Rebound release pull-up",
+      "regions" : [
+        "elbows",
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Supinated grip",
+        "Maximal intent on every rep",
+        "Stop the set when speed drops"
+      ],
+      "demand" : "power",
+      "id" : "explosive-chin-up",
+      "mode" : "reps",
+      "name" : "Power chin-up",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Hang with straight arms",
+        "Draw shoulder blades down and back to lift the body slightly",
+        "Arms stay straight; slow return"
+      ],
+      "demand" : "rehab",
+      "id" : "scapular-pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=d0DVd2V0n7A",
+      "mode" : "reps",
+      "name" : "Scapular pull-up",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Inverted row position, arms straight",
+        "Squeeze shoulder blades together and down",
+        "Slow return"
+      ],
+      "demand" : "rehab",
+      "id" : "scapular-ring-row",
+      "mode" : "reps",
+      "name" : "Scapular row",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rack",
+            "barbell"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Arms straight, slight hinge",
+        "Sweep hands to thighs from the shoulder",
+        "No shrugging"
+      ],
+      "demand" : "rehab",
+      "id" : "straight-arm-pulldown",
+      "mode" : "reps",
+      "name" : "Straight-arm pulldown",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "anchor",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    }
+  ],
+  "goal" : "Upper-body pulling strength for climbers (non-finger), periodised base to power with a maintenance phase",
+  "id" : "B344097A-A74D-474D-979E-0EBF1011DFD8",
+  "phases" : [
+    {
+      "deload" : false,
+      "exitCriteria" : "10 strict bodyweight pull-ups in one set with good form, no elbow or shoulder pain lasting to next morning",
+      "items" : [
+        {
+          "alternatives" : [
+            "chin-up",
+            "neutral-grip-pull-up",
+            "lat-pulldown",
+            "band-assisted-pull-up"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "eccentric-chin-up",
+            "eccentric-lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "eccentric-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "one-arm-dumbbell-row",
+            "one-arm-cable-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "scapular-ring-row",
+            "straight-arm-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Base",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : true,
+      "items" : [
+        {
+          "alternatives" : [
+            "chin-up",
+            "neutral-grip-pull-up",
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "one-arm-dumbbell-row",
+            "one-arm-cable-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "scapular-ring-row",
+            "straight-arm-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        }
+      ],
+      "name" : "Base deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Weighted pull-up 2-3 rep max improved vs start of phase; no elbow pain",
+      "items" : [
+        {
+          "alternatives" : [
+            "chin-up",
+            "neutral-grip-pull-up",
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "pull-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "offset-lock-off",
+            "assisted-one-arm-lock-off"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "lock-off",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "offset-pull-up",
+            "assisted-one-arm-lock-off"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "archer-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "inverted-row",
+            "one-arm-cable-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "one-arm-dumbbell-row",
+          "load" : {
+            "weight" : {
+              "_0" : 20
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "scapular-ring-row",
+            "straight-arm-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Max strength",
+      "sessionsPerWeek" : 2,
+      "weeks" : 5
+    },
+    {
+      "deload" : true,
+      "items" : [
+        {
+          "alternatives" : [
+            "chin-up",
+            "neutral-grip-pull-up",
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 3
+            }
+          },
+          "exerciseID" : "pull-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 5
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "inverted-row",
+            "one-arm-cable-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "one-arm-dumbbell-row",
+          "load" : {
+            "weight" : {
+              "_0" : 16
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "scapular-ring-row",
+            "straight-arm-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        }
+      ],
+      "name" : "Strength deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Bodyweight pull-up speed or reach (power slap \/ arm-jump) improved; no elbow pain",
+      "items" : [
+        {
+          "alternatives" : [
+            "chin-up",
+            "neutral-grip-pull-up",
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "pull-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            13,
+            192327041775828992
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "release-pull-up",
+            "explosive-chin-up"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "explosive-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "eccentric-chin-up",
+            "eccentric-lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 3
+            }
+          },
+          "exerciseID" : "eccentric-pull-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "one-arm-dumbbell-row",
+            "one-arm-cable-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "scapular-ring-row",
+            "straight-arm-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Power",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Retest weighted pull-up every 4 weeks; start a new base block if it drops >5%",
+      "items" : [
+        {
+          "alternatives" : [
+            "chin-up",
+            "neutral-grip-pull-up",
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "pull-up",
+          "load" : {
+            "addedKg" : {
+              "_0" : 10
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "release-pull-up",
+            "explosive-chin-up"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 3
+            }
+          },
+          "exerciseID" : "explosive-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "one-arm-dumbbell-row",
+            "one-arm-cable-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "scapular-ring-row",
+            "straight-arm-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Maintenance",
+      "sessionsPerWeek" : 1,
+      "weeks" : 8
+    }
+  ],
+  "sources" : [
+    {
+      "authors" : [
+        "American College of Sports Medicine"
+      ],
+      "doi" : "10.1249\/MSS.0b013e3181915670",
+      "id" : "acsm-2009",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults",
+      "url" : "https:\/\/doi.org\/10.1249\/MSS.0b013e3181915670",
+      "verification" : "mismatch",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Stien N",
+        "Riiser A",
+        "Shaw MP",
+        "Saeterbakken AH",
+        "Andersen V"
+      ],
+      "doi" : "10.5114\/biolsport.2023.113295",
+      "id" : "stien-2023",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url" : "https:\/\/doi.org\/10.5114\/biolsport.2023.113295",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Langer K",
+        "Simon C",
+        "Wiemeyer J"
+      ],
+      "doi" : "10.1519\/JSC.0000000000004286",
+      "id" : "langer-2023",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Strength Training in Climbing: A Systematic Review",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000004286",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Saeterbakken AH",
+        "Stien N",
+        "Pedersen H",
+        "Langer K",
+        "Scott S",
+        "Michailov ML",
+        "Gronhaug G",
+        "Baláš J",
+        "Solstad TEJ",
+        "Andersen V"
+      ],
+      "doi" : "10.1186\/s40798-024-00677-w",
+      "id" : "saeterbakken-2024",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "The Connection Between Resistance Training, Climbing Performance, and Injury Prevention",
+      "url" : "https:\/\/doi.org\/10.1186\/s40798-024-00677-w",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Vigouroux L",
+        "Devise M"
+      ],
+      "doi" : "10.3390\/bioengineering11010085",
+      "id" : "vigouroux-2024",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Pull-Up Performance Is Affected Differently by the Muscle Contraction Regimens Practiced during Training among Climbers",
+      "url" : "https:\/\/www.mdpi.com\/2306-5354\/11\/1\/85",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Sas-Nowosielski K",
+        "Kandzia K"
+      ],
+      "doi" : "10.2478\/hukin-2022-0097",
+      "id" : "sas-nowosielski-2022",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Acute Effects of Post-Activation Performance Enhancement of 5RM Weighted Pull-Ups and One Arm Pull-Ups on Specific Upper Body Climbing Performance",
+      "url" : "https:\/\/doi.org\/10.2478\/hukin-2022-0097",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Devise M",
+        "Quaine F",
+        "Vigouroux L"
+      ],
+      "doi" : "10.7717\/peerj.15886",
+      "id" : "devise-2023",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Assessing climbers' pull-up capabilities by differentiating the parameters involved in power production",
+      "url" : "https:\/\/doi.org\/10.7717\/peerj.15886",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Laffaye G",
+        "Collin JM",
+        "Levernier G",
+        "Padulo J"
+      ],
+      "doi" : "10.1055\/s-0033-1358473",
+      "id" : "laffaye-2014",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Upper-limb power test in rock-climbing",
+      "url" : "https:\/\/doi.org\/10.1055\/s-0033-1358473",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "Spiering BA",
+        "Mujika I",
+        "Sharp MA",
+        "Foulis SA"
+      ],
+      "doi" : "10.1519\/JSC.0000000000003964",
+      "id" : "spiering-2021",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000003964",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Kassiano W",
+        "Nunes JP",
+        "Costa B",
+        "Ribeiro AS",
+        "Schoenfeld BJ",
+        "Cyrino ES"
+      ],
+      "doi" : "10.1519\/JSC.0000000000004258",
+      "id" : "kassiano-2022",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000004258",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Douglas J",
+        "Pearson S",
+        "Ross A",
+        "McGuigan M"
+      ],
+      "doi" : "10.1007\/s40279-016-0628-4",
+      "id" : "douglas-2017",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Chronic Adaptations to Eccentric Training: A Systematic Review",
+      "url" : "https:\/\/doi.org\/10.1007\/s40279-016-0628-4",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Oranchuk DJ",
+        "Storey AG",
+        "Nelson AR",
+        "Cronin JB"
+      ],
+      "doi" : "10.1111\/sms.13375",
+      "id" : "oranchuk-2019",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Isometric training and long-term adaptations: Effects of muscle length, intensity, and intent: A systematic review",
+      "url" : "https:\/\/doi.org\/10.1111\/sms.13375",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Cormie P",
+        "McGuigan MR",
+        "Newton RU"
+      ],
+      "doi" : "10.2165\/11538500-000000000-00000",
+      "id" : "cormie-2011",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Developing maximal neuromuscular power: part 2 - training considerations for improving maximal power production",
+      "url" : "https:\/\/doi.org\/10.2165\/11538500-000000000-00000",
+      "verification" : "mismatch",
+      "year" : 2011
+    },
+    {
+      "authors" : [
+        "Schoenfeld BJ",
+        "Ogborn D",
+        "Krieger JW"
+      ],
+      "doi" : "10.1080\/02640414.2016.1210197",
+      "id" : "schoenfeld-2017",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+      "url" : "https:\/\/doi.org\/10.1080\/02640414.2016.1210197",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Bell L",
+        "Strafford BW",
+        "Coleman M",
+        "Androulakis Korakakis P",
+        "Nolan D"
+      ],
+      "doi" : "10.1186\/s40798-023-00633-0",
+      "id" : "bell-2023",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach",
+      "url" : "https:\/\/doi.org\/10.1186\/s40798-023-00633-0",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Rogerson D",
+        "Nolan D",
+        "Androulakis Korakakis P",
+        "Immonen V",
+        "Wolf M",
+        "Bell L"
+      ],
+      "doi" : "10.1186\/s40798-024-00691-y",
+      "id" : "rogerson-2024",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Deloading Practices in Strength and Physique Sports: A Cross-sectional Survey",
+      "url" : "https:\/\/doi.org\/10.1186\/s40798-024-00691-y",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Youdas JW",
+        "Amundson CL",
+        "Cicero KS",
+        "Hahn JJ",
+        "Harezlak DT",
+        "Hollman JH"
+      ],
+      "doi" : "10.1519\/JSC.0b013e3181f1598c",
+      "id" : "youdas-2010",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0b013e3181f1598c",
+      "verification" : "resolved",
+      "year" : 2010
+    },
+    {
+      "authors" : [
+        "Dickie JA",
+        "Faulkner JA",
+        "Barnes MJ",
+        "Lark SD"
+      ],
+      "doi" : "10.1016\/j.jelekin.2016.11.004",
+      "id" : "dickie-2017",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Electromyographic analysis of muscle activation during pull-up variations",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jelekin.2016.11.004",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Doma K",
+        "Deakin GB",
+        "Ness KF"
+      ],
+      "doi" : "10.1080\/14763141.2012.760204",
+      "id" : "doma-2013",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Kinematic and electromyographic comparisons between chin-ups and lat-pull down exercises",
+      "url" : "https:\/\/doi.org\/10.1080\/14763141.2012.760204",
+      "verification" : "resolved",
+      "year" : 2013
+    },
+    {
+      "authors" : [
+        "Fenwick CM",
+        "Brown SH",
+        "McGill SM"
+      ],
+      "doi" : "10.1519\/JSC.0b013e3181b07334",
+      "id" : "fenwick-2009",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0b013e3181b07334",
+      "verification" : "resolved",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Youdas JW",
+        "Keith JM",
+        "Nonn DE",
+        "Squires AC",
+        "Hollman JH"
+      ],
+      "doi" : "10.1519\/JSC.0000000000001210",
+      "id" : "youdas-2016",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Activation of Spinal Stabilizers and Shoulder Complex Muscles During an Inverted Row Using a Portable Pull-up Device and Body Weight Resistance",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000001210",
+      "verification" : "resolved",
+      "year" : 2016
+    },
+    {
+      "authors" : [
+        "Kozin S",
+        "Cretu M",
+        "Kozina Z",
+        "Chernozub A",
+        "Ryepko O",
+        "Shepelenko T",
+        "Sobko I",
+        "Oleksiuk M"
+      ],
+      "doi" : "10.37190\/abb-01828-2021-01",
+      "id" : "kozin-2021",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Application of closed kinematic chain exercises with eccentric and strength exercises for the shoulder injuries prevention in student rock climbers: a randomized controlled trial",
+      "url" : "https:\/\/doi.org\/10.37190\/abb-01828-2021-01",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Grønhaug G"
+      ],
+      "doi" : "10.1136\/bmjsem-2018-000406",
+      "id" : "gronhaug-2018",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Self-reported chronic injuries in climbing: who gets injured when?",
+      "url" : "https:\/\/doi.org\/10.1136\/bmjsem-2018-000406",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-2023-pull-up-session",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Pull Up Workout Session: Upper Body Strength for Climbing",
+      "url" : "https:\/\/www.latticetraining.com\/blog\/pull-up-workout-session-upper-body-strength-for-climbing",
+      "verification" : "reviewed",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-2026-diminishing-returns",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Are pull-ups a waste of time? (weighted pull-up data vs grade)",
+      "url" : "https:\/\/latticetraining.com\/blog\/pull-ups-dimishing-returns",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Hörst E"
+      ],
+      "id" : "horst-2023-hypergravity-pull-ups",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Hypergravity Pull-Up Training for Increased Strength, Power, and Endurance",
+      "url" : "https:\/\/trainingforclimbing.com\/hypergravity-pull-up-training-for-increased-strength-power-and-endurance\/",
+      "verification" : "reviewed",
+      "year" : 2023
+    }
+  ]
+}

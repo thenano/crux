@@ -96,6 +96,10 @@ func readGoals(_ path: String) throws -> [String] {
         }
 }
 
+func modified(_ url: URL) -> Date? {
+    try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+}
+
 func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
     let http = URLSessionHTTPClient(session: URLSession(configuration: .ephemeral))
     let encoder = JSONEncoder()
@@ -112,10 +116,15 @@ func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
             pending += 1
             continue
         }
+        let seed = out.appending(path: "\(name).json")
+        if let written = modified(seed), let reviewed = modified(file("review.txt")), written >= reviewed {
+            print("→ \(goal): done")
+            continue
+        }
         do {
             // A reseed keeps the existing seed's id, so saved plans still point at it.
             let existing = try? JSONDecoder().decode(
-                Program.self, from: Data(contentsOf: out.appending(path: "\(name).json")))
+                Program.self, from: Data(contentsOf: seed))
             let paste = try await Handoff.program(
                 fromPasted: research, id: existing?.id ?? UUID(), verifier: CrossrefVerifier(http: http))
             guard let review = read("review.txt") else {
@@ -126,7 +135,7 @@ func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
             }
             var program = try paste.finish(review: review, for: request)
             program.goal = goal
-            try encoder.encode(program).write(to: out.appending(path: "\(name).json"))
+            try encoder.encode(program).write(to: seed)
             let grades = program.exercises.map { "\($0.id)=\(program.grade(of: $0.id))" }.joined(separator: ", ")
             print("→ \(goal): ok, \(program.exercises.count) exercises, \(program.sources.count) sources [\(grades)]")
         } catch {

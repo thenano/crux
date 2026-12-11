@@ -1,0 +1,2044 @@
+{
+  "claims" : [
+    {
+      "exerciseIDs" : [
+        "copenhagen-adduction"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "haroy-2019"
+      ],
+      "statement" : "The Copenhagen adduction, done 3x\/week in preseason (6-8 weeks) then 1x\/week in season with three progression levels, cut the risk of groin problems by 41% in a cluster RCT of 652 footballers; this sets the 2x\/week build and 1x\/week maintenance dose here."
+    },
+    {
+      "exerciseIDs" : [
+        "copenhagen-adduction"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "ishoi-2016"
+      ],
+      "statement" : "An 8-week progressive Copenhagen adduction programme raised eccentric hip adduction strength by 35.7% with low soreness (median 0-2\/10)."
+    },
+    {
+      "exerciseIDs" : [
+        "copenhagen-adduction"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "quintana-cepedal-2024"
+      ],
+      "statement" : "Copenhagen adduction twice a week gave larger adductor squeeze strength gains than once a week, and gains held through 3 weeks of detraining."
+    },
+    {
+      "exerciseIDs" : [
+        "band-hip-adduction",
+        "copenhagen-adduction"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "serner-2014"
+      ],
+      "statement" : "The Copenhagen adduction and the standing elastic-band hip adduction are high-intensity adductor longus exercises by EMG, needing little equipment; lower-intensity adduction exercises suit earlier or lighter phases."
+    },
+    {
+      "exerciseIDs" : [
+        "copenhagen-adduction",
+        "adductor-squeeze"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "pippas-2025"
+      ],
+      "statement" : "An isometric adductor squeeze, volume-matched twice a week for 8 weeks, gave eccentric and isometric adduction strength gains not different from the Copenhagen adduction, with less soreness, so it is a valid swap when the Copenhagen is not tolerated."
+    },
+    {
+      "exerciseIDs" : [
+        "nordic-hamstring-curl"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "van-dyk-2019"
+      ],
+      "statement" : "Programmes that include the Nordic hamstring curl roughly halve hamstring injury rates across sports (risk ratio 0.49)."
+    },
+    {
+      "exerciseIDs" : [
+        "nordic-hamstring-curl"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "medeiros-2020"
+      ],
+      "statement" : "Nordic hamstring curl training increases eccentric knee-flexor strength and biceps femoris fascicle length in RCTs."
+    },
+    {
+      "exerciseIDs" : [
+        "bulgarian-split-squat",
+        "goblet-squat"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "speirs-2016"
+      ],
+      "statement" : "Rear-foot-elevated (Bulgarian) split squat and back squat training produced similar gains in squat strength, sprint and agility over 5 weeks at 2x\/week, so unilateral and bilateral squats can stand in for each other."
+    },
+    {
+      "exerciseIDs" : [
+        "box-pistol-squat",
+        "reverse-lunge",
+        "single-leg-rdl",
+        "pistol-squat"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "distefano-2009"
+      ],
+      "statement" : "Single-limb squat and single-limb deadlift gave the highest gluteus maximus activation (~59% MVIC) of 12 exercises, above lunges, hops and band walks; lunges activated gluteus medius at ~48% MVIC."
+    },
+    {
+      "exerciseIDs" : [
+        "reverse-lunge",
+        "box-jump",
+        "kettlebell-swing",
+        "romanian-deadlift",
+        "single-leg-rdl",
+        "box-pistol-squat",
+        "pistol-squat",
+        "high-step-up",
+        "goblet-squat"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hampton-2015"
+      ],
+      "statement" : "A climbing coach recommends progressing squat work from step-ups and lunges to goblet squats and then pistol squats (mantles, high steps), hinging with Romanian and single-leg deadlifts, heavy sets of 3-5, and kettlebell swings and box jumps for power."
+    },
+    {
+      "exerciseIDs" : [
+        "pistol-squat",
+        "box-pistol-squat"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "demoss-2023"
+      ],
+      "statement" : "A physical therapist writing for a climbing-training site rates pistol squats as a key home exercise because they mimic high steps and one-sided movement on the wall."
+    },
+    {
+      "exerciseIDs" : [
+        "high-step-up"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "simenz-2012"
+      ],
+      "statement" : "The loaded step-up on a high (46 cm) box strongly activates gluteus maximus, biceps femoris and semitendinosus in both phases, giving a hip-dominant single-leg option."
+    },
+    {
+      "exerciseIDs" : [
+        "lateral-lunge",
+        "reverse-lunge"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "escamilla-2022"
+      ],
+      "statement" : "Forward and side lunges train hip and thigh muscles; the side lunge loads the patellofemoral joint more at deep knee angles (40-100 degrees), so keep depth pain-free."
+    },
+    {
+      "exerciseIDs" : [
+        "goblet-squat",
+        "hip-thrust"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "asghari-2025"
+      ],
+      "statement" : "Squat training improved vertical jump more than hip thrust training in sub-elite athletes, so the hip thrust is an accessory alternative in the hinge slot, not the main lift."
+    },
+    {
+      "exerciseIDs" : [
+        "jump-squat",
+        "countermovement-jump",
+        "box-jump"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "markovic-2007"
+      ],
+      "statement" : "Plyometric training improves countermovement jump height by about 8.7% (ES 0.88) in healthy people, supporting jump work in the power phase."
+    },
+    {
+      "exerciseIDs" : [
+        "kettlebell-swing",
+        "jump-squat"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "lake-2012"
+      ],
+      "statement" : "Six weeks of twice-weekly kettlebell swings (12 x 30 s on \/ 30 s off) raised half-squat 1RM by 9.8% and jump height by 19.8%, no different from jump squat training."
+    },
+    {
+      "exerciseIDs" : [
+        "copenhagen-adduction",
+        "nordic-hamstring-curl",
+        "goblet-squat",
+        "romanian-deadlift",
+        "countermovement-jump"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "spiering-2021"
+      ],
+      "statement" : "Strength can be maintained for up to 32 weeks on 1 session a week and 1 set per exercise if relative load stays high, which sets the 1x\/week maintenance phase at RPE 8."
+    },
+    {
+      "exerciseIDs" : [
+        "goblet-squat",
+        "romanian-deadlift",
+        "nordic-hamstring-curl",
+        "copenhagen-adduction"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "lauersen-2014"
+      ],
+      "statement" : "Strength training cut sports injuries to under a third (RR 0.32) in a meta-analysis of RCTs, while stretching showed no effect."
+    },
+    {
+      "exerciseIDs" : [
+        "romanian-deadlift",
+        "high-step-up",
+        "box-pistol-squat",
+        "goblet-squat",
+        "kettlebell-swing"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "kassiano-2022",
+        "fonseca-2014"
+      ],
+      "statement" : "Keep the main lifts fixed so load can progress and rotate accessories systematically: excessive random exercise variation can blunt strength gains, while planned variation with constant intensity gave the best squat strength gains."
+    },
+    {
+      "exerciseIDs" : [
+        "lateral-lunge",
+        "pistol-squat",
+        "countermovement-jump"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "garcia-heras-2025"
+      ],
+      "statement" : "In recreational climbers, lower-limb jump, hop and flexibility tests were not linked to grade, so leg strength work here supports movement control and resilience rather than being a proven grade driver."
+    }
+  ],
+  "exercises" : [
+    {
+      "contraindications" : [
+        "hips",
+        "legs"
+      ],
+      "cues" : [
+        "Hold the weight at the chest, elbows down",
+        "Sit between the hips, knees track over toes",
+        "Chest tall, brace before each rep",
+        "Drive the floor away to stand"
+      ],
+      "demand" : "strength",
+      "id" : "goblet-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=6qGQ16Db-d4",
+      "mode" : "reps",
+      "name" : "Goblet squat",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs",
+        "hips"
+      ],
+      "cues" : [
+        "Rear foot on a bench, front foot far enough forward to keep the heel down",
+        "Lower straight down until the back knee nears the floor",
+        "Front knee tracks over the middle toes",
+        "Drive through the front heel"
+      ],
+      "demand" : "strength",
+      "id" : "bulgarian-split-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=-4LVK1crLSw",
+      "mode" : "reps",
+      "name" : "Bulgarian split squat",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "bench",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "bench",
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "bench"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "chair"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Step back, lower the back knee toward the floor",
+        "Keep most weight on the front foot",
+        "Torso tall, hips square",
+        "Push through the front foot to return"
+      ],
+      "demand" : "strength",
+      "id" : "reverse-lunge",
+      "media" : "https:\/\/www.youtube.com\/watch?v=w7pyyqLorJ4",
+      "mode" : "reps",
+      "name" : "Reverse lunge",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Box at knee height or higher, like a high foothold",
+        "Whole foot on the box, lean the chest over the knee",
+        "Stand up with the top leg, no push from the bottom foot",
+        "Lower slowly under control"
+      ],
+      "demand" : "strength",
+      "id" : "high-step-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=QNY0vnqSrf8",
+      "mode" : "reps",
+      "name" : "High step-up",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "box",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "box"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "chair"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Stand on one leg in front of a box or bench",
+        "Free leg reaches forward, sit back slowly to touch the box",
+        "Stand without rocking or using the free leg",
+        "Lower the box as you get stronger"
+      ],
+      "demand" : "strength",
+      "id" : "box-pistol-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=TdkkjWri9Hs",
+      "mode" : "reps",
+      "name" : "Box pistol squat",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "box"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bench"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "kettlebell",
+            "box"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Free leg straight out in front",
+        "Squat to full depth on one leg, heel down",
+        "Reach the arms or a light weight forward to counterbalance",
+        "Stand without twisting the knee inward"
+      ],
+      "demand" : "strength",
+      "id" : "pistol-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=nlpN-9OGCCw",
+      "mode" : "reps",
+      "name" : "Pistol squat",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips",
+        "legs"
+      ],
+      "cues" : [
+        "Step wide to the side, sit back onto that leg",
+        "Trailing leg straight, both feet flat",
+        "Knee over the toes of the bent leg",
+        "Push back to the start"
+      ],
+      "demand" : "strength",
+      "id" : "lateral-lunge",
+      "mode" : "reps",
+      "name" : "Lateral lunge",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips",
+        "core"
+      ],
+      "cues" : [
+        "Soft knees, push the hips back",
+        "Weight slides close to the thighs",
+        "Neutral spine, stop when the hamstrings limit range",
+        "Squeeze the glutes to stand tall"
+      ],
+      "demand" : "strength",
+      "id" : "romanian-deadlift",
+      "media" : "https:\/\/www.youtube.com\/watch?v=pfjMQH5jRq8",
+      "mode" : "reps",
+      "name" : "Romanian deadlift",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "barbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Hinge at the hip of the standing leg",
+        "Free leg reaches back in line with the torso",
+        "Hips stay level, do not open toward the free leg",
+        "Stand by driving the hip forward"
+      ],
+      "demand" : "strength",
+      "id" : "single-leg-rdl",
+      "media" : "https:\/\/www.youtube.com\/watch?v=OZZ7-kN5b-M",
+      "mode" : "reps",
+      "name" : "Single-leg Romanian deadlift",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Upper back on a bench, feet flat under the knees",
+        "Chin tucked, ribs down",
+        "Drive the hips up until the torso is level",
+        "Pause and squeeze the glutes at the top"
+      ],
+      "demand" : "strength",
+      "id" : "hip-thrust",
+      "media" : "https:\/\/www.youtube.com\/watch?v=qFxTNOiQIAU",
+      "mode" : "reps",
+      "name" : "Hip thrust",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bench",
+            "barbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "bench",
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "bench",
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "bench"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Kneel with the ankles anchored",
+        "Body straight from knees to head",
+        "Lower forward as slowly as possible",
+        "Catch with the hands, push back up lightly"
+      ],
+      "demand" : "strength",
+      "id" : "nordic-hamstring-curl",
+      "media" : "https:\/\/www.youtube.com\/watch?v=Yb6yPPLXMM8",
+      "mode" : "reps",
+      "name" : "Nordic hamstring curl",
+      "regions" : [
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "partner"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bench"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "partner",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Side plank with the top leg on a bench, bottom leg underneath",
+        "Short lever: knee on the bench; long lever: ankle on the bench",
+        "Raise the bottom leg to the bench, lower slowly",
+        "Body stays straight, no hip sag",
+        "Groin pain at most 3\/10, settled by next morning"
+      ],
+      "demand" : "strength",
+      "id" : "copenhagen-adduction",
+      "media" : "https:\/\/www.youtube.com\/watch?v=gkspeKkEu6k",
+      "mode" : "reps",
+      "name" : "Copenhagen adduction",
+      "regions" : [
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "bench"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "partner"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "chair"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Lie on the back, knees bent, ball or rolled towel between the knees",
+        "Squeeze the knees together, build up over 2 s",
+        "Hold without holding the breath",
+        "Effort felt in the inner thighs, not the groin pain area"
+      ],
+      "demand" : "rehab",
+      "id" : "adductor-squeeze",
+      "media" : "https:\/\/www.youtube.com\/watch?v=_ZE5oF1qaWo",
+      "mode" : "timed",
+      "name" : "Adductor squeeze",
+      "regions" : [
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "ball"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "foam-roller"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Band anchored low at the side, looped around the near ankle",
+        "Stand tall, hold a support if needed",
+        "Pull the leg across the body under control",
+        "Return slowly against the band"
+      ],
+      "demand" : "strength",
+      "id" : "band-hip-adduction",
+      "media" : "https:\/\/www.youtube.com\/watch?v=WW6YN--iL1Q",
+      "mode" : "reps",
+      "name" : "Standing band hip adduction",
+      "regions" : [
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Quick dip, swing the arms",
+        "Jump as high as possible every rep",
+        "Land softly, knees over toes",
+        "Reset fully between reps"
+      ],
+      "demand" : "power",
+      "id" : "countermovement-jump",
+      "media" : "https:\/\/www.youtube.com\/watch?v=09yR5a4u-6A",
+      "mode" : "reps",
+      "name" : "Countermovement jump",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Box low enough to land in a quarter squat",
+        "Dip and jump up onto the box",
+        "Land quietly with the whole foot",
+        "Step down, do not jump down"
+      ],
+      "demand" : "power",
+      "id" : "box-jump",
+      "media" : "https:\/\/www.youtube.com\/watch?v=txpwC_nuWAg",
+      "mode" : "reps",
+      "name" : "Box jump",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "box"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bench"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Fast dip to a quarter or half squat",
+        "Drive up explosively, full extension",
+        "Land softly and reset",
+        "Light or no load so speed stays high"
+      ],
+      "demand" : "power",
+      "id" : "jump-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=e_nZ799VqvE",
+      "mode" : "reps",
+      "name" : "Jump squat",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "barbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "core",
+        "hips"
+      ],
+      "cues" : [
+        "Hinge, not squat: hips back, shins near vertical",
+        "Snap the hips forward to float the bell to chest height",
+        "Stand tall with glutes and abs tight at the top",
+        "Let the bell fall and hinge again late"
+      ],
+      "demand" : "power",
+      "id" : "kettlebell-swing",
+      "media" : "https:\/\/www.youtube.com\/watch?v=fvQoQsDk40M",
+      "mode" : "reps",
+      "name" : "Kettlebell swing",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    }
+  ],
+  "goal" : "Lower body strength and hip adductors for climbers, periodised base to power with a maintenance phase",
+  "id" : "9E228EEC-27B5-48E3-B23B-05474F9DBBBB",
+  "phases" : [
+    {
+      "deload" : false,
+      "exitCriteria" : "All sessions done at RPE 7 or less with clean technique; Copenhagen long lever 8 per side with groin pain at most 3\/10 and settled by next morning.",
+      "items" : [
+        {
+          "alternatives" : [
+            "bulgarian-split-squat",
+            "reverse-lunge",
+            "box-pistol-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "goblet-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 16
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-lunge",
+            "lateral-lunge",
+            "box-pistol-squat",
+            "bulgarian-split-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "high-step-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "single-leg-rdl",
+            "hip-thrust"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "romanian-deadlift",
+          "load" : {
+            "weight" : {
+              "_0" : 30
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "adductor-squeeze",
+            "band-hip-adduction"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "copenhagen-adduction",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Base",
+      "sessionsPerWeek" : 2,
+      "weeks" : 6
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Goblet squat and Romanian deadlift loads up 2-10% from the start of the phase at the same RPE; box pistol to a low box for 5 per side.",
+      "items" : [
+        {
+          "alternatives" : [
+            "bulgarian-split-squat",
+            "reverse-lunge",
+            "box-pistol-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "goblet-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "pistol-squat",
+            "bulgarian-split-squat",
+            "high-step-up",
+            "reverse-lunge"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "box-pistol-squat",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "single-leg-rdl",
+            "hip-thrust"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "romanian-deadlift",
+          "load" : {
+            "weight" : {
+              "_0" : 40
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "adductor-squeeze",
+            "band-hip-adduction"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "copenhagen-adduction",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "Strength",
+      "sessionsPerWeek" : 2,
+      "weeks" : 6
+    },
+    {
+      "deload" : true,
+      "items" : [
+        {
+          "alternatives" : [
+            "bulgarian-split-squat",
+            "reverse-lunge",
+            "box-pistol-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "goblet-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "single-leg-rdl",
+            "hip-thrust"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "romanian-deadlift",
+          "load" : {
+            "weight" : {
+              "_0" : 40
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "adductor-squeeze",
+            "band-hip-adduction"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "copenhagen-adduction",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Jump height steady or rising across sessions; strength lifts held at the strength-phase load.",
+      "items" : [
+        {
+          "alternatives" : [
+            "box-jump",
+            "jump-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "countermovement-jump",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "jump-squat",
+            "box-jump"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "kettlebell-swing",
+          "load" : {
+            "weight" : {
+              "_0" : 16
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "bulgarian-split-squat",
+            "reverse-lunge",
+            "box-pistol-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "goblet-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "single-leg-rdl",
+            "hip-thrust"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "romanian-deadlift",
+          "load" : {
+            "weight" : {
+              "_0" : 40
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "adductor-squeeze",
+            "band-hip-adduction"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "copenhagen-adduction",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "Power",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "items" : [
+        {
+          "alternatives" : [
+            "box-jump",
+            "jump-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "countermovement-jump",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "bulgarian-split-squat",
+            "reverse-lunge",
+            "box-pistol-squat"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "goblet-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "single-leg-rdl",
+            "hip-thrust"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "romanian-deadlift",
+          "load" : {
+            "weight" : {
+              "_0" : 40
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "adductor-squeeze",
+            "band-hip-adduction"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "copenhagen-adduction",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "Maintenance",
+      "sessionsPerWeek" : 1,
+      "weeks" : 12
+    }
+  ],
+  "sources" : [
+    {
+      "authors" : [
+        "Harøy J",
+        "Clarsen B",
+        "Wiger EG",
+        "Øyen MG",
+        "Serner A",
+        "Thorborg K",
+        "Hölmich P",
+        "Andersen TE",
+        "Bahr R"
+      ],
+      "doi" : "10.1136\/bjsports-2017-098937",
+      "id" : "haroy-2019",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2017-098937",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Ishøi L",
+        "Sørensen CN",
+        "Kaae NM",
+        "Jørgensen LB",
+        "Hölmich P",
+        "Serner A"
+      ],
+      "doi" : "10.1111\/sms.12585",
+      "id" : "ishoi-2016",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Large eccentric strength increase using the Copenhagen Adduction exercise in football: A randomized controlled trial",
+      "url" : "https:\/\/doi.org\/10.1111\/sms.12585",
+      "verification" : "resolved",
+      "year" : 2016
+    },
+    {
+      "authors" : [
+        "Quintana-Cepedal M",
+        "de la Calle O",
+        "Medina-Sánchez M",
+        "Crespo I",
+        "Olmedillas H"
+      ],
+      "doi" : "10.1080\/02640414.2024.2430875",
+      "id" : "quintana-cepedal-2024",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The dose-response of the Copenhagen adduction exercise on adductor strength in high-level youth hockey players: A three-arm randomised controlled trial",
+      "url" : "https:\/\/doi.org\/10.1080\/02640414.2024.2430875",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Pippas C",
+        "Gioftsos G",
+        "Korakakis V",
+        "Serner A"
+      ],
+      "doi" : "10.1080\/24733938.2024.2419659",
+      "id" : "pippas-2025",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Strength effects of the Copenhagen adduction exercise vs an adductor squeeze exercise in male football players - A randomized controlled trial",
+      "url" : "https:\/\/doi.org\/10.1080\/24733938.2024.2419659",
+      "verification" : "resolved",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Serner A",
+        "Jakobsen MD",
+        "Andersen LL",
+        "Hölmich P",
+        "Sundstrup E",
+        "Thorborg K"
+      ],
+      "doi" : "10.1136\/bjsports-2012-091746",
+      "id" : "serner-2014",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2012-091746",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "van Dyk N",
+        "Behan FP",
+        "Whiteley R"
+      ],
+      "doi" : "10.1136\/bjsports-2018-100045",
+      "id" : "van-dyk-2019",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries: a systematic review and meta-analysis of 8459 athletes",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2018-100045",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Medeiros DM",
+        "Marchiori C",
+        "Baroni BM"
+      ],
+      "doi" : "10.1123\/jsr.2019-0388",
+      "id" : "medeiros-2020",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effect of Nordic Hamstring Exercise Training on Knee Flexors Eccentric Strength and Fascicle Length: A Systematic Review and Meta-Analysis",
+      "url" : "https:\/\/doi.org\/10.1123\/jsr.2019-0388",
+      "verification" : "resolved",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Speirs DE",
+        "Bennett MA",
+        "Finn CV",
+        "Turner AP"
+      ],
+      "doi" : "10.1519\/JSC.0000000000001096",
+      "id" : "speirs-2016",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Unilateral vs. Bilateral Squat Training for Strength, Sprints, and Agility in Academy Rugby Players",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000001096",
+      "verification" : "resolved",
+      "year" : 2016
+    },
+    {
+      "authors" : [
+        "Distefano LJ",
+        "Blackburn JT",
+        "Marshall SW",
+        "Padua DA"
+      ],
+      "doi" : "10.2519\/jospt.2009.2796",
+      "id" : "distefano-2009",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Gluteal muscle activation during common therapeutic exercises",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2009.2796",
+      "verification" : "resolved",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Simenz CJ",
+        "Garceau LR",
+        "Lutsch BN",
+        "Suchomel TJ",
+        "Ebben WP"
+      ],
+      "doi" : "10.1519\/JSC.0b013e3182472fad",
+      "id" : "simenz-2012",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Electromyographical analysis of lower extremity muscle activation during variations of the loaded step-up exercise",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0b013e3182472fad",
+      "verification" : "resolved",
+      "year" : 2012
+    },
+    {
+      "authors" : [
+        "Escamilla R",
+        "Zheng N",
+        "MacLeod TD",
+        "Imamura R",
+        "Wilk KE",
+        "Wang S",
+        "Rubenstein I",
+        "Yamashiro K",
+        "Fleisig GS"
+      ],
+      "doi" : "10.26603\/001c.31876",
+      "id" : "escamilla-2022",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Patellofemoral Joint Loading During the Performance of the Forward and Side Lunge with Step Height Variations",
+      "url" : "https:\/\/doi.org\/10.26603\/001c.31876",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Asghari SH",
+        "Wong A",
+        "Comfort P",
+        "Mirghani SJ",
+        "Sharifian S",
+        "Ghaderi M"
+      ],
+      "doi" : "10.1080\/14763141.2025.2553700",
+      "id" : "asghari-2025",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Comparing the impact of hip thrust versus squat training on lower limb performance in sub-elite athletes: a systematic review and meta-analysis",
+      "url" : "https:\/\/doi.org\/10.1080\/14763141.2025.2553700",
+      "verification" : "resolved",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Markovic G"
+      ],
+      "doi" : "10.1136\/bjsm.2007.035113",
+      "id" : "markovic-2007",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does plyometric training improve vertical jump height? A meta-analytical review",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsm.2007.035113",
+      "verification" : "resolved",
+      "year" : 2007
+    },
+    {
+      "authors" : [
+        "Lake JP",
+        "Lauder MA"
+      ],
+      "doi" : "10.1519\/JSC.0b013e31825c2c9b",
+      "id" : "lake-2012",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Kettlebell swing training improves maximal and explosive strength",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0b013e31825c2c9b",
+      "verification" : "resolved",
+      "year" : 2012
+    },
+    {
+      "authors" : [
+        "Cormie P",
+        "McGuigan MR",
+        "Newton RU"
+      ],
+      "doi" : "10.2165\/11538500-000000000-00000",
+      "id" : "cormie-2011",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "Developing maximal neuromuscular power: part 2 - training considerations for improving maximal power production",
+      "url" : "https:\/\/doi.org\/10.2165\/11538500-000000000-00000",
+      "verification" : "mismatch",
+      "year" : 2011
+    },
+    {
+      "authors" : [
+        "American College of Sports Medicine"
+      ],
+      "doi" : "10.1249\/MSS.0b013e3181915670",
+      "id" : "acsm-2009",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults",
+      "url" : "https:\/\/doi.org\/10.1249\/MSS.0b013e3181915670",
+      "verification" : "mismatch",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Spiering BA",
+        "Mujika I",
+        "Sharp MA",
+        "Foulis SA"
+      ],
+      "doi" : "10.1519\/JSC.0000000000003964",
+      "id" : "spiering-2021",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000003964",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Lauersen JB",
+        "Bertelsen DM",
+        "Andersen LB"
+      ],
+      "doi" : "10.1136\/bjsports-2013-092538",
+      "id" : "lauersen-2014",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2013-092538",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "Kassiano W",
+        "Nunes JP",
+        "Costa B",
+        "Ribeiro AS",
+        "Schoenfeld BJ",
+        "Cyrino ES"
+      ],
+      "doi" : "10.1519\/JSC.0000000000004258",
+      "id" : "kassiano-2022",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000004258",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Fonseca RM",
+        "Roschel H",
+        "Tricoli V",
+        "de Souza EO",
+        "Wilson JM",
+        "Laurentino GC",
+        "Aihara AY",
+        "de Souza Leão AR",
+        "Ugrinowitsch C"
+      ],
+      "doi" : "10.1519\/JSC.0000000000000539",
+      "id" : "fonseca-2014",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Changes in exercises are more effective than in loading schemes to improve muscle strength",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000000539",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "García-Heras F",
+        "Diez-Martín M",
+        "González-Martín D",
+        "Gutiérrez-Arroyo J",
+        "Molinero O",
+        "Salguero A"
+      ],
+      "doi" : "10.3390\/app15168797",
+      "id" : "garcia-heras-2025",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Analysis of Lower Limb Performance Determinants in Sport Climbing",
+      "url" : "https:\/\/doi.org\/10.3390\/app15168797",
+      "verification" : "resolved",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Draper N",
+        "Brent S",
+        "Hodgson CI",
+        "Blackwell G"
+      ],
+      "id" : "draper-2009",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Flexibility assessment and the role of flexibility as a determinant of performance in rock climbing",
+      "url" : "https:\/\/eprints.chi.ac.uk\/id\/eprint\/243\/",
+      "verification" : "unchecked",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Hampton K"
+      ],
+      "id" : "hampton-2015",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Strength Training: The 4 Basic Movements You Should Be Doing",
+      "url" : "https:\/\/powercompanyclimbing.squarespace.com\/blog\/2015\/05\/strength-training-4-basic-movements-you.html",
+      "verification" : "reviewed",
+      "year" : 2015
+    },
+    {
+      "authors" : [
+        "DeMoss D",
+        "Hörst E"
+      ],
+      "id" : "demoss-2023",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "At-home exercises for climbers",
+      "url" : "https:\/\/trainingforclimbing.com\/at-home-exercises-for-climbers\/",
+      "verification" : "reviewed",
+      "year" : 2023
+    }
+  ]
+}
