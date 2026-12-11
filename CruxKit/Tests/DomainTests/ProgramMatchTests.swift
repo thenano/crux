@@ -39,3 +39,17 @@ struct ProgramMatchTests {
             ])
     }
 }
+
+struct ConditionProgramTests {
+    static func program(_ demands: [Demand]) -> Program {
+        let exercises = demands.enumerated().map {
+            Exercise(id: "e\($0.offset)", name: "", regions: [], demand: $0.element, mode: .reps)
+        }
+        return Program(id: UUID(), goal: "", exercises: exercises, phases: [], claims: [], sources: [])
+    }
+
+    @Test func threeRehabExercisesMakeAConditionProgram() {
+        #expect(Self.program([.rehab, .rehab, .rehab, .strength, .strength, .strength]).treatsCondition)
+        #expect(!Self.program([.rehab, .neural, .strength, .hypertrophy]).treatsCondition)
+    }
+}

@@ -44,6 +44,11 @@ public struct Program: Identifiable, Hashable, Codable, Sendable {
         self.sources = sources
     }
 
+    /// Treats an injury or pain rather than building performance: at least three rehab exercises.
+    public var treatsCondition: Bool {
+        exercises.filter { $0.demand == .rehab }.count >= 3
+    }
+
     /// Best grade among claims backing the exercise that cite at least one verified source.
     public func grade(of exerciseID: Exercise.ID) -> EvidenceGrade {
         let verified = Set(sources.filter(\.counts).map(\.id))
