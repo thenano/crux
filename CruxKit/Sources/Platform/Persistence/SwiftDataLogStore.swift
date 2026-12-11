@@ -1,0 +1,53 @@
+import Domain
+import Foundation
+import SwiftData
+
+/// One finished session. The log is stored as JSON so the schema stays one flat record; every attribute has a
+/// default and none is unique, as CloudKit sync requires.
+@Model
+final class StoredSessionLog {
+    var id = UUID()
+    var date = Date.distantPast
+    var payload = Data()
+
+    init(id: UUID, date: Date, payload: Data) {
+        self.id = id
+        self.date = date
+        self.payload = payload
+    }
+}
+
+@ModelActor
+public actor SwiftDataLogStore: SessionLogRepository {
+    public static let models: [any PersistentModel.Type] = [StoredSessionLog.self]
+
+    public static func inMemory() throws -> SwiftDataLogStore {
+        let schema = Schema(models)
+        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+        return SwiftDataLogStore(modelContainer: try ModelContainer(for: schema, configurations: config))
+    }
+
+    /// Saving a session already stored replaces it (post-session edits).
+    public func save(_ log: SessionLog) throws {
+        let id = log.id
+        let payload = try JSONEncoder().encode(log)
+        let match = FetchDescriptor<StoredSessionLog>(predicate: #Predicate { $0.id == id })
+        if let stored = try modelContext.fetch(match).first {
+            stored.date = log.date
+            stored.payload = payload
+        } else {
+            modelContext.insert(StoredSessionLog(id: id, date: log.date, payload: payload))
+        }
+        try modelContext.save()
+    }
+
+    public func logs() throws -> [SessionLog] {
+        let newestFirst = FetchDescriptor<StoredSessionLog>(sortBy: [SortDescriptor(\.date, order: .reverse)])
+        return try modelContext.fetch(newestFirst).map { try JSONDecoder().decode(SessionLog.self, from: $0.payload) }
+    }
+
+    public func deleteAll() throws {
+        try modelContext.delete(model: StoredSessionLog.self)
+        try modelContext.save()
+    }
+}
