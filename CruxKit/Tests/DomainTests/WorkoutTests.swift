@@ -21,6 +21,21 @@ struct WorkoutTests {
         #expect(Workout(steps: [], now: t0).state == .finished)
     }
 
+    @Test func aLeadInCountsDownBeforeTheFirstStep() {
+        var w = Workout(steps: [step("hang")], now: t0, leadIn: .seconds(5))
+        #expect(w.state == .ready(until: at(5)) && w.remaining(at: at(2)) == .seconds(3) && w.elapsed(at: at(2)) == nil)
+        w.pause(at(1))
+        w.done(at(1))
+        w.tick(at(4))
+        #expect(w.state == .ready(until: at(5)))
+        w.tick(at(6))
+        #expect(w.state == .working(started: at(5), banked: .zero) && w.logs.isEmpty)
+        var early = Workout(steps: [step("hang")], now: t0, leadIn: .seconds(5))
+        early.skip(at(1))
+        #expect(early.state == .working(started: at(1), banked: .zero) && early.logs.isEmpty)
+        #expect(Workout(steps: [], now: t0, leadIn: .seconds(5)).state == .finished)
+    }
+
     @Test func timedStepRunsOutThenRests() {
         var w = Workout(steps: [step("hang", recovery: 60), step("hang", set: 2)], now: t0)
         #expect(w.remaining(at: at(4)) == .seconds(6))

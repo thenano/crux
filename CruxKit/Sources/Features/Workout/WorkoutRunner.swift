@@ -72,6 +72,7 @@ public final class WorkoutRunner {
     /// Identity of the last cue played; observed so the view can pair it with a haptic.
     public private(set) var cueKey = ""
     let started: Date
+    let leadIn: Duration
     /// Saved as soon as the last step ends; the post-session answers then update it.
     public private(set) var session: SessionLog?
     /// The post-session screen was saved; the app dismisses the workout.
@@ -81,7 +82,7 @@ public final class WorkoutRunner {
         sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
         makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil,
-        live: (any LivePresenter)? = nil
+        live: (any LivePresenter)? = nil, leadIn: Duration = .zero
     ) {
         self.cues = cues
         self.live = live
@@ -91,10 +92,11 @@ public final class WorkoutRunner {
         self.usage = usage
         self.now = now
         self.makeID = makeID
+        self.leadIn = leadIn
         let start = now()
         started = start
         date = start
-        workout = Workout(steps: steps, now: start)
+        workout = Workout(steps: steps, now: start, leadIn: leadIn)
         record(.workoutStarted)
     }
 
@@ -155,6 +157,7 @@ public final class WorkoutRunner {
         guard screen.phase != .finished else { return nil }
         let base = "\(workout.index)|\(screen.label)|\(screen.detail)"
         if screen.resting, let n = Int(screen.big), (1...3).contains(n) { return ("\(base)|\(n)", .count(n)) }
+        if case .ready = workout.state { return nil }
         return (base, screen.resting ? .stop : .go)
     }
 
@@ -286,6 +289,17 @@ public final class WorkoutRunner {
             title: name(of: step.exerciseID), label: "Reps", big: "", detail: Format.describe(step.load),
             side: step.side,
             primary: .done, progress: 0, resting: false, next: upcoming(after: step))
+        if case .ready(let until) = workout.state {
+            let left = Duration.seconds(until.timeIntervalSince(t))
+            screen.phase = .rest
+            screen.label = "Get ready"
+            screen.big = Format.countdown(left)
+            screen.left = left
+            screen.primary = .skip
+            screen.progress = Self.fraction(1 - left / leadIn)
+            screen.resting = true
+            return screen
+        }
         if case .resting(let until) = workout.state, let main = mainStep, let length = main.recovery {
             let left = Duration.seconds(until.timeIntervalSince(t))
             let switching = main.exerciseID == step.exerciseID && main.set == step.set

@@ -257,6 +257,19 @@ struct WorkoutRunnerTests {
         #expect(finished.cueKey == "")
     }
 
+    @Test func getReadyCountsInWithoutAStopTone() {
+        let cues = Cues()
+        let r = WorkoutRunner(
+            sessionID: id, steps: [step("hang")], names: ["hang": "Max hang"], logs: logs, usage: usage,
+            now: { [clock] in clock.now }, cues: cues, leadIn: .seconds(5))
+        let s = r.screen
+        #expect(s.label == "Get ready" && s.big == "5" && s.title == "Max hang" && s.eyebrow == "Set 1 of 1")
+        #expect(s.phase == .rest && s.primary == .skip && s.resting && s.rating == nil && s.left == .seconds(5))
+        #expect(r.screen(at: clock.now.addingTimeInterval(2.5)).progress == 0.5)
+        for _ in 0..<6 { advance(1, r) }
+        #expect(cues.played == [.count(3), .count(2), .count(1), .go] && r.screen.label == "Go")
+    }
+
     @Test func theLockScreenUpdatesOnlyWhenThePhaseOrTimerChanges() {
         let live = Live()
         let r = WorkoutRunner(

@@ -6,6 +6,8 @@ import Foundation
 public struct Workout: Equatable, Sendable {
     public enum State: Equatable, Sendable {
         /// `banked`: work already done before a pause.
+        /// Lead-in before the first step, so the user can get on the board.
+        case ready(until: Date)
         case working(started: Date, banked: Duration)
         case paused(banked: Duration)
         case resting(until: Date)
@@ -19,9 +21,15 @@ public struct Workout: Equatable, Sendable {
     public private(set) var recoveryUntil: Date?
     public private(set) var logs: [SetLog] = []
 
-    public init(steps: [Step], now: Date) {
+    public init(steps: [Step], now: Date, leadIn: Duration = .zero) {
         self.steps = steps
-        state = steps.isEmpty ? .finished : .working(started: now, banked: .zero)
+        if steps.isEmpty {
+            state = .finished
+        } else if leadIn > .zero {
+            state = .ready(until: now.addingTimeInterval(Self.seconds(leadIn)))
+        } else {
+            state = .working(started: now, banked: .zero)
+        }
     }
 
     public var current: Step? { steps.indices.contains(index) ? steps[index] : nil }
@@ -32,7 +40,7 @@ public struct Workout: Equatable, Sendable {
         case .working, .paused:
             guard let length = current?.dose.length, let elapsed = elapsed(at: now) else { return nil }
             return length - elapsed
-        case .resting(let until):
+        case .ready(let until), .resting(let until):
             return Self.duration(from: now, to: until)
         case .finished:
             return nil
@@ -44,7 +52,7 @@ public struct Workout: Equatable, Sendable {
         switch state {
         case .working(let started, let banked): banked + Self.duration(from: started, to: now)
         case .paused(let banked): banked
-        case .resting, .finished: nil
+        case .ready, .resting, .finished: nil
         }
     }
 
@@ -58,7 +66,7 @@ public struct Workout: Equatable, Sendable {
         case .working(let started, let banked):
             guard let length = current?.dose.length, let left = remaining(at: now), left <= .zero else { return }
             complete(at: started.addingTimeInterval(Self.seconds(length - banked)), dose: current!.dose)
-        case .resting(let until) where now >= until:
+        case .ready(let until) where now >= until, .resting(let until) where now >= until:
             recoveryUntil = nil
             state = .working(started: until, banked: .zero)
         default:
@@ -72,12 +80,12 @@ public struct Workout: Equatable, Sendable {
         complete(at: now, dose: step.dose.done(after: elapsed))
     }
 
-    /// Skips the current step (logged as skipped) or the rest.
+    /// Skips the current step (logged as skipped), the lead-in or the rest.
     public mutating func skip(_ now: Date) {
         switch state {
         case .working, .paused:
             complete(at: now, dose: current!.dose, skipped: true)
-        case .resting:
+        case .ready, .resting:
             recoveryUntil = nil
             state = .working(started: now, banked: .zero)
         case .finished:

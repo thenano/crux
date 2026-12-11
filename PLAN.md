@@ -86,6 +86,7 @@ Modes:
 - Circuit: a main exercise's rest is a recovery window filled by other steps. Screen shows the current step; a bar shows recovery left for the main one. Filler done early → wait out remaining recovery. No filler → plain rest timer.
 - Sided exercises → separate left/right steps.
 - No videos mid-workout; they live on Today and Plan (learn before, not during).
+- 5 s "Get ready" count-in before the first step (skippable).
 - Controls: back, pause (timed) / done (reps), skip.
 - Screen stays awake; Live Activity on lock screen.
 

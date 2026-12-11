@@ -61,7 +61,7 @@ struct CruxApp: App {
             sessionID: program.id, steps: session.steps, names: session.names,
             logs: SwiftDataLogStore(modelContainer: container),
             usage: SwiftDataUsageCounter(modelContainer: container), now: Date.init, cues: ToneCues(),
-            live: LiveActivities())
+            live: LiveActivities(), leadIn: .seconds(5))
     }
 }
 
