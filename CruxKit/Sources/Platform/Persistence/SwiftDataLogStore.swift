@@ -19,12 +19,8 @@ final class StoredSessionLog {
 
 @ModelActor
 public actor SwiftDataLogStore: SessionLogRepository {
-    public static let models: [any PersistentModel.Type] = [StoredSessionLog.self]
-
     public static func inMemory() throws -> SwiftDataLogStore {
-        let schema = Schema(models)
-        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
-        return SwiftDataLogStore(modelContainer: try ModelContainer(for: schema, configurations: config))
+        SwiftDataLogStore(modelContainer: try Persistence.inMemory())
     }
 
     /// Saving a session already stored replaces it (post-session edits).
