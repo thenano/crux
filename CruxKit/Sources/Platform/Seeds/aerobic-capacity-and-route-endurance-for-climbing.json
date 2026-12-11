@@ -1,736 +1,1429 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
         "carcing-grip-squeezes",
-        "arc-continuous-climbing",
-        "aerobic-capacity-intervals"
-      ],
-      "grade": 3,
-      "sourceIDs": [
-        "saul-2019"
-      ],
-      "statement": "A systematic review found that elite climbers have higher forearm-flexor aerobic capacity, vasodilatory capacity and re-oxygenation than recreational climbers. This supports training forearm aerobic capacity with low-intensity continuous climbing, sub-onsight intervals and CARCing."
-    },
-    {
-      "exerciseIDs": [
+        "aerobic-capacity-intervals",
         "arc-continuous-climbing"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 3,
+      "sourceIDs" : [
+        "saul-2019",
+        "fryer-2016"
+      ],
+      "statement" : "A systematic review found elite climbers have higher forearm-flexor aerobic capacity, vasodilation and re-oxygenation than recreational climbers, and a cohort of 46 sport climbers found forearm oxidative capacity predicted redpoint grade. This supports training forearm aerobic capacity with continuous ARC climbing, sub-onsight intervals and CARCing."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-continuous-climbing"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-torr-arc",
+        "lattice-randall-endurance",
+        "lattice-endurance-2023"
+      ],
+      "statement" : "ARC means continuous low-intensity climbing for about 10–45 minutes (5–60 in some guidance) with a warm forearm rather than a pump, below the roughly 40–50% of max grip at which forearm blood flow is restricted. It suits base training rather than peak season. Lattice describes it as traversing or easy routes on big holds at moderate angles."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-route-laps"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "house-2017"
+      ],
+      "statement" : "ARC can be done as continuous laps on routes well below your limit, downclimbing (or down-leading) to stay on the wall, using an auto-belay or partner; a coach's progression runs from 2 × 30 min to 3 × 30 min over six weeks with a light, sustainable pump."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-treadwall"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "house-2017"
+      ],
+      "statement" : "A treadwall is a direct alternative to gym routes for ARC sessions, keeping the same continuous low-intensity dose."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-circuit-laps"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
         "lattice-torr-arc",
         "lattice-randall-endurance"
       ],
-      "statement": "ARC (Aerobic Restoration and Capillarity) means climbing continuously at low intensity, about 5\u201360 minutes (typically 20\u201345), aiming for a warm forearm feeling rather than a pump. It should stay below the roughly 40\u201350% of max grip at which forearm blood flow is cut off. It works best as base training, not close to peak performance. A recent meta-regression cited by Lattice suggests new capillary growth plateaus in trained people, so in experienced climbers ARC mainly adds volume and mitochondrial adaptation."
+      "statement" : "Lattice's ARC workout uses about 30 minutes of easy movement on routes or circuits without approaching failure, so an easy linked circuit is an equivalent ARC format."
     },
     {
-      "exerciseIDs": [
-        "carcing-grip-squeezes"
+      "exerciseIDs" : [
+        "aerobic-capacity-intervals"
       ],
-      "grade": 2,
-      "sourceIDs": [
-        "lattice-torr-arc"
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-randall-endurance",
+        "lattice-endurance-2023"
       ],
-      "statement": "CARCing applies the ARC idea off the wall, using long low-intensity sets with a grip trainer or stress ball. The practitioner rationale is that mitochondrial adaptation is local to the trained muscle and rises with session frequency, and that CARCing barely adds to recovery load, so it fits on rest days."
+      "statement" : "Aerobic capacity intervals are 10 × 1 min climbing with 1 min rest, about two grades below onsight, on varied terrain, with pump high only near the end; Lattice places aerobic capacity first in a training cycle, ahead of power endurance."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "interval-bouldering-circuits",
+        "aerobic-capacity-intervals"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "medernach-2015-interval",
+        "stien-2023"
+      ],
+      "statement" : "In a randomised trial of 24 advanced boulderers, 4 weeks of interval bouldering increased intermittent finger-hang time by about 27 s and climbing time to exhaustion by about 36 s, while conventional bouldering did not; a meta-analysis notes climbing performance may improve through interval-style bouldering."
+    },
+    {
+      "exerciseIDs" : [
+        "long-aerobic-intervals"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-endurance-2023",
+        "lattice-randall-endurance"
+      ],
+      "statement" : "Long aerobic intervals of 5 min climbing and 3 min rest, at least four grades below onsight with little or no pump, work as regeneration and low-intensity aerobic volume."
+    },
+    {
+      "exerciseIDs" : [
         "intermittent-dead-hangs"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "lopez-rivera-2019"
       ],
-      "statement": "In an 8-week randomised trial in advanced sport climbers, intermittent dead hangs on a minimal edge improved grip endurance by about 45% (ES 1.0), with significant gains by week 4. This beat maximal weighted hangs (34%) and a combination of both (7%). The authors suggest the two methods could be alternated over longer periods."
+      "statement" : "In an 8-week randomised trial in advanced sport climbers, intermittent dead hangs (10 s on \/ 5 s off, 4–5 reps, 3–5 sets, 1 min between sets, twice a week, on an edge allowing about a 30 s hang) improved grip endurance by about 45% (ES 1.0), more than maximal weighted hangs (34%) or a combination (7%). The authors suggest alternating methods over longer periods."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "repeaters-7-3"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "hermans-2022"
+      ],
+      "statement" : "In a 10-week randomised trial in intermediate to advanced climbers, 7 s on \/ 3 s off repeaters (6 series of 7 reps, 2 sets, twice a week, progressing hold size when completed without failure) increased dead-hang time by about 12%, though not significantly more than climbing alone."
+    },
+    {
+      "exerciseIDs" : [
+        "submax-intermittent-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "devise-2022"
+      ],
+      "statement" : "In a 4-week randomised trial in 54 experienced climbers on a 12 mm edge, intermittent hangs of 10 s on \/ 6 s off at 60% or 80% of max finger strength improved stamina and endurance, while maximal hangs did not; only 80% also raised max strength."
+    },
+    {
+      "exerciseIDs" : [
         "shakeout-recovery-drill"
       ],
-      "grade": 3,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "balas-2016"
       ],
-      "statement": "In climbers, shaking the forearm down beside the body during recovery, rather than holding the hand up over the hold, gave about 22% longer intermittent finger-flexor test time and about 32% faster muscle re-oxygenation. Sport climbers also showed a higher intermittent-to-continuous endurance ratio than boulderers, which suggests a specific aerobic adaptation."
+      "statement" : "In climbers, shaking the forearm down beside the body during recovery, rather than holding the hand up over the hold, gave about 22% longer intermittent finger-flexor test time and about 32% faster re-oxygenation."
+    },
+    {
+      "exerciseIDs" : [
+        "g-tox-recovery-drill"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-pump-clock-2025",
+        "roberts-gtox"
+      ],
+      "statement" : "G-Tox alternates the resting arm every 5 s between overhead and hanging at the side. An unpublished, non-peer-reviewed study of intermediate sport climbers reported faster lactate clearance and grip-strength recovery than a dangling-arm shake-out; this is weaker evidence than the peer-reviewed support for the arm-down shake-out."
+    },
+    {
+      "exerciseIDs" : [
+        "carcing-grip-squeezes"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-torr-arc"
+      ],
+      "statement" : "CARCing applies ARC off the wall with long low-intensity sets on a grip trainer or stress ball, about 1 hour a week for route climbers, on rest days or before training; the practitioner rationale is that local mitochondrial adaptation rises with frequency at little recovery cost."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [
+      "contraindications" : [
         "fingers"
       ],
-      "cues": [
-        "Climb without stopping, using big holds on vertical or slightly overhanging wall",
-        "Aim for a warm forearm feeling, not a pump",
-        "Move slowly and grip only as hard as you need to",
-        "Finish feeling you could keep going; stop if you get more than a mild pump",
-        "Pain \u2264 3/10 during and settled by next morning"
+      "cues" : [
+        "Traverse without stopping on big holds, vertical or slightly overhanging",
+        "Aim for a warm forearm, not a pump",
+        "Grip only as hard as you need; move slowly and smoothly",
+        "Finish feeling you could keep going",
+        "Pain ≤ 3\/10 during and settled by next morning"
       ],
-      "demand": "endurance",
-      "id": "arc-continuous-climbing",
-      "mode": "timed",
-      "name": "ARC continuous easy climbing",
-      "regions": [
+      "demand" : "endurance",
+      "id" : "arc-continuous-climbing",
+      "media" : "https:\/\/www.youtube.com\/watch?v=kHChvAA38oA",
+      "mode" : "timed",
+      "name" : "ARC continuous easy traversing",
+      "regions" : [
         "legs",
-        "core",
+        "pull",
         "fingers",
-        "shoulders",
-        "pull"
+        "core",
+        "shoulders"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "bouldering-wall"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
-            "climbing-wall",
-            "auto-belay"
+          "equipment" : [
+            "climbing-wall"
           ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "treadwall"
-          ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
-        "fingers",
-        "elbows"
+      "contraindications" : [
+        "fingers"
       ],
-      "cues": [
-        "Each 1-minute rep is about two grades below your onsight grade",
-        "Change the terrain and hold types from rep to rep",
-        "Pump should only get high near the end of the session",
-        "If you are pumped by rep 3\u20134, make it easier"
+      "cues" : [
+        "Pick routes well below your limit that you can climb without falling",
+        "Climb up, downclimb, repeat without letting go",
+        "Keep a light pump you could hold all session",
+        "Use midroute rests and relaxed grip",
+        "Pain ≤ 3\/10 during and settled by next morning"
       ],
-      "demand": "endurance",
-      "id": "aerobic-capacity-intervals",
-      "mode": "timed",
-      "name": "Aerobic capacity intervals (1 min on / 1 min off)",
-      "regions": [
+      "demand" : "endurance",
+      "id" : "arc-route-laps",
+      "media" : "https:\/\/www.youtube.com\/watch?v=B75GDWOS0Fw",
+      "mode" : "timed",
+      "name" : "ARC route laps with downclimbing",
+      "regions" : [
         "pull",
         "shoulders",
         "fingers",
-        "core"
+        "core",
+        "legs"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
-            "bouldering-wall"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "climbing-wall",
-            "auto-belay"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "treadwall"
-          ],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Squeeze and release gently and rhythmically, well below half your max grip",
-        "Aim for a warm forearm feeling with no burning",
-        "Do it on rest days, or well away from hard climbing",
-        "With no equipment, slowly open and close your fists"
-      ],
-      "demand": "endurance",
-      "id": "carcing-grip-squeezes",
-      "mode": "timed",
-      "name": "CARCing (low-intensity grip squeezes)",
-      "regions": [
-        "fingers"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "grip-trainer"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "stress-ball"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "shoulders"
-      ],
-      "cues": [
-        "Hang from a jug with one hand on a straight arm, with your feet on the wall",
-        "Let the free arm hang down by your side and shake it loosely, not held up over the hold",
-        "Breathe slowly and relax your grip on the holding hand",
-        "Swap hands and repeat; use this at rests on routes"
-      ],
-      "demand": "endurance",
-      "id": "shakeout-recovery-drill",
-      "mode": "timed",
-      "name": "Shake-out recovery drill",
-      "regions": [
-        "shoulders",
-        "fingers"
-      ],
-      "sided": true,
-      "variants": [
-        {
-          "equipment": [
+          "equipment" : [
+            "auto-belay",
             "climbing-wall"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
-            "bouldering-wall"
+          "equipment" : [
+            "climbing-wall",
+            "rope"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Set the angle and speed so climbing feels easy",
+        "Climb continuously with a light, steady forearm feel",
+        "Slow the wall if the pump builds",
+        "Pain ≤ 3\/10 during and settled by next morning"
+      ],
+      "demand" : "endurance",
+      "id" : "arc-treadwall",
+      "mode" : "timed",
+      "name" : "ARC on a treadwall",
+      "regions" : [
+        "pull",
+        "fingers",
+        "core",
+        "legs",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "treadwall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Link a long loop of easy holds on a wall or board",
+        "Keep moving well away from failure",
+        "Swap holds and angles if one area pumps you",
+        "Pain ≤ 3\/10 during and settled by next morning"
+      ],
+      "demand" : "endurance",
+      "id" : "arc-circuit-laps",
+      "mode" : "timed",
+      "name" : "ARC easy circuit laps",
+      "regions" : [
+        "pull",
+        "core",
+        "fingers",
+        "shoulders",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Each 1-minute rep about two grades below your onsight grade",
+        "Rest the full minute off the wall",
+        "Vary terrain and hold types",
+        "Pump should only get high near the last reps; ease off if pumped by rep 3–4"
+      ],
+      "demand" : "endurance",
+      "id" : "aerobic-capacity-intervals",
+      "mode" : "timed",
+      "name" : "Aerobic capacity intervals (1 min on \/ 1 min off)",
+      "regions" : [
+        "fingers",
+        "pull",
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "auto-belay",
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "treadwall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
         "fingers",
         "elbows"
       ],
-      "cues": [
-        "Use an open-hand or half-crimp grip on a 20 mm edge; never full crimp",
-        "Keep shoulders engaged with a slight bend at the elbows",
-        "Hang 10 s, rest 5 s, and stop the set before you fail",
-        "Keep feet on a chair or the floor to take off load if needed",
-        "Pain \u2264 3/10 during and settled by next morning"
+      "cues" : [
+        "Link easy problems into a circuit that takes about a minute",
+        "Rest the same time off the wall",
+        "Keep moving smoothly; stop the rep before failure"
       ],
-      "demand": "endurance",
-      "id": "intermittent-dead-hangs",
-      "mode": "timed",
-      "name": "Intermittent dead hangs",
-      "regions": [
-        "shoulders",
+      "demand" : "endurance",
+      "id" : "interval-bouldering-circuits",
+      "mode" : "timed",
+      "name" : "Interval boulder circuits",
+      "regions" : [
         "fingers",
+        "pull",
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Climb 5 minutes at least four grades below onsight",
+        "Only a light pump you can always shake out",
+        "Rest 3 minutes off the wall and recover fully"
+      ],
+      "demand" : "endurance",
+      "id" : "long-aerobic-intervals",
+      "mode" : "timed",
+      "name" : "Long aerobic intervals (5 min on \/ 3 min off)",
+      "regions" : [
+        "fingers",
+        "legs",
+        "core",
+        "shoulders",
         "pull"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "climbing-wall",
+            "auto-belay"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "treadwall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Open-hand or half-crimp; never full crimp",
+        "Pick an edge you could hang about 30 s",
+        "Hang 10 s, rest 5 s; last rep of the last set near failure, never to it",
+        "Take load off with feet if needed",
+        "Pain ≤ 3\/10 during and settled by next morning"
+      ],
+      "demand" : "endurance",
+      "id" : "intermittent-dead-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=pIFGtjBfxRo",
+      "mode" : "timed",
+      "name" : "Intermittent dead hangs (10 s on \/ 5 s off)",
+      "regions" : [
+        "fingers",
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
             "hangboard"
           ],
-          "load": "edge"
+          "load" : "edge"
         },
         {
-          "equipment": [
+          "equipment" : [
             "climbing-wall"
           ],
-          "load": "edge"
+          "load" : "edge"
         },
         {
-          "equipment": [
-            "lifting-edge"
+          "equipment" : [
+            "lifting-block"
           ],
-          "load": "edgeLift"
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Start with an easy edge and grip",
+        "Hang 7 s, rest 3 s, without failing",
+        "Make it harder only when you finish a session without failure",
+        "Pain ≤ 3\/10 during and settled by next morning"
+      ],
+      "demand" : "endurance",
+      "id" : "repeaters-7-3",
+      "media" : "https:\/\/www.youtube.com\/watch?v=vyhdpNGtF78",
+      "mode" : "timed",
+      "name" : "Hangboard repeaters (7 s on \/ 3 s off)",
+      "regions" : [
+        "fingers",
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-block"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Load at about 60–80% of your max hang, using feet or a pulley to unload",
+        "Hang 10 s, rest 6 s",
+        "Stop the set when you can no longer hold the target load",
+        "Pain ≤ 3\/10 during and settled by next morning"
+      ],
+      "demand" : "endurance",
+      "id" : "submax-intermittent-hangs",
+      "mode" : "timed",
+      "name" : "Submaximal intermittent hangs (10 s on \/ 6 s off)",
+      "regions" : [
+        "fingers",
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-block"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Hang a jug on a straight arm, feet on the wall",
+        "Let the free arm hang by your side and shake it loosely",
+        "Breathe slowly and relax the holding hand",
+        "Swap hands; use at rests on routes"
+      ],
+      "demand" : "endurance",
+      "id" : "shakeout-recovery-drill",
+      "mode" : "timed",
+      "name" : "Shake-out recovery drill",
+      "regions" : [
+        "shoulders",
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Hang a jug on a straight arm, feet on the wall",
+        "Swap the free arm every 5 s between overhead and down by your side",
+        "About 30 s per arm, then switch hands"
+      ],
+      "demand" : "endurance",
+      "id" : "g-tox-recovery-drill",
+      "mode" : "timed",
+      "name" : "G-Tox recovery drill",
+      "regions" : [
+        "shoulders",
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Squeeze and release rhythmically, well below half your max grip",
+        "Warm forearm, no burning",
+        "Do it on rest days or well away from hard climbing",
+        "With no equipment, slowly open and close your fists"
+      ],
+      "demand" : "endurance",
+      "id" : "carcing-grip-squeezes",
+      "mode" : "timed",
+      "name" : "CARCing (low-intensity grip squeezes)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "grip-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "stress-ball"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     }
   ],
-  "goal": "Aerobic capacity and route endurance for climbing",
-  "id": "EF774877-B97A-4F54-B0C5-25BD8EA5E067",
-  "phases": [
+  "goal" : "Aerobic capacity and route endurance for climbing",
+  "id" : "EF774877-B97A-4F54-B0C5-25BD8EA5E067",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "You can complete 2 \u00d7 15 min ARC with no more than a mild pump, and finish 10 \u00d7 1 min intervals with pump building only in the last reps. No finger or elbow pain above 3/10, and any pain settled by next morning.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "You can do 2 × 15 min ARC with no more than a mild pump and 10 × 1 min intervals with pump building only in the last reps. Finger or elbow pain ≤ 3\/10 and settled by next morning.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall",
+            "arc-circuit-laps"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 48,
                 14556284461941522432
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            16,
-            4852094820647174144
-          ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "intervals": {
-              "off": [
-                3,
-                4659767778871345152
-              ],
-              "on": [
-                3,
-                4659767778871345152
-              ],
-              "reps": 10
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "aerobic-capacity-intervals",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            32,
+            9704189641294348288
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 5
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                1553255926290448384
+          "alternatives" : [
+            "interval-bouldering-circuits"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                3,
+                4659767778871345152
+              ],
+              "on" : [
+                3,
+                4659767778871345152
+              ],
+              "reps" : 10
+            }
+          },
+          "exerciseID" : "aerobic-capacity-intervals",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "g-tox-recovery-drill"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                3,
+                4659767778871345152
               ]
             }
           },
-          "exerciseID": "shakeout-recovery-drill",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "shakeout-recovery-drill",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            1,
-            11553255926290448384
+          "rest" : [
+            3,
+            4659767778871345152
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 3
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "carcing-grip-squeezes",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "carcing-grip-squeezes",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            9,
+            13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Aerobic base",
-      "sessionsPerWeek": 3,
-      "weeks": 4
+      "name" : "Aerobic base",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
     },
     {
-      "deload": false,
-      "exitCriteria": "You can complete 2 \u00d7 20 min ARC and 12 \u00d7 1 min intervals at the planned grade, and 8 intermittent hangs on a 20 mm edge without failing. Pain \u2264 3/10 and settled by next morning.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "You can do 2 × 20 min ARC, 12 × 1 min intervals at the planned grade, and 4 sets of intermittent hangs on your edge without failing. Pain ≤ 3\/10 and settled by next morning.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall",
+            "arc-circuit-laps"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 65,
                 961635208879144960
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            16,
-            4852094820647174144
-          ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "intervals": {
-              "off": [
-                3,
-                4659767778871345152
-              ],
-              "on": [
-                3,
-                4659767778871345152
-              ],
-              "reps": 12
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "aerobic-capacity-intervals",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            32,
+            9704189641294348288
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "intervals": {
-              "off": [
+          "alternatives" : [
+            "interval-bouldering-circuits"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                3,
+                4659767778871345152
+              ],
+              "on" : [
+                3,
+                4659767778871345152
+              ],
+              "reps" : 12
+            }
+          },
+          "exerciseID" : "aerobic-capacity-intervals",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "repeaters-7-3",
+            "submax-intermittent-hangs"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 0,
                 5000000000000000000
               ],
-              "on": [
+              "on" : [
                 0,
                 10000000000000000000
               ],
-              "reps": 8
+              "reps" : 4
             }
           },
-          "exerciseID": "intermittent-dead-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "intermittent-dead-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                11553255926290448384
+          "alternatives" : [
+            "g-tox-recovery-drill"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                3,
+                4659767778871345152
               ]
             }
           },
-          "exerciseID": "shakeout-recovery-drill",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "shakeout-recovery-drill",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            1,
-            11553255926290448384
+          "rest" : [
+            3,
+            4659767778871345152
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 3
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "carcing-grip-squeezes",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "carcing-grip-squeezes",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            9,
+            13979303336614035456
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Aerobic capacity build",
-      "sessionsPerWeek": 3,
-      "weeks": 4
+      "name" : "Aerobic capacity build",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
     },
     {
-      "deload": true,
-      "exitCriteria": "You feel fresh, with no lingering forearm or finger soreness.",
-      "items": [
+      "deload" : true,
+      "exitCriteria" : "You feel fresh, with no lingering forearm or finger soreness.",
+      "items" : [
         {
-          "dose": {
-            "intervals": {
-              "off": [
-                3,
-                4659767778871345152
-              ],
-              "on": [
-                3,
-                4659767778871345152
-              ],
-              "reps": 6
-            }
-          },
-          "exerciseID": "aerobic-capacity-intervals",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
+          "alternatives" : [
+
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 4
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                32,
-                9704189641294348288
-              ]
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                9,
+                13979303336614035456
+              ],
+              "on" : [
+                16,
+                4852094820647174144
+              ],
+              "reps" : 3
             }
           },
-          "exerciseID": "carcing-grip-squeezes",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 2
-          }
-        }
-      ],
-      "name": "Deload",
-      "sessionsPerWeek": 2,
-      "weeks": 1
-    },
-    {
-      "deload": false,
-      "exitCriteria": "You can complete 4 interval-bouldering sets with steady movement quality throughout. Test progress by climbing a benchmark route or lap that is pumpy for you.",
-      "items": [
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                32,
-                9704189641294348288
-              ]
+          "exerciseID" : "long-aerobic-intervals",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             0,
             0
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 3
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "intervals": {
-              "off": [
+          "alternatives" : [
+            "interval-bouldering-circuits"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 3,
                 4659767778871345152
               ],
-              "on": [
+              "on" : [
                 3,
                 4659767778871345152
               ],
-              "reps": 10
+              "reps" : 6
             }
           },
-          "exerciseID": "aerobic-capacity-intervals",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "aerobic-capacity-intervals",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            9,
+            13979303336614035456
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                11553255926290448384
-              ]
-            }
-          },
-          "exerciseID": "shakeout-recovery-drill",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            1,
-            11553255926290448384
+          "alternatives" : [
+
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "carcing-grip-squeezes",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "carcing-grip-squeezes",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            9,
+            13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Route-specific power endurance",
-      "sessionsPerWeek": 3,
-      "weeks": 3
-    }
-  ],
-  "sources": [
-    {
-      "authors": [
-        "Nicolay Stien",
-        "Amund Riiser",
-        "Matthew P. Shaw",
-        "Atle H. Saeterbakken",
-        "Vidar Andersen"
-      ],
-      "id": "stien-2023",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
-      "url": "https://pdfs.semanticscholar.org/afcb/e618794043e705aab0b2d349dfacf4b12b3d.pdf",
-      "verification": "unchecked",
-      "year": 2023
+      "name" : "Deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
     },
     {
-      "authors": [
+      "deload" : false,
+      "exitCriteria" : "You can do 5 sets of intermittent hangs and 10 × 1 min intervals with steady movement throughout. Retest on a benchmark route or lap that pumps you.",
+      "items" : [
+        {
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall",
+            "arc-circuit-laps"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                32,
+                9704189641294348288
+              ]
+            }
+          },
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            16,
+            4852094820647174144
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "interval-bouldering-circuits"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                3,
+                4659767778871345152
+              ],
+              "on" : [
+                3,
+                4659767778871345152
+              ],
+              "reps" : 10
+            }
+          },
+          "exerciseID" : "aerobic-capacity-intervals",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "repeaters-7-3",
+            "submax-intermittent-hangs"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                0,
+                5000000000000000000
+              ],
+              "on" : [
+                0,
+                10000000000000000000
+              ],
+              "reps" : 5
+            }
+          },
+          "exerciseID" : "intermittent-dead-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "g-tox-recovery-drill"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                3,
+                4659767778871345152
+              ]
+            }
+          },
+          "exerciseID" : "shakeout-recovery-drill",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                32,
+                9704189641294348288
+              ]
+            }
+          },
+          "exerciseID" : "carcing-grip-squeezes",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
+          }
+        }
+      ],
+      "name" : "Route endurance",
+      "sessionsPerWeek" : 3,
+      "weeks" : 3
+    }
+  ],
+  "sources" : [
+    {
+      "authors" : [
         "Dominik Saul",
         "Gino Steinmetz",
         "Wolfgang Lehmann",
         "Arndt F. Schilling"
       ],
-      "doi": "10.1016/j.jesf.2019.04.002",
-      "id": "saul-2019",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Determinants for success in climbing: A systematic review",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6527913/",
-      "verification": "resolved",
-      "year": 2019
+      "doi" : "10.1016\/j.jesf.2019.04.002",
+      "id" : "saul-2019",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Determinants for success in climbing: A systematic review",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC6527913\/",
+      "verification" : "resolved",
+      "year" : 2019
     },
     {
-      "authors": [
-        "Eva L\u00f3pez-Rivera",
-        "Juan Jos\u00e9 Gonz\u00e1lez-Badillo"
+      "authors" : [
+        "Eva López-Rivera",
+        "Juan José González-Badillo"
       ],
-      "doi": "10.2478/hukin-2018-0057",
-      "id": "lopez-rivera-2019",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
-      "url": "https://johk.pl/?p=4981",
-      "verification": "resolved",
-      "year": 2019
+      "doi" : "10.2478\/hukin-2018-0057",
+      "id" : "lopez-rivera-2019",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC6458579\/",
+      "verification" : "resolved",
+      "year" : 2019
     },
     {
-      "authors": [
-        "Ji\u0159\u00ed Bal\u00e1\u0161",
+      "authors" : [
+        "J. Prosper Medernach",
+        "Heinz Kleinöder",
+        "Helmut H. H. Lötzerich"
+      ],
+      "doi" : "10.1519\/JSC.0000000000000873",
+      "id" : "medernach-2015-fingerboard",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Fingerboard in Competitive Bouldering: Training Effects on Grip Strength and Endurance",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/26203738\/",
+      "verification" : "mismatch",
+      "year" : 2015
+    },
+    {
+      "authors" : [
+        "J. Prosper Medernach",
+        "Heinz Kleinöder",
+        "Helmut H. H. Lötzerich"
+      ],
+      "doi" : "10.1080\/19346182.2015.1063643",
+      "id" : "medernach-2015-interval",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effect of interval bouldering on hanging and climbing time to exhaustion",
+      "url" : "https:\/\/lida.sport-iat.de\/ta\/Record\/4043320?lng=en",
+      "verification" : "resolved",
+      "year" : 2015
+    },
+    {
+      "authors" : [
+        "Marine Devise",
+        "Clément Lechaptois",
+        "Eric Berton",
+        "Laurent Vigouroux"
+      ],
+      "doi" : "10.3389\/fspor.2022.862782",
+      "id" : "devise-2022",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of Different Hangboard Training Intensities on Finger Grip Strength, Stamina, and Endurance",
+      "url" : "https:\/\/www.frontiersin.org\/journals\/sports-and-active-living\/articles\/10.3389\/fspor.2022.862782\/full",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Espen Hermans",
+        "Atle H. Saeterbakken",
+        "Vegard Vereide",
+        "Ivar S. O. Nord",
+        "Nicolay Stien",
+        "Vidar Andersen"
+      ],
+      "doi" : "10.3389\/fspor.2022.888158",
+      "id" : "hermans-2022",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url" : "https:\/\/www.frontiersin.org\/journals\/sports-and-active-living\/articles\/10.3389\/fspor.2022.888158\/full",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Simon Fryer",
+        "Lee Stoner",
+        "Keeron Stone",
+        "David Giles",
+        "Joakim Sveen",
+        "Inmaculada Garrido",
+        "Vanesa España-Romero"
+      ],
+      "doi" : "10.1007\/s00421-016-3403-1",
+      "id" : "fryer-2016",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Forearm muscle oxidative capacity index predicts sport rock-climbing performance",
+      "url" : "https:\/\/link.springer.com\/article\/10.1007\/s00421-016-3403-1",
+      "verification" : "resolved",
+      "year" : 2016
+    },
+    {
+      "authors" : [
+        "Jiří Baláš",
         "Michail Michailov",
         "David Giles",
-        "Jan Kodej\u0161ka",
-        "Michaela Pan\u00e1\u010dkov\u00e1",
+        "Jan Kodejška",
+        "Michaela Panáčková",
         "Simon Fryer"
       ],
-      "doi": "10.1080/17461391.2015.1119198",
-      "id": "balas-2016",
-      "kind": "cohort",
-      "peerReviewed": true,
-      "title": "Active recovery of the finger flexors enhances intermittent handgrip performance in rock climbers",
-      "url": "https://eprints.glos.ac.uk/3089/1/Active%20recovery%20of%20the%20finger%20flexors%20enhances%20intermittent%20handgrip.pdf",
-      "verification": "resolved",
-      "year": 2016
+      "doi" : "10.1080\/17461391.2015.1119198",
+      "id" : "balas-2016",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Active recovery of the finger flexors enhances intermittent handgrip performance in rock climbers",
+      "url" : "https:\/\/eprints.glos.ac.uk\/3089\/1\/Active%20recovery%20of%20the%20finger%20flexors%20enhances%20intermittent%20handgrip.pdf",
+      "verification" : "resolved",
+      "year" : 2016
     },
     {
-      "authors": [
+      "authors" : [
         "Ollie Torr"
       ],
-      "id": "lattice-torr-arc",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "ARCing and CARCing. Can something so simple actually help you improve at climbing? (Lattice Training)",
-      "url": "https://latticetraining.com/blog/arcing-and-carcing-can-something-so-simple-actually-help-you-improve-at-climbing",
-      "verification": "reviewed",
-      "year": 2026
+      "id" : "lattice-torr-arc",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "ARCing and CARCing. Can something so simple actually help you improve at climbing? (Lattice Training)",
+      "url" : "https:\/\/latticetraining.com\/blog\/arcing-and-carcing-can-something-so-simple-actually-help-you-improve-at-climbing",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Tom Randall"
+      ],
+      "id" : "lattice-randall-endurance",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Training Series: Endurance (Lattice Training)",
+      "url" : "https:\/\/latticetraining.com\/blog\/training-series-endurance",
+      "verification" : "reviewed",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-endurance-2023",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "What is endurance training in climbing? (Lattice Training)",
+      "url" : "https:\/\/latticetraining.com\/blog\/what-is-endurance-training-in-climbing",
+      "verification" : "reviewed",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Steve House"
+      ],
+      "id" : "house-2017",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Rock Climbing Training: ARCing (Uphill Athlete)",
+      "url" : "https:\/\/uphillathlete.com\/rock-climbing-training-arcing\/",
+      "verification" : "reviewed",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Eric Hörst"
+      ],
+      "id" : "horst-pump-clock-2025",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Slowing the Pump Clock: 5 Strategies to Improve Your Climbing Endurance",
+      "url" : "https:\/\/trainingforclimbing.com\/slowing-the-pump-clock-to-improve-climbing-endurance\/",
+      "verification" : "reviewed",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Luke Roberts"
+      ],
+      "id" : "roberts-gtox",
+      "kind" : "caseSeries",
+      "peerReviewed" : false,
+      "title" : "Effectiveness of Dangling Arm and G-Tox Recovery Techniques",
+      "url" : "https:\/\/trainingforclimbing.com\/effectiveness-of-dangling-arm-and-g-tox-recovery-techniques\/",
+      "verification" : "unchecked",
+      "year" : 2015
     }
   ]
 }
