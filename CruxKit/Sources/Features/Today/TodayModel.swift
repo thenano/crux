@@ -28,6 +28,8 @@ public final class TodayModel {
     /// The Plan tab's opened day this week, and its session as built for the current location.
     public private(set) var openDay: Weekday?
     public private(set) var dayPlan: TodayPlan?
+    /// The Plan tab's opened block, by index.
+    public private(set) var openBlock: Int?
     /// The location chips are open under the pill.
     public private(set) var choosingPlace = false
     let programs: [Program]
@@ -82,6 +84,16 @@ public final class TodayModel {
             } ?? false
         week = PlanWeek(
             plan: plan, at: now(), done: done, names: library.mapValues(\.name), calendar: calendar)
+    }
+
+    /// Opens a block of the plan on the Plan tab, or closes it when it's already open.
+    @discardableResult public func open(block: Int) -> Task<Void, Never>? {
+        guard openBlock != block else {
+            openBlock = nil
+            return nil
+        }
+        openBlock = block
+        return Task { [usage] in await usage.record(.planBlockOpened) }
     }
 
     /// Starting the next session on a rest day is counted, to see whether rest days hold; after today's is done it

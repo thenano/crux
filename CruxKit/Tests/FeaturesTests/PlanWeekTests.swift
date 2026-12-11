@@ -46,6 +46,11 @@ struct PlanWeekTests {
                 .init(day: .thursday, names: "pull", done: false),
             ])
         #expect(week.progress == [1, 0.5, 0])
+        #expect(
+            week.stages == [
+                .init(name: "Strength", weeks: 3, deload: false, current: true, names: ["Max hang", "pull"]),
+                .init(name: "Deload", weeks: 1, deload: true, current: false, names: ["Max hang", "pull"]),
+            ])
         #expect(b.day == .thursday)
     }
 
@@ -62,12 +67,14 @@ struct PlanWeekTests {
         let week = PlanWeek(plan: plan, at: monday, done: [a.id], names: [:], calendar: Self.calendar)
         #expect(
             ImageRenderer(
-                content: PlanView(week: week, open: { _ in }, played: {}, edit: {}).frame(width: 390, height: 844)
+                content: PlanView(week: week, open: { _ in }, openStage: { _ in }, played: {}, edit: {}).frame(
+                    width: 390, height: 844)
             )
             .cgImage != nil)
         #expect(
             ImageRenderer(
-                content: PlanView(week: nil, open: { _ in }, played: {}, edit: {}).frame(width: 390, height: 844)
+                content: PlanView(week: nil, open: { _ in }, openStage: { _ in }, played: {}, edit: {}).frame(
+                    width: 390, height: 844)
             )
             .cgImage != nil)
     }

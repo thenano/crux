@@ -8,17 +8,22 @@ public struct PlanView: View {
     let openDay: Weekday?
     let dayPlan: TodayPlan?
     let open: (Weekday) -> Void
+    let openBlock: Int?
+    let openStage: (Int) -> Void
     let played: () -> Void
     let edit: () -> Void
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
-        played: @escaping () -> Void, edit: @escaping () -> Void
+        openBlock: Int? = nil, openStage: @escaping (Int) -> Void, played: @escaping () -> Void,
+        edit: @escaping () -> Void
     ) {
         self.week = week
         self.openDay = openDay
         self.dayPlan = dayPlan
         self.open = open
+        self.openBlock = openBlock
+        self.openStage = openStage
         self.played = played
         self.edit = edit
     }
@@ -52,6 +57,17 @@ public struct PlanView: View {
                     }
                 }
                 .accessibilityLabel("Week \(week.week) of \(week.weeks)")
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(week.stages.enumerated()), id: \.offset) { k, stage in
+                        Button(action: select(block: k)) { stageRow(stage, open: k == openBlock) }
+                        if k == openBlock {
+                            Text(stage.names.joined(separator: ", ")).font(.subheadline)
+                                .foregroundStyle(Palette.muted).padding(.bottom, Space.m)
+                        }
+                    }
+                }
+                .padding(.horizontal, Space.l)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
             } else {
                 Text("No plan").font(.title.bold()).foregroundStyle(Palette.text)
                 Text("Nothing is planned. Edit the plan to add a goal or research one.").foregroundStyle(Palette.muted)
@@ -71,6 +87,26 @@ public struct PlanView: View {
 
     func select(_ day: Weekday) -> () -> Void {
         { open(day) }
+    }
+
+    func select(block: Int) -> () -> Void {
+        { openStage(block) }
+    }
+
+    func stageRow(_ stage: PlanWeek.Stage, open: Bool) -> some View {
+        HStack(spacing: Space.m) {
+            Circle().fill(stage.current ? Palette.accent : stage.deload ? Palette.rest : Palette.ghost)
+                .frame(width: 8, height: 8)
+            Text(stage.name).foregroundStyle(Palette.text).multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            Text(stage.weeks == 1 ? "1 week" : "\(stage.weeks) weeks").font(.subheadline.monospacedDigit())
+                .foregroundStyle(Palette.muted)
+            Image(systemName: open ? "chevron.up" : "chevron.down").foregroundStyle(Palette.muted)
+        }
+        .padding(.vertical, Space.m)
+        .frame(minHeight: Target.standard)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(stage.current ? "Current" : "")
     }
 
     func row(_ item: PlanWeek.Item) -> some View {

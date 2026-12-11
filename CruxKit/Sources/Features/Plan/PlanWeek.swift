@@ -16,6 +16,16 @@ public struct PlanWeek: Equatable, Sendable {
         public let done: Bool
     }
 
+    /// One block of the whole plan, to inspect before reaching it.
+    public struct Stage: Equatable, Sendable {
+        public let name: String
+        public let weeks: Int
+        public let deload: Bool
+        public let current: Bool
+        /// Every exercise the block's first week uses, in session order.
+        public let names: [String]
+    }
+
     public let block: String
     public let deload: Bool
     /// 1-based week within the block, of `weeks`.
@@ -25,6 +35,7 @@ public struct PlanWeek: Equatable, Sendable {
     public let sessions: [Item]
     /// Per week of the block: past weeks full, this week by sessions done, later weeks empty.
     public let progress: [Double]
+    public let stages: [Stage]
 
     public init?(
         plan: Plan, at date: Date, done: Set<Session.ID>, names: [Exercise.ID: String], calendar: Calendar
@@ -42,12 +53,22 @@ public struct PlanWeek: Equatable, Sendable {
             return Day(
                 weekday: day, planned: !mine.isEmpty, done: mine.contains { done.contains($0.id) }, today: day == today)
         }
-        self.sessions = sessions.map { session in
+        func unique(_ items: [Prescription]) -> [String] {
             var seen: [String] = []
-            for name in session.items.map({ names[$0.exerciseID] ?? $0.exerciseID }) where !seen.contains(name) {
+            for name in items.map({ names[$0.exerciseID] ?? $0.exerciseID }) where !seen.contains(name) {
                 seen.append(name)
             }
-            return Item(day: session.day, names: seen.joined(separator: ", "), done: done.contains(session.id))
+            return seen
+        }
+        self.sessions = sessions.map { session in
+            Item(
+                day: session.day, names: unique(session.items).joined(separator: ", "), done: done.contains(session.id))
+        }
+        stages = plan.blocks.enumerated().map { k, b in
+            let first = b.weeks.prefix(1).flatMap(\.sessions).sorted { $0.day < $1.day }
+            return Stage(
+                name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == at.block,
+                names: unique(first.flatMap(\.items)))
         }
         let share =
             sessions.isEmpty ? 0 : Double(sessions.filter { done.contains($0.id) }.count) / Double(sessions.count)

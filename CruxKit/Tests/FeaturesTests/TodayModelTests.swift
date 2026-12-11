@@ -94,19 +94,30 @@ struct TodayModelTests {
         #expect(await usage.events == [.planDayOpened])
         var opened: [Weekday] = []
         let view = PlanView(
-            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, played: {}, edit: {})
+            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, openStage: { _ in },
+            played: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         view.select(.monday)()
         #expect(opened == [.monday])
         #expect(m.open(.wednesday) == nil && m.openDay == nil && m.dayPlan == nil)
         await m.open(.tuesday)?.value
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
-        let empty = PlanView(week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, played: {}, edit: {})
+        let empty = PlanView(
+            week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, openStage: { _ in }, played: {}, edit: {})
         #expect(ImageRenderer(content: empty.frame(width: 390, height: 844)).cgImage != nil)
         await m.open(.wednesday)?.value
         await m.use(gym.id)
         #expect(m.dayPlan?.location == "Gym" && m.dayPlan?.rows.map(\.name) == ["Max hang", "Pull-up"])
         #expect(m.dayPlan?.rows.map(\.video) == [URL(string: "https://example.com/hang"), nil])
+        await m.open(block: 0)?.value
+        #expect(m.openBlock == 0 && m.open(block: 0) == nil && m.openBlock == nil)
+        #expect(await usage.events.contains(.planBlockOpened))
+        var stages: [Int] = []
+        let blocks = PlanView(
+            week: m.week, open: { _ in }, openBlock: 0, openStage: { stages.append($0) }, played: {}, edit: {})
+        #expect(ImageRenderer(content: blocks.frame(width: 390, height: 1200)).cgImage != nil)
+        blocks.select(block: 0)()
+        #expect(stages == [0])
         let ended = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
         ended.open(.monday)
         #expect(ended.dayPlan == nil)
