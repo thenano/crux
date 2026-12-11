@@ -62,7 +62,7 @@ public struct AnthropicClient: Sendable {
         for _ in 0...maxPauses {
             var body: [String: JSONValue] = [
                 "model": .string(model),
-                "max_tokens": .number(16000),
+                "max_tokens": .number(32000),  // thinking counts toward it; long programs exceeded 16k
                 "system": .string(system),
                 "messages": .array(messages),
                 "tools": tools,
