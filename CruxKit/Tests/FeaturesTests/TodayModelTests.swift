@@ -102,6 +102,7 @@ struct TodayModelTests {
         #expect(changes == [.restore(slot: "hang")])
         await m.change(.restore(slot: "hang"))
         #expect(m.today?.plan.rows.contains { $0.name == "Max hang" } == true && m.removed.isEmpty)
+        await m.change(.swap(.init(slot: "pull", to: "pull")))
         let pull = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" })
         #expect(pull.needs == ["pull-up-bar"] && hang.needs == ["hangboard"])
         await m.change(.lacks("pull-up-bar"))
@@ -132,8 +133,8 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: bare.menu()).cgImage == nil)
         #expect(swapped == [.swap(first), .remove(slot: "pull")])
         TodayView(model: m, start: { _ in }, research: { _ in }).change(.swap(first))
-        for _ in 0..<50 where await usage.events.filter({ $0 == .exerciseSwapped }).count < 2 { await Task.yield() }
-        #expect(await usage.events.filter { $0 == .exerciseSwapped }.count == 2)
+        for _ in 0..<50 where await usage.events.filter({ $0 == .exerciseSwapped }).count < 3 { await Task.yield() }
+        #expect(await usage.events.filter { $0 == .exerciseSwapped }.count == 3)
     }
 
     @Test func changingLocationIsSticky() async {
