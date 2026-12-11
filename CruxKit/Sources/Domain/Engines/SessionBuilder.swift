@@ -30,8 +30,8 @@ public struct SessionBuilder: Sendable {
             guard let exercise = library[item.exerciseID] else {
                 throw InterleaverError.unknownExercise(item.exerciseID)
             }
-            guard let variant = exercise.variant(with: location.equipment) else {
-                missing[exercise.id] = exercise.missing(from: location.equipment)
+            guard let variant = exercise.variant(with: location.available) else {
+                missing[exercise.id] = exercise.missing(from: location.available)
                 continue
             }
             item.load = Self.adapt(item.load, to: variant.load, edges: location.edgesMM, liftKg: liftKg)

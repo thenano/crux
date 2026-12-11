@@ -4,9 +4,10 @@ public struct Equipment: Hashable, Comparable, Codable, Sendable, ExpressibleByS
     public let id: String
 
     public init(_ name: String) {
-        id = name.lowercased()
+        let normal = name.lowercased()
             .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
             .joined(separator: "-")
+        id = Self.aliases[normal] ?? normal
     }
 
     public init(stringLiteral value: String) {
@@ -23,4 +24,45 @@ public struct Equipment: Hashable, Comparable, Codable, Sendable, ExpressibleByS
     }
 
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.id < rhs.id }
+}
+
+extension Equipment {
+    /// Names research uses for the same thing, folded to one id.
+    static let aliases: [String: String] = [
+        "resistance-band": "band", "bands": "band", "resistance-bands": "band", "dumbbells": "dumbbell",
+        "weight": "weights", "kettlebells": "kettlebell", "pullup-bar": "pull-up-bar",
+    ]
+
+    /// Household items every place has; never asked about.
+    public static let everyday: Set<Equipment> = [
+        "water-bottle", "water-jug", "table-edge", "sturdy-table", "table", "floor", "door-frame", "doorway", "wall",
+        "towel", "rolled-towel", "book", "backpack", "chair",
+    ]
+
+    /// What onboarding and the plan ask about, in this order.
+    public static let checklist: [Equipment] = [
+        "climbing-wall", "bouldering-wall", "system-board", "campus-board", "hangboard", "portable-hangboard",
+        "lifting-edge", "pull-up-bar", "rings", "band", "dumbbell", "kettlebell", "barbell", "weights", "weight-belt",
+        "cable-machine", "bench", "rope", "auto-belay",
+    ]
+
+    static let labels: [Equipment: String] = [
+        "band": "Bands", "pull-up-bar": "Pull-up bar", "lifting-edge": "Lifting block", "weights": "Weight plates",
+    ]
+
+    /// A starting checklist for a place the user picked; they adjust it.
+    public static func defaults(for place: String) -> Set<Equipment> {
+        switch place {
+        case "Gym": Set(checklist).subtracting(["portable-hangboard"])
+        case "Home board": ["hangboard", "pull-up-bar", "band"]
+        case "Travel kit": ["portable-hangboard", "band"]
+        case "Crag": ["rope"]
+        default: []
+        }
+    }
+
+    /// "pull-up-bar" → "Pull-up bar".
+    public static func label(_ item: Equipment) -> String {
+        labels[item] ?? item.id.prefix(1).uppercased() + item.id.dropFirst().replacingOccurrences(of: "-", with: " ")
+    }
 }

@@ -18,6 +18,9 @@ public struct Location: Identifiable, Hashable, Codable, Sendable {
         self.lacks = lacks
     }
 
+    /// What sessions here can use: the user's equipment plus household items.
+    public var available: Set<Equipment> { equipment.union(Equipment.everyday) }
+
     /// The one item to ask about next ("Do you have a band here?"): for the first exercise in `order` that can still be
     /// unlocked, its smallest unlock with nothing already refused.
     public func question(for missing: [Exercise.ID: [Set<Equipment>]], order: [Exercise.ID]) -> Equipment? {
