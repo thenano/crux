@@ -11,8 +11,14 @@ struct PlannerTests {
         Prescription(exerciseID: id, sets: sets, dose: dose, load: .bodyweight, rest: .seconds(50), targetRPE: RPE(7))
     }
 
-    func program(_ phases: [ProgramPhase]) -> Program {
-        Program(id: UUID(), goal: "g", exercises: [], phases: phases, claims: [], sources: [])
+    func exercise(
+        _ id: String, _ name: String? = nil, regions: Set<Region> = [.core], demand: Demand = .strength
+    ) -> Exercise {
+        Exercise(id: id, name: name ?? id, regions: regions, demand: demand, mode: .timed)
+    }
+
+    func program(_ phases: [ProgramPhase], exercises: [Exercise] = []) -> Program {
+        Program(id: UUID(), goal: "g", exercises: exercises, phases: phases, claims: [], sources: [])
     }
 
     func phase(_ name: String, weeks: Int, sessions: Int = 1, items: [Prescription]? = nil, deload: Bool = false)
@@ -21,26 +27,37 @@ struct PlannerTests {
         ProgramPhase(name: name, weeks: weeks, sessionsPerWeek: sessions, items: items ?? [item(name)], deload: deload)
     }
 
+    func plan(
+        _ goals: [(Program, GoalRole)], days: Set<Weekday> = [.monday], minutes: Int = 60,
+        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = []
+    ) -> Schedule {
+        planner.schedule(
+            goals.map { PlannedProgram(program: $0.0, role: $0.1) }, days: days, minutesPerSession: minutes,
+            start: .distantPast, budget: budget, conditions: conditions)
+    }
+
     func blocks(_ s: Schedule) -> [String] {
         s.plan.blocks.map { "\($0.name)×\($0.weeks.count)" }
     }
 
+    func ids(_ s: Schedule, week: Int = 0) -> [[String]] {
+        s.plan.weeks[week].sessions.map { $0.items.map(\.exerciseID) }
+    }
+
     @Test func noProgramsIsEmpty() {
-        let s = planner.schedule([], days: [.monday], minutesPerSession: 60, start: .distantPast)
-        #expect(s.plan.blocks.isEmpty && s.unplaced.isEmpty && s.plan.start == .distantPast)
+        let s = plan([])
+        #expect(s.plan.blocks.isEmpty && s.tradeoffs.isEmpty && s.plan.start == .distantPast && s.library.isEmpty)
     }
 
     @Test func insertsDeloadAfterEveryThreeHardWeeksButNotAtTheEnd() {
-        let p = program([phase("Base", weeks: 4), phase("Strength", weeks: 3)])
-        let s = planner.schedule([p], days: [.monday], minutesPerSession: 60, start: .distantPast)
+        let s = plan([(program([phase("Base", weeks: 4), phase("Strength", weeks: 3)]), .primary)])
         #expect(blocks(s) == ["Base×3", "Deload×1", "Base×1", "Strength×2", "Deload×1", "Strength×1"])
         #expect(s.plan.blocks[1].deload && !s.plan.blocks[0].deload)
     }
 
     @Test func programDeloadResetsTheCount() {
         let p = program([phase("A", weeks: 3), phase("Rest", weeks: 1, deload: true), phase("B", weeks: 3)])
-        let s = planner.schedule([p], days: [.monday], minutesPerSession: 60, start: .distantPast)
-        #expect(blocks(s) == ["A×3", "Rest×1", "B×3"])
+        #expect(blocks(plan([(p, .primary)])) == ["A×3", "Rest×1", "B×3"])
     }
 
     @Test func deloadHalvesSetsRoundingUp() {
@@ -58,27 +75,107 @@ struct PlannerTests {
         #expect(Planner.spread(0, over: days).isEmpty)
     }
 
-    @Test func sideProgramsJoinSessionsThenFreeDaysThenComeBackUnplaced() {
+    @Test func primarySetsBlocksWhateverTheOrder() {
+        let rehab = program([phase("Elbow", weeks: 1)])
+        let send = program([phase("Climb", weeks: 2)])
+        let s = plan([(rehab, .rehab), (send, .primary)])
+        #expect(blocks(s) == ["Climb×2"])
+        #expect(ids(s) == [["Climb", "Elbow"]] && ids(s, week: 1) == [["Climb"]])
+    }
+
+    @Test func withoutPrimaryTheHighestRoleLeads() {
+        let s = plan([(program([phase("Core", weeks: 1)]), .accessory), (program([phase("Knee", weeks: 2)]), .rehab)])
+        #expect(blocks(s) == ["Knee×2"])
+    }
+
+    @Test func othersJoinSessionsThenFreeDaysThenBecomeTradeoffs() {
         let primary = program([phase("Climb", weeks: 1, sessions: 2)])
         let elbow = program([phase("Elbow", weeks: 1, sessions: 3)])
         let knee = program([phase("Knee", weeks: 1, sessions: 2)])
-        let s = planner.schedule(
-            [primary, elbow, knee], days: [.monday, .wednesday, .friday], minutesPerSession: 2, start: .distantPast
-        )
-        let week = s.plan.weeks[0]
-        #expect(week.sessions.map(\.day) == [.monday, .wednesday, .friday])
-        #expect(
-            week.sessions.map { $0.items.map(\.exerciseID) } == [
-                ["Climb", "Elbow"], ["Climb", "Elbow"], ["Elbow", "Knee"],
-            ])
-        #expect(s.unplaced == [Unplaced(week: 0, programID: knee.id, items: [item("Knee")])])
+        let s = plan(
+            [(primary, .primary), (elbow, .secondary), (knee, .secondary)], days: [.monday, .wednesday, .friday],
+            minutes: 2)
+        #expect(s.plan.weeks[0].sessions.map(\.day) == [.monday, .wednesday, .friday])
+        #expect(ids(s) == [["Climb", "Elbow"], ["Climb", "Elbow"], ["Elbow", "Knee"]])
+        #expect(s.tradeoffs == [Tradeoff(week: 0, programID: knee.id, items: [item("Knee")], reason: .time)])
     }
 
-    @Test func sideProgramStopsWhenItEnds() {
-        let primary = program([phase("Climb", weeks: 2)])
-        let side = program([phase("Rehab", weeks: 1)])
-        let s = planner.schedule([primary, side], days: [.monday], minutesPerSession: 60, start: .distantPast)
-        #expect(s.plan.weeks.map { $0.sessions[0].items.count } == [2, 1])
+    @Test func accessoryOnlyJoinsExistingSessions() {
+        let primary = program([phase("Climb", weeks: 1)])
+        let abs = program([phase("Abs", weeks: 1, sessions: 2)])
+        let s = plan([(primary, .primary), (abs, .accessory)], days: [.monday, .friday])
+        #expect(ids(s) == [["Climb", "Abs"]])
+        #expect(s.tradeoffs.map(\.reason) == [.time])
+    }
+
+    @Test func maintenanceRepeatsItsLastPhaseAndDeloadsWithThePlan() {
+        let primary = program([phase("Climb", weeks: 4)])
+        let back = program([phase("Intro", weeks: 1), phase("Back", weeks: 1, items: [item("Back", sets: 3)])])
+        let s = plan([(primary, .primary), (back, .maintenance)])
+        let backSets = s.plan.weeks.map { $0.sessions[0].items.last!.sets }
+        #expect(blocks(s) == ["Climb×3", "Deload×1", "Climb×1"])
+        #expect(s.plan.weeks[0].sessions[0].items.last!.exerciseID == "Intro")
+        #expect(backSets == [1, 3, 3, 2, 3])
+    }
+
+    @Test func sameMovementMergesAndTheHigherRoleDoseWins() {
+        let hang = exercise("max-hangs", "Max hangs", regions: [.fingers], demand: .neural)
+        let hang2 = exercise("half-crimp-max-hang", "Half-crimp max hang", regions: [.fingers], demand: .neural)
+        let send = program([phase("Send", weeks: 1, items: [item("max-hangs", sets: 5)])], exercises: [hang])
+        let pulley = program(
+            [phase("Pulley", weeks: 1, items: [item("half-crimp-max-hang", sets: 2)])], exercises: [hang2])
+        let s = plan([(send, .primary), (pulley, .rehab)])
+        #expect(s.library.keys.sorted() == ["max-hangs"])
+        #expect(s.plan.weeks[0].sessions[0].items.map(\.sets) == [2])
+    }
+
+    @Test func differentExercisesWithTheSameIDAreRenamed() {
+        let a = program([phase("A", weeks: 1, items: [item("plank")])], exercises: [exercise("plank", "Plank")])
+        let b = program(
+            [phase("B", weeks: 1, items: [item("plank")])],
+            exercises: [exercise("plank", "Copenhagen side bridge", regions: [.hips])])
+        let s = plan([(a, .primary), (b, .secondary)])
+        #expect(s.library.keys.sorted() == ["plank", "plank-2"])
+        #expect(ids(s) == [["plank", "plank-2"]])
+        #expect(s.library["plank-2"]?.name == "Copenhagen side bridge")
+    }
+
+    @Test func regionBudgetTradesOffTheLowerRole() {
+        let fingers = exercise("hang", regions: [.fingers])
+        let more = exercise("pinch", regions: [.fingers])
+        let send = program([phase("Send", weeks: 1, items: [item("hang", sets: 8)])], exercises: [fingers])
+        let extra = program([phase("Extra", weeks: 1, items: [item("pinch", sets: 4)])], exercises: [more])
+        let budget = RegionBudget(hardSetsPerWeek: [.fingers: 10])
+        let both = program(
+            [phase("Both", weeks: 1, items: [item("hang", sets: 4), item("pinch", sets: 4)])],
+            exercises: [fingers, more])
+        #expect(plan([(both, .primary)], budget: budget).tradeoffs.isEmpty)
+        let s = plan([(send, .primary), (extra, .secondary)], budget: budget)
+        #expect(ids(s) == [["hang"]])
+        #expect(s.tradeoffs.map(\.reason) == [.regionLoad(.fingers)])
+        #expect(
+            plan([(send, .primary), (extra, .secondary)], budget: budget, conditions: [.fingers]).tradeoffs.count == 1)
+        #expect(
+            plan([(send, .primary)], budget: budget, conditions: [.fingers]).tradeoffs.map(\.reason) == [
+                .regionLoad(.fingers)
+            ])
+    }
+
+    @Test func hardSetsWeighByDemand() {
+        let budget = RegionBudget()
+        func load(_ demand: Demand) -> Double {
+            budget.load(of: item("x", sets: 4), exercise: exercise("x", demand: demand))[.core] ?? 0
+        }
+        #expect(load(.strength) == 4 && load(.endurance) == 2 && load(.rehab) == 2 && load(.mobility) == 0)
+        #expect(budget.limit(for: .fingers, conditions: []) == 40 && budget.limit(for: .legs, conditions: []) == 60)
+        #expect(budget.limit(for: .fingers, conditions: [.fingers]) == 24)
+    }
+
+    @Test func movementsMatchOnRegionsDemandModeAndName() {
+        let a = exercise("a", "Max hangs", regions: [.fingers], demand: .neural)
+        #expect(Planner.sameMovement(a, exercise("b", "Half-crimp max hang", regions: [.fingers], demand: .neural)))
+        #expect(!Planner.sameMovement(a, exercise("b", "Repeaters", regions: [.fingers], demand: .neural)))
+        #expect(!Planner.sameMovement(a, exercise("b", "Max hangs", regions: [.fingers], demand: .endurance)))
     }
 
     @Test func estimatesRepsAtSecondsPerRep() {

@@ -29,8 +29,10 @@ struct ModelTests {
     }
 
     @Test func goalRoundTrips() throws {
-        let g = Goal(id: Fixture.id, kind: .grade(Grade("7b+", .sport)!), priority: .primary)
-        #expect(g.targetDate == nil)
+        let g = Goal(id: Fixture.id, text: "Send 7b+", role: .primary)
+        #expect(g.targetDate == nil && g.programID == nil)
+        #expect(GoalRole.allCases.sorted() == [.rehab, .primary, .secondary, .maintenance, .accessory])
+        #expect(Region.allCases.reversed().sorted() == Region.allCases && Region.fingers < .legs)
         #expect(try Fixture.roundTrip(g) == g)
     }
 

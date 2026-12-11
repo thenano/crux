@@ -1,4 +1,9 @@
 /// Body region an exercise loads. The interleaver pairs sets with disjoint regions.
-public enum Region: String, CaseIterable, Codable, Sendable {
+public enum Region: String, CaseIterable, Codable, Comparable, Sendable {
     case fingers, elbows, shoulders, pull, push, core, hips, legs
+
+    /// Declaration order, for stable output.
+    public static func < (a: Region, b: Region) -> Bool {
+        allCases.firstIndex(of: a)! < allCases.firstIndex(of: b)!
+    }
 }

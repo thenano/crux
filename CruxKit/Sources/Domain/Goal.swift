@@ -1,26 +1,33 @@
 import Foundation
 
-public enum GoalKind: Hashable, Codable, Sendable {
-    case grade(Grade)
-    case rehab(Region)
-    case strength(Region)
-    case mobility, core, back
+/// How a goal competes for time and load. Lower raw value wins: rehab first, accessory last.
+public enum GoalRole: Int, CaseIterable, Codable, Comparable, Sendable {
+    /// Pain-guided; placed first and its dose wins over the same movement elsewhere.
+    case rehab
+    /// Sets the blocks and deloads.
+    case primary
+    case secondary
+    /// Open-ended minimum dose (chronic back, knee): repeats its last phase for the whole plan.
+    case maintenance
+    /// Finishers: only joins existing sessions.
+    case accessory
+
+    public static func < (a: GoalRole, b: GoalRole) -> Bool { a.rawValue < b.rawValue }
 }
 
-public enum Priority: String, Codable, Sendable {
-    case primary, side
-}
-
+/// A user's goal in their own words, with the researched Program that serves it.
 public struct Goal: Identifiable, Hashable, Codable, Sendable {
     public let id: UUID
-    public var kind: GoalKind
-    public var priority: Priority
+    public var text: String
+    public var role: GoalRole
+    public var programID: Program.ID?
     public var targetDate: Date?
 
-    public init(id: UUID, kind: GoalKind, priority: Priority, targetDate: Date? = nil) {
+    public init(id: UUID, text: String, role: GoalRole, programID: Program.ID? = nil, targetDate: Date? = nil) {
         self.id = id
-        self.kind = kind
-        self.priority = priority
+        self.text = text
+        self.role = role
+        self.programID = programID
         self.targetDate = targetDate
     }
 }

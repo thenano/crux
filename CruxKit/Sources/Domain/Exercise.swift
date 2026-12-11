@@ -32,7 +32,7 @@ public struct Variant: Hashable, Codable, Sendable {
 
 /// Exercise from a researched Program.
 public struct Exercise: Identifiable, Hashable, Codable, Sendable {
-    public let id: String
+    public var id: String
     public var name: String
     public var regions: Set<Region>
     public var demand: Demand
