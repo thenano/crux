@@ -34,6 +34,8 @@ public struct RecoveryBar: Equatable, Sendable {
 @MainActor @Observable
 public final class WorkoutRunner {
     public private(set) var workout: Workout
+    /// Last clock reading; observed, so the screen redraws each tick.
+    public private(set) var date: Date
     /// Usage and save writes, in order; awaited by tests.
     public private(set) var pending: Task<Void, Never>?
     let sessionID: Session.ID
@@ -55,20 +57,35 @@ public final class WorkoutRunner {
         self.usage = usage
         self.now = now
         self.makeID = makeID
-        workout = Workout(steps: steps, now: now())
+        let start = now()
+        date = start
+        workout = Workout(steps: steps, now: start)
         record(.workoutStarted)
     }
 
-    public var screen: WorkoutScreen { screen(at: now()) }
+    public var screen: WorkoutScreen { screen(at: date) }
+
+    /// Ticks until cancelled (the view's `.task`).
+    public func run() async {
+        repeat {
+            tick()
+            try? await Task.sleep(for: .milliseconds(200))
+        } while !Task.isCancelled
+    }
 
     public func tick() {
-        workout.tick(now())
+        workout.tick(read())
         finishIfDone()
+    }
+
+    func read() -> Date {
+        date = now()
+        return date
     }
 
     /// Pause or resume timed work, done for reps, skip a rest.
     public func primary() {
-        let t = now()
+        let t = read()
         switch screen.primary {
         case .pause:
             workout.pause(t)
@@ -87,13 +104,13 @@ public final class WorkoutRunner {
     }
 
     public func skip() {
-        workout.skip(now())
+        workout.skip(read())
         record(.workoutSkip)
         finishIfDone()
     }
 
     public func back() {
-        workout.back(now())
+        workout.back(read())
         record(.workoutBack)
     }
 
@@ -106,7 +123,7 @@ public final class WorkoutRunner {
     func finishIfDone() {
         guard workout.state == .finished, !saved else { return }
         saved = true
-        let log = SessionLog(id: makeID(), sessionID: sessionID, date: now(), sets: workout.logs)
+        let log = SessionLog(id: makeID(), sessionID: sessionID, date: date, sets: workout.logs)
         chain { [logs] in try? await logs.save(log) }
         record(.workoutFinished)
     }

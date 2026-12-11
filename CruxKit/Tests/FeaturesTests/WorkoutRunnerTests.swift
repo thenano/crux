@@ -131,6 +131,15 @@ struct WorkoutRunnerTests {
         #expect(WorkoutRunner.describe(load) == text)
     }
 
+    @Test func runTicksUntilCancelled() async {
+        let r = runner([step("hang")])
+        clock.now = clock.now.addingTimeInterval(10)
+        let task = Task { await r.run() }
+        task.cancel()
+        await task.value
+        #expect(r.screen.phase == .finished)
+    }
+
     @Test func clockFormat() {
         #expect(WorkoutRunner.clock(.seconds(125)) == "2:05" && WorkoutRunner.clock(.milliseconds(-300)) == "0:00")
         #expect(WorkoutRunner.clock(.milliseconds(59_100)) == "1:00")
