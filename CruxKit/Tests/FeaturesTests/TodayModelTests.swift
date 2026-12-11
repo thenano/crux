@@ -58,29 +58,18 @@ struct TodayModelTests {
         return m
     }
 
-    @Test func todaysSessionAtTheCurrentLocationAsksForMissingEquipment() async {
+    @Test func todaysSessionAtTheCurrentLocationLeavesOutWhatItCantDo() async {
         let m = await model(setup())
         #expect(m.today?.plan.title == "Finger strength" && m.today?.plan.location == "Home")
         #expect(m.today?.canStart == true)
         #expect(m.week?.week == 1 && m.week?.days.first?.today == true)
         #expect(m.today?.plan.rows.map(\.name) == ["Max hang"] && m.today?.isToday == true)
-        #expect(m.today?.question == "pull-up-bar")
-    }
-
-    @Test func answeringSavesToTheLocationAndRebuilds() async {
-        let m = await model(setup())
-        await m.answer(has: false)
-        #expect(m.today?.question == "rings")
-        await m.answer(has: true)
-        #expect(m.today?.question == nil && m.today?.plan.rows.map(\.name) == ["Max hang", "Pull-up"])
-        #expect(await store.stored?.location?.equipment == ["hangboard", "rings"])
-        #expect(await usage.events.filter { $0 == .equipmentAnswered }.count == 2)
     }
 
     @Test func changingLocationIsSticky() async {
         let m = await model(setup())
         await m.use(gym.id)
-        #expect(m.today?.plan.location == "Gym" && m.today?.question == nil)
+        #expect(m.today?.plan.location == "Gym")
         #expect(await store.stored?.locationID == gym.id)
         #expect(await usage.events.contains(.locationChanged))
     }
@@ -158,8 +147,6 @@ struct TodayModelTests {
         #expect(m.today?.plan.location == "No equipment" && m.today?.plan.rows.isEmpty == true)
         #expect(m.today?.canStart == false)
         _ = render(m)
-        await m.answer(has: true)
-        #expect(m.today?.question == nil)
     }
 
     func render(_ m: TodayModel, start: @escaping (TodaySession) -> Void = { _ in }) -> TodayView {
@@ -178,10 +165,9 @@ struct TodayModelTests {
         m.togglePlaces()
         #expect(m.choosingPlace)
         _ = render(m)
-        view.answer(true)
         view.use(gym.id)
-        for _ in 0..<50 where await usage.events.count < 2 { await Task.yield() }
-        #expect(Set(await usage.events) == [.equipmentAnswered, .locationChanged])
+        for _ in 0..<50 where await usage.events.isEmpty { await Task.yield() }
+        #expect(await usage.events == [.locationChanged])
         for _ in 0..<50 where m.choosingPlace { await Task.yield() }
         #expect(!m.choosingPlace)
         let row = TodayRow(row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true))
@@ -194,7 +180,6 @@ struct TodayModelTests {
         _ = render(await model(setup()))
         _ = render(await model(setup(goals: [Goal(id: UUID(), text: "surf", role: .primary)])))
         _ = render(await model(setup(), at: monday.addingTimeInterval(30 * 86_400)))
-        #expect(TodayView.name("pull-up-bar") == "a pull up bar")
         #expect(TodayView.empty([]) == "Your plan has no more sessions.")
         #expect(
             TodayView.empty([Goal(id: UUID(), text: "surf", role: .primary)])

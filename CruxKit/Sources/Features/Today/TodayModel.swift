@@ -10,15 +10,13 @@ public struct TodaySession: Equatable, Sendable {
     public let steps: [Step]
     public let names: [Exercise.ID: String]
     public let plan: TodayPlan
-    /// Equipment to ask about before starting, when the location can't do every exercise yet.
-    public let question: Equipment?
 
     /// Nothing to run until the location can do at least one exercise.
     public var canStart: Bool { !steps.isEmpty }
 }
 
 /// Today (design 2): schedules the user's goals, picks the next session not yet done, and builds it for the sticky
-/// location. Equipment is asked about on demand, one item at a time, and saved to the location.
+/// location with the equipment ticked for it in onboarding (or Edit plan); exercises it can't do are left out.
 @MainActor @Observable
 public final class TodayModel {
     public private(set) var setup: Setup
@@ -76,13 +74,6 @@ public final class TodayModel {
             plan: plan, at: now(), done: done, names: library.mapValues(\.name), calendar: calendar)
     }
 
-    public func answer(has: Bool) async {
-        guard let item = today?.question else { return }
-        setup.answer(item, has: has)
-        await usage.record(.equipmentAnswered)
-        await save()
-    }
-
     public func togglePlaces() {
         choosingPlace.toggle()
     }
@@ -116,8 +107,7 @@ public final class TodayModel {
         return TodaySession(
             sessionID: session.id, date: date, isToday: calendar.isDate(date, inSameDayAs: now()), steps: built.steps,
             names: names,
-            plan: TodayPlan(title: title, location: location.name, steps: built.steps, names: names),
-            question: setup.location?.question(for: built.missing, order: session.items.map(\.exerciseID)))
+            plan: TodayPlan(title: title, location: location.name, steps: built.steps, names: names))
     }
 
     static func lead(_ planned: PlannedProgram) -> (Int, Int) {

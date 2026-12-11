@@ -2,7 +2,7 @@ import Domain
 import SwiftUI
 
 /// Today (design 2): the next session before it starts. One action: Start. The location pill changes where sessions
-/// are built for; a missing-equipment question shows above the list, answered in one tap.
+/// are built for.
 public struct TodayView: View {
     let model: TodayModel
     let start: (TodaySession) -> Void
@@ -46,14 +46,6 @@ public struct TodayView: View {
             ChoiceRow(
                 options: model.setup.profile.locations.map { ($0.id, $0.name) }, selected: model.setup.location?.id,
                 columns: 2, select: use)
-        }
-        if let item = today.question {
-            VStack(alignment: .leading, spacing: Space.m) {
-                Text("Do you have \(Self.name(item)) at \(today.plan.location)?").foregroundStyle(Palette.text)
-                ChoiceRow(options: [(true, "Yes"), (false, "No")], selected: nil, columns: 2, select: answer)
-            }
-            .padding(Space.m)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
         }
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -100,15 +92,6 @@ public struct TodayView: View {
 
     func use(_ id: Location.ID) {
         Task { await model.use(id) }
-    }
-
-    func answer(_ has: Bool) {
-        Task { await model.answer(has: has) }
-    }
-
-    /// "pull-up-bar" → "a pull up bar".
-    static func name(_ item: Equipment) -> String {
-        "a " + item.id.replacingOccurrences(of: "-", with: " ")
     }
 
     static func empty(_ research: [Goal]) -> String {

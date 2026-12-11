@@ -54,32 +54,6 @@ struct SetupTests {
         #expect(s.injuredRegions(in: [a2, other]) == [.fingers])
     }
 
-    @Test func answersAreSavedToTheLocation() {
-        var s = setup(home.id)
-        s.answer("band", has: true)
-        s.answer("rings", has: false)
-        #expect(s.location?.equipment == ["hangboard", "band"] && s.location?.lacks == ["rings"])
-        s.answer("rings", has: true)
-        #expect(s.location?.equipment.contains("rings") == true && s.location?.lacks.isEmpty == true)
-        var none = Setup(profile: setup(nil).profile, goals: [], locationID: nil, start: .now)
-        none.profile.locations = []
-        none.answer("band", has: true)
-        #expect(none.location == nil)
-    }
-
-    @Test func asksForTheSmallestUnlockNotAlreadyRefused() {
-        var place = home
-        place.lacks = ["rings"]
-        let missing: [Exercise.ID: [Set<Equipment>]] = [
-            "row": [["rings"], ["band", "anchor"], ["band"]],
-            "curl": [["dumbbell"]],
-        ]
-        #expect(place.question(for: missing, order: ["row", "curl"]) == "band")
-        #expect(place.question(for: missing, order: ["curl", "row"]) == "dumbbell")
-        place.lacks = ["rings", "band", "dumbbell"]
-        #expect(place.question(for: missing, order: ["row", "curl"]) == nil)
-    }
-
     @Test func nextSessionIsTodayOrTheNextPlannedDay() {
         var calendar = Calendar(identifier: .iso8601)
         calendar.timeZone = TimeZone(identifier: "UTC")!

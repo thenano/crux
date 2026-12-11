@@ -23,12 +23,6 @@ public struct Setup: Hashable, Codable, Sendable {
         locationID = id
     }
 
-    /// Saves an on-demand equipment answer to the current location.
-    public mutating func answer(_ item: Equipment, has: Bool) {
-        guard let id = location?.id, let k = profile.locations.firstIndex(where: { $0.id == id }) else { return }
-        profile.locations[k].answer(item, has: has)
-    }
-
     /// Everything the user has at any place they train, household items included.
     public var equipment: Set<Equipment> { Set(profile.locations.flatMap(\.equipment)).union(Equipment.everyday) }
 
