@@ -113,8 +113,11 @@ func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
             continue
         }
         do {
+            // A reseed keeps the existing seed's id, so saved plans still point at it.
+            let existing = try? JSONDecoder().decode(
+                Program.self, from: Data(contentsOf: out.appending(path: "\(name).json")))
             let paste = try await Handoff.program(
-                fromPasted: research, id: UUID(), verifier: CrossrefVerifier(http: http))
+                fromPasted: research, id: existing?.id ?? UUID(), verifier: CrossrefVerifier(http: http))
             guard let review = read("review.txt") else {
                 try paste.reviewPrompt().write(to: file("review-prompt.txt"), atomically: true, encoding: .utf8)
                 print("→ \(goal): review needed (\(name).review-prompt.txt)")
