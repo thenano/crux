@@ -32,6 +32,7 @@ public struct WorkoutView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            Spacer(minLength: Space.l)
             Dial(screen: screen, tint: Self.tint(screen))
             if screen.side != .both {
                 Text(WorkoutRunner.hand(screen.side))
@@ -39,6 +40,7 @@ public struct WorkoutView: View {
                     .padding(.horizontal, Space.l).padding(.vertical, Space.s)
                     .background(Palette.surface2, in: Capsule())
             }
+            Spacer(minLength: Space.l)
             if let rating = screen.rating {
                 RatingView(rating: rating, askingPain: runner.askingPain, runner: runner)
             }
@@ -48,7 +50,6 @@ public struct WorkoutView: View {
             if let bar = screen.recovery {
                 RecoveryView(bar: bar)
             }
-            Spacer(minLength: 0)
             Controls(primary: screen.primary, finished: screen.phase == .finished, runner: runner)
         }
     }
@@ -76,7 +77,7 @@ struct Dial: View {
                 Text(screen.detail).font(.subheadline).foregroundStyle(Palette.muted)
             }
         }
-        .frame(width: 220, height: 220)
+        .frame(width: 260, height: 260)
         .accessibilityElement(children: .combine)
     }
 }

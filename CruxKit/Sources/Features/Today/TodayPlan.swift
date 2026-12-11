@@ -1,0 +1,53 @@
+import Domain
+
+/// Today's session at a glance (design 2): one row per exercise, in run order, and roughly how long it takes.
+public struct TodayPlan: Equatable, Sendable {
+    public struct Row: Equatable, Sendable {
+        public var name: String
+        public var dose: String
+        public var load: String
+        /// Runs inside another exercise's rest.
+        public var inRest: Bool
+    }
+
+    public var title: String
+    public var location: String
+    public var minutes: Int
+    public var rows: [Row]
+
+    public init(
+        title: String, location: String, steps: [Step], names: [Exercise.ID: String],
+        timing: SessionTiming = SessionTiming()
+    ) {
+        self.title = title
+        self.location = location
+        var order: [Exercise.ID] = []
+        var sets: [Exercise.ID: Set<Int>] = [:]
+        var first: [Exercise.ID: Step] = [:]
+        var seconds = Duration.zero
+        for step in steps {
+            if first[step.exerciseID] == nil {
+                order.append(step.exerciseID)
+                first[step.exerciseID] = step
+            }
+            sets[step.exerciseID, default: []].insert(step.set)
+            if step.fills == nil { seconds += timing.work(step.dose) + (step.recovery ?? .zero) }
+        }
+        minutes = Int((seconds / .seconds(60)).rounded(.up))
+        rows = order.map { id in
+            let step = first[id]!
+            return Row(
+                name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
+                load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil)
+        }
+    }
+
+    static func describe(_ dose: Dose) -> String {
+        switch dose {
+        case .reps(let n): "\(n)"
+        case .time(let t): "\(Format.wholeSeconds(t))s"
+        case .intervals(let reps, let on, let off):
+            "\(reps) reps \(Format.wholeSeconds(on)):\(Format.wholeSeconds(off))"
+        }
+    }
+}

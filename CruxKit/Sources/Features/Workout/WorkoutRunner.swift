@@ -283,7 +283,8 @@ public final class WorkoutRunner {
         let total = workout.steps.reduce(step.set) { $1.exerciseID == step.exerciseID ? max($0, $1.set) : $0 }
         var screen = WorkoutScreen(
             phase: step.fills == nil ? .work : .filler, eyebrow: "Set \(step.set) of \(total)",
-            title: name(of: step.exerciseID), label: "Reps", big: "", detail: Self.describe(step.load), side: step.side,
+            title: name(of: step.exerciseID), label: "Reps", big: "", detail: Format.describe(step.load),
+            side: step.side,
             primary: .done, progress: 0, resting: false, next: upcoming(after: step))
         if case .resting(let until) = workout.state, let main = mainStep, let length = main.recovery {
             let left = Duration.seconds(until.timeIntervalSince(t))
@@ -291,7 +292,7 @@ public final class WorkoutRunner {
             screen.phase = .rest
             screen.label = switching ? "Switch" : "Rest"
             if switching { screen.detail = Self.hand(step.side) }
-            screen.big = Self.countdown(left)
+            screen.big = Format.countdown(left)
             screen.left = left
             screen.primary = .skip
             screen.progress = Self.fraction(1 - left / length)
@@ -307,12 +308,12 @@ public final class WorkoutRunner {
         if let length = step.dose.length, let elapsed = workout.elapsed(at: t) {
             if case .paused = workout.state { screen.primary = .resume } else { screen.primary = .pause }
             screen.label = "Go"
-            screen.big = Self.countdown(length - elapsed)
+            screen.big = Format.countdown(length - elapsed)
             screen.left = length - elapsed
             screen.progress = Self.fraction(elapsed / length)
             if let interval = step.dose.interval(after: elapsed), case .intervals(let reps, _, _) = step.dose {
                 screen.label = interval.on ? "On" : "Off"
-                screen.big = Self.countdown(interval.left)
+                screen.big = Format.countdown(interval.left)
                 screen.left = interval.left
                 screen.detail = "Rep \(interval.rep) of \(reps) · " + screen.detail
                 screen.progress = Self.fraction(1 - interval.left / interval.length)
@@ -323,7 +324,7 @@ public final class WorkoutRunner {
             let mainRecovery = main.recovery
         {
             screen.recovery = RecoveryBar(
-                label: "\(name(of: main.exerciseID)) ready in", left: Self.clock(recoveryLeft),
+                label: "\(name(of: main.exerciseID)) ready in", left: Format.clock(recoveryLeft),
                 fraction: Self.fraction(recoveryLeft / mainRecovery))
         }
         return screen
@@ -354,39 +355,4 @@ public final class WorkoutRunner {
     }
 
     static func fraction(_ x: Double) -> Double { min(1, max(0, x)) }
-
-    /// Plain seconds under a minute, m:ss above.
-    static func countdown(_ d: Duration) -> String {
-        let s = wholeSeconds(d)
-        return s < 60 ? "\(s)" : clock(d)
-    }
-
-    static func wholeSeconds(_ d: Duration) -> Int {
-        max(0, Int((d / .seconds(1)).rounded(.up)))
-    }
-
-    /// m:ss, rounded up so the clock never shows 0:00 while time is left.
-    static func clock(_ d: Duration) -> String {
-        let s = wholeSeconds(d)
-        return "\(s / 60):" + (s % 60 < 10 ? "0" : "") + "\(s % 60)"
-    }
-
-    static func describe(_ load: Load) -> String {
-        switch load {
-        case .bodyweight: "Bodyweight"
-        case .band: "Band"
-        case .addedKg(let kg): signed(kg)
-        case .weight(let kg): "\(number(kg)) kg"
-        case .edge(let mm, let kg): kg == 0 ? "\(mm) mm" : "\(mm) mm · \(signed(kg))"
-        case .edgeLift(let mm, let kg): "\(mm) mm · lift \(number(kg)) kg"
-        }
-    }
-
-    static func signed(_ kg: Double) -> String {
-        (kg < 0 ? "−" : "+") + "\(number(abs(kg))) kg"
-    }
-
-    static func number(_ kg: Double) -> String {
-        kg == kg.rounded() ? "\(Int(kg))" : "\(kg)"
-    }
 }

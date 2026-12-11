@@ -1,14 +1,14 @@
 import Domain
 import SwiftUI
 
-/// Bundled Programs; tapping one starts its first session.
+/// Bundled Programs; tapping one opens its first session on Today.
 public struct ProgramListView: View {
     let programs: [Program]
-    let start: (Program) -> Void
+    let open: (Program) -> Void
 
-    public init(programs: [Program], start: @escaping (Program) -> Void) {
+    public init(programs: [Program], open: @escaping (Program) -> Void) {
         self.programs = programs
-        self.start = start
+        self.open = open
     }
 
     public var body: some View {
@@ -23,6 +23,6 @@ public struct ProgramListView: View {
     }
 
     func action(_ program: Program) -> () -> Void {
-        { start(program) }
+        { open(program) }
     }
 }

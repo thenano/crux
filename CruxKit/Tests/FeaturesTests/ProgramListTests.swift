@@ -31,13 +31,13 @@ struct ProgramListTests {
     }
 
     @Test func rendersTheList() {
-        let view = ProgramListView(programs: [Self.program], start: { _ in })
+        let view = ProgramListView(programs: [Self.program], open: { _ in })
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
     }
 
-    @Test func tappingARowStartsThatProgram() {
+    @Test func tappingARowOpensThatProgram() {
         var started: [String] = []
-        ProgramListView(programs: [Self.program], start: { started.append($0.goal) }).action(Self.program)()
+        ProgramListView(programs: [Self.program], open: { started.append($0.goal) }).action(Self.program)()
         #expect(started == ["Finger strength"])
     }
 }

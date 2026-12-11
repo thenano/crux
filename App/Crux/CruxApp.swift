@@ -10,6 +10,7 @@ import UIKit
 struct CruxApp: App {
     let container: ModelContainer
     let programs: [Program]
+    @State private var today: Program?
     @State private var runner: WorkoutRunner?
 
     init() {
@@ -25,8 +26,17 @@ struct CruxApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack {
-                ProgramListView(programs: programs, start: start)
+                ProgramListView(programs: programs) { today = $0 }
                     .navigationTitle("Crux")
+                    .navigationDestination(item: $today) { program in
+                        if let session = try? QuickStart(program: program) {
+                            TodayView(
+                                plan: TodayPlan(
+                                    title: program.goal, location: "Everything", steps: session.steps,
+                                    names: session.names)
+                            ) { start(program, session) }
+                        }
+                    }
             }
             .fullScreenCover(item: $runner) { runner in
                 WorkoutView(runner: runner)
@@ -46,8 +56,7 @@ struct CruxApp: App {
         }
     }
 
-    func start(_ program: Program) {
-        guard let session = try? QuickStart(program: program) else { return }
+    func start(_ program: Program, _ session: QuickStart) {
         runner = WorkoutRunner(
             sessionID: program.id, steps: session.steps, names: session.names,
             logs: SwiftDataLogStore(modelContainer: container),

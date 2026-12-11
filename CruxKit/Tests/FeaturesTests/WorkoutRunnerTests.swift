@@ -227,7 +227,7 @@ struct WorkoutRunnerTests {
         (.addedKg(5), "+5 kg"), (.edge(mm: 18, kg: 0), "18 mm"), (.edgeLift(mm: 20, kg: 30), "20 mm · lift 30 kg"),
     ])
     func loadsReadPlainly(_ load: Load, _ text: String) {
-        #expect(WorkoutRunner.describe(load) == text)
+        #expect(Format.describe(load) == text)
     }
 
     @Test func runTicksUntilCancelled() async {
@@ -285,7 +285,7 @@ struct WorkoutRunnerTests {
     }
 
     @Test func clockFormat() {
-        #expect(WorkoutRunner.clock(.seconds(125)) == "2:05" && WorkoutRunner.clock(.milliseconds(-300)) == "0:00")
-        #expect(WorkoutRunner.clock(.milliseconds(59_100)) == "1:00")
+        #expect(Format.clock(.seconds(125)) == "2:05" && Format.clock(.milliseconds(-300)) == "0:00")
+        #expect(Format.clock(.milliseconds(59_100)) == "1:00")
     }
 }

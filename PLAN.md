@@ -25,7 +25,7 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 - **Profile:** age band, experience, grades, days/hours, locations; opt-in sex/cycle, weight.
 - **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals, free text ("tennis elbow", "knee OA range", "surf pop-up"). Each resolves to a Program. Date, metric, priority.
 - **Condition:** injury/pain — region, side, mechanism, pain 0–10, red flags, phase (acute → protected → loading → return → healed).
-- **Context:** location + equipment (gym, home board, travel kit, nothing, crag). Picked before a session; never changes mid-session.
+- **Context:** location + equipment (gym, home board, travel kit, nothing, crag). Current location is sticky: set from Today's pill or Settings, used by every session until changed; never changes mid-session.
 - **Plan:** macro (to goal) → 3–4 wk blocks + deload → week → session → exercise prescription (sets, reps/time, load, rest, RPE).
 - **Program:** research output for a goal or condition — exercises, dosing, phase progression, citations, evidence grade.
 - **Exercise:** regions loaded, demand type, contraindications, video/image, cues, `sided` (runner splits into left/right steps), **variants**: each an equipment option + load type (squat: barbell | dumbbells | band | bodyweight). Runner picks the best variant the location has.
@@ -54,7 +54,7 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 - **Review (separate model call):** per source — type (systematic review, RCT, cohort, case, expert/practitioner, opinion), peer review, sample size, conflicts, whether it supports the claim. Grades each claim; unsupported or bogus → dropped.
 - **Gate:** no source or only rejected sources → Program rejected. Grade capped by source kind, and by how many exercises a claim covers (2 → moderate, 3+ → low). Load/dose bounds; exercises contraindicated by active conditions dropped. Evidence grade shown per exercise.
 - **Privacy:** request is de-identified; conditions sent only with per-provider health opt-in. Review prompt marks model/web text as untrusted data.
-- **Seed:** bundled Programs (climbing core, common rehab) made by the same pipeline at dev time, for offline use.
+- **Seed:** bundled Programs (climbing core, common rehab) made by the same pipeline at dev time, for offline use. A goal matches a seed first; research runs only when none fits.
 
 ## AI
 `PlanAdvisor` strategy → `[PlanEdit]` → safety check → diff → user applies (undoable).
