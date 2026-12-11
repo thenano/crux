@@ -32,8 +32,11 @@ struct ModelTests {
         let g = Goal(id: Fixture.id, text: "Send 7b+", role: .primary)
         #expect(g.targetDate == nil && g.programID == nil)
         #expect(GoalRole.allCases.sorted() == [.rehab, .primary, .secondary, .maintenance, .accessory])
-        #expect(Region.allCases.reversed().sorted() == Region.allCases && Region.fingers < .legs)
         #expect(try Fixture.roundTrip(g) == g)
+    }
+
+    @Test func regionsSortInDeclarationOrder() {
+        #expect(Region.allCases.reversed().sorted() == Region.allCases && Region.fingers < .legs)
     }
 
     @Test func planFlattensWeeks() throws {

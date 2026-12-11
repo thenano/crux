@@ -143,8 +143,6 @@ struct ResearchGateTests {
         #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
         p.phases[0].items[0].dose = .reps(5)
         #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
-        p.phases[0].items[0].dose = .reps(5)
-        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
         p.phases[0].items[0].load = .addedKg(10)
         #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
         p.phases[0].items[0].load = .band
@@ -207,6 +205,24 @@ struct ResearchGateTests {
         #expect(throws: GateError.noSupportedExercises) { try ResearchGate.apply(review, to: p, for: F.request) }
     }
 
+    @Test func acceptsTimedDose() throws {
+        var p = F.program
+        p.phases[0].items = [F.rx("wrist-curl", dose: .time(.seconds(45)))]
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+    }
+}
+
+struct FakeResearcher: Researcher {
+    let program: Program
+    func research(_ request: ResearchRequest) async throws -> Program { program }
+}
+
+struct FakeVerifier: SourceVerifier {
+    let results: [Source.ID: Verification]
+    func verify(_ source: Source) async -> Verification { results[source.id] ?? .unchecked }
+}
+
+struct ResearchRequestTests {
     @Test func deidentifiedRequestSendsHealthOnlyWhenOptedIn() {
         let profile = Profile(
             ageBand: .over40, experience: .advanced, grades: [], days: [], minutesPerSession: 60, locations: [],
@@ -226,12 +242,6 @@ struct ResearchGateTests {
         #expect(withheld.conditions.isEmpty)
     }
 
-    @Test func acceptsTimedDose() throws {
-        var p = F.program
-        p.phases[0].items = [F.rx("wrist-curl", dose: .time(.seconds(45)))]
-        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
-    }
-
     @Test func requestKeepsOnlyConditionSummary() throws {
         let condition = Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4), mechanism: "tennis")
         let request = ResearchRequest(
@@ -243,20 +253,16 @@ struct ResearchGateTests {
     }
 }
 
-struct FakeResearcher: Researcher {
-    let program: Program
-    func research(_ request: ResearchRequest) async throws -> Program { program }
-}
-
-struct FakeVerifier: SourceVerifier {
-    let results: [Source.ID: Verification]
-    func verify(_ source: Source) async -> Verification { results[source.id] ?? .unchecked }
+actor Received {
+    var program: Program?
+    func set(_ p: Program) { program = p }
 }
 
 struct FakeReviewer: SourceReviewer {
     let review: Review
+    var received = Received()
     func review(_ program: Program) async throws -> Review {
-        #expect(program.sources.allSatisfy { $0.verification != .unchecked || $0.id == "ghost" })
+        await received.set(program)
         return review
     }
 }
@@ -269,13 +275,16 @@ struct ResearchPipelineTests {
         program.sources = program.sources.map {
             var s = $0; s.verification = .unchecked; return s
         }
+        let reviewer = FakeReviewer(review: F.review)
         let pipeline = ResearchPipeline(
             researcher: FakeResearcher(program: program),
             verifier: FakeVerifier(results: ["rct": .resolved, "blog": .resolved]),
-            reviewer: FakeReviewer(review: F.review)
+            reviewer: reviewer
         )
         let result = try await pipeline.run(ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult))
         #expect(result.exercises.map(\.id) == ["wrist-curl"])
+        let reviewed = try #require(await reviewer.received.program)
+        #expect(reviewed.sources.filter { $0.verification == .unchecked }.map(\.id).allSatisfy { $0 == "ghost" })
     }
 
     @Test func retractedSourceRemovesItsClaims() async throws {

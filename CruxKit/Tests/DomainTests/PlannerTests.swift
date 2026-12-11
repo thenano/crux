@@ -179,6 +179,10 @@ struct PlannerTests {
             budget.load(of: item("x", sets: 4), exercise: exercise("x", demand: demand))[.core] ?? 0
         }
         #expect(load(.strength) == 4 && load(.endurance) == 2 && load(.rehab) == 2 && load(.mobility) == 0)
+    }
+
+    @Test func fingersHaveALowerLimitAndConditionsLowerIt() {
+        let budget = RegionBudget()
         #expect(budget.limit(for: .fingers, conditions: []) == 40 && budget.limit(for: .legs, conditions: []) == 60)
         #expect(budget.limit(for: .fingers, conditions: [.fingers]) == 24)
     }
