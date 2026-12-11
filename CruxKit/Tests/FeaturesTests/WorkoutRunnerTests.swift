@@ -170,6 +170,15 @@ struct WorkoutRunnerTests {
         #expect(saved[0].date == clock.now)
     }
 
+    @Test func aContextSwitchCanEndTheSession() async {
+        let r = runner([step("pull", dose: .reps(5)), step("pull", set: 2, dose: .reps(5))])
+        r.primary()
+        r.replaceRemaining(with: [step("pull", dose: .reps(5))])
+        #expect(r.session != nil)
+        await r.pending?.value
+        #expect(await usage.events.contains(.contextSwitched))
+    }
+
     @Test func postSessionAnswersUpdateTheSavedSession() async {
         let r = runner([step("hang"), step("hang", set: 2)])
         r.feel(4)

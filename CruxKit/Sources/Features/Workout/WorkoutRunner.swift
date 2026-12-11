@@ -160,6 +160,13 @@ public final class WorkoutRunner {
         record(.workoutBack)
     }
 
+    /// The rest of the session rebuilt for another location.
+    public func replaceRemaining(with steps: [Step]) {
+        workout.replaceRemaining(with: steps, at: read())
+        finishIfDone()
+        record(.contextSwitched)
+    }
+
     /// Effort for the set whose rest is running.
     public func rate(_ rpe: RPE) {
         guard let set = rateable else { return }

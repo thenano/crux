@@ -114,6 +114,21 @@ struct WorkoutTests {
         #expect(w.logs.map(\.side) == [.left, .right] && w.state == .finished)
     }
 
+    @Test func aContextSwitchKeepsWhatIsDoneAndSwapsTheRest() {
+        var w = Workout(steps: [step("pull"), step("pull", set: 2, recovery: 60), step("hang")], now: t0)
+        w.done(at(10))
+        let rows = [step("pull", set: 2, recovery: 60), step("rows"), step("pull")]
+        w.replaceRemaining(with: rows, at: at(20))
+        #expect(w.steps.map(\.exerciseID) == ["pull", "pull", "rows"] && w.logs.count == 1)
+        #expect(w.state == .working(started: at(20), banked: .zero))
+        w.done(at(40))
+        #expect(w.state == .resting(until: at(100)))
+        w.replaceRemaining(with: [step("pull", set: 2), step("hang")], at: at(50))
+        #expect(w.state == .resting(until: at(100)) && w.current?.exerciseID == "hang")
+        w.replaceRemaining(with: [step("pull"), step("pull", set: 2)], at: at(60))
+        #expect(w.state == .finished && w.recoveryUntil == nil)
+    }
+
     @Test func cueTonesRiseToStartAndFallToStop() {
         #expect(Cue.go.tone.hertz > Cue.count(1).tone.hertz && Cue.count(2).tone.hertz > Cue.stop.tone.hertz)
         #expect(Cue.stop.tone.seconds > Cue.go.tone.seconds && Cue.go.tone.seconds > Cue.count(3).tone.seconds)

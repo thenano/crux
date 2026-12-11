@@ -12,7 +12,7 @@ public struct Workout: Equatable, Sendable {
         case finished
     }
 
-    public let steps: [Step]
+    public private(set) var steps: [Step]
     public private(set) var index = 0
     public private(set) var state: State
     /// End of the current main step's recovery, while its fillers run.
@@ -103,6 +103,27 @@ public struct Workout: Equatable, Sendable {
     public mutating func resume(_ now: Date) {
         guard case .paused(let banked) = state else { return }
         state = .working(started: now, banked: banked)
+    }
+
+    /// A context switch: what's left becomes `resolved` (the session rebuilt for another location), minus sets
+    /// already done. Done steps and their logs stay. Work restarts on the new current step; a rest runs on.
+    public mutating func replaceRemaining(with resolved: [Step], at now: Date) {
+        let done = Set(steps[..<index].map(Slot.init))
+        steps = Array(steps[..<index]) + resolved.filter { !done.contains(Slot($0)) }
+        if current == nil {
+            state = .finished
+            recoveryUntil = nil
+        } else if case .resting = state {
+        } else {
+            state = .working(started: now, banked: .zero)
+        }
+    }
+
+    struct Slot: Hashable {
+        let exerciseID: Exercise.ID
+        let set: Int
+        let side: Side
+        init(_ step: Step) { (exerciseID, set, side) = (step.exerciseID, step.set, step.side) }
     }
 
     /// RPE, pain or a corrected load for a finished set: every side of it. Log `k` is step `k`'s.

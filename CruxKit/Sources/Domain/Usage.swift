@@ -2,7 +2,7 @@
 public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case workoutStarted, workoutFinished
     case workoutPause, workoutResume, workoutDone, workoutSkip, workoutBack, setRated, painReported
-    case sessionFeel, sessionAmount, sessionSaved
+    case sessionFeel, sessionAmount, sessionSaved, contextSwitched
 }
 
 /// On-device counters. They leave only through the user's own share.
