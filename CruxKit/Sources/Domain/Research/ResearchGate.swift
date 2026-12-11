@@ -101,18 +101,15 @@ public enum ResearchGate {
 
     /// Load bounds; finger hangs at most 60 s.
     static func isSane(_ load: Load, _ dose: Dose) -> Bool {
-        switch load {
-        case .bodyweight, .band: return true
-        case .addedKg(let kg): return (-60...60).contains(kg)
-        case .weight(let kg): return (0...200).contains(kg)
-        case .edge(let mm, let kg):
-            guard (6...40).contains(mm), (-60...60).contains(kg) else { return false }
-            if case .time(let t) = dose { return t <= .seconds(60) }
-            return true
-        case .edgeLift(let mm, let kg):
-            guard (6...40).contains(mm), (0...150).contains(kg) else { return false }
-            if case .time(let t) = dose { return t <= .seconds(60) }
-            return true
+        if let mm = load.edgeMM {
+            guard (6...40).contains(mm) else { return false }
+            if case .time(let t) = dose, t > .seconds(60) { return false }
+        }
+        return switch load {
+        case .bodyweight, .band: true
+        case .addedKg(let kg), .edge(_, let kg): (-60...60).contains(kg)
+        case .weight(let kg): (0...200).contains(kg)
+        case .edgeLift(_, let kg): (0...150).contains(kg)
         }
     }
 }

@@ -46,34 +46,16 @@ public struct SessionBuilder: Sendable {
         switch kind {
         case .bodyweight: return .bodyweight
         case .band: return .band
-        case .addedKg: return .addedKg(load.addedKg)
         case .weight:
             if case .weight(let kg) = load { return .weight(kg) }
             return .weight(0)
-        case .edge, .weightedEdge: return .edge(mm: snap(load.edgeMM, to: edges), kg: load.addedKg)
-        case .edgeLift: return .edgeLift(mm: snap(load.edgeMM, to: edges), kg: liftKg ?? 0)
+        case .addedKg, .edge, .weightedEdge, .edgeLift:
+            let mm = snap(load.edgeMM ?? Load.defaultEdgeMM, to: edges)
+            return Load(kind: kind, kg: kind == .edgeLift ? liftKg : load.addedKg, edgeMM: mm)
         }
     }
 
     static func snap(_ mm: Int, to edges: [Int]) -> Int {
         edges.filter { $0 >= mm }.min() ?? edges.max() ?? mm
-    }
-}
-
-extension Load {
-    /// Edge depth, or the 20 mm default for loads without one.
-    var edgeMM: Int {
-        switch self {
-        case .edge(let mm, _), .edgeLift(let mm, _): mm
-        default: 20
-        }
-    }
-
-    /// Kg added to bodyweight (hangs, weighted calisthenics); zero otherwise.
-    var addedKg: Double {
-        switch self {
-        case .addedKg(let kg), .edge(_, let kg): kg
-        default: 0
-        }
     }
 }

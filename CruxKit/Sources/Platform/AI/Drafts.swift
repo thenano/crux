@@ -31,7 +31,7 @@ struct ProgramDraft: Codable, Sendable {
     struct ItemDraft: Codable, Sendable {
         let exerciseId: String
         let sets: Int
-        let doseKind: String
+        let doseKind: DoseKind
         let dose: Int
         let loadKind: LoadKind
         let loadKg: Double?
@@ -109,6 +109,10 @@ struct ProgramDraft: Codable, Sendable {
     }
 }
 
+enum DoseKind: String, Codable, Sendable {
+    case reps, seconds
+}
+
 enum DraftError: Error, Equatable {
     case invalidRPE(String)
 }
@@ -117,18 +121,11 @@ extension ProgramDraft.ItemDraft {
     /// RPE outside 1...10 is rejected, not clamped.
     func prescription() throws(DraftError) -> Prescription {
         guard (1...10).contains(targetRpe) else { throw .invalidRPE(exerciseId) }
-        let load: Load =
-            switch loadKind {
-            case .bodyweight: .bodyweight
-            case .addedKg: .addedKg(loadKg ?? 0)
-            case .weight: .weight(loadKg ?? 0)
-            case .edge, .weightedEdge: .edge(mm: edgeMm.flatMap { $0 > 0 ? $0 : nil } ?? 20, kg: loadKg ?? 0)
-            case .band: .band
-            case .edgeLift: .edgeLift(mm: edgeMm.flatMap { $0 > 0 ? $0 : nil } ?? 20, kg: loadKg ?? 0)
-            }
         return Prescription(
-            exerciseID: exerciseId, sets: sets, dose: doseKind == "seconds" ? .time(.seconds(dose)) : .reps(dose),
-            load: load, rest: .seconds(restSeconds), targetRPE: RPE(targetRpe)
+            exerciseID: exerciseId, sets: sets,
+            dose: doseKind == .seconds ? .time(.seconds(dose)) : .reps(dose),
+            load: Load(kind: loadKind, kg: loadKg, edgeMM: edgeMm), rest: .seconds(restSeconds),
+            targetRPE: RPE(targetRpe)
         )
     }
 }

@@ -106,6 +106,14 @@ struct ClaudeResearchTests {
         }
     }
 
+    @Test func unknownDoseKindFailsToDecode() {
+        let json =
+            #"{"exercise_id":"x","sets":1,"dose_kind":"minutes","dose":1,"load_kind":"band","load_kg":null,"edge_mm":null,"rest_seconds":0,"target_rpe":5}"#
+        #expect(throws: DecodingError.self) {
+            try JSONResource.decode(ProgramDraft.ItemDraft.self, from: Data(json.utf8))
+        }
+    }
+
     @Test func badRPEFailsTheWholeProgram() {
         let bad = AIFixture.programJSON.replacingOccurrences(of: #""target_rpe":6"#, with: #""target_rpe":11"#)
         #expect(throws: DraftError.invalidRPE("wrist-ext")) { try Handoff.program(fromPasted: bad, id: Self.id) }

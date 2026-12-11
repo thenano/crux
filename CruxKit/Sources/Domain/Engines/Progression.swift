@@ -72,13 +72,18 @@ public struct RPEProgression: ProgressionStrategy {
         }
     }
 
+    /// External kg moved by one step, never below zero.
+    func lifted(_ kg: Double, harder: Bool, pct: Double) -> Double {
+        max(0, kg + step(kg, harder: harder, pct: pct))
+    }
+
     func adjust(_ rx: inout Prescription, harder: Bool) {
         let pct = harder ? up : down
         switch rx.load {
         case .addedKg(let kg):
             rx.load = .addedKg(shift(kg, harder: harder, pct: pct))
         case .weight(let kg):
-            rx.load = .weight(max(0, kg + step(kg, harder: harder, pct: pct)))
+            rx.load = .weight(lifted(kg, harder: harder, pct: pct))
         case .edge(let mm, let kg) where addsWeight:
             rx.load = .edge(mm: mm, kg: shift(kg, harder: harder, pct: pct))
         case .edge(let mm, let kg):
@@ -89,7 +94,7 @@ public struct RPEProgression: ProgressionStrategy {
                 rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
             }
         case .edgeLift(let mm, let kg):
-            rx.load = .edgeLift(mm: mm, kg: max(0, kg + step(kg, harder: harder, pct: pct)))
+            rx.load = .edgeLift(mm: mm, kg: lifted(kg, harder: harder, pct: pct))
         case .bodyweight, .band:
             rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
         }
