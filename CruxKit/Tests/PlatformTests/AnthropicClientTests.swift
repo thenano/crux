@@ -1,0 +1,92 @@
+import Foundation
+import Testing
+
+@testable import Platform
+
+struct JSONValueTests {
+    @Test func roundTripsEveryKind() throws {
+        let value = try JSONValue.parse(#"{"a":[null,true,1.5,"s",{"b":[]}]}"#)
+        #expect(try JSONDecoder().decode(JSONValue.self, from: JSONEncoder().encode(value)) == value)
+        #expect(value["a"]?.array?.count == 5 && value["a"]?.array?[3].string == "s")
+        #expect(value["missing"] == nil && JSONValue.null["a"] == nil && JSONValue.null.string == nil)
+        #expect(JSONValue.null.array == nil)
+    }
+}
+
+struct AnthropicClientTests {
+    let schema = JSONValue.object(["type": .string("object")])
+
+    func client(_ http: FakeHTTP, maxPauses: Int = 5) -> AnthropicClient {
+        AnthropicClient(http: http, apiKey: "test-key", maxPauses: maxPauses)
+    }
+
+    func body(_ request: URLRequest) throws -> JSONValue {
+        try JSONDecoder().decode(JSONValue.self, from: request.httpBody!)
+    }
+
+    @Test func sendsStructuredResearchRequest() async throws {
+        let http = FakeHTTP([(200, AIFixture.response(#"{"ok":true}"#))])
+        let data = try await client(http).answer(system: "sys", prompt: "hi", schema: schema)
+        #expect(String(decoding: data, as: UTF8.self) == #"{"ok":true}"#)
+        let request = http.requests[0]
+        #expect(request.url == AnthropicClient.endpoint && request.httpMethod == "POST")
+        #expect(request.value(forHTTPHeaderField: "x-api-key") == "test-key")
+        #expect(request.value(forHTTPHeaderField: "anthropic-version") == "2026-10-21")
+        #expect(request.value(forHTTPHeaderField: "anthropic-beta") == "server-side-fallback-2026-07-01")
+        let b = try body(request)
+        #expect(b["model"]?.string == "claude-opus-5-5" && b["system"]?.string == "sys")
+        #expect(b["fallbacks"]?.string == "default" && b["container"] == nil)
+        #expect(b["output_config"]?["format"]?["schema"] == schema)
+        #expect(b["tools"]?.array?.compactMap { $0["type"]?.string } == ["web_search_20260318", "web_fetch_20260318"])
+    }
+
+    @Test func resumesPausedTurnsWithContainer() async throws {
+        let http = FakeHTTP([
+            (200, AIFixture.response("", stop: "pause_turn", container: "c1")), (200, AIFixture.response("{}")),
+        ])
+        _ = try await client(http).answer(system: "s", prompt: "p", schema: schema)
+        let second = try body(http.requests[1])
+        #expect(second["messages"]?.array?.count == 2)
+        #expect(second["messages"]?.array?[1]["role"]?.string == "assistant")
+        #expect(second["container"]?.string == "c1")
+    }
+
+    @Test func stopsAfterTooManyPauses() async {
+        let pause = AIFixture.response("", stop: "pause_turn")
+        let http = FakeHTTP([(200, pause), (200, pause)])
+        await #expect(throws: AIError.tooManyPauses) {
+            try await client(http, maxPauses: 1).answer(system: "s", prompt: "p", schema: schema)
+        }
+    }
+
+    @Test(arguments: [
+        ("refusal", AIError.refused), ("max_tokens", AIError.truncated),
+    ])
+    func stopReasonsThrow(stop: String, error: AIError) async {
+        let http = FakeHTTP([(200, AIFixture.response("x", stop: stop))])
+        await #expect(throws: error) { try await client(http).answer(system: "s", prompt: "p", schema: schema) }
+    }
+
+    @Test(arguments: [(401, AIError.badKey), (403, AIError.badKey), (529, AIError.http(529))])
+    func httpErrors(status: Int, error: AIError) async {
+        let http = FakeHTTP([(status, "{}")])
+        await #expect(throws: error) { try await client(http).answer(system: "s", prompt: "p", schema: schema) }
+    }
+
+    @Test func emptyAnswerThrows() async {
+        let http = FakeHTTP([(200, #"{"stop_reason":"end_turn","content":[{"type":"web_search_tool_result"}]}"#)])
+        await #expect(throws: AIError.noAnswer) {
+            try await client(http).answer(system: "s", prompt: "p", schema: schema)
+        }
+        let none = FakeHTTP([(200, #"{"stop_reason":"end_turn"}"#)])
+        await #expect(throws: AIError.noAnswer) {
+            try await client(none).answer(system: "s", prompt: "p", schema: schema)
+        }
+    }
+
+    @Test func pauseWithoutContentStillResumes() async throws {
+        let http = FakeHTTP([(200, #"{"stop_reason":"pause_turn"}"#), (200, AIFixture.response("{}"))])
+        _ = try await client(http).answer(system: "s", prompt: "p", schema: schema)
+        #expect(try body(http.requests[1])["messages"]?.array?[1]["content"] == .array([]))
+    }
+}

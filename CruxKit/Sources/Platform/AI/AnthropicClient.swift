@@ -1,0 +1,88 @@
+import Foundation
+
+public enum AIError: Error, Equatable, Sendable {
+    case badKey
+    case http(Int)
+    case refused
+    case truncated
+    case tooManyPauses
+    case noAnswer
+}
+
+/// Minimal Messages API client (no Swift SDK exists). One structured-output request with web research tools;
+/// resumes `pause_turn` up to `maxPauses`.
+public struct AnthropicClient: Sendable {
+    let http: any HTTPClient
+    let apiKey: String
+    public var model: String
+    public var maxPauses: Int
+
+    public init(http: any HTTPClient, apiKey: String, model: String = "claude-opus-5-5", maxPauses: Int = 5) {
+        self.http = http
+        self.apiKey = apiKey
+        self.model = model
+        self.maxPauses = maxPauses
+    }
+
+    static let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
+    static let tools: JSONValue = .array([
+        .object(["type": .string("web_search_20260318"), "name": .string("web_search")]),
+        .object(["type": .string("web_fetch_20260318"), "name": .string("web_fetch")]),
+    ])
+
+    /// Returns the final answer's JSON text, which matches `schema`.
+    public func answer(system: String, prompt: String, schema: JSONValue) async throws -> Data {
+        var messages: [JSONValue] = [.object(["role": .string("user"), "content": .string(prompt)])]
+        var container: JSONValue?
+        for _ in 0...maxPauses {
+            var body: [String: JSONValue] = [
+                "model": .string(model),
+                "max_tokens": .number(16000),
+                "system": .string(system),
+                "messages": .array(messages),
+                "tools": Self.tools,
+                "fallbacks": .string("default"),
+                "output_config": .object([
+                    "effort": .string("high"),
+                    "format": .object(["type": .string("json_schema"), "schema": schema]),
+                ]),
+            ]
+            body["container"] = container
+            let response = try await send(.object(body))
+            if let id = response["container"]?["id"] { container = id }
+            switch response["stop_reason"]?.string {
+            case "pause_turn":
+                messages.append(.object(["role": .string("assistant"), "content": response["content"] ?? .array([])]))
+            case "refusal": throw AIError.refused
+            case "max_tokens": throw AIError.truncated
+            default: return try Self.finalText(response)
+            }
+        }
+        throw AIError.tooManyPauses
+    }
+
+    func send(_ body: JSONValue) async throws -> JSONValue {
+        var request = URLRequest(url: Self.endpoint, timeoutInterval: 600)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "content-type")
+        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue("2026-10-21", forHTTPHeaderField: "anthropic-version")
+        request.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta")
+        request.httpBody = try JSONEncoder().encode(body)
+        let (data, response) = try await http.data(for: request)
+        switch response.statusCode {
+        case 200: return try JSONDecoder().decode(JSONValue.self, from: data)
+        case 401, 403: throw AIError.badKey
+        default: throw AIError.http(response.statusCode)
+        }
+    }
+
+    /// Text blocks after the last non-text block (tool results), joined.
+    static func finalText(_ response: JSONValue) throws -> Data {
+        let blocks = response["content"]?.array ?? []
+        let tail = blocks.reversed().prefix { $0["type"]?.string == "text" }.reversed()
+        let text = tail.compactMap { $0["text"]?.string }.joined()
+        guard !text.isEmpty else { throw AIError.noAnswer }
+        return Data(text.utf8)
+    }
+}
