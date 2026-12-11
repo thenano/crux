@@ -1,759 +1,1252 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
-        "max-hang",
-        "recruitment-pull"
+      "exerciseIDs" : [
+        "max-hangs",
+        "recruitment-pulls"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "bohm-2015"
       ],
-      "statement": "A meta-analysis of 27 studies found that tendon stiffness gains depend on loading intensity (high loads, such as 90% of maximal voluntary contraction), not on contraction type, so isometric holds work as well as other contraction types. Effects tended to be larger with interventions of 12 weeks or more. This is why high-effort recruitment pulls and max hangs are the core of the Build and Intensify phases, and why the program runs 13 weeks. The evidence comes from Achilles and patellar tendons and is extrapolated to the finger flexors."
+      "statement" : "A meta-analysis of 27 studies found tendon stiffness gains depend on high loading intensity (around 90% of maximal voluntary contraction), not contraction type, so isometrics work as well as other contraction types; effects tended to be larger over 12 weeks or more. This is why max hangs and recruitment pulls anchor the Build and Intensify phases and the program runs 13 weeks. Evidence is from Achilles and patellar tendons, extrapolated to the finger flexors."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "max-hangs",
         "density-hang",
-        "max-hang",
-        "recruitment-pull"
+        "recruitment-pulls"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "oranchuk-2019"
       ],
-      "statement": "A systematic review of isometric training concluded that contractions at 70% of maximum or more are needed to improve tendon structure and function. Lower intensities still increased muscle size and maximal force. This supports high-effort recruitment pulls and max hangs for tendon adaptation, with long submaximal density hangs as supporting volume."
+      "statement" : "A systematic review of isometric training concluded that contractions at 70% of maximum or more are needed to improve tendon structure and function, while lower intensities still increased muscle size and maximal force. This supports high-effort max hangs and recruitment pulls for tendon adaptation, with long submaximal density hangs as supporting volume."
     },
     {
-      "exerciseIDs": [
-        "recruitment-pull",
-        "density-hang"
+      "exerciseIDs" : [
+        "max-hangs",
+        "abrahangs-low-intensity-hang"
       ],
-      "grade": 2,
-      "sourceIDs": [
-        "nelson-2019-simplest"
+      "grade" : 3,
+      "sourceIDs" : [
+        "gilmore-2024"
       ],
-      "statement": "Tyler Nelson (Camp4 Human Performance) prescribes two hangboard isometrics. Density hangs are two-arm hangs on an edge you can hold for 20-40 s, which he uses to build tendon and muscle density through slow, sustained loading. Recruitment pulls are one-arm, maximal-effort pulls with the feet on the floor and the elbow at 120-150 degrees, ramping up over 1-2 s and then pulling for 3-5 s. He suggests 2-3 finger sessions a week, kept 4-6 hours apart from climbing."
+      "statement" : "A retrospective cohort of 526 app users found a 10-minute low-intensity protocol (feet on the floor, about 40% effort on an 18-22 mm edge, 10 s on and 20 s off across several grips, at least 6 h between sessions) raised strength-to-weight about as much as 10 s max hangs at 85-95% of 1RM (+2.5% vs +3.2%), and doing both gave additive gains (+5.8%). The design is non-randomised, load was not measured, and the protocol's creator is a co-author."
     },
     {
-      "exerciseIDs": [
-        "tendon-primer-hang"
+      "exerciseIDs" : [
+        "submax-edge-holds",
+        "abrahangs-low-intensity-hang"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "ditz-2025-baar-isometrics"
       ],
-      "statement": "A clinician's summary of Keith Baar's tendon research reports that tendon cells stop responding after about 10 minutes of loading. It recommends short isometric bouts (about 5-10 minutes) at low effort, using 10-30 s holds spaced at least 6 hours apart. The summary also reports that Gilmore, Klimek, Abrahamsson and Baar (2024) used short submaximal isometric tendon protocols in rock climbers. This is the basis for the brief, low-effort tendon primer hang. The source is secondary and practitioner-level, so treat it as lower-certainty evidence."
+      "statement" : "A clinician's summary of Keith Baar's research reports tendon cells stop responding after about 10 minutes of loading, and recommends short low-effort isometric bouts of 10-30 s holds, spaced at least 6 hours apart. Feet-assisted one-hand edge holds follow that dose and are an equivalent low-load alternative to Abrahangs. The source is secondary and practitioner-level."
+    },
+    {
+      "exerciseIDs" : [
+        "low-load-block-hold"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2023-block-pulls",
+        "ditz-2025-baar-isometrics"
+      ],
+      "statement" : "A physiotherapist's guide to block pulls notes that a weight on a lifting block allows very light, quantifiable loading, and that static holds are simpler and gentler on the fingers than reps. This makes a low-load one-hand block hold a measurable alternative to feet-assisted low-intensity hangs, dosed by the same 10-30 s easy holds and 10-minute cap."
+    },
+    {
+      "exerciseIDs" : [
+        "density-hang"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "nelson-2019-simplest"
+      ],
+      "statement" : "Tyler Nelson (Camp4 Human Performance) prescribes density hangs: two-arm hangs on an edge held for about 20-40 s, progressed first by holding longer on the same edge and then by moving to a smaller edge once 30 s is easy. He suggests 2-3 finger sessions a week, at least 4-6 hours from climbing."
+    },
+    {
+      "exerciseIDs" : [
+        "density-hang",
+        "density-block-hold"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2023-block-pulls",
+        "nelson-2019-simplest"
+      ],
+      "statement" : "Block pulls can be progressed toward holds of 10-15 s or longer by trimming load 2-5% and building hold time, then adding weight again. A one-hand block hold of about 20-40 s gives the same long submaximal isometric stimulus as a density hang without needing a hangboard. The density-hang dose is Nelson's; the block substitution is practitioner reasoning, not trial evidence."
+    },
+    {
+      "exerciseIDs" : [
+        "recruitment-pulls"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "nelson-2019-simplest"
+      ],
+      "statement" : "Nelson's recruitment pulls are one-arm, maximal-effort pulls with the feet on the floor and the elbow at 120-150 degrees, ramping force over 1-2 s and then pulling as hard as possible for 3-5 s, on an edge you could hold about 5 s one-armed. Maximal intent, not lifting off the floor, is the stimulus."
+    },
+    {
+      "exerciseIDs" : [
+        "one-arm-max-hang",
+        "recruitment-pulls"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "devise-2022"
+      ],
+      "statement" : "In an RCT of 54 advanced climbers, 4 weeks of 6 s maximal one-hand hangs (2 sets of 6 per hand, 3 min rest, slope and half-crimp grips) raised maximal finger strength by about 14%, the most of any group, but did not significantly improve stamina or endurance. This supports one-arm max hangs as a short maximal-effort alternative to recruitment pulls."
+    },
+    {
+      "exerciseIDs" : [
+        "density-hang"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "devise-2022"
+      ],
+      "statement" : "In the same RCT, two-hand hangs at 80% of max (10 s on, 6 s off) improved strength, stamina and endurance, whereas 60% did not significantly raise maximal strength, so long submaximal density hangs are kept as supporting volume rather than the main strength stimulus."
+    },
+    {
+      "exerciseIDs" : [
+        "max-hangs",
+        "min-edge-max-hang"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "lopez-2019"
+      ],
+      "statement" : "In an 8-week randomised trial of advanced climbers, MaxHangs were 10 s half-crimp hangs with load set for about 3 s in reserve, 3-5 sets and 3 min rest, twice a week; the first 4 weeks added weight on an 18 mm edge, the last 4 used the minimum edge at bodyweight. Grip endurance rose 34% by week 8. This supports both max hangs and minimum-edge max hangs at the same 10 s dose."
+    },
+    {
+      "exerciseIDs" : [
+        "min-edge-max-hang",
+        "max-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "mundry-2021"
+      ],
+      "statement" : "An 8-week RCT found hangboarding progressed by adding 1.25 kg significantly improved grip strength over climbing alone, while progressing by smaller edges did not reach significance (the study was underpowered to compare the two). Added weight is therefore the preferred variant of max hangs, with minimum-edge hangs as a lower-certainty alternative when no weights are available."
+    },
+    {
+      "exerciseIDs" : [
+        "max-hangs",
+        "min-edge-max-hang",
+        "density-hang"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "stien-2023",
+        "hermans-2022"
+      ],
+      "statement" : "A meta-analysis of RCTs found that finger-flexor resistance training such as hangboarding improved finger strength, rate of force development and forearm endurance more than climbing alone, and a 10-week RCT of hangboarding twice a week raised 23 mm rung peak force about 17% more than controls."
+    },
+    {
+      "exerciseIDs" : [
+        "max-block-lift"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2023-block-pulls"
+      ],
+      "statement" : "A physiotherapist's block-pull guide finds lifting a loaded block one hand at a time an easily measured, progressible way to train finger strength, starting from an estimated 1RM and adding small increments, with holds of 10-15 s or more. A one-hand max block hold therefore substitutes for a 10 s max hang or a short maximal recruitment effort at the same edge and rest. No trial has compared lifting with hanging."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [
+      "contraindications" : [
+        "shoulders",
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Keep your feet on the floor or a chair and load an 18-22 mm edge only until you feel a small strain in the forearms (about 40% effort).",
+        "Hang 10 s, rest 20 s, for about 10 minutes, cycling open-hand, three-finger and half-crimp grips.",
+        "Leave at least 6 hours before climbing or a hard finger session.",
+        "It should feel easy. Stop if finger pain goes above 3\/10 or has not settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "abrahangs-low-intensity-hang",
+      "media" : "https:\/\/www.youtube.com\/watch?v=3FNZdixeuZw",
+      "mode" : "timed",
+      "name" : "Low-intensity feet-assisted hangs (Abrahangs)",
+      "regions" : [
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "door-frame"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
         "elbows",
         "shoulders",
         "fingers"
       ],
-      "cues": [
-        "Keep your feet on the floor or a chair so you hold only part of your bodyweight. Aim for an easy effort of about 2-3/10.",
-        "Use an open-hand or half-crimp grip on a big edge (about 20-25 mm). Hold steady and still, with no bouncing.",
-        "Keep the whole bout to about 5-10 minutes. Doing more in one go does not add tendon stimulus.",
-        "If you want a second bout in the day, wait at least 6 hours. Stop if finger pain goes above 3/10 or has not settled by the next morning."
+      "cues" : [
+        "Use a 20-25 mm edge with your feet on the floor, taking only part of your bodyweight through one hand.",
+        "Hold still for 10-30 s at an easy effort (about 3\/10), then rest.",
+        "Keep the whole bout to about 10 minutes; more does not add tendon stimulus.",
+        "Stop if finger pain goes above 3\/10 or has not settled by the next morning."
       ],
-      "demand": "rehab",
-      "id": "tendon-primer-hang",
-      "mode": "timed",
-      "name": "Low-intensity feet-assisted isometric hang (tendon primer)",
-      "regions": [
-        "fingers",
-        "pull"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "lifting-edge",
-            "weights"
-          ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
-            "climbing-wall"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "door-frame"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "fingers",
-        "elbows",
-        "shoulders"
-      ],
-      "cues": [
-        "Hang with both arms on an edge you can hold for about 20-40 s. Arms can be straight or slightly bent at the elbow.",
-        "Load slowly and smoothly, then hold still. Never drop onto the edge.",
-        "Progress by holding longer on the same edge first, and only then move to a smaller edge.",
-        "Stop the set if finger pain goes above 3/10."
-      ],
-      "demand": "hypertrophy",
-      "id": "density-hang",
-      "mode": "timed",
-      "name": "Density hang (long-duration isometric hang)",
-      "regions": [
-        "fingers",
-        "pull"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "climbing-wall"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "lifting-edge",
-            "weights"
-          ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "elbows",
-        "fingers",
-        "shoulders"
-      ],
-      "cues": [
-        "Use one arm and keep your feet on the ground. Stand under the edge with your elbow slightly bent (about 120-150 degrees), not locked straight.",
-        "Build up force over 1-2 s, then pull down as hard as you can for the remaining 3-5 s.",
-        "You do not need to lift off the floor. Maximal intent is what matters.",
-        "Rest fully between efforts and do the same on both hands."
-      ],
-      "demand": "neural",
-      "id": "recruitment-pull",
-      "mode": "timed",
-      "name": "One-arm recruitment pull (feet-on-floor maximal isometric)",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "submax-edge-holds",
+      "mode" : "timed",
+      "name" : "Feet-assisted submaximal edge holds",
+      "regions" : [
         "pull",
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "hangboard"
           ],
-          "load": "edge"
+          "load" : "edge"
         },
         {
-          "equipment": [
-            "weights",
+          "equipment" : [
             "lifting-edge"
           ],
-          "load": "weight"
+          "load" : "edgeLift"
         },
         {
-          "equipment": [
-            "door-frame"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
+          "equipment" : [
             "climbing-wall"
           ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
+          "load" : "edge"
         }
       ]
     },
     {
-      "contraindications": [
+      "contraindications" : [
+        "shoulders",
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Hang a light, known weight from a lifting edge (about 20-22 mm) and lift it by standing up, not by pulling with the back.",
+        "Hold still for 10-30 s in an open-hand or half-crimp grip at an easy effort.",
+        "Add load in small steps only when holds feel easy and pain-free.",
+        "Stop if finger pain goes above 3\/10."
+      ],
+      "demand" : "rehab",
+      "id" : "low-load-block-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=I_-YapmymjA",
+      "mode" : "timed",
+      "name" : "Low-load one-hand block hold",
+      "regions" : [
+        "fingers",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "lifting-edge",
+            "weights"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Hang with both arms on an edge you can hold for about 20-40 s, arms straight or slightly bent.",
+        "Load slowly and smoothly, then hold still. Never drop onto the edge.",
+        "Progress by holding longer on the same edge; move to a smaller edge once 30 s is easy.",
+        "Stop the set if finger pain goes above 3\/10."
+      ],
+      "demand" : "hypertrophy",
+      "id" : "density-hang",
+      "media" : "https:\/\/www.youtube.com\/watch?v=YDMdP6juY4w",
+      "mode" : "timed",
+      "name" : "Density hang (long-duration isometric hang)",
+      "regions" : [
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge",
+            "weights"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Choose a block load you can hold for about 20-40 s with one hand.",
+        "Lift by standing up with a neutral back, then hold still with the grip set.",
+        "Progress by holding longer, then add a small amount of weight.",
+        "Stop if finger pain goes above 3\/10."
+      ],
+      "demand" : "hypertrophy",
+      "id" : "density-block-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=I_-YapmymjA",
+      "mode" : "timed",
+      "name" : "Long-duration one-hand block hold",
+      "regions" : [
+        "pull",
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "weights",
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Hang 10 s in a half crimp with straight arms on an 18-20 mm edge.",
+        "Choose added weight you could hold for about 13 s, keeping about 3 s in reserve.",
+        "Rest 3 minutes between sets after 3-4 easier warm-up hangs.",
+        "Add about 1.25 kg only when every set feels easy. Stop if finger pain goes above 3\/10."
+      ],
+      "demand" : "strength",
+      "id" : "max-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=p4Gh8hOjIsg",
+      "mode" : "timed",
+      "name" : "Max hangs (half-crimp, 10 s)",
+      "regions" : [
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "weights",
+            "hangboard"
+          ],
+          "load" : "weightedEdge"
+        },
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge",
+            "weights"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Use the smallest edge you can hold for about 13 s at bodyweight, and hang for 10 s.",
+        "Half crimp, straight arms, shoulders engaged.",
+        "Rest 3 minutes between sets. Move to a smaller edge only when every set feels easy.",
+        "Stop if finger pain goes above 3\/10."
+      ],
+      "demand" : "strength",
+      "id" : "min-edge-max-hang",
+      "media" : "https:\/\/www.youtube.com\/watch?v=rUUPw9o1OJ4",
+      "mode" : "timed",
+      "name" : "Minimum-edge max hang (bodyweight, 10 s)",
+      "regions" : [
+        "fingers",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Load a lifting edge with a weight you can hold for the set time plus about 3 s.",
+        "Lift by standing up, then hold still in a half crimp. Do not let the grip open.",
+        "Rest 3 minutes between holds and train both hands equally.",
+        "Stop if finger pain goes above 3\/10."
+      ],
+      "demand" : "strength",
+      "id" : "max-block-lift",
+      "media" : "https:\/\/www.youtube.com\/watch?v=I_-YapmymjA",
+      "mode" : "timed",
+      "name" : "One-hand max block hold",
+      "regions" : [
+        "fingers",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "weights",
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
         "elbows",
         "fingers",
         "shoulders"
       ],
-      "cues": [
-        "Hang for 10 s with a half-crimp grip and straight arms.",
-        "Pick a load or edge size you could hold for about 13 s, leaving 3 s in reserve. Without weights, use the smallest edge that allows this.",
-        "Rest 3 minutes between sets. Warm up first with 3-4 easier hangs.",
-        "Always step down from the board under control. Stop if finger pain goes above 3/10."
+      "cues" : [
+        "One arm, feet on the floor, elbow slightly bent (about 120-150 degrees).",
+        "Build force over 1-2 s, then pull down as hard as you can for the remaining 3-5 s.",
+        "You do not need to lift off the floor. Maximal intent is what matters.",
+        "Rest fully between efforts and train both hands. Stop if finger pain goes above 3\/10."
       ],
-      "demand": "strength",
-      "id": "max-hang",
-      "mode": "timed",
-      "name": "Maximal hang (10 s, 3 s in reserve)",
-      "regions": [
-        "fingers",
-        "pull"
+      "demand" : "neural",
+      "id" : "recruitment-pulls",
+      "media" : "https:\/\/www.youtube.com\/watch?v=S79sxau2sQQ",
+      "mode" : "timed",
+      "name" : "Recruitment pulls (overcoming isometric, half crimp)",
+      "regions" : [
+        "pull",
+        "fingers"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
-            "hangboard",
-            "weights"
-          ],
-          "load": "weightedEdge"
-        },
-        {
-          "equipment": [
+          "equipment" : [
             "hangboard"
           ],
-          "load": "edge"
+          "load" : "edge"
         },
         {
-          "equipment": [
+          "equipment" : [
             "lifting-edge",
             "weights"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
+            "door-frame"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
             "lifting-edge"
           ],
-          "load": "edgeLift"
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "fingers",
+        "shoulders"
+      ],
+      "cues" : [
+        "Hang one hand at a time for about 6 s at near-maximal effort, using the feet on a chair to take off load as needed.",
+        "Alternate half-crimp and open-hand grips across sessions; never full crimp.",
+        "Rest about 3 minutes between hangs.",
+        "Stop if finger pain goes above 3\/10."
+      ],
+      "demand" : "neural",
+      "id" : "one-arm-max-hang",
+      "mode" : "timed",
+      "name" : "One-arm max hang (feet-assisted, 6 s)",
+      "regions" : [
+        "fingers",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "hangboard",
+            "weights"
+          ],
+          "load" : "weightedEdge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
         }
       ]
     }
   ],
-  "goal": "Tendon-focused finger training with isometrics",
-  "id": "D0803309-8160-4B17-92E5-0B043B3B61E2",
-  "phases": [
+  "goal" : "Tendon-focused finger training with isometrics",
+  "id" : "D0803309-8160-4B17-92E5-0B043B3B61E2",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "All sessions completed with finger pain at or below 3/10 during training and settled by the next morning, and a 30 s density hang on the 25 mm edge held without failing.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "All sessions completed with finger pain at or below 3\/10 and settled by the next morning, and a 30 s density hang on a 25 mm edge held without failing.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "submax-edge-holds",
+            "low-load-block-hold"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 1,
                 1553255926290448384
-              ]
-            }
-          },
-          "exerciseID": "tendon-primer-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 22
-            }
-          },
-          "rest": [
-            2,
-            3106511852580896768
-          ],
-          "sets": 6,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                1553255926290448384
-              ]
-            }
-          },
-          "exerciseID": "density-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 25
-            }
-          },
-          "rest": [
-            6,
-            9319535557742690304
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                5000000000000000000
-              ]
-            }
-          },
-          "exerciseID": "recruitment-pull",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
-            }
-          },
-          "rest": [
-            6,
-            9319535557742690304
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
-          }
-        }
-      ],
-      "name": "Tendon base",
-      "sessionsPerWeek": 3,
-      "weeks": 4
-    },
-    {
-      "deload": false,
-      "exitCriteria": "Four 10 s max hangs completed with about 3 s in reserve on the chosen edge, with no finger pain above 3/10 and no pain the next morning.",
-      "items": [
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                15000000000000000000
-              ]
-            }
-          },
-          "exerciseID": "tendon-primer-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 22
-            }
-          },
-          "rest": [
-            1,
-            11553255926290448384
-          ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
+              ],
+              "on" : [
                 0,
                 10000000000000000000
-              ]
+              ],
+              "reps" : 18
             }
           },
-          "exerciseID": "max-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 18
+          "exerciseID" : "abrahangs-low-intensity-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
-            9,
-            13979303336614035456
+          "rest" : [
+            0,
+            0
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 8
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                5000000000000000000
-              ]
-            }
-          },
-          "exerciseID": "recruitment-pull",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
-            }
-          },
-          "rest": [
-            6,
-            9319535557742690304
+          "alternatives" : [
+            "density-block-hold"
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 9
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "density-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "density-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 25
             }
           },
-          "rest": [
-            8,
-            2426047410323587072
-          ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 8
-          }
-        }
-      ],
-      "name": "Build: max hangs and recruitment pulls",
-      "sessionsPerWeek": 2,
-      "weeks": 4
-    },
-    {
-      "deload": true,
-      "exitCriteria": "Fingers feel fresh, with no morning stiffness or pain.",
-      "items": [
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                15000000000000000000
-              ]
-            }
-          },
-          "exerciseID": "tendon-primer-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 22
-            }
-          },
-          "rest": [
-            1,
-            11553255926290448384
-          ],
-          "sets": 6,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                1553255926290448384
-              ]
-            }
-          },
-          "exerciseID": "density-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 25
-            }
-          },
-          "rest": [
+          "rest" : [
             6,
             9319535557742690304
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "one-arm-max-hang",
+            "max-block-lift"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 5000000000000000000
               ]
             }
           },
-          "exerciseID": "recruitment-pull",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "recruitment-pulls",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             6,
             9319535557742690304
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 7
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
           }
         }
       ],
-      "name": "Deload",
-      "sessionsPerWeek": 2,
-      "weeks": 1
+      "name" : "Tendon base",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
     },
     {
-      "deload": false,
-      "exitCriteria": "Retest a 10 s max hang on the same edge used in the Build phase. Move on to a new cycle once it is clearly easier and pain has stayed at or below 3/10 throughout.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "Four 10 s max hangs completed with about 3 s in reserve, with no finger pain above 3\/10 and none the next morning.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                15000000000000000000
-              ]
-            }
-          },
-          "exerciseID": "tendon-primer-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 22
-            }
-          },
-          "rest": [
-            1,
-            11553255926290448384
+          "alternatives" : [
+            "submax-edge-holds",
+            "low-load-block-hold"
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 3
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                1,
+                1553255926290448384
+              ],
+              "on" : [
+                0,
+                10000000000000000000
+              ],
+              "reps" : 18
+            }
+          },
+          "exerciseID" : "abrahangs-low-intensity-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "min-edge-max-hang",
+            "max-block-lift"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 10000000000000000000
               ]
             }
           },
-          "exerciseID": "max-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 15
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 18
             }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 8.5
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "one-arm-max-hang",
+            "max-block-lift"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 5000000000000000000
               ]
             }
           },
-          "exerciseID": "recruitment-pull",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 18
+          "exerciseID" : "recruitment-pulls",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             6,
             9319535557742690304
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 9
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 9
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "density-block-hold"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "density-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "density-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             8,
             2426047410323587072
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 8
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
           }
         }
       ],
-      "name": "Intensify",
-      "sessionsPerWeek": 2,
-      "weeks": 4
+      "name" : "Build: max hangs and recruitment pulls",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : true,
+      "exitCriteria" : "Fingers feel fresh, with no morning stiffness or pain.",
+      "items" : [
+        {
+          "alternatives" : [
+            "submax-edge-holds",
+            "low-load-block-hold"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                1,
+                1553255926290448384
+              ],
+              "on" : [
+                0,
+                10000000000000000000
+              ],
+              "reps" : 18
+            }
+          },
+          "exerciseID" : "abrahangs-low-intensity-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "density-block-hold"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                1553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "density-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 25
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "one-arm-max-hang",
+            "max-block-lift"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                5000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "recruitment-pulls",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "Deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Retest a 10 s max hang on the Build-phase edge. Start a new cycle once it is clearly easier and pain has stayed at or below 3\/10.",
+      "items" : [
+        {
+          "alternatives" : [
+            "submax-edge-holds",
+            "low-load-block-hold"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                1,
+                1553255926290448384
+              ],
+              "on" : [
+                0,
+                10000000000000000000
+              ],
+              "reps" : 18
+            }
+          },
+          "exerciseID" : "abrahangs-low-intensity-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "min-edge-max-hang",
+            "max-block-lift"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 15
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "one-arm-max-hang",
+            "max-block-lift"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                5000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "recruitment-pulls",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 18
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 9
+          }
+        },
+        {
+          "alternatives" : [
+            "density-block-hold"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "density-hang",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        }
+      ],
+      "name" : "Intensify",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
         "Bohm S",
         "Mersmann F",
         "Arampatzis A"
       ],
-      "doi": "10.1186/s40798-015-0009-9",
-      "id": "bohm-2015",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults",
-      "url": "https://sportsmedicine-open.springeropen.com/articles/10.1186/s40798-015-0009-9",
-      "verification": "resolved",
-      "year": 2015
+      "doi" : "10.1186\/s40798-015-0009-9",
+      "id" : "bohm-2015",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults",
+      "url" : "https:\/\/sportsmedicine-open.springeropen.com\/articles\/10.1186\/s40798-015-0009-9",
+      "verification" : "resolved",
+      "year" : 2015
     },
     {
-      "authors": [
+      "authors" : [
         "Oranchuk DJ",
         "Storey AG",
         "Nelson AR",
         "Cronin JB"
       ],
-      "doi": "10.1111/sms.13375",
-      "id": "oranchuk-2019",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Isometric training and long-term adaptations: Effects of muscle length, intensity, and intent: A systematic review",
-      "url": "https://www.researchgate.net/publication/329881153_Isometric_training_and_long-term_adaptations_Effects_of_muscle_length_intensity_and_intent_A_systematic_review",
-      "verification": "resolved",
-      "year": 2019
+      "doi" : "10.1111\/sms.13375",
+      "id" : "oranchuk-2019",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Isometric training and long-term adaptations: Effects of muscle length, intensity, and intent: A systematic review",
+      "url" : "https:\/\/onlinelibrary.wiley.com\/doi\/10.1111\/sms.13375",
+      "verification" : "resolved",
+      "year" : 2019
     },
     {
-      "authors": [
+      "authors" : [
         "Stien N",
         "Riiser A",
         "Shaw MP",
         "Saeterbakken AH",
         "Andersen V"
       ],
-      "id": "stien-2023",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
-      "url": "https://pdfs.semanticscholar.org/afcb/e618794043e705aab0b2d349dfacf4b12b3d.pdf",
-      "verification": "unchecked",
-      "year": 2023
+      "doi" : "10.5114\/biolsport.2023.113295",
+      "id" : "stien-2023",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9806751\/",
+      "verification" : "resolved",
+      "year" : 2023
     },
     {
-      "authors": [
-        "Langer K",
-        "Simon C",
-        "Wiemeyer J"
+      "authors" : [
+        "Devise M",
+        "Lechaptois C",
+        "Berton E",
+        "Vigouroux L"
       ],
-      "id": "langer-2023",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Strength Training in Climbing: A Systematic Review",
-      "url": "https://www.researchgate.net/publication/361157224_Strength_Training_in_Climbing_A_Systematic_Review",
-      "verification": "unchecked",
-      "year": 2023
+      "doi" : "10.3389\/fspor.2022.862782",
+      "id" : "devise-2022",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of Different Hangboard Training Intensities on Finger Grip Strength, Stamina, and Endurance",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9039162\/",
+      "verification" : "resolved",
+      "year" : 2022
     },
     {
-      "authors": [
-        "L\u00f3pez-Rivera E"
+      "authors" : [
+        "López-Rivera E",
+        "González-Badillo JJ"
       ],
-      "id": "lopez-2018-maxhangs",
-      "kind": "rct",
-      "peerReviewed": false,
-      "title": "Maximal hangs, Intermittent Hangs (Repeaters) or a Combination. Which 8-week program is more effective for developing grip strength in rock climbers?",
-      "verification": "unchecked",
-      "year": 2018
+      "doi" : "10.2478\/hukin-2018-0057",
+      "id" : "lopez-2019",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC6458579\/",
+      "verification" : "resolved",
+      "year" : 2019
     },
     {
-      "authors": [
+      "authors" : [
+        "Mundry S",
+        "Steinmetz G",
+        "Atkinson EJ",
+        "Schilling AF",
+        "Schöffl VR",
+        "Saul D"
+      ],
+      "doi" : "10.1038\/s41598-021-92898-2",
+      "id" : "mundry-2021",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Hangboard training in advanced climbers: A randomized controlled trial",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8241953\/",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Hermans E",
+        "Saeterbakken AH",
+        "Vereide V",
+        "Nord ISO",
+        "Stien N",
+        "Andersen V"
+      ],
+      "doi" : "10.3389\/fspor.2022.888158",
+      "id" : "hermans-2022",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9092147\/",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Gilmore NK",
+        "Klimek P",
+        "Abrahamsson E",
+        "Baar K"
+      ],
+      "doi" : "10.1186\/s40798-024-00793-7",
+      "id" : "gilmore-2024",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Effects of Different Loading Programs on Finger Strength in Rock Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC11576708\/",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
         "Nelson T"
       ],
-      "id": "nelson-2019-simplest",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Dr. Tyler Nelson: The \"Simplest\" Finger Training Program",
-      "url": "https://www.camp4humanperformance.com/blog/2019/10/16/dr-tyler-nelson-the-simplest-finger-training-program",
-      "verification": "reviewed",
-      "year": 2019
+      "id" : "nelson-2019-simplest",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Dr. Tyler Nelson: The \"Simplest\" Finger Training Program",
+      "url" : "https:\/\/www.camp4humanperformance.com\/blog\/2019\/10\/16\/dr-tyler-nelson-the-simplest-finger-training-program",
+      "verification" : "reviewed",
+      "year" : 2019
     },
     {
-      "authors": [
+      "authors" : [
         "Ditz J"
       ],
-      "id": "ditz-2025-baar-isometrics",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Reconsidering Isometrics: Insights from the Work of Dr. Keith Baar (Clinical Clue No. 44)",
-      "url": "https://bracelab.com/clinicians-classroom/reconsidering-isometrics-insights-from-the-work-of-dr-keith-baar",
-      "verification": "reviewed",
-      "year": 2025
+      "id" : "ditz-2025-baar-isometrics",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Reconsidering Isometrics: Insights from the Work of Dr. Keith Baar (Clinical Clue No. 44)",
+      "url" : "https:\/\/bracelab.com\/clinicians-classroom\/reconsidering-isometrics-insights-from-the-work-of-dr-keith-baar",
+      "verification" : "reviewed",
+      "year" : 2025
     },
     {
-      "authors": [
-        "Lattice Training"
+      "authors" : [
+        "Hooper J"
       ],
-      "id": "lattice-2024-pickups",
-      "kind": "opinion",
-      "peerReviewed": false,
-      "title": "How to Train Pick-Ups with a Portable Hangboard: Finger Strength for Climbing",
-      "url": "https://latticetraining.com/blog/how-to-train-pick-ups-for-finger-strength-for-climbing",
-      "verification": "unchecked",
-      "year": 2024
+      "id" : "hooper-2023-block-pulls",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "How to Train Finger Strength with Block Pulls (aka Farmer Crimps, No Hangs)",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/how-to-train-finger-strength-with-no-hangs",
+      "verification" : "reviewed",
+      "year" : 2023
     }
   ]
 }
