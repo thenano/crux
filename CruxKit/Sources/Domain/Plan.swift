@@ -45,6 +45,24 @@ public struct Plan: Hashable, Codable, Sendable {
 
     public var weeks: [Week] { blocks.flatMap(\.weeks) }
 
+    /// Same plan with each session's id derived from its place (start day, week, weekday), so logs keep pointing at
+    /// the right session when the plan is rebuilt or its shape changes.
+    public func keyed() -> Plan {
+        let day = Int((start.timeIntervalSinceReferenceDate / 86_400).rounded(.down))
+        var week = 0
+        var copy = self
+        for b in copy.blocks.indices {
+            for w in copy.blocks[b].weeks.indices {
+                copy.blocks[b].weeks[w].sessions = copy.blocks[b].weeks[w].sessions.map { session in
+                    let id = String(format: "%08X-%04X-%04X-0000-000000000000", day, week, session.day.rawValue)
+                    return Session(id: UUID(uuidString: id)!, day: session.day, items: session.items)
+                }
+                week += 1
+            }
+        }
+        return copy
+    }
+
     /// Where a date falls: block, week within it, and week overall. Before the start counts as the first week.
     public struct Position: Hashable, Sendable {
         public let block: Int

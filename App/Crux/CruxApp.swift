@@ -92,9 +92,12 @@ struct CruxApp: App {
         }
     }
 
+    /// Today opens only once the setup is saved; a failed save leaves onboarding up to try again.
     func finish(_ setup: Setup) {
-        Task { try? await setups.save(setup) }
-        show(setup)
+        Task {
+            guard (try? await setups.save(setup)) != nil else { return }
+            show(setup)
+        }
     }
 
     func erased() {

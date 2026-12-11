@@ -52,6 +52,10 @@ struct WorkoutTests {
         #expect(w.state == .working(started: at(30), banked: .zero) && w.recoveryUntil == at(130))
         w.tick(at(40))
         #expect(w.state == .resting(until: at(130)))
+        w.back(at(45))
+        #expect(w.current?.side == .right && w.recoveryUntil == at(130))
+        w.tick(at(55))
+        #expect(w.state == .resting(until: at(130)))
     }
 
     @Test func timedStepRunsOutThenRests() {

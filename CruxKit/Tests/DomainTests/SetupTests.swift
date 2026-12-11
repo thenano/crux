@@ -84,6 +84,23 @@ struct PlanWeekTests {
         #expect(at(21) == nil)
     }
 
+    @Test func sessionIDsComeFromTheirPlaceInThePlan() {
+        let s = { (day: Weekday) in Session(id: UUID(), day: day, items: []) }
+        let start = Date(timeIntervalSinceReferenceDate: 7 * 86_400)
+        let plan = Plan(
+            start: start,
+            blocks: [
+                Block(name: "A", weeks: [Week(sessions: [s(.monday), s(.friday)]), Week(sessions: [s(.monday)])])
+            ])
+        let keyed = plan.keyed()
+        let again = Plan(start: start, blocks: [Block(name: "B", weeks: [Week(sessions: [s(.friday)])])]).keyed()
+        #expect(keyed.weeks[0].sessions[1].id == again.weeks[0].sessions[0].id)
+        #expect(Set(keyed.weeks.flatMap(\.sessions).map(\.id)).count == 3)
+        let later = Plan(start: start.addingTimeInterval(7 * 86_400), blocks: plan.blocks).keyed()
+        #expect(later.weeks[0].sessions[0].id != keyed.weeks[0].sessions[0].id)
+        #expect(keyed.weeks[0].sessions[0].id == UUID(uuidString: "00000007-0000-0001-0000-000000000000"))
+    }
+
     @Test func plansStartOnTheMondayOfTheirWeek() {
         var calendar = Calendar(identifier: .iso8601)
         calendar.timeZone = TimeZone(identifier: "UTC")!

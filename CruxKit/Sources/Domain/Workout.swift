@@ -97,7 +97,7 @@ public struct Workout: Equatable, Sendable {
             index -= 1
             logs.removeLast()
         }
-        recoveryUntil = nil
+        if current?.fills == nil { recoveryUntil = nil }
         state = .working(started: now, banked: .zero)
     }
 

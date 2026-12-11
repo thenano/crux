@@ -1,7 +1,6 @@
 import Domain
 import Foundation
 import Observation
-import Synchronization
 
 /// The next planned session, built for the current location.
 public struct TodaySession: Equatable, Sendable {
@@ -29,7 +28,9 @@ public final class TodayModel {
     /// The location chips are open under the pill.
     public private(set) var choosingPlace = false
     let programs: [Program]
-    let schedule: Schedule
+    /// Session ids come from their place in the plan, so logs survive rebuilds.
+    let plan: Plan
+    let library: [Exercise.ID: Exercise]
     /// The lead goal's Program names the session: the primary goal, as the Planner leads with it, else the most urgent.
     let title: String
     let store: any SetupRepository
@@ -53,8 +54,10 @@ public final class TodayModel {
             programs.first { $0.id == goal.programID }.map { PlannedProgram(program: $0, role: goal.role) }
         }
         title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
-        schedule = Planner(makeID: Self.stableIDs()).schedule(
+        let schedule = Planner(makeID: UUID.init).schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start)
+        plan = schedule.plan.keyed()
+        library = schedule.library
     }
 
     /// Goals nothing bundled fits; they wait for research.
@@ -66,7 +69,7 @@ public final class TodayModel {
         let done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
         today = build(skipping: done)
         week = PlanWeek(
-            plan: schedule.plan, at: now(), done: done, names: schedule.library.mapValues(\.name), calendar: calendar)
+            plan: plan, at: now(), done: done, names: library.mapValues(\.name), calendar: calendar)
     }
 
     public func answer(has: Bool) async {
@@ -94,7 +97,7 @@ public final class TodayModel {
 
     func build(skipping done: Set<Session.ID>) -> TodaySession? {
         var from = now()
-        while let next = schedule.plan.next(from: from, calendar: calendar) {
+        while let next = plan.next(from: from, calendar: calendar) {
             guard done.contains(next.session.id) else { return build(next.session, on: next.date) }
             from = calendar.date(byAdding: .day, value: 1, to: next.date)!
         }
@@ -103,9 +106,9 @@ public final class TodayModel {
 
     func build(_ session: Session, on date: Date) -> TodaySession? {
         let location = setup.location ?? Location(id: UUID(), name: "No equipment", equipment: [])
-        guard let built = try? SessionBuilder(library: schedule.library, location: location).build(session.items)
+        guard let built = try? SessionBuilder(library: library, location: location).build(session.items)
         else { return nil }
-        let names = schedule.library.mapValues(\.name)
+        let names = library.mapValues(\.name)
         return TodaySession(
             sessionID: session.id, date: date, isToday: calendar.isDate(date, inSameDayAs: now()), steps: built.steps,
             names: names,
@@ -117,15 +120,4 @@ public final class TodayModel {
         (planned.role == .primary ? 0 : 1, planned.role.rawValue)
     }
 
-    /// Same setup, same session ids on every launch, so logs keep pointing at their planned session.
-    static func stableIDs() -> @Sendable () -> UUID {
-        let count = Mutex(0)
-        return {
-            let k = count.withLock { n in
-                n += 1
-                return n
-            }
-            return UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", k))!
-        }
-    }
 }
