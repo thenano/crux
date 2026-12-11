@@ -47,6 +47,8 @@ public struct ResearchView: View {
         case .pasteResearch, .pasteReview:
             note(flow.stage == .pasteReview ? "Paste the review." : "Paste the research.")
             PasteButton(payloadType: String.self, onPaste: paste)
+                .tint(Palette.accent).controlSize(.large)
+                .buttonBorderShape(.roundedRectangle(radius: Radius.m))
                 .frame(maxWidth: .infinity, minHeight: Target.standard)
         case .approve(let program):
             summary(program)
