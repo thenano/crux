@@ -1,40 +1,95 @@
+import Domain
 import SwiftUI
 
-/// Today (design 2): the session before it starts. One action: Start.
+/// Today (design 2): the next session before it starts. One action: Start. The location pill changes where sessions
+/// are built for; a missing-equipment question shows above the list, answered in one tap.
 public struct TodayView: View {
-    let plan: TodayPlan
-    let start: () -> Void
+    let model: TodayModel
+    let start: (TodaySession) -> Void
 
-    public init(plan: TodayPlan, start: @escaping () -> Void) {
-        self.plan = plan
+    public init(model: TodayModel, start: @escaping (TodaySession) -> Void) {
+        self.model = model
         self.start = start
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            Text(plan.title).font(.title.bold()).foregroundStyle(Palette.text)
-            HStack(spacing: Space.s) {
-                Pill(text: "\(plan.minutes) min", tint: Palette.accent)
-                Pill(text: plan.location, tint: Palette.muted)
+            if let today = model.today {
+                session(today)
+            } else {
+                Text("Nothing planned").font(.title.bold()).foregroundStyle(Palette.text)
+                Text(Self.empty(model.needsResearch)).foregroundStyle(Palette.muted)
+                Spacer()
             }
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(plan.rows.enumerated()), id: \.offset) { _, row in
-                        TodayRow(row: row)
-                    }
-                }
-                .padding(.horizontal, Space.l)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
-            }
-            Button(action: start) {
-                Text("Start").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
-            }
-            .foregroundStyle(Palette.bg)
-            .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
         }
         .padding(Space.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Palette.bg)
+        .task(model.refresh)
+    }
+
+    @ViewBuilder func session(_ today: TodaySession) -> some View {
+        Text(today.isToday ? "Today" : today.date.formatted(.dateTime.weekday(.wide)))
+            .font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase).foregroundStyle(Palette.accent)
+        Text(today.plan.title).font(.title.bold()).foregroundStyle(Palette.text)
+        HStack(spacing: Space.s) {
+            Pill(text: "\(today.plan.minutes) min", tint: Palette.accent)
+            Button(action: model.togglePlaces) {
+                Pill(text: today.plan.location, tint: model.choosingPlace ? Palette.accent : Palette.muted)
+            }
+            .frame(minHeight: Target.standard)
+        }
+        if model.choosingPlace {
+            ChoiceRow(
+                options: model.setup.profile.locations.map { ($0.id, $0.name) }, selected: model.setup.location?.id,
+                columns: 2, select: use)
+        }
+        if let item = today.question {
+            VStack(alignment: .leading, spacing: Space.m) {
+                Text("Do you have \(Self.name(item)) at \(today.plan.location)?").foregroundStyle(Palette.text)
+                ChoiceRow(options: [(true, "Yes"), (false, "No")], selected: nil, columns: 2, select: answer)
+            }
+            .padding(Space.m)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(today.plan.rows.enumerated()), id: \.offset) { _, row in
+                    TodayRow(row: row)
+                }
+            }
+            .padding(.horizontal, Space.l)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        }
+        Button(action: begin(today)) {
+            Text("Start").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
+        }
+        .foregroundStyle(Palette.bg)
+        .background(today.canStart ? Palette.accent : Palette.ghost, in: RoundedRectangle(cornerRadius: Radius.m))
+        .disabled(!today.canStart)
+    }
+
+    func begin(_ today: TodaySession) -> () -> Void {
+        { start(today) }
+    }
+
+    func use(_ id: Location.ID) {
+        Task { await model.use(id) }
+    }
+
+    func answer(_ has: Bool) {
+        Task { await model.answer(has: has) }
+    }
+
+    /// "pull-up-bar" → "a pull up bar".
+    static func name(_ item: Equipment) -> String {
+        "a " + item.id.replacingOccurrences(of: "-", with: " ")
+    }
+
+    static func empty(_ research: [Goal]) -> String {
+        research.isEmpty
+            ? "Your plan has no more sessions."
+            : "Waiting for research: " + research.map(\.text).joined(separator: ", ") + "."
     }
 }
 

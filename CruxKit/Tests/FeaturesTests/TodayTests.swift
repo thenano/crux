@@ -43,14 +43,4 @@ struct TodayTests {
         #expect(plan.minutes == 7)
         #expect(TodayPlan(title: "", location: "", steps: [], names: [:]).minutes == 0)
     }
-
-    @Test func rendersAndStartOnlyOnTap() {
-        var started = 0
-        let plan = TodayPlan(title: "Fingers", location: "Home", steps: Self.steps, names: Self.names)
-        let view = TodayView(plan: plan, start: { started += 1 })
-        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
-        #expect(started == 0)
-        view.start()
-        #expect(started == 1)
-    }
 }

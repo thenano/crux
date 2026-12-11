@@ -13,6 +13,9 @@ public struct TodaySession: Equatable, Sendable {
     public let plan: TodayPlan
     /// Equipment to ask about before starting, when the location can't do every exercise yet.
     public let question: Equipment?
+
+    /// Nothing to run until the location can do at least one exercise.
+    public var canStart: Bool { !steps.isEmpty }
 }
 
 /// Today (design 2): schedules the user's goals, picks the next session not yet done, and builds it for the sticky
@@ -21,6 +24,8 @@ public struct TodaySession: Equatable, Sendable {
 public final class TodayModel {
     public private(set) var setup: Setup
     public private(set) var today: TodaySession?
+    /// The location chips are open under the pill.
+    public private(set) var choosingPlace = false
     let programs: [Program]
     let schedule: Schedule
     /// The lead goal's Program names the session: the primary goal, as the Planner leads with it, else the most urgent.
@@ -67,7 +72,12 @@ public final class TodayModel {
         await save()
     }
 
+    public func togglePlaces() {
+        choosingPlace.toggle()
+    }
+
     public func use(_ location: Location.ID) async {
+        choosingPlace = false
         setup.use(location)
         await usage.record(.locationChanged)
         await save()

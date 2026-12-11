@@ -61,6 +61,7 @@ struct TodayModelTests {
     @Test func todaysSessionAtTheCurrentLocationAsksForMissingEquipment() async {
         let m = await model(setup())
         #expect(m.today?.plan.title == "Finger strength" && m.today?.plan.location == "Home")
+        #expect(m.today?.canStart == true)
         #expect(m.today?.plan.rows.map(\.name) == ["Max hang"] && m.today?.isToday == true)
         #expect(m.today?.question == "pull-up-bar")
     }
@@ -149,7 +150,46 @@ struct TodayModelTests {
         s.profile.locations = []
         let m = await model(s)
         #expect(m.today?.plan.location == "No equipment" && m.today?.plan.rows.isEmpty == true)
+        #expect(m.today?.canStart == false)
+        _ = render(m)
         await m.answer(has: true)
         #expect(m.today?.question == nil)
+    }
+
+    func render(_ m: TodayModel, start: @escaping (TodaySession) -> Void = { _ in }) -> TodayView {
+        let view = TodayView(model: m, start: start)
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        return view
+    }
+
+    @Test func viewStartsOnlyOnTapAndItsControlsReachTheModel() async {
+        let m = await model(setup())
+        var started: [Session.ID] = []
+        let view = render(m) { started.append($0.sessionID) }
+        #expect(started.isEmpty)
+        view.begin(m.today!)()
+        #expect(started == [m.today!.sessionID])
+        m.togglePlaces()
+        #expect(m.choosingPlace)
+        _ = render(m)
+        view.answer(true)
+        view.use(gym.id)
+        for _ in 0..<50 where await usage.events.count < 2 { await Task.yield() }
+        #expect(Set(await usage.events) == [.equipmentAnswered, .locationChanged])
+        for _ in 0..<50 where m.choosingPlace { await Task.yield() }
+        #expect(!m.choosingPlace)
+        let row = TodayRow(row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true))
+        #expect(ImageRenderer(content: row.frame(width: 390)).cgImage != nil)
+    }
+
+    @Test func viewRendersFutureAndEmptyDays() async {
+        let done = await model(setup())
+        await logs.save(SessionLog(id: UUID(), sessionID: done.today!.sessionID, date: monday))
+        _ = render(await model(setup()))
+        _ = render(await model(setup(goals: [Goal(id: UUID(), text: "surf", role: .primary)])))
+        _ = render(await model(setup(), at: monday.addingTimeInterval(30 * 86_400)))
+        #expect(TodayView.name("pull-up-bar") == "a pull up bar")
+        #expect(TodayView.empty([]) == "Your plan has no more sessions.")
+        #expect(TodayView.empty([Goal(id: UUID(), text: "surf", role: .primary)]) == "Waiting for research: surf.")
     }
 }
