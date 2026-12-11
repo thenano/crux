@@ -80,7 +80,7 @@ public struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(today.plan.rows.enumerated()), id: \.offset) { _, row in
-                    TodayRow(row: row, played: model.videoOpened)
+                    TodayRow(row: row, played: model.videoOpened, swap: swap)
                 }
             }
             .padding(.horizontal, Space.l)
@@ -120,6 +120,10 @@ public struct TodayView: View {
         { start(today) }
     }
 
+    func swap(_ swap: TodayPlan.Swap) {
+        Task { await model.swap(swap) }
+    }
+
     func use(_ id: Location.ID) {
         Task { await model.use(id) }
     }
@@ -145,6 +149,7 @@ struct Pill: View {
 struct TodayRow: View {
     let row: TodayPlan.Row
     let played: () -> Void
+    let swap: (TodayPlan.Swap) -> Void
     @State var playing = false
 
     var body: some View {
@@ -157,6 +162,11 @@ struct TodayRow: View {
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 0)
+            if row.swap != nil {
+                Button("Swap \(row.name)", systemImage: "arrow.triangle.2.circlepath", action: exchange)
+                    .labelStyle(.iconOnly).foregroundStyle(Palette.muted)
+                    .frame(minWidth: Target.standard, minHeight: Target.standard)
+            }
             if row.video != nil {
                 Button("Watch \(row.name) demo", systemImage: "play.circle", action: play).labelStyle(.iconOnly)
                     .foregroundStyle(Palette.accent).frame(minWidth: Target.standard, minHeight: Target.standard)
@@ -170,6 +180,11 @@ struct TodayRow: View {
     func play() {
         playing = true
         played()
+    }
+
+    /// Swaps to the slot's next alternative, for the rest of the plan.
+    func exchange() {
+        if let s = row.swap { swap(s) }
     }
 
     func player() -> VideoSheet { VideoSheet(url: row.video) }

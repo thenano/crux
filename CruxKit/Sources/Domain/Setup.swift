@@ -7,12 +7,31 @@ public struct Setup: Hashable, Codable, Sendable {
     /// Sticky: every session uses it until the user picks another.
     public var locationID: Location.ID?
     public var start: Date
+    /// Exercises the user swapped in, by slot (see `Variety`); kept for the whole plan.
+    public var swaps: [Exercise.ID: Exercise.ID]
 
-    public init(profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date) {
+    public init(
+        profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:]
+    ) {
         self.profile = profile
         self.goals = goals
         self.locationID = locationID
         self.start = start
+        self.swaps = swaps
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case profile, goals, locationID, start, swaps
+    }
+
+    /// Setups saved before swaps existed decode with none.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        profile = try c.decode(Profile.self, forKey: .profile)
+        goals = try c.decode([Goal].self, forKey: .goals)
+        locationID = try c.decodeIfPresent(Location.ID.self, forKey: .locationID)
+        start = try c.decode(Date.self, forKey: .start)
+        swaps = try c.decodeIfPresent([Exercise.ID: Exercise.ID].self, forKey: .swaps) ?? [:]
     }
 
     public var location: Location? {

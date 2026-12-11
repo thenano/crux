@@ -67,6 +67,42 @@ struct TodayModelTests {
         #expect(m.today?.plan.rows.map(\.name) == ["Max hang"] && m.today?.isToday == true)
     }
 
+    @Test func aSwapStaysForTheRestOfThePlan() async throws {
+        let row = Exercise(
+            id: "row", name: "Inverted row", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        var program = Self.program
+        program.exercises.append(row)
+        program.phases[0].items[1].alternatives = ["row"]
+        var s = setup()
+        s.locationID = gym.id
+        let m = TodayModel(
+            setup: s, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        await m.refresh()
+        let first = try #require(m.today?.plan.rows.compactMap(\.swap).first)
+        #expect(first.slot == "pull")
+        let other = first.to == "row" ? "Inverted row" : "Pull-up"
+        await m.swap(first)
+        #expect(m.today?.plan.rows.map(\.name).contains(other) == true)
+        #expect(await store.stored?.swaps == ["pull": first.to])
+        #expect(await usage.events.contains(.exerciseSwapped))
+        var swapped: [TodayPlan.Swap] = []
+        let view = TodayRow(
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swap: first), played: {},
+            swap: { swapped.append($0) })
+        #expect(ImageRenderer(content: view.frame(width: 390)).cgImage != nil)
+        view.exchange()
+        TodayRow(
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false), played: {}, swap: { swapped.append($0) }
+        )
+        .exchange()
+        #expect(swapped == [first])
+        TodayView(model: m, start: { _ in }, research: { _ in }).swap(first)
+        for _ in 0..<50 where await usage.events.filter({ $0 == .exerciseSwapped }).count < 2 { await Task.yield() }
+        #expect(await usage.events.filter { $0 == .exerciseSwapped }.count == 2)
+    }
+
     @Test func changingLocationIsSticky() async {
         let m = await model(setup())
         await m.use(gym.id)
@@ -95,7 +131,7 @@ struct TodayModelTests {
         var opened: [Weekday] = []
         let view = PlanView(
             week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, openStage: { _ in },
-            played: {}, edit: {})
+            played: {}, swap: { _ in }, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         view.select(.monday)()
         #expect(opened == [.monday])
@@ -103,7 +139,8 @@ struct TodayModelTests {
         await m.open(.tuesday)?.value
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
         let empty = PlanView(
-            week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, openStage: { _ in }, played: {}, edit: {})
+            week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, openStage: { _ in }, played: {},
+            swap: { _ in }, edit: {})
         #expect(ImageRenderer(content: empty.frame(width: 390, height: 844)).cgImage != nil)
         await m.open(.wednesday)?.value
         await m.use(gym.id)
@@ -114,7 +151,8 @@ struct TodayModelTests {
         #expect(await usage.events.contains(.planBlockOpened))
         var stages: [Int] = []
         let blocks = PlanView(
-            week: m.week, open: { _ in }, openBlock: 0, openStage: { stages.append($0) }, played: {}, edit: {})
+            week: m.week, open: { _ in }, openBlock: 0, openStage: { stages.append($0) }, played: {}, swap: { _ in },
+            edit: {})
         #expect(ImageRenderer(content: blocks.frame(width: 390, height: 1200)).cgImage != nil)
         blocks.select(block: 0)()
         #expect(stages == [0])
@@ -225,12 +263,13 @@ struct TodayModelTests {
         #expect(await usage.events == [.locationChanged])
         for _ in 0..<50 where m.choosingPlace { await Task.yield() }
         #expect(!m.choosingPlace)
-        let row = TodayRow(row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), played: {})
+        let row = TodayRow(row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), played: {}, swap: { _ in })
         #expect(ImageRenderer(content: row.frame(width: 390)).cgImage != nil)
         var plays = 0
         let video = URL(string: "https://example.com/hips")!
         let demo = TodayRow(
-            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: false, video: video), played: { plays += 1 })
+            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: false, video: video), played: { plays += 1 },
+            swap: { _ in })
         #expect(ImageRenderer(content: demo.frame(width: 390)).cgImage != nil)
         demo.play()
         #expect(plays == 1 && demo.player().url == video)

@@ -194,7 +194,7 @@ public final class Onboarding {
         return Setup(
             profile: profile, goals: goals, locationID: place?.id,
             start: saved.flatMap { !restart && $0.goals == goals ? $0.start : nil }
-                ?? Plan.monday(of: now, calendar: calendar))
+                ?? Plan.monday(of: now, calendar: calendar), swaps: saved?.swaps ?? [:])
     }
 
     func goal(_ program: Program) -> Goal {

@@ -60,6 +60,8 @@ struct VarietyTests {
         #expect(
             picks(Variety(seed: 2).apply(to: p, available: [], swaps: ["dumbbell-press": "arnold-press"]))
                 == Array(repeating: "pike-push-up", count: 4))
+        let swapped = Variety(seed: 2).apply(to: p, available: gear, swaps: ["dumbbell-press": "arnold-press"])
+        #expect(swapped.phases[0].items[0].alternatives == ["pike-push-up", "landmine-press", "dumbbell-press"])
         #expect(
             picks(Variety(seed: 2).apply(to: p, available: gear, swaps: ["other": "x"]))
                 == picks(Variety(seed: 2).apply(to: p, available: gear)))

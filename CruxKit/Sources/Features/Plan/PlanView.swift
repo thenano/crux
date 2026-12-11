@@ -11,11 +11,13 @@ public struct PlanView: View {
     let openBlock: Int?
     let openStage: (Int) -> Void
     let played: () -> Void
+    let swap: (TodayPlan.Swap) -> Void
     let edit: () -> Void
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         openBlock: Int? = nil, openStage: @escaping (Int) -> Void, played: @escaping () -> Void,
+        swap: @escaping (TodayPlan.Swap) -> Void,
         edit: @escaping () -> Void
     ) {
         self.week = week
@@ -25,6 +27,7 @@ public struct PlanView: View {
         self.openBlock = openBlock
         self.openStage = openStage
         self.played = played
+        self.swap = swap
         self.edit = edit
     }
 
@@ -131,7 +134,7 @@ public struct PlanView: View {
         if let dayPlan, !dayPlan.rows.isEmpty {
             Text("\(dayPlan.minutes) min at \(dayPlan.location)").font(.subheadline).foregroundStyle(Palette.muted)
             ForEach(Array(dayPlan.rows.enumerated()), id: \.offset) { _, row in
-                TodayRow(row: row, played: played)
+                TodayRow(row: row, played: played, swap: swap)
             }
         } else {
             Text("Nothing here can be done with the equipment ticked for this place.").font(.subheadline)

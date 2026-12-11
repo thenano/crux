@@ -60,10 +60,12 @@ struct OnboardingTests {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)
         o.toggle(place: "Gym")
-        let before = o.finish(now: .now)
+        var before = o.finish(now: .now)
+        #expect(before.swaps.isEmpty)
+        before.swaps = ["pull-up": "inverted-row"]
         let edit = Onboarding(editing: before, programs: Self.seeds, usage: usage)
         #expect(edit.broad == .endurance && edit.goalID == nil && edit.goalText.isEmpty)
-        #expect(edit.finish(now: .now).goals == before.goals)
+        #expect(edit.finish(now: .now).goals == before.goals && edit.finish(now: .now).swaps == before.swaps)
         edit.pick(.routeHarder)
         let after = edit.finish(now: .now).goals
         let shared = BroadGoal.endurance.seeds[1]

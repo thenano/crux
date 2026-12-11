@@ -3,6 +3,12 @@ import Foundation
 
 /// Today's session at a glance (design 2): one row per exercise, in run order, and roughly how long it takes.
 public struct TodayPlan: Equatable, Sendable {
+    /// Replaces a slot's exercise with its next alternative, for the rest of the plan.
+    public struct Swap: Equatable, Sendable {
+        public let slot: Exercise.ID
+        public let to: Exercise.ID
+    }
+
     public struct Row: Equatable, Sendable {
         public var name: String
         public var dose: String
@@ -11,6 +17,7 @@ public struct TodayPlan: Equatable, Sendable {
         public var inRest: Bool
         /// A researched demo video.
         public var video: URL? = nil
+        public var swap: Swap? = nil
     }
 
     public var title: String
@@ -20,7 +27,7 @@ public struct TodayPlan: Equatable, Sendable {
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
-        media: [Exercise.ID: URL] = [:], timing: SessionTiming = SessionTiming()
+        media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: Swap] = [:], timing: SessionTiming = SessionTiming()
     ) {
         self.title = title
         self.location = location
@@ -42,7 +49,7 @@ public struct TodayPlan: Equatable, Sendable {
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
                 load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
-                video: media[id])
+                video: media[id], swap: swaps[id])
         }
     }
 

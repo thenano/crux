@@ -23,6 +23,17 @@ struct SetupTests {
         #expect(s.location == gym)
     }
 
+    @Test func swapsRoundTripAndOlderSetupsDecodeWithoutThem() throws {
+        var s = setup(home.id)
+        s.swaps = ["pull-up": "inverted-row"]
+        let data = try JSONEncoder().encode(s)
+        #expect(try JSONDecoder().decode(Setup.self, from: data) == s)
+        var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        json["swaps"] = nil
+        let old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.swaps.isEmpty && old.locationID == home.id)
+    }
+
     @Test func researchIsAskedWithoutHealthDataAndAdoptedIntoTheGoal() {
         let goal = Goal(id: UUID(), text: "surf pop-up", role: .primary)
         var s = setup(home.id)

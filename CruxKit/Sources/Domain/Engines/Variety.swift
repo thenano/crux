@@ -44,7 +44,9 @@ public struct Variety: Sendable {
                 var chosen = item
                 chosen.slot = item.exerciseID
                 chosen.exerciseID = picked
-                chosen.alternatives = pool.filter { $0 != picked }
+                // Next options first, so swapping again cycles through the slot. `picked` is always from `pool`.
+                let k = pool.firstIndex(of: picked)!
+                chosen.alternatives = Array(pool[(k + 1)...] + pool[..<k])
                 return chosen
             }
         }

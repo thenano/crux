@@ -34,10 +34,10 @@ public final class TodayModel {
     public private(set) var choosingPlace = false
     let programs: [Program]
     /// Session ids come from their place in the plan, so logs survive rebuilds.
-    let plan: Plan
-    let library: [Exercise.ID: Exercise]
+    var plan: Plan
+    var library: [Exercise.ID: Exercise]
     /// The lead goal's Program names the session: the primary goal, as the Planner leads with it, else the most urgent.
-    let title: String
+    var title: String
     let store: any SetupRepository
     let logs: any SessionLogRepository
     let usage: any UsageCounter
@@ -55,18 +55,30 @@ public final class TodayModel {
         self.usage = usage
         self.now = now
         self.calendar = calendar
+        (plan, library, title) = Self.schedule(setup, programs)
+    }
+
+    static func schedule(_ setup: Setup, _ programs: [Program]) -> (Plan, [Exercise.ID: Exercise], String) {
         let planned = setup.goals.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
                 PlannedProgram(
-                    program: Variety(start: setup.start, goal: goal.id).apply(to: $0, available: setup.equipment),
+                    program: Variety(start: setup.start, goal: goal.id).apply(
+                        to: $0, available: setup.equipment, swaps: setup.swaps),
                     role: goal.role)
             }
         }
-        title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
+        let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
         let schedule = Planner(makeID: UUID.init).schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start)
-        plan = schedule.plan.keyed()
-        library = schedule.library
+        return (schedule.plan.keyed(), schedule.library, title)
+    }
+
+    /// Keeps the swap for the rest of the plan and rebuilds it.
+    public func swap(_ swap: TodayPlan.Swap) async {
+        setup.swaps[swap.slot] = swap.to
+        (plan, library, title) = Self.schedule(setup, programs)
+        await usage.record(.exerciseSwapped)
+        await save()
     }
 
     /// Goals nothing bundled fits; they wait for research.
@@ -163,9 +175,14 @@ public final class TodayModel {
         guard let built = try? SessionBuilder(library: library, location: location).build(session.items)
         else { return nil }
         let names = library.mapValues(\.name)
+        let swaps = session.items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in
+            if let slot = item.slot, let next = item.alternatives.first {
+                swaps[item.exerciseID] = TodayPlan.Swap(slot: slot, to: next)
+            }
+        }
         let plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
-            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil })
+            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps)
         return (built.steps, names, plan)
     }
 
