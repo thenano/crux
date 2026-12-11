@@ -31,11 +31,40 @@ public final class Onboarding {
     let programs: [Program]
     let usage: any UsageCounter
     let makeID: () -> UUID
+    /// The saved setup when editing the plan: its ids, equipment answers and start are kept where nothing changed.
+    let saved: Setup?
 
     public init(programs: [Program], usage: any UsageCounter, makeID: @escaping () -> UUID = UUID.init) {
         self.programs = programs
         self.usage = usage
         self.makeID = makeID
+        saved = nil
+    }
+
+    /// The same pages, filled in from the saved setup (Edit plan).
+    public init(
+        editing setup: Setup, programs: [Program], usage: any UsageCounter, makeID: @escaping () -> UUID = UUID.init
+    ) {
+        self.programs = programs
+        self.usage = usage
+        self.makeID = makeID
+        saved = setup
+        let main = setup.goals.filter { $0.role != .rehab }
+        goalID = main.compactMap(\.programID).first
+        goalText = main.filter { $0.programID == nil }.map(\.text).joined()
+        conditions = setup.goals.filter { $0.role == .rehab }.compactMap(\.programID)
+        experience = setup.profile.experience
+        ageBand = setup.profile.ageBand
+        days = setup.profile.days
+        minutes = setup.profile.minutesPerSession
+        places = setup.profile.locations.map(\.name)
+    }
+
+    public var isEditing: Bool { saved != nil }
+
+    /// The usual places plus any the saved setup has that aren't among them.
+    public var placeOptions: [String] {
+        Self.placeChoices + places.filter { !Self.placeChoices.contains($0) }
     }
 
     public var goalChoices: [Program] { programs.filter { !$0.treatsCondition } }
@@ -94,18 +123,38 @@ public final class Onboarding {
         let typed = goalText.trimmingCharacters(in: .whitespaces)
         let main = picked.map(goal) + (typed.isEmpty ? [] : [Goal(id: makeID(), text: typed, role: .primary)])
         let side = conditions.compactMap { id in programs.first { $0.id == id } }.map(goal)
-        let locations = places.map { Location(id: makeID(), name: $0, equipment: []) }
-        record(.onboardingFinished)
-        return Setup(
-            profile: Profile(
+        let kept = saved?.profile.locations ?? []
+        let locations = places.map { name in
+            kept.first { $0.name == name } ?? Location(id: makeID(), name: name, equipment: [])
+        }
+        let goals = (main + side).map(reuse)
+        var profile =
+            saved?.profile
+            ?? Profile(
                 ageBand: ageBand, experience: experience, grades: [], days: days, minutesPerSession: minutes,
-                locations: locations),
-            goals: main + side, locationID: locations.first?.id, start: Plan.monday(of: now, calendar: calendar))
+                locations: locations)
+        profile.ageBand = ageBand
+        profile.experience = experience
+        profile.days = days
+        profile.minutesPerSession = minutes
+        profile.locations = locations
+        let place = saved?.locationID.flatMap { id in locations.first { $0.id == id } } ?? locations.first
+        record(isEditing ? .planEdited : .onboardingFinished)
+        return Setup(
+            profile: profile, goals: goals, locationID: place?.id,
+            start: saved.flatMap { $0.goals == goals ? $0.start : nil } ?? Plan.monday(of: now, calendar: calendar))
     }
 
     func goal(_ program: Program) -> Goal {
         Goal(
             id: makeID(), text: program.goal, role: program.treatsCondition ? .rehab : .primary, programID: program.id)
+    }
+
+    /// A goal the saved setup already has keeps its id (and researched Program).
+    func reuse(_ goal: Goal) -> Goal {
+        saved?.goals.first { old in
+            goal.programID.map { old.programID == $0 } ?? (old.programID == nil && old.text == goal.text)
+        } ?? goal
     }
 
     func record(_ event: UsageEvent) {

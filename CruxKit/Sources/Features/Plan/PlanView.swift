@@ -1,12 +1,14 @@
 import Domain
 import SwiftUI
 
-/// Plan tab (design 7): where you are in the block and what this week holds.
+/// Plan tab (design 7): where you are in the block and what this week holds. Edit plan reopens the setup.
 public struct PlanView: View {
     let week: PlanWeek?
+    let edit: () -> Void
 
-    public init(week: PlanWeek?) {
+    public init(week: PlanWeek?, edit: @escaping () -> Void) {
         self.week = week
+        self.edit = edit
     }
 
     public var body: some View {
@@ -49,9 +51,15 @@ public struct PlanView: View {
                 .accessibilityLabel("Week \(week.week) of \(week.weeks)")
             } else {
                 Text("No plan").font(.title.bold()).foregroundStyle(Palette.text)
-                Text("Your plan has no more weeks.").foregroundStyle(Palette.muted)
+                Text("Nothing is planned. Edit the plan to add a goal or research one.").foregroundStyle(Palette.muted)
             }
             Spacer(minLength: 0)
+            Button(action: edit) {
+                Label("Edit plan", systemImage: "slider.horizontal.3").font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: Target.standard)
+            }
+            .foregroundStyle(Palette.text)
+            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
         }
         .padding(Space.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

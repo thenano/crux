@@ -5,10 +5,13 @@ import SwiftUI
 public struct OnboardingView: View {
     @Bindable var model: Onboarding
     let done: (Setup) -> Void
+    /// Editing only: leaves without saving.
+    let cancel: (() -> Void)?
 
-    public init(model: Onboarding, done: @escaping (Setup) -> Void) {
+    public init(model: Onboarding, done: @escaping (Setup) -> Void, cancel: (() -> Void)? = nil) {
         self.model = model
         self.done = done
+        self.cancel = cancel
     }
 
     public var body: some View {
@@ -16,6 +19,9 @@ public struct OnboardingView: View {
             HStack {
                 if model.page != .goal {
                     Button("Back", systemImage: "chevron.left", action: model.back).labelStyle(.iconOnly)
+                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                } else if let cancel {
+                    Button("Cancel", systemImage: "xmark", action: cancel).labelStyle(.iconOnly)
                         .frame(minWidth: Target.standard, minHeight: Target.standard)
                 }
                 ProgressView(value: Double(model.page.rawValue + 1), total: Double(Onboarding.Page.allCases.count))
@@ -25,7 +31,7 @@ public struct OnboardingView: View {
             Text(Self.title(model.page)).font(.title.bold()).foregroundStyle(Palette.text)
             ScrollView { page.frame(maxWidth: .infinity, alignment: .leading) }
             Button(action: primary) {
-                Text(model.isLast ? "Finish" : "Next").font(.headline)
+                Text(model.isLast ? (model.isEditing ? "Save" : "Finish") : "Next").font(.headline)
                     .frame(maxWidth: .infinity, minHeight: Target.workout)
             }
             .foregroundStyle(Palette.bg)
@@ -95,7 +101,7 @@ public struct OnboardingView: View {
                 Text("The first is where sessions are built for; change it any time on Today.")
                     .font(.subheadline).foregroundStyle(Palette.muted)
                 ChoiceRow(
-                    options: Onboarding.placeChoices.map { ($0, $0) }, selected: Set(model.places), columns: 2,
+                    options: model.placeOptions.map { ($0, $0) }, selected: Set(model.places), columns: 2,
                     select: model.toggle(place:))
             }
         }

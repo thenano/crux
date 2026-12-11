@@ -105,6 +105,80 @@ struct OnboardingTests {
         #expect(await usage.events.contains(.onboardingFinished))
     }
 
+    func saved() -> Setup {
+        let home = Location(id: UUID(), name: "Home board", equipment: ["hangboard"])
+        let garage = Location(id: UUID(), name: "Garage", equipment: [])
+        return Setup(
+            profile: Profile(
+                ageBand: .over40, experience: .advanced, grades: [], days: [.monday, .friday], minutesPerSession: 45,
+                locations: [home, garage]),
+            goals: [
+                Goal(id: UUID(), text: fingers.goal, role: .primary, programID: fingers.id),
+                Goal(id: UUID(), text: elbow.goal, role: .rehab, programID: elbow.id),
+            ],
+            locationID: garage.id, start: Date(timeIntervalSinceReferenceDate: -28 * 86_400))
+    }
+
+    func editing(_ setup: Setup) -> Onboarding {
+        let pool = ids
+        nonisolated(unsafe) var k = 0
+        return Onboarding(editing: setup, programs: [fingers, power, elbow], usage: usage) {
+            defer { k += 1 }
+            return pool[k]
+        }
+    }
+
+    @Test func editingStartsFromTheSavedSetup() {
+        let o = editing(saved())
+        #expect(o.isEditing && o.page == .goal && o.goalID == fingers.id && o.goalText.isEmpty)
+        #expect(o.conditions == [elbow.id] && o.days == [.monday, .friday] && o.minutes == 45)
+        #expect(o.experience == .advanced && o.ageBand == .over40 && o.places == ["Home board", "Garage"])
+        #expect(o.placeOptions == Onboarding.placeChoices + ["Garage"])
+        #expect(!onboarding().isEditing && onboarding().placeOptions == Onboarding.placeChoices)
+        var typed = saved()
+        typed.goals[0] = Goal(id: UUID(), text: "surf pop-up", role: .primary)
+        let t = editing(typed)
+        #expect(t.goalID == nil && t.goalText == "surf pop-up")
+        #expect(t.finish(now: .now).goals == typed.goals)
+        let fresh = Onboarding(editing: typed, programs: [], usage: usage)
+        fresh.toggle(place: "Crag")
+        #expect(fresh.finish(now: .now).profile.locations.count == 3)
+        for page in Onboarding.Page.allCases {
+            o.page = page
+            let view = OnboardingView(model: o, done: { _ in }, cancel: {})
+            #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        }
+    }
+
+    @Test func savingKeepsWhatDidNotChange() async {
+        let before = saved()
+        let o = editing(before)
+        o.toggle(.wednesday)
+        o.toggle(place: "Crag")
+        let later = Date(timeIntervalSinceReferenceDate: 30 * 86_400)
+        let after = o.finish(now: later)
+        #expect(after.goals == before.goals && after.start == before.start && after.locationID == before.locationID)
+        #expect(Array(after.profile.locations.prefix(2)) == before.profile.locations)
+        #expect(after.profile.locations.map(\.name) == ["Home board", "Garage", "Crag"])
+        #expect(after.profile.days == [.monday, .wednesday, .friday])
+        await o.pending?.value
+        #expect(await usage.events.last == .planEdited)
+    }
+
+    @Test func changedGoalsRestartThePlanFromThisMonday() {
+        let before = saved()
+        let o = editing(before)
+        o.pick(goal: power.id)
+        o.toggle(place: "Garage")
+        var calendar = Calendar(identifier: .iso8601)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let thursday = Date(timeIntervalSinceReferenceDate: 3 * 86_400 + 100)
+        let after = o.finish(now: thursday, calendar: calendar)
+        #expect(after.goals.map(\.programID) == [power.id, elbow.id] && after.goals[1].id == before.goals[1].id)
+        #expect(after.start == Date(timeIntervalSinceReferenceDate: 0))
+        #expect(after.locationID == before.profile.locations[0].id)
+    }
+
     @Test func pickedSeedGoalKeepsItsProgram() {
         let o = onboarding()
         o.pick(goal: fingers.id)

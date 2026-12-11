@@ -23,6 +23,7 @@ struct CruxApp: App {
     @State private var settings: DataSettings?
     @State private var researched: [Program] = []
     @State private var research: ResearchFlow?
+    @State private var editing: Onboarding?
 
     init() {
         do {
@@ -45,7 +46,7 @@ struct CruxApp: App {
                 if let today {
                     TabView {
                         Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start, research: open) }
-                        Tab("Plan", systemImage: "calendar") { PlanView(week: today.week) }
+                        Tab("Plan", systemImage: "calendar") { PlanView(week: today.week, edit: edit) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
                         }
@@ -80,6 +81,9 @@ struct CruxApp: App {
                             .frame(minWidth: Target.standard, minHeight: Target.standard)
                     }
             }
+            .fullScreenCover(item: $editing) { model in
+                OnboardingView(model: model, done: finish) { editing = nil }
+            }
             .fullScreenCover(item: $research) { ResearchView(flow: $0) { research = nil } }
             .preferredColorScheme(.dark)
         }
@@ -96,11 +100,12 @@ struct CruxApp: App {
         }
     }
 
-    /// Today opens only once the setup is saved; a failed save leaves onboarding up to try again. A typed goal
-    /// is researched next, as onboarding's last step.
+    /// From onboarding or Edit plan: Today opens only once the setup is saved (a failed save leaves the pages up to
+    /// try again), the plan is rebuilt with logs kept, and a typed goal is researched next as the last step.
     func finish(_ setup: Setup) {
         Task {
             guard (try? await setups.save(setup)) != nil else { return }
+            editing = nil
             show(setup)
             if let goal = today?.needsResearch.first { open(goal) }
         }
@@ -115,10 +120,18 @@ struct CruxApp: App {
         loaded = true
     }
 
+    /// Rebuilds the plan and loads it at once, so the Plan tab is current even before Today is opened.
     func show(_ setup: Setup) {
-        today = TodayModel(
+        let model = TodayModel(
             setup: setup, programs: programs + researched, store: setups, logs: logs, usage: usage, now: Date.init,
             calendar: .current)
+        today = model
+        Task { await model.refresh() }
+    }
+
+    func edit() {
+        guard let setup = today?.setup else { return }
+        editing = Onboarding(editing: setup, programs: programs + researched, usage: usage)
     }
 
     func start(_ session: TodaySession) {
@@ -159,3 +172,4 @@ extension CruxApp {
 }
 
 extension WorkoutRunner: @retroactive Identifiable {}
+extension Onboarding: @retroactive Identifiable {}
