@@ -1,12 +1,15 @@
 import Domain
 import SwiftUI
 
-/// One stage of research at a time, one primary action each.
+/// One stage of research at a time, one primary action each. Onboarding's last step, and Today's for a goal
+/// skipped there. `done` leaves: after saving, or with Later.
 public struct ResearchView: View {
     let flow: ResearchFlow
+    let done: () -> Void
 
-    public init(flow: ResearchFlow) {
+    public init(flow: ResearchFlow, done: @escaping () -> Void) {
         self.flow = flow
+        self.done = done
     }
 
     public var body: some View {
@@ -32,6 +35,7 @@ public struct ResearchView: View {
                 primary("Research now", run: run(flow.researchDirectly))
             }
             secondary("Ask in the Claude app", run: run(flow.useClaudeApp))
+            secondary("Later", run: later)
         case .working:
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)
             note("Reading studies and checking sources. This can take a few minutes.")
@@ -57,8 +61,10 @@ public struct ResearchView: View {
         case .failed(let reason):
             Text(reason).foregroundStyle(Palette.alert)
             secondary("Start again", run: run(flow.discard))
+            secondary("Later", run: later)
         case .saved:
             note("Saved. It's in your plan from today.")
+            primary("Continue", run: done)
         }
     }
 
@@ -98,6 +104,15 @@ public struct ResearchView: View {
 
     func run(_ action: @escaping () async -> Void) -> () -> Void {
         { Task { await action() } }
+    }
+
+    func later() { leave() }
+
+    @discardableResult func leave() -> Task<Void, Never> {
+        Task {
+            await flow.later()
+            done()
+        }
     }
 
     func paste(_ strings: [String]) {

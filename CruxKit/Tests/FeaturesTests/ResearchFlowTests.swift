@@ -154,7 +154,8 @@ struct ResearchFlowTests {
         var stages: [ResearchFlow.Stage] = []
         func snap() {
             stages.append(f.stage)
-            #expect(ImageRenderer(content: ResearchView(flow: f).frame(width: 390, height: 844)).cgImage != nil)
+            #expect(
+                ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         }
         snap()
         await f.useClaudeApp()
@@ -168,14 +169,14 @@ struct ResearchFlowTests {
         snap()
         let g = flow(direct: StubResearcher(program: nil))
         await g.researchDirectly()
-        #expect(ImageRenderer(content: ResearchView(flow: g).frame(width: 390, height: 844)).cgImage != nil)
+        #expect(ImageRenderer(content: ResearchView(flow: g, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         await g.discard()
         await g.useClaudeApp()
         g.copied()
         g.pasted = "json"
         await g.submit()
         g.copied()
-        #expect(ImageRenderer(content: ResearchView(flow: g).frame(width: 390, height: 844)).cgImage != nil)
+        #expect(ImageRenderer(content: ResearchView(flow: g, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         #expect(stages.count == 5)
     }
 
@@ -184,7 +185,7 @@ struct ResearchFlowTests {
         let f = flow(direct: gate)
         let running = Task { await f.researchDirectly() }
         while f.stage != .working { await Task.yield() }
-        #expect(ImageRenderer(content: ResearchView(flow: f).frame(width: 390, height: 844)).cgImage != nil)
+        #expect(ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         gate.open.yield()
         await running.value
         #expect(f.stage == .approve(program))
@@ -192,11 +193,15 @@ struct ResearchFlowTests {
 
     @Test func viewActionsReachTheFlow() async throws {
         let f = flow(direct: nil)
-        let view = ResearchView(flow: f)
+        var left = false
+        let view = ResearchView(flow: f) { left = true }
         var ran = false
         view.run { ran = true }()
         view.paste(["json"])
-        try await Task.sleep(for: .milliseconds(50))
-        #expect(ran)
+        view.later()
+        await view.leave().value
+        while !ran { await Task.yield() }
+        #expect(left)
+        #expect(await usage.events.contains(.researchLater))
     }
 }

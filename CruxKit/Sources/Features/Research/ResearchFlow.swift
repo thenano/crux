@@ -105,6 +105,11 @@ public final class ResearchFlow: Identifiable {
         stage = .saved
     }
 
+    /// Skipped for now; Today keeps a row for this goal.
+    public func later() async {
+        await usage.record(.researchLater)
+    }
+
     public func discard() async {
         if case .approve = stage { await usage.record(.researchDiscarded) }
         waiting = nil

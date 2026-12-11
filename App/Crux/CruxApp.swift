@@ -80,7 +80,7 @@ struct CruxApp: App {
                             .frame(minWidth: Target.standard, minHeight: Target.standard)
                     }
             }
-            .sheet(item: $research) { ResearchView(flow: $0).presentationBackground(Palette.bg) }
+            .fullScreenCover(item: $research) { ResearchView(flow: $0) { research = nil } }
             .preferredColorScheme(.dark)
         }
     }
@@ -96,11 +96,13 @@ struct CruxApp: App {
         }
     }
 
-    /// Today opens only once the setup is saved; a failed save leaves onboarding up to try again.
+    /// Today opens only once the setup is saved; a failed save leaves onboarding up to try again. A typed goal
+    /// is researched next, as onboarding's last step.
     func finish(_ setup: Setup) {
         Task {
             guard (try? await setups.save(setup)) != nil else { return }
             show(setup)
+            if let goal = today?.needsResearch.first { open(goal) }
         }
     }
 
