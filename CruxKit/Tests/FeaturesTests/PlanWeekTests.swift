@@ -54,6 +54,22 @@ struct PlanWeekTests {
         #expect(b.day == .thursday)
     }
 
+    @Test func aPhaseSplitAroundARecoveryWeekIsOneStage() {
+        let (_, a, _) = plan()
+        let week = Week(sessions: [a])
+        let split = Plan(
+            start: monday,
+            blocks: [
+                Block(name: "Base", weeks: [week, week, week]), Block(name: "Deload", deload: true, weeks: [week]),
+                Block(name: "Base", weeks: [week]), Block(name: "Deload 1", deload: true, weeks: [week]),
+                Block(name: "Peak", weeks: [week, week]), Block(name: "Deload", deload: true, weeks: [week]),
+            ])
+        let fifth = monday.addingTimeInterval(4 * 7 * 86_400)
+        let stages = PlanWeek(plan: split, at: fifth, done: [], names: [:], calendar: Self.calendar)!.stages
+        #expect(stages.map(\.name) == ["Base", "Deload 1", "Peak", "Deload"])
+        #expect(stages.map(\.weeks) == [5, 1, 2, 1] && stages.map(\.current) == [true, false, false, false])
+    }
+
     @Test func nothingAfterThePlan() {
         let (plan, _, _) = plan()
         #expect(

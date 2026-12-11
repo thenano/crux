@@ -34,6 +34,22 @@ public struct PlanView: View {
     }
 
     public var body: some View {
+        ScrollView {
+            content.padding(Space.xl).frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button(action: edit) {
+                Label("Edit plan", systemImage: "slider.horizontal.3").font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: Target.standard)
+            }
+            .foregroundStyle(Palette.text)
+            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
+            .padding(Space.xl)
+        }
+        .background(Palette.bg)
+    }
+
+    var content: some View {
         VStack(alignment: .leading, spacing: Space.l) {
             if let week {
                 Text("\(week.block) · week \(week.week) of \(week.weeks)")
@@ -43,16 +59,14 @@ public struct PlanView: View {
                 HStack(spacing: Space.xs) {
                     ForEach(week.days, id: \.weekday) { DayMark(day: $0) }
                 }
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(week.sessions, id: \.day) { item in
-                            Button(action: select(item.day)) { row(item) }
-                            if item.day == openDay { detail }
-                        }
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(week.sessions, id: \.day) { item in
+                        Button(action: select(item.day)) { row(item) }
+                        if item.day == openDay { detail }
                     }
-                    .padding(.horizontal, Space.l)
-                    .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
                 }
+                .padding(.horizontal, Space.l)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
                 Text("Block").font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
                     .foregroundStyle(Palette.muted)
                 HStack(spacing: Space.xs) {
@@ -92,17 +106,7 @@ public struct PlanView: View {
                 Text("No plan").font(.title.bold()).foregroundStyle(Palette.text)
                 Text("Nothing is planned. Edit the plan to add a goal or research one.").foregroundStyle(Palette.muted)
             }
-            Spacer(minLength: 0)
-            Button(action: edit) {
-                Label("Edit plan", systemImage: "slider.horizontal.3").font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: Target.standard)
-            }
-            .foregroundStyle(Palette.text)
-            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
         }
-        .padding(Space.xl)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Palette.bg)
     }
 
     func select(_ day: Weekday) -> () -> Void {

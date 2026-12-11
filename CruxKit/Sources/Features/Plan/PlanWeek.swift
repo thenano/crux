@@ -19,9 +19,9 @@ public struct PlanWeek: Equatable, Sendable {
     /// One block of the whole plan, to inspect before reaching it.
     public struct Stage: Equatable, Sendable {
         public let name: String
-        public let weeks: Int
+        public internal(set) var weeks: Int
         public let deload: Bool
-        public let current: Bool
+        public internal(set) var current: Bool
         /// Every exercise the block's first week uses, in session order.
         public let names: [String]
     }
@@ -64,12 +64,22 @@ public struct PlanWeek: Equatable, Sendable {
             Item(
                 day: session.day, names: unique(session.items).joined(separator: ", "), done: done.contains(session.id))
         }
-        stages = plan.blocks.enumerated().map { k, b in
+        // A phase the Planner split around a recovery week reads as one stage that includes it.
+        var stages: [Stage] = []
+        for (k, b) in plan.blocks.enumerated() {
+            let next = plan.blocks.dropFirst(k + 1).first?.name
+            if let last = stages.last, !last.deload, b.name == last.name || (b.deload && next == last.name) {
+                stages[stages.count - 1].weeks += b.weeks.count
+                stages[stages.count - 1].current = last.current || k == at.block
+                continue
+            }
             let first = b.weeks.prefix(1).flatMap(\.sessions).sorted { $0.day < $1.day }
-            return Stage(
-                name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == at.block,
-                names: unique(first.flatMap(\.items)))
+            stages.append(
+                Stage(
+                    name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == at.block,
+                    names: unique(first.flatMap(\.items))))
         }
+        self.stages = stages
         let share =
             sessions.isEmpty ? 0 : Double(sessions.filter { done.contains($0.id) }.count) / Double(sessions.count)
         progress = block.weeks.indices.map { $0 < at.week ? 1 : $0 == at.week ? share : 0 }
