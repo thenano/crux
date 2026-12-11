@@ -1,510 +1,1561 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "limit-bouldering",
         "intermittent-hangs",
-        "max-hangs",
-        "limit-bouldering"
+        "max-hangs"
       ],
-      "grade": 5,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "stien-2023-meta"
       ],
-      "statement": "A systematic review and meta-analysis of randomised trials in climbers found that adding finger-flexor (hangboard-type) resistance training to climbing improved finger strength (SDM 0.41) and rate of force development (SDM 0.91) more than climbing alone. This is why the program adds hangs alongside limit bouldering instead of replacing it."
+      "statement" : "A systematic review and meta-analysis of randomised trials found that adding finger-flexor (hangboard-type) resistance training to climbing improved finger strength (SDM 0.41) and rate of force development (SDM 0.91) more than climbing alone, so hangs are added alongside limit bouldering rather than replacing it."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "limit-bouldering"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "stien-2023-meta",
+        "hanes-2025-limit-bouldering"
+      ],
+      "statement" : "In the trials reviewed, finger training was added on top of continued climbing and bouldering; no trial directly testing a limit-bouldering dose was found. Coaching guidance describes limit bouldering as 3-5 move sections above redpoint grade, one full-effort attempt at a time with a few minutes' rest, ending the session when output dips."
+    },
+    {
+      "exerciseIDs" : [
+        "board-limit-bouldering"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hanes-2025-limit-bouldering"
+      ],
+      "statement" : "The same coaching guidance names spray walls and LED system boards (Tension, Moon, Kilter) as well suited to limit bouldering because problems are short and sequences can be set to the right difficulty; no trial compared board and gym limit bouldering."
+    },
+    {
+      "exerciseIDs" : [
+        "power-bouldering"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hanes-2026-power-bouldering"
+      ],
+      "statement" : "Power bouldering is described by coaches as limit bouldering with big, fast moves on bigger holds: sequences of six moves or fewer, at least 3 minutes' rest between attempts, no more than two sessions a week and never on back-to-back days. Practitioner guidance only."
+    },
+    {
+      "exerciseIDs" : [
         "intermittent-hangs"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "hermans-2022-rct"
       ],
-      "statement": "In an RCT, intermediate-to-advanced climbers who added 10 weeks of 7 s on / 3 s off hangboard repeaters twice a week (2 easy weeks first, then a harder edge or grip only when there was no failure) gained more peak force on a 23 mm rung than climbers who kept to normal climbing. The training group also showed a 28% within-group rise in rate of force development."
+      "statement" : "In an RCT, intermediate-to-advanced climbers who added 10 weeks of 7 s on \/ 3 s off repeaters twice a week (2 easy weeks first, then a harder edge or grip only without failure) gained more peak force on a 23 mm rung than climbers who only climbed, with a 28% within-group rise in rate of force development."
     },
     {
-      "exerciseIDs": [
-        "campus-ladders"
+      "exerciseIDs" : [
+        "intermittent-hangs",
+        "max-hangs"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
+        "lopez-rivera-2019-rct",
+        "devise-2022-rct"
+      ],
+      "statement" : "In an 8-week RCT in advanced sport climbers, intermittent dead-hangs on the minimal edge improved grip endurance by 45% versus 34% for maximal hangs; the authors suggest alternating both methods over longer periods. In a 4-week RCT, intermittent hangs at 80% of max on a 12 mm edge improved both max finger strength and endurance."
+    },
+    {
+      "exerciseIDs" : [
+        "max-hangs",
+        "min-edge-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "mundry-2021-rct"
+      ],
+      "statement" : "In an 8-week RCT in intermediate-to-advanced climbers, hangboard training adding 1.25 kg each week improved overall grip strength more than climbing alone (ES 0.36); a protocol that instead shrank the edge each week did not differ significantly from control. This is why max hangs progress by load and use a smaller edge only when no weights are available."
+    },
+    {
+      "exerciseIDs" : [
+        "max-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "devise-2022-rct"
+      ],
+      "statement" : "In a 4-week RCT, hangs at 100% of max finger strength on a 12 mm edge improved max finger strength, but not stamina or endurance, leaving the climber fresher for boulder sessions than lower-intensity repeaters."
+    },
+    {
+      "exerciseIDs" : [
+        "max-hangs"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2020-7-53"
+      ],
+      "statement" : "A coach-published max-strength protocol uses added weight that allows a single 10 s hang on about 20 mm, twice a week, and warns against doing it during a performance-climbing period."
+    },
+    {
+      "exerciseIDs" : [
+        "min-edge-hangs"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "lopez-rivera-2019-rct",
+        "levernier-2019"
+      ],
+      "statement" : "Minimum-edge hangs at bodyweight are an established alternative to added weight: in one RCT, max hangs on 18 mm with added weight were followed by hangs on the minimal edge depth, and a controlled 4-week study in elite boulderers using hangs on small holds twice a week raised max force (+8% slope grip) and early rate of force development (27.5-32%)."
+    },
+    {
+      "exerciseIDs" : [
+        "lifting-edge-pulls"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-2024-lifting-edge"
+      ],
+      "statement" : "Lifting-edge (no-hang) pulls load one hand at a time without hanging; Lattice Training reports swapping fingerboard workouts for lifting-edge workouts in over 30% of its plans. No RCT of lifting-edge training was found; it is listed as a practitioner-backed equal-dose alternative to max hangs."
+    },
+    {
+      "exerciseIDs" : [
+        "abrahangs"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "gilmore-2024"
+      ],
+      "statement" : "A retrospective analysis of climbers' logged training found that 10-minute low-intensity feet-on hangs ('Abrahangs', about 40% of max) improved grip strength as much as max hangs, with additive gains when both were combined. The design is retrospective, so Abrahangs are used only as a gentle deload stimulus here."
+    },
+    {
+      "exerciseIDs" : [
+        "campus-ladders",
+        "campus-bumps",
+        "campus-max-reach"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "stien-2021-campus-rct"
       ],
-      "statement": "In an RCT, five weeks of campus board training improved bouldering performance more than normal climbing when done twice a week (ES 2.59). The training used 1-4-7-10 ladders, single-hand ladders, 1-2-3 max reaches and 10-move sets, 4 sets each with 2\u20133 minutes rest, on the shallowest 15\u201325 mm rung the climber could manage and without full crimp. Four sessions a week improved rate of force development more. The participants were advanced-to-elite climbers, so for intermediates this program uses deeper rungs and lower volume."
+      "statement" : "In an RCT, five weeks of campus board training (ladders, single-hand ladders, max reaches and 10-move sets, 4 sets each, 2-3 minutes' rest, on the shallowest 15-25 mm rung manageable, no full crimp) improved bouldering performance more than normal climbing when done twice a week (ES 2.59). Participants were advanced-to-elite, so this program uses deeper rungs and lower volume."
     },
     {
-      "exerciseIDs": [
-        "limit-bouldering"
-      ],
-      "grade": 4,
-      "sourceIDs": [
-        "stien-2023-meta",
-        "hermans-2022-rct",
-        "stien-2021-campus-rct"
-      ],
-      "statement": "In the trials reviewed, finger training was added on top of continued regular climbing and bouldering, and the meta-analysis notes that interval-style bouldering may also improve climbing performance. No trial directly testing a limit-bouldering dose was found. Limit bouldering is therefore kept in every phase as the sport-specific stimulus that the supplementary finger work supports."
-    },
-    {
-      "exerciseIDs": [
+      "exerciseIDs" : [
         "max-hangs",
         "intermittent-hangs",
         "campus-ladders"
       ],
-      "grade": 1,
-      "sourceIDs": [
+      "grade" : 1,
+      "sourceIDs" : [
         "stien-2023-meta"
       ],
-      "statement": "The meta-analysis authors suggest that because finger training is very high-intensity work on small muscles, roughly four-week training blocks are likely a reasonable way to avoid overuse injuries. This is the basis for this program's 4\u20135-week blocks followed by a deload."
+      "statement" : "The meta-analysis authors suggest roughly four-week blocks for very high-intensity finger training to limit overuse injury, the basis for this program's 4-5 week blocks followed by a deload."
+    },
+    {
+      "exerciseIDs" : [
+        "campus-ladders",
+        "campus-bumps",
+        "campus-switches"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hanes-2024-campus-contact"
+      ],
+      "statement" : "Coaching guidance orders campus contact-strength drills from least to most stressful: ladders (3 sets, 2-3 minutes' rest), then bumps (one hand moving rung by rung without skipping), then switches; double dynos are reserved for V9\/5.13+ climbers with 5+ years' experience and are left out here."
+    },
+    {
+      "exerciseIDs" : [
+        "power-pull-ups",
+        "weighted-pull-ups"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "vigouroux-2024-rct"
+      ],
+      "statement" : "In an RCT in advanced climbers, 5 weeks of twice-weekly pull-up training (6 sets, 3 minutes' rest) raised 1-RM in all training groups; plyometric pull-ups also improved velocity and muscle work, and eccentric training improved velocity and power."
+    },
+    {
+      "exerciseIDs" : [
+        "weighted-pull-ups"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "horst-2020-5x5",
+        "sas-nowosielski-2022"
+      ],
+      "statement" : "A coach-published weighted pull-up program uses 5 sets of 5 with a 7-rep-max load, a 1 s top hold and 3-5 minutes' rest, twice a week on bouldering days, and is only for climbers who can do 10 strict pull-ups. In a crossover study, a 5RM weighted pull-up set acutely improved campus power-slap distance, power, velocity and force."
+    },
+    {
+      "exerciseIDs" : [
+        "power-pull-ups"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2023-power-pull-up",
+        "vigouroux-2024-rct"
+      ],
+      "statement" : "The power (chest-bump) pull-up accelerates the chest into the bar each rep: 5-10 hard reps, 1-3 sets, at least 3 minutes' rest. Practitioner guidance, consistent with the plyometric pull-up gains in the RCT above."
+    },
+    {
+      "exerciseIDs" : [
+        "uneven-grip-pull-ups"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2019-uneven-grip"
+      ],
+      "statement" : "Uneven-grip pull-ups (one hand on the bar, the other in a sling 30-60 cm lower, 3-5 reps per side, 2 minutes' rest, 2-3 days a week) are a coach-recommended intermediate exercise for one-arm lock-off strength. Practitioner guidance only."
+    },
+    {
+      "exerciseIDs" : [
+        "reverse-fly",
+        "external-rotation",
+        "dumbbell-scaption"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2019-rotator-cuff"
+      ],
+      "statement" : "A coach-published 10-minute rotator cuff routine for boulderers and sport climbers, 2-3 days a week, uses standing and lying external rotation, reverse fly, dumbbell scaption and internal rotation, 15-20 reps each. No trial in climbers was found; kept as a fixed prehab basic."
+    },
+    {
+      "exerciseIDs" : [
+        "clap-push-ups",
+        "shoulder-tags"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2023-at-home"
+      ],
+      "statement" : "A physical therapist's at-home routine for climbers trains the antagonist push muscles with shoulder-tag push-ups (2 sets of 10) and clap push-ups (start at 5 reps, build to 10-15, 2 sets, 3 minutes' rest). Practitioner guidance only."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [
-        "fingers",
+      "contraindications" : [
         "elbows",
-        "shoulders"
+        "shoulders",
+        "fingers"
       ],
-      "cues": [
-        "Warm up for about 15 minutes first: easy climbing, then gradually harder boulders.",
-        "Pick problems at or just above your best send. Each set is one high-quality attempt or one hard section.",
-        "Rest fully, about 3 minutes, between attempts. Stop the session when your attempts get sloppy or slow.",
-        "Stop if finger pain goes above 3/10 or is still there the next morning."
+      "cues" : [
+        "Warm up for about 15 minutes, building up through the grades.",
+        "Pick problems above your redpoint grade and work 3-5 move sections at your absolute limit.",
+        "Each set is one full-effort attempt. Rest at least 3 minutes between attempts.",
+        "End the session when your attempts get noticeably weaker.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
       ],
-      "demand": "power",
-      "id": "limit-bouldering",
-      "mode": "reps",
-      "name": "Limit bouldering",
-      "regions": [
-        "pull",
+      "demand" : "power",
+      "id" : "limit-bouldering",
+      "media" : "https:\/\/www.youtube.com\/watch?v=i4TuubD6r8Y",
+      "mode" : "reps",
+      "name" : "Limit bouldering",
+      "regions" : [
         "shoulders",
         "fingers",
+        "pull",
         "core"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "bouldering-wall"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
+            "spray-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
             "system-board"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
-        "elbows",
-        "fingers"
-      ],
-      "cues": [
-        "Each set is 7 hangs of 7 s on and 3 s off. Rest 2.5 minutes between sets.",
-        "Use a half-crimp or open-hand grip with your arms straight and shoulders engaged.",
-        "For the first 2 weeks use an easy edge or grip. Only make it harder when you can finish every set without failing.",
-        "Progress by using a smaller edge or fewer fingers, not by hanging longer.",
-        "Stop if pain goes above 3/10."
-      ],
-      "demand": "strength",
-      "id": "intermittent-hangs",
-      "mode": "timed",
-      "name": "Intermittent hangs (repeaters 7:3)",
-      "regions": [
-        "elbows",
-        "fingers"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "resistance-band",
-            "hangboard"
-          ],
-          "load": "band"
-        },
-        {
-          "equipment": [
-            "campus-board"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "elbows",
-        "fingers",
-        "shoulders"
-      ],
-      "cues": [
-        "Hang for 10 s on an 18 mm edge with a load you could hold for about 13 s, keeping about 3 s in reserve.",
-        "Use a half-crimp grip with straight arms. Never use a full crimp.",
-        "Rest 3 minutes between sets.",
-        "Add 1.25 kg when the last set feels easy at 10 s. If you have no weights, use a smaller edge.",
-        "Stop if pain goes above 3/10."
-      ],
-      "demand": "strength",
-      "id": "max-hangs",
-      "mode": "timed",
-      "name": "Max hangs (added weight)",
-      "regions": [
-        "elbows",
-        "fingers"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "hangboard",
-            "weight-belt"
-          ],
-          "load": "weightedEdge"
-        },
-        {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "resistance-band",
-            "hangboard"
-          ],
-          "load": "band"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
-        }
-      ]
-    },
-    {
-      "contraindications": [
+      "contraindications" : [
         "fingers",
         "shoulders",
         "elbows"
       ],
-      "cues": [
-        "Do this only if the earlier phases were pain-free and you have had no finger injury recently.",
-        "Use the shallowest rung you can control, starting at 25 mm. Use open-hand or half-crimp grips, never full crimp.",
-        "Rotate between 1-4-7 ladders, single-hand ladders, 1-2-3 max reaches and a 10-move set. Alternate the leading hand.",
-        "Move as fast and explosively as you can. Rest 2\u20133 minutes between sets.",
-        "Stop at the first sign of finger pain."
+      "cues" : [
+        "Set or pick 3-5 move sequences on a system board that are at your limit.",
+        "One full-effort attempt per set. Rest at least 3 minutes between attempts.",
+        "Vary hold types to spread the load across your fingers.",
+        "End the session when output drops.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
       ],
-      "demand": "power",
-      "id": "campus-ladders",
-      "mode": "reps",
-      "name": "Campus board ladders",
-      "regions": [
+      "demand" : "power",
+      "id" : "board-limit-bouldering",
+      "media" : "https:\/\/www.youtube.com\/watch?v=3mrHLqhEJX0",
+      "mode" : "reps",
+      "name" : "Board limit bouldering",
+      "regions" : [
+        "shoulders",
+        "core",
         "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "spray-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders",
+        "fingers"
+      ],
+      "cues" : [
+        "Short sequences of 6 moves or fewer with big, dynamic moves on bigger holds.",
+        "Move fast and committed: deadpoints, dynos, coordination moves.",
+        "Rest at least 3 minutes between attempts, longer if power drops.",
+        "Stop the session when output declines. No 'one last try'.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
+      ],
+      "demand" : "power",
+      "id" : "power-bouldering",
+      "mode" : "reps",
+      "name" : "Power bouldering",
+      "regions" : [
+        "core",
+        "legs",
+        "pull",
+        "shoulders",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "spray-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Each set is 7 hangs of 7 s on and 3 s off.",
+        "Half-crimp or open hand, arms straight, shoulders engaged.",
+        "Use an easy edge for the first 2 weeks. Make it harder only when every set is finished without failing.",
+        "Progress with a smaller edge or fewer fingers, not longer hangs.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "intermittent-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=vyhdpNGtF78",
+      "mode" : "timed",
+      "name" : "Intermittent hangs (repeaters 7:3)",
+      "regions" : [
+        "elbows",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "band",
+            "hangboard"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "campus-board"
+          ],
+          "load" : "edge"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Hang 10 s on an 18-20 mm edge with a load you could hold about 13 s.",
+        "Half-crimp, straight arms. Never full crimp.",
+        "Rest 3 minutes between hangs.",
+        "Add 1.25 kg when the last hang feels easy. No weights: use a smaller edge.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "max-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=3IdQnBtnGjQ",
+      "mode" : "timed",
+      "name" : "Max hangs (added weight)",
+      "regions" : [
+        "elbows",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard",
+            "weight-belt"
+          ],
+          "load" : "weightedEdge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "band",
+            "hangboard"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders",
+        "fingers"
+      ],
+      "cues" : [
+        "Hang 10 s at bodyweight on the smallest edge you can hold for about 13 s.",
+        "Half-crimp, straight arms. Never full crimp.",
+        "Rest 3 minutes between hangs.",
+        "When it gets easy, move 1-2 mm smaller.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "min-edge-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=yUIRzwyQx_E",
+      "mode" : "timed",
+      "name" : "Minimum-edge hangs",
+      "regions" : [
+        "elbows",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "band",
+            "hangboard"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Stand over the load, legs bent, back straight. One hand on the edge.",
+        "Pull and hold 10 s with a load you could hold about 13 s.",
+        "Half-crimp, arm straight, shoulder engaged.",
+        "Rest 3 minutes, then switch hands.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "lifting-edge-pulls",
+      "media" : "https:\/\/www.youtube.com\/watch?v=wAe5uMjVKfw",
+      "mode" : "timed",
+      "name" : "Lifting edge pulls (no-hang)",
+      "regions" : [
+        "elbows",
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "lifting-edge",
+            "weights"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "kettlebell",
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Feet stay on the floor the whole time.",
+        "Load the edge only until you feel a light strain in your forearms.",
+        "10 minutes total of 10 s on, 10 s off.",
+        "Leave at least 6 hours before or after climbing or other finger training.",
+        "Stop if finger or elbow pain goes above 3\/10 or is still there the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "abrahangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=3FNZdixeuZw",
+      "mode" : "timed",
+      "name" : "Abrahangs (low-intensity hangs)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Only after pain-free finger training phases and with no recent finger injury.",
+        "Start on 25 mm rungs or larger. Open hand or half-crimp, never full crimp.",
+        "Climb hand over hand as fast as you can. One ladder is one rep.",
+        "Keep elbows slightly bent and shoulders engaged on each catch.",
+        "Rest 2-3 minutes between sets. Stop at the first sign of finger pain."
+      ],
+      "demand" : "power",
+      "id" : "campus-ladders",
+      "media" : "https:\/\/www.youtube.com\/watch?v=bLz0xp1PEm4",
+      "mode" : "reps",
+      "name" : "Campus ladders",
+      "regions" : [
+        "pull",
+        "elbows",
+        "fingers",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "campus-board"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
         "fingers",
         "elbows",
         "shoulders"
       ],
-      "sided": true,
-      "variants": [
+      "cues" : [
+        "Lower hand stays put while the upper hand bumps up rung by rung, no skipping.",
+        "Short, quick moves. Stop before the reaching arm goes straight.",
+        "One bump sequence is one rep. Alternate hands each set.",
+        "Rest 2-3 minutes between sets. Stop at the first sign of finger pain."
+      ],
+      "demand" : "power",
+      "id" : "campus-bumps",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7ACyeOP-Hxo",
+      "mode" : "reps",
+      "name" : "Campus bumps",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders",
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "campus-board"
           ],
-          "load": "edge"
+          "load" : "edge"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Largest rungs, open hand, hands shoulder-width apart on adjacent rungs.",
+        "Pull in, release both hands at the deadpoint and swap rungs.",
+        "Keep the torso steady. One run of switches is one rep.",
+        "Rest 2-3 minutes between sets. Stop at the first sign of finger pain."
+      ],
+      "demand" : "power",
+      "id" : "campus-switches",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7ACyeOP-Hxo",
+      "mode" : "reps",
+      "name" : "Campus switches",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "campus-board"
+          ],
+          "load" : "edge"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "From matched on the bottom rung, pull and reach as high as you can control with one hand (e.g. 1-3, 1-4).",
+        "Catch with a slightly bent elbow and engaged shoulder.",
+        "Alternate the leading hand each set.",
+        "Rest 2-3 minutes between sets. Stop at the first sign of finger pain."
+      ],
+      "demand" : "power",
+      "id" : "campus-max-reach",
+      "media" : "https:\/\/www.youtube.com\/watch?v=Ru96PRlL3Xk",
+      "mode" : "reps",
+      "name" : "Campus max reaches",
+      "regions" : [
+        "pull",
+        "elbows",
+        "shoulders",
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "campus-board"
+          ],
+          "load" : "edge"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Only if you can do at least 10 strict bodyweight pull-ups.",
+        "Use a load that limits you to about 7 reps; do 5.",
+        "Hold the top 1 s. No relaxed hang at the bottom.",
+        "Rest 3-5 minutes between sets. Add 2-5 kg when the last sets feel easy."
+      ],
+      "demand" : "strength",
+      "id" : "weighted-pull-ups",
+      "media" : "https:\/\/www.youtube.com\/watch?v=T8t86kXZ2FU",
+      "mode" : "reps",
+      "name" : "Weighted pull-ups",
+      "regions" : [
+        "shoulders",
+        "pull",
+        "elbows"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "weight-belt",
+            "pull-up-bar"
+          ],
+          "load" : "addedKg"
         },
         {
-          "equipment": [
-            "system-board"
+          "equipment" : [
+            "pull-up-bar",
+            "weight-vest"
           ],
-          "load": "bodyweight"
+          "load" : "addedKg"
         },
         {
-          "equipment": [
-            "lifting-edge"
+          "equipment" : [
+            "pull-up-bar"
           ],
-          "load": "edgeLift"
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Start with a slight bend in the arms, shoulders engaged.",
+        "Pull explosively so your chest hits the bar. A rep without contact does not count.",
+        "Lower at moderate speed, stop short of a dead hang, go again.",
+        "Rest at least 3 minutes between sets."
+      ],
+      "demand" : "power",
+      "id" : "power-pull-ups",
+      "media" : "https:\/\/www.youtube.com\/watch?v=blAR5TQZhv4",
+      "mode" : "reps",
+      "name" : "Power (chest-bump) pull-ups",
+      "regions" : [
+        "shoulders",
+        "elbows",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "High hand on the bar, low hand in a sling 30 cm lower.",
+        "Pull mostly with the high hand; finish in a tight lock-off and hold 1-2 s.",
+        "Lower under control, stop short of straight arms.",
+        "Do the reps on one side, rest 2 minutes, then switch. Lower the sling further when 5 reps are solid."
+      ],
+      "demand" : "strength",
+      "id" : "uneven-grip-pull-ups",
+      "mode" : "reps",
+      "name" : "Uneven-grip pull-ups",
+      "regions" : [
+        "pull",
+        "shoulders",
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "sling",
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Elbow at your side, bent 90 degrees.",
+        "Rotate the forearm out slowly against the band or light weight, then back.",
+        "Keep the shoulder blade set and the elbow still.",
+        "Light load: the last reps should feel worked, not painful."
+      ],
+      "demand" : "rehab",
+      "id" : "external-rotation",
+      "media" : "https:\/\/www.youtube.com\/watch?v=G-_WiyE9HDg",
+      "mode" : "reps",
+      "name" : "Standing external rotation",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hinge forward with a flat back.",
+        "Raise light weights out to the sides, squeezing the shoulder blades.",
+        "Lower slowly. No shrugging.",
+        "Light load: the last reps should feel worked, not painful."
+      ],
+      "demand" : "rehab",
+      "id" : "reverse-fly",
+      "media" : "https:\/\/www.youtube.com\/watch?v=G-_WiyE9HDg",
+      "mode" : "reps",
+      "name" : "Reverse fly",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Thumbs up, arms angled about 30 degrees forward of your sides.",
+        "Raise to shoulder height, lower slowly.",
+        "Keep the shoulders down, away from the ears.",
+        "Light load: the last reps should feel worked, not painful."
+      ],
+      "demand" : "rehab",
+      "id" : "dumbbell-scaption",
+      "media" : "https:\/\/www.youtube.com\/watch?v=G-_WiyE9HDg",
+      "mode" : "reps",
+      "name" : "Dumbbell scaption",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Plank with hands under shoulders, body in a straight line.",
+        "Lower to a push-up, press back up, then tap the opposite shoulder.",
+        "Alternate hands. One push-up plus one tag is one rep.",
+        "Keep hips level during the tag."
+      ],
+      "demand" : "strength",
+      "id" : "shoulder-tags",
+      "mode" : "reps",
+      "name" : "Push-up shoulder tags",
+      "regions" : [
+        "core",
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Plank with hands under shoulders, body in a straight line.",
+        "Lower, then push off hard enough to clap and land with soft elbows.",
+        "Start with about 5 reps per set, build toward 10-15.",
+        "Rest about 3 minutes between sets."
+      ],
+      "demand" : "power",
+      "id" : "clap-push-ups",
+      "mode" : "reps",
+      "name" : "Clap push-ups",
+      "regions" : [
+        "core",
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     }
   ],
-  "goal": "Limit bouldering power",
-  "id": "1B38D06C-267A-48B1-91AF-48B391C0A42B",
-  "phases": [
+  "goal" : "Limit bouldering power",
+  "id" : "1B38D06C-267A-48B1-91AF-48B391C0A42B",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "You completed at least 7 of 8 sessions. You finished all 6 repeater sets on 20 mm without failing a hang. Finger and elbow pain stayed at 3/10 or lower during training and was gone by the next morning.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "You completed at least 7 of 8 sessions. You finished all 6 repeater sets on 20 mm without failing a hang. Finger and elbow pain stayed at 3\/10 or lower during training and was gone by the next morning.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 1
+          "alternatives" : [
+            "board-limit-bouldering",
+            "power-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 1
             }
           },
-          "exerciseID": "limit-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "limit-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 10,
-          "targetRPE": {
-            "value": 9
+          "rotates" : false,
+          "sets" : 10,
+          "targetRPE" : {
+            "value" : 9
           }
         },
         {
-          "dose": {
-            "intervals": {
-              "off": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 0,
                 3000000000000000000
               ],
-              "on": [
+              "on" : [
                 0,
                 7000000000000000000
               ],
-              "reps": 7
+              "reps" : 7
             }
           },
-          "exerciseID": "intermittent-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "intermittent-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             8,
             2426047410323587072
           ],
-          "sets": 6,
-          "targetRPE": {
-            "value": 7
-          }
-        }
-      ],
-      "name": "Finger base: repeaters + limit bouldering",
-      "sessionsPerWeek": 2,
-      "weeks": 4
-    },
-    {
-      "deload": false,
-      "exitCriteria": "You added max-hang load at least once (+1.25 kg steps, or a smaller edge if you have no weights). Every set was finished with about 3 s still in reserve. Pain stayed at 3/10 or lower and was gone by the next morning.",
-      "items": [
-        {
-          "dose": {
-            "reps": {
-              "_0": 1
-            }
-          },
-          "exerciseID": "limit-bouldering",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            9,
-            13979303336614035456
-          ],
-          "sets": 10,
-          "targetRPE": {
-            "value": 9
+          "rotates" : false,
+          "sets" : 6,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "power-pull-ups",
+            "uneven-grip-pull-ups"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "weighted-pull-ups",
+          "load" : {
+            "addedKg" : {
+              "_0" : 0
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : true,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-fly",
+            "dumbbell-scaption"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            2,
+            8106511852580896768
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Finger base: repeaters + limit bouldering",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "You added max-hang load at least once (+1.25 kg steps, or a smaller edge if you have no weights). Every hang was finished with about 3 s still in reserve. Pain stayed at 3\/10 or lower and was gone by the next morning.",
+      "items" : [
+        {
+          "alternatives" : [
+            "board-limit-bouldering",
+            "power-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 1
+            }
+          },
+          "exerciseID" : "limit-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 10,
+          "targetRPE" : {
+            "value" : 9
+          }
+        },
+        {
+          "alternatives" : [
+            "min-edge-hangs",
+            "lifting-edge-pulls"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 10000000000000000000
               ]
             }
           },
-          "exerciseID": "max-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 18
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 18
             }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 8
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "power-pull-ups",
+            "uneven-grip-pull-ups"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "weighted-pull-ups",
+          "load" : {
+            "addedKg" : {
+              "_0" : 0
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : true,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-fly",
+            "dumbbell-scaption"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            2,
+            8106511852580896768
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "clap-push-ups"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "shoulder-tags",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
           }
         }
       ],
-      "name": "Max finger strength: max hangs + limit bouldering",
-      "sessionsPerWeek": 2,
-      "weeks": 4
+      "name" : "Max finger strength: max hangs + limit bouldering",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
     },
     {
-      "deload": false,
-      "exitCriteria": "You completed the block with no finger or elbow pain above 3/10. Your campus moves stayed fast and controlled with no full-crimp grips. You sent or made clear progress on at least one project at your limit.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "You completed the block with no finger or elbow pain above 3\/10. Your campus moves stayed fast and controlled with no full-crimp grips. You sent or made clear progress on at least one project at your limit.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 1
+          "alternatives" : [
+            "board-limit-bouldering",
+            "power-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 1
             }
           },
-          "exerciseID": "limit-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "limit-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 10,
-          "targetRPE": {
-            "value": 9
+          "rotates" : false,
+          "sets" : 10,
+          "targetRPE" : {
+            "value" : 9
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 6
-            }
-          },
-          "exerciseID": "campus-ladders",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 25
-            }
-          },
-          "rest": [
-            9,
-            13979303336614035456
+          "alternatives" : [
+            "campus-bumps",
+            "campus-switches",
+            "campus-max-reach"
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 8
+          "dose" : {
+            "reps" : {
+              "_0" : 1
+            }
+          },
+          "exerciseID" : "campus-ladders",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 25
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 6,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "min-edge-hangs",
+            "lifting-edge-pulls"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 10000000000000000000
               ]
             }
           },
-          "exerciseID": "max-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 18
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 18
             }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 8
-          }
-        }
-      ],
-      "name": "Power: campus ladders + limit bouldering",
-      "sessionsPerWeek": 2,
-      "weeks": 5
-    },
-    {
-      "deload": true,
-      "exitCriteria": "You feel fresh. Retest your max-hang load and your hardest boulder before starting a new cycle.",
-      "items": [
-        {
-          "dose": {
-            "reps": {
-              "_0": 1
-            }
-          },
-          "exerciseID": "limit-bouldering",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            9,
-            13979303336614035456
-          ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 7
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "weighted-pull-ups",
+            "uneven-grip-pull-ups"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "power-pull-ups",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : true,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-fly",
+            "dumbbell-scaption"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            2,
+            8106511852580896768
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Power: campus + limit bouldering",
+      "sessionsPerWeek" : 2,
+      "weeks" : 5
+    },
+    {
+      "deload" : true,
+      "exitCriteria" : "You feel fresh. Retest your max-hang load and your hardest boulder before starting a new cycle.",
+      "items" : [
+        {
+          "alternatives" : [
+            "board-limit-bouldering",
+            "power-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 1
+            }
+          },
+          "exerciseID" : "limit-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "min-edge-hangs",
+            "lifting-edge-pulls"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 10000000000000000000
               ]
             }
           },
-          "exerciseID": "max-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 18
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 18
             }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                0,
+                10000000000000000000
+              ],
+              "on" : [
+                0,
+                10000000000000000000
+              ],
+              "reps" : 30
+            }
+          },
+          "exerciseID" : "abrahangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-fly",
+            "dumbbell-scaption"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            2,
+            8106511852580896768
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
           }
         }
       ],
-      "name": "Deload and retest",
-      "sessionsPerWeek": 2,
-      "weeks": 1
+      "name" : "Deload and retest",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
         "Nicolay Stien",
         "Amund Riiser",
         "Matthew P Shaw",
         "Atle H Saeterbakken",
         "Vidar Andersen"
       ],
-      "doi": "10.5114/biolsport.2023.113295",
-      "id": "stien-2023-meta",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/",
-      "verification": "resolved",
-      "year": 2023
+      "doi" : "10.5114\/biolsport.2023.113295",
+      "id" : "stien-2023-meta",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9806751\/",
+      "verification" : "resolved",
+      "year" : 2023
     },
     {
-      "authors": [
+      "authors" : [
         "Espen Hermans",
         "Atle H Saeterbakken",
         "Vegard Vereide",
@@ -512,17 +1563,17 @@
         "Nicolay Stien",
         "Vidar Andersen"
       ],
-      "doi": "10.3389/fspor.2022.888158",
-      "id": "hermans-2022-rct",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092147/",
-      "verification": "resolved",
-      "year": 2022
+      "doi" : "10.3389\/fspor.2022.888158",
+      "id" : "hermans-2022-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9092147\/",
+      "verification" : "resolved",
+      "year" : 2022
     },
     {
-      "authors": [
+      "authors" : [
         "Nicolay Stien",
         "Helene Pedersen",
         "Vegard A Vereide",
@@ -532,14 +1583,244 @@
         "Brad J Schoenfeld",
         "Vidar Andersen"
       ],
-      "doi": "10.52082/jssm.2021.438",
-      "id": "stien-2021-campus-rct",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Effects of Two vs. Four Weekly Campus Board Training Sessions on Bouldering Performance and Climbing-Specific Tests in Advanced and Elite Climbers",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8256519/",
-      "verification": "resolved",
-      "year": 2021
+      "doi" : "10.52082\/jssm.2021.438",
+      "id" : "stien-2021-campus-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of Two vs. Four Weekly Campus Board Training Sessions on Bouldering Performance and Climbing-Specific Tests in Advanced and Elite Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8256519\/",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "López-Rivera E",
+        "González-Badillo JJ"
+      ],
+      "doi" : "10.2478\/hukin-2018-0057",
+      "id" : "lopez-rivera-2019-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC6458579\/",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Devise M",
+        "Lechaptois C",
+        "Berton E",
+        "Vigouroux L"
+      ],
+      "doi" : "10.3389\/fspor.2022.862782",
+      "id" : "devise-2022-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of Different Hangboard Training Intensities on Finger Grip Strength, Stamina, and Endurance",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9039162\/",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Mundry S",
+        "Steinmetz G",
+        "Atkinson EJ",
+        "Schilling AF",
+        "Schöffl VR",
+        "Saul D"
+      ],
+      "doi" : "10.1038\/s41598-021-92898-2",
+      "id" : "mundry-2021-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Hangboard training in advanced climbers: A randomized controlled trial",
+      "url" : "https:\/\/www.nature.com\/articles\/s41598-021-92898-2",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Levernier G",
+        "Laffaye G"
+      ],
+      "doi" : "10.1519\/JSC.0000000000002230",
+      "id" : "levernier-2019",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Four Weeks of Finger Grip Training Increases the Rate of Force Development and the Maximal Force in Elite and Top World-Ranking Climbers",
+      "verification" : "resolved",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Gilmore NK",
+        "Klimek P",
+        "Abrahamsson E",
+        "Baar K"
+      ],
+      "doi" : "10.1186\/s40798-024-00793-7",
+      "id" : "gilmore-2024",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Effects of Different Loading Programs on Finger Strength in Rock Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC11576708\/",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Vigouroux L",
+        "Devise M"
+      ],
+      "doi" : "10.3390\/bioengineering11010085",
+      "id" : "vigouroux-2024-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Pull-Up Performance Is Affected Differently by the Muscle Contraction Regimens Practiced during Training among Climbers",
+      "url" : "https:\/\/www.mdpi.com\/2306-5354\/11\/1\/85",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Sas-Nowosielski K",
+        "Kandzia K"
+      ],
+      "doi" : "10.2478\/hukin-2022-0097",
+      "id" : "sas-nowosielski-2022",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Acute Effects of Post-Activation Performance Enhancement of 5RM Weighted Pull-Ups and One Arm Pull-Ups on Specific Upper Body Climbing Performance",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9679189\/",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Lucie Hanes"
+      ],
+      "id" : "hanes-2025-limit-bouldering",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Limit Bouldering for Building Max Climbing Strength and Power",
+      "url" : "https:\/\/trainingforclimbing.com\/limit-bouldering-for-building-max-climbing-strength-and-power\/",
+      "verification" : "reviewed",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Lucie Hanes",
+        "Eric J Hörst"
+      ],
+      "id" : "hanes-2026-power-bouldering",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Power Bouldering for Dynamic Drive on the Wall",
+      "url" : "https:\/\/trainingforclimbing.com\/power-bouldering-for-dynamic-drive-on-the-wall\/",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Lucie Hanes",
+        "Eric J Hörst"
+      ],
+      "id" : "hanes-2024-campus-contact",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "5 Campus Board Exercises to Train Contact Strength for Climbing",
+      "url" : "https:\/\/trainingforclimbing.com\/5-campus-board-exercises-to-train-contact-strength-for-climbing\/",
+      "verification" : "reviewed",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Eric J Hörst",
+        "Cameron Hörst"
+      ],
+      "id" : "horst-2020-5x5",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Video: \"5 x 5\" Weighted Pull-Up Program for Stronger Climbing",
+      "url" : "https:\/\/trainingforclimbing.com\/?p=9655",
+      "verification" : "reviewed",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Eric J Hörst"
+      ],
+      "id" : "horst-2023-power-pull-up",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Power Training with the Chest-Bump Pull-up",
+      "url" : "https:\/\/trainingforclimbing.com\/power-training-chest-bump-pull-up\/",
+      "verification" : "reviewed",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Eric J Hörst"
+      ],
+      "id" : "horst-2019-uneven-grip",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Develop One-Arm & Lock-Off Strength with Uneven-Grip Pull-ups",
+      "url" : "https:\/\/trainingforclimbing.com\/develop-one-arm-lock-off-strength-with-uneven-grip-pull-ups\/",
+      "verification" : "reviewed",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Eric J Hörst"
+      ],
+      "id" : "horst-2019-rotator-cuff",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Must-Do Rotator Cuff Training for Climbers (in 10 Minutes!)",
+      "url" : "https:\/\/trainingforclimbing.com\/rotator-cuff-training-for-climbers\/",
+      "verification" : "reviewed",
+      "year" : 2019
+    },
+    {
+      "authors" : [
+        "Eric J Hörst",
+        "Cameron Hörst"
+      ],
+      "id" : "horst-2020-7-53",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Video: 7\/53 Hangboard Training Protocol for Developing Finger Strength",
+      "url" : "https:\/\/trainingforclimbing.com\/?p=9838",
+      "verification" : "reviewed",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Eric J Hörst",
+        "Daniel DeMoss"
+      ],
+      "id" : "horst-2023-at-home",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "At-Home Exercises for Climbers",
+      "url" : "https:\/\/trainingforclimbing.com\/at-home-exercises-for-climbers\/",
+      "verification" : "reviewed",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-2024-lifting-edge",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "How to Train Pick-Ups for Finger Strength for Climbing",
+      "url" : "https:\/\/latticetraining.com\/blog\/how-to-train-pick-ups-for-finger-strength-for-climbing",
+      "verification" : "reviewed",
+      "year" : 2024
     }
   ]
 }
