@@ -5,6 +5,7 @@ Tendon-focused finger training with isometrics
 Limit bouldering power
 Power endurance for sport climbing
 Periodised plan to reach a harder sport grade
+Wrist and forearm strength for slopers and pinches
 # Climbing endurance
 Aerobic capacity and route endurance for climbing
 # Finger and pulley rehab
@@ -14,6 +15,8 @@ Finger flexor tendon or lumbrical strain return to climbing
 Lateral elbow tendinopathy (tennis elbow)
 Medial elbow tendinopathy (golfer's elbow)
 Biceps tendinopathy and mid-biceps pain in climbers
+# Wrist rehab
+Chronic wrist pain after a healed distal radius fracture with a plate (ORIF), including when to see a surgeon
 # Shoulder, back, knee
 Shoulder impingement and rotator cuff resilience for climbers
 Non-specific low back pain
