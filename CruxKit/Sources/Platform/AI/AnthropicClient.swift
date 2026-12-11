@@ -1,3 +1,4 @@
+import Domain
 import Foundation
 
 public enum AIError: Error, Equatable, Sendable {
@@ -9,19 +10,31 @@ public enum AIError: Error, Equatable, Sendable {
     case noAnswer
 }
 
+/// API key (BYO, from Keychain) or short-lived OAuth token (dev: `ant auth print-credentials --access-token`).
+public enum Credential: Sendable {
+    case apiKey(String)
+    case bearer(String)
+}
+
 /// Minimal Messages API client (no Swift SDK exists). One structured-output request with web research tools;
 /// resumes `pause_turn` up to `maxPauses`.
 public struct AnthropicClient: Sendable {
     let http: any HTTPClient
-    let apiKey: String
+    let credential: Credential
     public var model: String
     public var maxPauses: Int
+    /// Called with every response's usage, including paused ones.
+    let onUsage: @Sendable (AIUsage) -> Void
 
-    public init(http: any HTTPClient, apiKey: String, model: String = "claude-opus-5-5", maxPauses: Int = 5) {
+    public init(
+        http: any HTTPClient, credential: Credential, model: String = "claude-opus-5-5", maxPauses: Int = 5,
+        onUsage: @escaping @Sendable (AIUsage) -> Void = { _ in }
+    ) {
         self.http = http
-        self.apiKey = apiKey
+        self.credential = credential
         self.model = model
         self.maxPauses = maxPauses
+        self.onUsage = onUsage
     }
 
     static let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
@@ -49,6 +62,7 @@ public struct AnthropicClient: Sendable {
             ]
             body["container"] = container
             let response = try await send(.object(body))
+            onUsage(Self.usage(response, fallbackModel: model))
             if let id = response["container"]?["id"] { container = id }
             switch response["stop_reason"]?.string {
             case "pause_turn":
@@ -65,7 +79,10 @@ public struct AnthropicClient: Sendable {
         var request = URLRequest(url: Self.endpoint, timeoutInterval: 600)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "content-type")
-        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        switch credential {
+        case .apiKey(let key): request.setValue(key, forHTTPHeaderField: "x-api-key")
+        case .bearer(let token): request.setValue("Bearer \(token)", forHTTPHeaderField: "authorization")
+        }
         request.setValue("2026-10-21", forHTTPHeaderField: "anthropic-version")
         request.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta")
         request.httpBody = try JSONEncoder().encode(body)
@@ -75,6 +92,20 @@ public struct AnthropicClient: Sendable {
         case 401, 403: throw AIError.badKey
         default: throw AIError.http(response.statusCode)
         }
+    }
+
+    /// Usage of one response, attributed to the model that served it.
+    static func usage(_ response: JSONValue, fallbackModel: String) -> AIUsage {
+        let u = response["usage"]
+        func int(_ value: JSONValue?) -> Int {
+            if case .number(let n) = value { Int(n) } else { 0 }
+        }
+        return AIUsage(
+            model: response["model"]?.string ?? fallbackModel, inputTokens: int(u?["input_tokens"]),
+            outputTokens: int(u?["output_tokens"]), cacheWriteTokens: int(u?["cache_creation_input_tokens"]),
+            cacheReadTokens: int(u?["cache_read_input_tokens"]),
+            webSearches: int(u?["server_tool_use"]?["web_search_requests"])
+        )
     }
 
     /// Text blocks after the last non-text block (tool results), joined.

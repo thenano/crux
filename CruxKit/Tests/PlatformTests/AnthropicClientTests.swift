@@ -1,3 +1,4 @@
+import Domain
 import Foundation
 import Testing
 
@@ -17,7 +18,33 @@ struct AnthropicClientTests {
     let schema = JSONValue.object(["type": .string("object")])
 
     func client(_ http: FakeHTTP, maxPauses: Int = 5) -> AnthropicClient {
-        AnthropicClient(http: http, apiKey: "test-key", maxPauses: maxPauses)
+        AnthropicClient(http: http, credential: .apiKey("test-key"), maxPauses: maxPauses)
+    }
+
+    @Test func bearerTokenUsesAuthorizationHeader() async throws {
+        let http = FakeHTTP([(200, AIFixture.response("{}"))])
+        _ = try await AnthropicClient(http: http, credential: .bearer("tok")).answer(
+            system: "s", prompt: "p", schema: schema)
+        #expect(http.requests[0].value(forHTTPHeaderField: "authorization") == "Bearer tok")
+        #expect(http.requests[0].value(forHTTPHeaderField: "x-api-key") == nil)
+    }
+
+    @Test func reportsUsageOfEveryResponse() async throws {
+        let usage =
+            #","model":"claude-opus-5-5","usage":{"input_tokens":1000,"output_tokens":200,"cache_creation_input_tokens":0,"cache_read_input_tokens":500,"server_tool_use":{"web_search_requests":3}}}"#
+        let paused = String(AIFixture.response("", stop: "pause_turn").dropLast()) + usage
+        let done = String(AIFixture.response("{}").dropLast()) + #","usage":{"input_tokens":10}}"#
+        let http = FakeHTTP([(200, paused), (200, done)])
+        let recorded = Recorded()
+        _ = try await AnthropicClient(http: http, credential: .apiKey("k"), onUsage: recorded.add)
+            .answer(system: "s", prompt: "p", schema: schema)
+        #expect(
+            recorded.all == [
+                AIUsage(
+                    model: "claude-opus-5-5", inputTokens: 1000, outputTokens: 200, cacheReadTokens: 500, webSearches: 3
+                ),
+                AIUsage(model: "claude-opus-5-5", inputTokens: 10),
+            ])
     }
 
     func body(_ request: URLRequest) throws -> JSONValue {

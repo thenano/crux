@@ -12,6 +12,13 @@ struct MemoryKeys: KeyStore {
 }
 
 struct ResearchFactoryTests {
+    @Test func defaultUsageHandlerIgnoresUsage() async throws {
+        let http = FakeHTTP([(200, AIFixture.response(AIFixture.programJSON))])
+        let pipeline = try #require(try ResearchFactory.pipeline(keys: MemoryKeys(key: "k"), http: http))
+        _ = try? await pipeline.run(ResearchRequest(goal: "g", experience: .new, ageBand: .adult))
+        #expect(http.requests.count >= 1)
+    }
+
     @Test func noKeyMeansNoPipeline() throws {
         #expect(try ResearchFactory.pipeline(keys: MemoryKeys(key: nil), http: FakeHTTP()) == nil)
         #expect(try ResearchFactory.pipeline(keys: MemoryKeys(key: ""), http: FakeHTTP()) == nil)
@@ -24,10 +31,13 @@ struct ResearchFactoryTests {
             (200, AIFixture.response(AIFixture.programJSON)), (200, work),
             (200, AIFixture.response(AIFixture.reviewJSON.replacingOccurrences(of: #","bogus""#, with: ""))),
         ])
-        let pipeline = try #require(try ResearchFactory.pipeline(keys: MemoryKeys(key: "k"), http: http))
+        let recorded = Recorded()
+        let pipeline = try #require(
+            try ResearchFactory.pipeline(keys: MemoryKeys(key: "k"), http: http, onUsage: recorded.add))
         let program = try await pipeline.run(ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult))
         #expect(program.exercises.map(\.id) == ["wrist-ext"])
         #expect(program.grade(of: "wrist-ext") == .moderate)
         #expect(http.requests.map { $0.url?.host() } == ["api.anthropic.com", "api.crossref.org", "api.anthropic.com"])
+        #expect(recorded.all.count == 2)
     }
 }

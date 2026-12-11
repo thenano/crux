@@ -10,7 +10,7 @@ struct ClaudeResearchTests {
 
     @Test func researcherMapsDraftIntoProgram() async throws {
         let http = FakeHTTP([(200, AIFixture.response(AIFixture.programJSON))])
-        let researcher = ClaudeResearcher(client: AnthropicClient(http: http, apiKey: "k")) { Self.id }
+        let researcher = ClaudeResearcher(client: AnthropicClient(http: http, credential: .apiKey("k"))) { Self.id }
         let p = try await researcher.research(request)
         #expect(p.id == Self.id && p.goal == "Tennis elbow")
         let ext = p.exercises[0]
@@ -29,14 +29,16 @@ struct ClaudeResearchTests {
     @Test func defaultIDsAreRandom() async throws {
         let http = FakeHTTP([(200, AIFixture.response(AIFixture.programJSON))])
         #expect(
-            try await ClaudeResearcher(client: AnthropicClient(http: http, apiKey: "k")).research(request).id != Self.id
+            try await ClaudeResearcher(client: AnthropicClient(http: http, credential: .apiKey("k"))).research(request)
+                .id != Self.id
         )
     }
 
     @Test func reviewerMapsGradesAndSeesOnlyClaimsAndSources() async throws {
         let http = FakeHTTP([(200, AIFixture.response(AIFixture.reviewJSON))])
         let program = try Handoff.program(fromPasted: AIFixture.programJSON, id: Self.id)
-        let review = try await ClaudeReviewer(client: AnthropicClient(http: http, apiKey: "k")).review(program)
+        let review = try await ClaudeReviewer(client: AnthropicClient(http: http, credential: .apiKey("k"))).review(
+            program)
         #expect(review.claimGrades == [.moderate, .unsupported])
         #expect(review.sources[0].credible && review.sources[0].kind == .systematicReview)
         let prompt =

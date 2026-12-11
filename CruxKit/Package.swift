@@ -13,6 +13,7 @@ let package = Package(
         .target(name: "Domain"),
         .target(name: "Platform", dependencies: ["Domain"]),
         .target(name: "Features", dependencies: ["Domain", "Platform"]),
+        .executableTarget(name: "crux-seed", dependencies: ["Domain", "Platform"], path: "Tools/Seed"),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "PlatformTests", dependencies: ["Platform"]),
         .testTarget(name: "FeaturesTests", dependencies: ["Features"]),
