@@ -117,7 +117,10 @@ func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
             continue
         }
         let seed = out.appending(path: "\(name).json")
-        if let written = modified(seed), let reviewed = modified(file("review.txt")), written >= reviewed {
+        let researched = modified(file("research.txt"))
+        if let written = modified(seed), let reviewed = modified(file("review.txt")), let researched,
+            written >= reviewed, written >= researched
+        {
             print("→ \(goal): done")
             continue
         }
@@ -127,7 +130,10 @@ func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
                 Program.self, from: Data(contentsOf: seed))
             let paste = try await Handoff.program(
                 fromPasted: research, id: existing?.id ?? UUID(), verifier: CrossrefVerifier(http: http))
-            guard let review = read("review.txt") else {
+            // A review older than the research it was written for no longer applies.
+            let stale =
+                modified(file("review.txt")).map { reviewed in researched.map { $0 > reviewed } ?? false } ?? true
+            guard !stale, let review = read("review.txt") else {
                 try paste.reviewPrompt().write(to: file("review-prompt.txt"), atomically: true, encoding: .utf8)
                 print("→ \(goal): review needed (\(name).review-prompt.txt)")
                 pending += 1

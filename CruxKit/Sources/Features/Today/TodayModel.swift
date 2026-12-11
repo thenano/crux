@@ -75,6 +75,7 @@ public final class TodayModel {
     public func refresh() async {
         let done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
         today = build(skipping: done)
+        dayPlan = openDay.flatMap(dayPlan(for:))
         trainedToday =
             plan.next(from: now(), calendar: calendar).map {
                 calendar.isDate($0.date, inSameDayAs: now()) && done.contains($0.session.id)
@@ -83,9 +84,17 @@ public final class TodayModel {
             plan: plan, at: now(), done: done, names: library.mapValues(\.name), calendar: calendar)
     }
 
-    /// Starting the next session on a rest day is counted, to see whether rest days hold.
-    @discardableResult public func trainAnyway() -> Task<Void, Never> {
-        Task { [usage] in await usage.record(.trainedOnRestDay) }
+    /// Starting the next session on a rest day is counted, to see whether rest days hold; after today's is done it
+    /// isn't a rest day, so it isn't counted.
+    @discardableResult public func trainAnyway() -> Task<Void, Never>? {
+        trainedToday ? nil : Task { [usage] in await usage.record(.trainedOnRestDay) }
+    }
+
+    /// This week's session on `day`, as the current location can run it.
+    func dayPlan(for day: Weekday) -> TodayPlan? {
+        plan.position(at: now(), calendar: calendar).flatMap { at in
+            plan.blocks[at.block].weeks[at.week].sessions.first { $0.day == day }
+        }.flatMap { built($0)?.plan }
     }
 
     /// Opens a day of this week on the Plan tab, or closes it when it's already open.
@@ -96,9 +105,7 @@ public final class TodayModel {
             return nil
         }
         openDay = day
-        dayPlan = plan.position(at: now(), calendar: calendar).flatMap { at in
-            plan.blocks[at.block].weeks[at.week].sessions.first { $0.day == day }
-        }.flatMap { built($0)?.plan }
+        dayPlan = dayPlan(for: day)
         return Task { [usage] in await usage.record(.planDayOpened) }
     }
 
@@ -146,7 +153,7 @@ public final class TodayModel {
         let names = library.mapValues(\.name)
         let plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
-            media: library.compactMapValues(\.media))
+            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil })
         return (built.steps, names, plan)
     }
 

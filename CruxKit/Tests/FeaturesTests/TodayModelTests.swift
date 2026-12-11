@@ -9,10 +9,11 @@ import Testing
 struct TodayModelTests {
     static let hang = Exercise(
         id: "hang", name: "Max hang", regions: [.fingers], demand: .strength, mode: .timed,
-        variants: [Variant(equipment: ["hangboard"], load: .edge)])
+        variants: [Variant(equipment: ["hangboard"], load: .edge)], media: URL(string: "https://example.com/hang"))
     static let pull = Exercise(
         id: "pull", name: "Pull-up", regions: [.pull], demand: .strength, mode: .reps,
-        variants: [Variant(equipment: ["pull-up-bar"], load: .addedKg), Variant(equipment: ["rings"], load: .addedKg)])
+        variants: [Variant(equipment: ["pull-up-bar"], load: .addedKg), Variant(equipment: ["rings"], load: .addedKg)],
+        media: URL(string: "http://example.com/pull"))
     static let program = Program(
         id: UUID(), goal: "Finger strength", exercises: [hang, pull],
         phases: [
@@ -80,6 +81,7 @@ struct TodayModelTests {
         await logs.save(SessionLog(id: UUID(), sessionID: id, date: monday))
         let m = await model(setup())
         #expect(m.today?.isToday == false && m.today?.sessionID != id && m.trainedToday)
+        #expect(m.trainAnyway() == nil)
         #expect(
             m.today?.date == Self.calendar.date(byAdding: .day, value: 2, to: Self.calendar.startOfDay(for: monday)))
         _ = render(m)
@@ -101,6 +103,10 @@ struct TodayModelTests {
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
         let empty = PlanView(week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, played: {}, edit: {})
         #expect(ImageRenderer(content: empty.frame(width: 390, height: 844)).cgImage != nil)
+        await m.open(.wednesday)?.value
+        await m.use(gym.id)
+        #expect(m.dayPlan?.location == "Gym" && m.dayPlan?.rows.map(\.name) == ["Max hang", "Pull-up"])
+        #expect(m.dayPlan?.rows.map(\.video) == [URL(string: "https://example.com/hang"), nil])
         let ended = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
         ended.open(.monday)
         #expect(ended.dayPlan == nil)
@@ -115,7 +121,7 @@ struct TodayModelTests {
         let view = render(m) { started.append($0.sessionID) }
         view.anyway(m.today!)()
         #expect(started == [m.today!.sessionID])
-        await m.trainAnyway().value
+        await m.trainAnyway()?.value
         #expect(await usage.events.filter { $0 == .trainedOnRestDay }.count == 2)
         var bare = setup()
         bare.profile.locations = []
