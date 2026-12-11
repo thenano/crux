@@ -80,7 +80,9 @@ Modes:
 - Review each milestone; remove anything rarely used.
 
 ## Workout runner
-- Step kinds: **timed** (interval timer, audio + haptic cues) or **reps** (target shown, never counted; one tap = done).
+- Step kinds: **timed** (one hold), **intervals** (timed reps, e.g. repeaters 7:3: on/off per rep, set rest after) or **reps** (untimed: target shown, never counted; one tap = done). Audio + haptic cues on timed changes.
+- One-handed or sided sets: left, a short switch rest, right, then the set rest.
+- Screen: title stays on the current exercise; rest shows inside the ring in rest colour; "Next" names the next different exercise (or the filler in this rest).
 - Circuit: a main exercise's rest is a recovery window filled by other steps. Screen shows the current step; a bar shows recovery left for the main one. Filler done early → wait out remaining recovery. No filler → plain rest timer.
 - Sided exercises → separate left/right steps.
 - No videos mid-workout; they live on Today and Plan (learn before, not during).
