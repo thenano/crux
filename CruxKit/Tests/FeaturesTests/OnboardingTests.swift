@@ -28,9 +28,49 @@ struct OnboardingTests {
         }
     }
 
-    @Test func splitsSeedsIntoGoalsAndConditions() {
+    @Test func offersBroadGoalsWhoseSeedsAreBundledAndConditionsApart() {
         let o = onboarding()
-        #expect(o.goalChoices == [fingers, power] && o.conditionChoices == [elbow])
+        #expect(o.broadChoices == [.boulderHarder] && o.conditionChoices == [elbow])
+        let seeded = Onboarding(programs: Self.seeds, usage: usage)
+        #expect(seeded.broadChoices == BroadGoal.allCases)
+    }
+
+    static let seeds = Set(BroadGoal.allCases.flatMap(\.seeds) + BroadGoal.base).sorted().map {
+        program($0, rehab: false)
+    }
+
+    @Test func aBroadGoalBuildsItsSeedsPlusBaseWork() async {
+        let o = Onboarding(programs: Self.seeds + [elbow], usage: usage)
+        o.pick(.routeHarder)
+        #expect(o.canAdvance && o.broad == .routeHarder)
+        o.goalText = "x"
+        #expect(o.broad == nil)
+        o.pick(.routeHarder)
+        o.toggle(condition: elbow.id)
+        o.toggle(place: "Gym")
+        o.toggle(.monday)
+        let goals = o.finish(now: .now).goals
+        #expect(goals.map(\.text) == BroadGoal.routeHarder.seeds + [elbow.goal] + BroadGoal.base)
+        #expect(goals.map(\.role) == [.primary, .secondary, .rehab] + BroadGoal.base.map { _ in .accessory })
+        await o.pending?.value
+        #expect(await usage.events.contains(.onboardingGoal))
+    }
+
+    @Test func editingABroadGoalKeepsItAndItsIds() {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.endurance)
+        o.toggle(place: "Gym")
+        let before = o.finish(now: .now)
+        let edit = Onboarding(editing: before, programs: Self.seeds, usage: usage)
+        #expect(edit.broad == .endurance && edit.goalID == nil && edit.goalText.isEmpty)
+        #expect(edit.finish(now: .now).goals == before.goals)
+        edit.pick(.routeHarder)
+        let after = edit.finish(now: .now).goals
+        let shared = BroadGoal.endurance.seeds[1]
+        #expect(after.first { $0.text == shared }?.id == before.goals.first { $0.text == shared }?.id)
+        #expect(after.first { $0.text == shared }?.role == .secondary)
+        #expect(
+            after.filter { $0.role == .accessory }.map(\.id) == before.goals.filter { $0.role == .accessory }.map(\.id))
     }
 
     @Test func eachPageNeedsAnAnswerBeforeNext() async {
@@ -221,6 +261,9 @@ struct OnboardingTests {
             o.page = page
             #expect(render(o))
         }
+        let seeded = Onboarding(programs: Self.seeds, usage: usage)
+        seeded.pick(.fingers)
+        #expect(render(seeded))
         o.page = .goal
         for text in ["tennis elbow", "surf"] {
             o.goalText = text

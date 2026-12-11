@@ -2,8 +2,9 @@ import Domain
 import Foundation
 import Observation
 
-/// Onboarding (design 1): one question per page, chips first, typing optional. Goals match bundled seed Programs;
-/// a typed goal nothing matches is kept for research. Stores only what PLAN.md allows: no name, email or birthdate.
+/// Onboarding (design 1): one question per page, chips first, typing optional. Goal chips are broad goals mapped to
+/// bundled seeds; typing suggests specific seeds, and a typed goal nothing matches is kept for research. Every plan
+/// gets the base strength seeds as add-ons. Stores only what PLAN.md allows: no name, email or birthdate.
 @MainActor @Observable
 public final class Onboarding {
     public enum Page: Int, CaseIterable, Sendable {
@@ -14,10 +15,17 @@ public final class Onboarding {
     public static let minuteChoices = [30, 45, 60, 90]
 
     public var page = Page.goal
+    public private(set) var broad: BroadGoal?
+    /// A specific seed, picked from the typed goal's suggestions.
     public private(set) var goalID: Program.ID?
     /// A goal in the user's words; typing clears a picked chip.
     public var goalText = "" {
-        didSet { if !goalText.isEmpty { goalID = nil } }
+        didSet {
+            if !goalText.isEmpty {
+                goalID = nil
+                broad = nil
+            }
+        }
     }
     public private(set) var conditions: [Program.ID] = []
     public var experience = Experience.intermediate
@@ -54,10 +62,13 @@ public final class Onboarding {
         self.makeID = makeID
         saved = setup
         restart = planEnded
-        let chips = Set(programs.filter { !$0.treatsCondition }.map(\.id))
-        let main = setup.goals.filter { $0.role != .rehab }
-        goalID = main.compactMap(\.programID).first { chips.contains($0) }
-        goalText = main.filter { $0.programID.map { !chips.contains($0) } ?? true }.map(\.text).joined()
+        broad = BroadGoal.matching(setup.goals)
+        if broad == nil {
+            let chips = Set(programs.filter { !$0.treatsCondition }.map(\.id))
+            let main = setup.goals.filter { $0.role == .primary }
+            goalID = main.compactMap(\.programID).first { chips.contains($0) }
+            goalText = main.filter { $0.programID.map { !chips.contains($0) } ?? true }.map(\.text).joined()
+        }
         conditions = setup.goals.filter { $0.role == .rehab }.compactMap(\.programID)
         experience = setup.profile.experience
         ageBand = setup.profile.ageBand
@@ -73,7 +84,7 @@ public final class Onboarding {
         Self.placeChoices + places.filter { !Self.placeChoices.contains($0) }
     }
 
-    public var goalChoices: [Program] { programs.filter { !$0.treatsCondition } }
+    public var broadChoices: [BroadGoal] { BroadGoal.allCases.filter { $0.isAvailable(in: programs) } }
     public var conditionChoices: [Program] { programs.filter(\.treatsCondition) }
 
     /// Seeds that fit the typed goal, best first.
@@ -81,7 +92,7 @@ public final class Onboarding {
 
     public var canAdvance: Bool {
         switch page {
-        case .goal: goalID != nil || !goalText.trimmingCharacters(in: .whitespaces).isEmpty
+        case .goal: broad != nil || goalID != nil || !goalText.trimmingCharacters(in: .whitespaces).isEmpty
         case .conditions, .you, .minutes: true
         case .days: !days.isEmpty
         case .places: !places.isEmpty
@@ -101,8 +112,16 @@ public final class Onboarding {
         record(.onboardingBack)
     }
 
+    public func pick(_ broad: BroadGoal) {
+        goalText = ""
+        goalID = nil
+        self.broad = broad
+        record(.onboardingGoal)
+    }
+
     public func pick(goal id: Program.ID) {
         goalText = ""
+        broad = nil
         goalID = id
         record(.onboardingGoal)
     }
@@ -127,14 +146,17 @@ public final class Onboarding {
     public func finish(now: Date, calendar: Calendar = .current) -> Setup {
         let picked = [goalID].compactMap { id in programs.first { $0.id == id } }
         let typed = goalText.trimmingCharacters(in: .whitespaces)
-        let main = picked.map(goal) + (typed.isEmpty ? [] : [Goal(id: makeID(), text: typed, role: .primary)])
+        let main =
+            broad?.goals(in: programs, makeID: makeID)
+            ?? picked.map(goal) + (typed.isEmpty ? [] : [Goal(id: makeID(), text: typed, role: .primary)])
         let side = conditions.compactMap { id in programs.first { $0.id == id } }.map(goal)
+        let base = BroadGoal.baseGoals(in: programs, makeID: makeID)
         let kept = saved?.profile.locations ?? []
         let locations = places.map { name in
             kept.first { $0.name == name } ?? Location(id: makeID(), name: name, equipment: [])
         }
         var seen = Set<Goal.ID>()
-        let goals = (main + side).map(reuse).filter { seen.insert($0.id).inserted }
+        let goals = (main + side + base).map(reuse).filter { seen.insert($0.id).inserted }
         var profile =
             saved?.profile
             ?? Profile(
@@ -158,9 +180,15 @@ public final class Onboarding {
             id: makeID(), text: program.goal, role: program.treatsCondition ? .rehab : .primary, programID: program.id)
     }
 
-    /// A goal the saved setup already has keeps its id and Program; a typed goal matches by its text.
+    /// A goal the saved setup already has keeps its id and Program, taking its new role; a typed goal matches by text.
     func reuse(_ goal: Goal) -> Goal {
-        saved?.goals.first { old in goal.programID.map { old.programID == $0 } ?? (old.text == goal.text) } ?? goal
+        guard
+            var old = saved?.goals.first(where: { old in
+                goal.programID.map { old.programID == $0 } ?? (old.text == goal.text)
+            })
+        else { return goal }
+        old.role = goal.role
+        return old
     }
 
     func record(_ event: UsageEvent) {

@@ -53,8 +53,8 @@ public struct OnboardingView: View {
         case .goal:
             VStack(alignment: .leading, spacing: Space.l) {
                 ChoiceRow(
-                    options: model.goalChoices.map { ($0.id, $0.goal) }, selected: model.goalID, columns: 1,
-                    select: model.pick(goal:))
+                    options: model.broadChoices.map { ($0, $0.title) }, selected: model.broad, columns: 1,
+                    select: model.pick)
                 TextField("Something else", text: $model.goalText)
                     .padding(Space.m).frame(minHeight: Target.standard)
                     .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
@@ -65,7 +65,7 @@ public struct OnboardingView: View {
                             .foregroundStyle(Palette.muted)
                     } else {
                         ChoiceRow(
-                            options: model.suggestions.map { ($0.id, $0.goal) }, selected: nil, columns: 1,
+                            options: model.suggestions.map { ($0.id, $0.goal) }, selected: model.goalID, columns: 1,
                             select: model.pick(goal:))
                     }
                 }
