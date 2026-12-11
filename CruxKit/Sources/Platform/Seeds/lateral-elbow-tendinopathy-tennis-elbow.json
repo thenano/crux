@@ -1,0 +1,542 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-extension"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "cpg-lucado-2022",
+        "yoon-2021"
+      ],
+      "statement": "The 2022 JOSPT clinical practice guideline's exercise section reports that eccentric exercise is the most-studied type of resistance training for lateral elbow tendinopathy. It cites the Yoon et al. meta-analysis of six eccentric-exercise trials. This is why slow eccentric wrist extension is the main loading exercise in phases 1 and 2."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-extension",
+        "wrist-extension-isotonic"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "yoon-2021"
+      ],
+      "statement": "Yoon et al. 2021 (6 RCTs, 429 participants): adding eccentric exercise to other treatment reduced pain (SMD -0.63) and increased strength (SMD 1.05). Compared with concentric or isotonic exercise, eccentrics gave a small extra pain benefit (SMD -0.30) but no difference in strength or function. Concentric-eccentric wrist extension is therefore a reasonable later-stage progression. Common protocols were 2-3 sets of 10-15 reps, done anywhere from 3 times a week to twice a day. Equipment included dumbbells, elastic bands, rubber bars and plastic water containers, which is why a water bottle is a valid no-gym variant."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-extension"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "tyler-2010"
+      ],
+      "statement": "Tyler et al. 2010, a randomised trial with 21 patients with chronic tennis elbow: adding isolated eccentric wrist-extensor work with a rubber FlexBar (the 'Tyler twist') to standard treatment was compared with standard isotonic wrist strengthening. The dose was 3 sets of 15 each day, with each lowering phase lasting about 4 seconds. This is why the FlexBar is listed as a variant and why the plan uses a 4-second lowering cue and 3x15 dosing."
+    },
+    {
+      "exerciseIDs": [
+        "wrist-extensor-isometric"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "clifford-2020",
+        "stasinopoulos-2022"
+      ],
+      "statement": "A 2020 systematic review of isometric exercise across tendinopathies (including 2 lateral-elbow trials) found it was no better than isotonic exercise, and responses varied between people. Its authors suggest using it within a progressive loading programme. A 2022 review of lateral-elbow trials adds that isometrics as the only treatment are of doubtful benefit (Vuvan 2020). It also notes that the one study of immediate effects in tennis elbow found pain went up, not down. So wrist-extensor isometric holds are used here as a low-irritability starting point and warm-up, not as the whole treatment and not for instant pain relief."
+    },
+    {
+      "exerciseIDs": [
+        "wrist-extension-isotonic",
+        "wrist-extensor-isometric"
+      ],
+      "grade": 1,
+      "sourceIDs": [
+        "stasinopoulos-2022"
+      ],
+      "statement": "Isometric doses in lateral elbow trials range from 45-second wrist-extension holds done daily inside an eccentric-concentric programme (Stasinopoulos), to Vuvan's 20-35% of maximum effort, to Park's 10-second holds (judged too burdensome). The Stasinopoulos trial allowed mild pain (below 4/10) and stopped at disabling pain. That supports this plan's 45-second, light-effort holds paired with concentric-eccentric wrist extension, and its pain limit of 3/10 or less."
+    },
+    {
+      "exerciseIDs": [
+        "forearm-supination"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "yoon-2021"
+      ],
+      "statement": "One trial in the Yoon et al. 2021 meta-analysis trained both the wrist extensors and the forearm supinators (2 sets of 10, 3 times a week, for 9 weeks). This supports adding forearm supination strengthening at a similar dose in the final phase. The evidence for supination as a separate exercise is limited."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-extension",
+        "wrist-extension-isotonic",
+        "wrist-extensor-isometric"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "coombes-2013"
+      ],
+      "statement": "Coombes et al. 2013 (JAMA RCT, 165 people with chronic one-sided tennis elbow): a corticosteroid injection led to worse 1-year outcomes than a placebo injection. Physiotherapy that included exercise did not change 1-year results, but people who had physiotherapy plus a placebo injection reached full recovery more often at 4 weeks. Expect slow progress and keep loading conservatively rather than depending on injections."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [],
+      "cues": [
+        "Rest your forearm palm-down on a table with your wrist off the edge, elbow bent about 90 degrees, and wrist slightly extended.",
+        "Press the back of your hand up into the palm of your other hand, which holds it still. Use light-to-moderate effort, about 30-40% of maximum.",
+        "Hold steady for 45 seconds without moving. Breathe normally.",
+        "Pain must stay at 3/10 or less and settle by the next morning. If not, push more gently."
+      ],
+      "demand": "rehab",
+      "id": "wrist-extensor-isometric",
+      "mode": "timed",
+      "name": "Wrist extensor isometric hold",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Rest your forearm palm-down on a table or your thigh with your wrist off the edge, holding the weight.",
+        "Use your other hand to lift the wrist up into extension. Don't lift it with the sore side.",
+        "Lower slowly over about 4 seconds to a fully bent wrist.",
+        "FlexBar variant (Tyler twist): twist the bar with the good wrist, then slowly let it untwist with the sore wrist straight out in front.",
+        "Pain must stay at 3/10 or less and settle by the next morning."
+      ],
+      "demand": "rehab",
+      "id": "eccentric-wrist-extension",
+      "mode": "reps",
+      "name": "Eccentric wrist extension",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "flexbar"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Forearm palm-down and supported, wrist off the edge.",
+        "Lift the weight with the affected wrist over about 2 seconds, then lower over about 3-4 seconds.",
+        "Move through the full range and keep your grip relaxed. Don't squeeze hard.",
+        "Increase the load only when 3x12 feels easy and pain stays at 3/10 or less, with no flare the next morning."
+      ],
+      "demand": "rehab",
+      "id": "wrist-extension-isotonic",
+      "mode": "reps",
+      "name": "Wrist extension (concentric-eccentric)",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Rest your forearm on a table, elbow bent 90 degrees, holding a hammer or bottle by one end.",
+        "Start palm-down and slowly rotate to palm-up, then return over 3 seconds.",
+        "Grip closer to the weighted end to make it easier and further away to make it harder.",
+        "Pain must stay at 3/10 or less and settle by the next morning."
+      ],
+      "demand": "rehab",
+      "id": "forearm-supination",
+      "mode": "reps",
+      "name": "Forearm supination with lever",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "hammer"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    }
+  ],
+  "goal": "Lateral elbow tendinopathy (tennis elbow)",
+  "id": "1806B0B8-046A-47CD-8630-A79DF7EE9A0D",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "For 5 or more days in a row, both exercises stay at 3/10 pain or less during the session and symptoms are back to normal by the next morning. Gripping in daily life is not getting worse. Keep any climbing easy, on big holds, and not painful.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "wrist-extensor-isometric",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 3
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "eccentric-wrist-extension",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 4
+          }
+        }
+      ],
+      "name": "Phase 1 - Settle and start loading",
+      "sessionsPerWeek": 7,
+      "weeks": 2
+    },
+    {
+      "deload": false,
+      "exitCriteria": "3x15 slow eccentrics at 2-3 kg with pain at 2/10 or less and no flare the next morning. Pain-free grip strength is clearly improving compared with the start. Add about 0.5 kg only when 3x15 feels easy.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "wrist-extensor-isometric",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 4
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "eccentric-wrist-extension",
+          "load": {
+            "weight": {
+              "_0": 2
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Phase 2 - Progressive eccentric loading",
+      "sessionsPerWeek": 6,
+      "weeks": 6
+    },
+    {
+      "deload": false,
+      "exitCriteria": "3x12 wrist extension at 3-4 kg and 2x10 supination with no flare the next morning. Pain-free grip is close to the other side. Rebuild climbing volume and intensity step by step (general advice, not from the sources above): easy routes first, then steeper or crimpier terrain. Stay at 3/10 pain or less, with no flare the next morning. Keep 2 strength sessions a week as maintenance.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "wrist-extensor-isometric",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "wrist-extension-isotonic",
+          "load": {
+            "weight": {
+              "_0": 3
+            }
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "forearm-supination",
+          "load": {
+            "weight": {
+              "_0": 1.5
+            }
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Phase 3 - Strength and return to climbing",
+      "sessionsPerWeek": 3,
+      "weeks": 6
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Ann M. Lucado",
+        "Joseph M. Day",
+        "Joshua I. Vincent",
+        "Joy C. MacDermid",
+        "RobRoy L. Martin"
+      ],
+      "doi": "10.2519/jospt.2022.0302",
+      "id": "cpg-lucado-2022",
+      "kind": "practitioner",
+      "peerReviewed": true,
+      "title": "Lateral Elbow Pain and Muscle Function Impairments: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health",
+      "url": "https://www.jospt.org/doi/10.2519/jospt.2022.0302",
+      "verification": "mismatch",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Stefanos Karanasios",
+        "Vasileios Korakakis",
+        "Rod Whiteley"
+      ],
+      "id": "karanasios-2021",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Exercise interventions in lateral elbow tendinopathy have better outcomes than passive interventions, but the effects are small: a systematic review and meta-analysis of 2123 subjects in 30 trials",
+      "url": "https://www.researchgate.net/publication/346652895_Exercise_interventions_in_lateral_elbow_tendinopathy_have_better_outcomes_than_passive_interventions_but_the_effects_are_small_a_systematic_review_and_meta-analysis_of_2123_subjects_in_30_trials",
+      "verification": "unchecked",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Seo Yeon Yoon",
+        "Yong Wook Kim",
+        "In Soo Shin",
+        "Seok Kang",
+        "Hyun Im Moon",
+        "Sang Chul Lee"
+      ],
+      "doi": "10.3390/jcm10173968",
+      "id": "yoon-2021",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "The Beneficial Effects of Eccentric Exercise in the Management of Lateral Elbow Tendinopathy: A Systematic Review and Meta-Analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432114/",
+      "verification": "resolved",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Christopher Clifford",
+        "Dimitris Challoumas",
+        "Lorna Paul",
+        "Grant Syme",
+        "Neal L Millar"
+      ],
+      "doi": "10.1136/bmjsem-2020-000760",
+      "id": "clifford-2020",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406028/",
+      "verification": "resolved",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Dimitrios Stasinopoulos"
+      ],
+      "doi": "10.3390/jcm12010094",
+      "id": "stasinopoulos-2022",
+      "kind": "opinion",
+      "peerReviewed": true,
+      "title": "Isometric Exercise for the Management of Lateral Elbow Tendinopathy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9820871/",
+      "verification": "resolved",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Timothy F. Tyler",
+        "Gregory C. Thomas",
+        "Stephen J. Nicholas",
+        "Malachy P. McHugh"
+      ],
+      "doi": "10.1016/j.jse.2010.04.041",
+      "id": "tyler-2010",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial",
+      "url": "https://doi.org/10.1016/j.jse.2010.04.041",
+      "verification": "resolved",
+      "year": 2010
+    },
+    {
+      "authors": [
+        "Brooke K. Coombes",
+        "Leanne Bisset",
+        "Peter Brooks",
+        "Asad Khan",
+        "Bill Vicenzino"
+      ],
+      "doi": "10.1001/jama.2013.129",
+      "id": "coombes-2013",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in patients with unilateral lateral epicondylalgia: a randomized controlled trial",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/1568252",
+      "verification": "resolved",
+      "year": 2013
+    }
+  ]
+}

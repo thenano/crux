@@ -1,6 +1,6 @@
 import Foundation
 
-/// Decodes bundled snake_case JSON (exercise library, rehab protocols).
+/// Decodes snake_case JSON (model output drafts).
 public enum JSONResource {
     public static func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
         let decoder = JSONDecoder()

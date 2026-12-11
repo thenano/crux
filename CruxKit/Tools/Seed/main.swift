@@ -118,7 +118,8 @@ for goal in goals {
         let pipeline = ResearchPipeline(
             researcher: ClaudeResearcher(client: client(models.research)), verifier: CrossrefVerifier(http: http),
             reviewer: recorder.reset(ClaudeReviewer(client: client(models.review))))
-        let program = try await pipeline.run(ResearchRequest(goal: goal, experience: .intermediate, ageBand: .adult))
+        var program = try await pipeline.run(ResearchRequest(goal: goal, experience: .intermediate, ageBand: .adult))
+        program.goal = goal  // the model rewrites it as a description; keep the stable name
         try encoder.encode(program).write(to: out.appending(path: "\(slug).json"))
         let grades = program.exercises.map { "\($0.id)=\(program.grade(of: $0.id))" }.joined(separator: ", ")
         print("  ok: \(program.exercises.count) exercises, \(program.sources.count) sources [\(grades)]")

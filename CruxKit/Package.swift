@@ -11,7 +11,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "Domain"),
-        .target(name: "Platform", dependencies: ["Domain"]),
+        .target(name: "Platform", dependencies: ["Domain"], resources: [.copy("Seeds")]),
         .target(name: "Features", dependencies: ["Domain", "Platform"]),
         .executableTarget(name: "crux-seed", dependencies: ["Domain", "Platform"], path: "Tools/Seed"),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),

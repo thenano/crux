@@ -1,0 +1,836 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "sloper-hang"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "ferrer-uris-2023"
+      ],
+      "statement": "In maximal dead-hangs on a 60 mm half-cylinder sloper, climbers used higher loads and showed more activity in the wrist flexor (FCR) and superficial finger flexor (FDS) than in crimp or slope grips. Sloper hangs are therefore a direct way to load the wrist-flexor demand of slopers."
+    },
+    {
+      "exerciseIDs": [
+        "sloper-hang",
+        "pinch-hang"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "mundry-2021"
+      ],
+      "statement": "In an RCT of intermediate-to-advanced climbers, 8 weeks of hangboard training that added 1.25 kg each week improved overall grip strength more than climbing alone, including several pinch-grip measures. A protocol that kept the load and shortened the hang time each week did not differ from control. For this reason the sloper and pinch holds progress by adding load (or removing foot assistance), not by shrinking the hold."
+    },
+    {
+      "exerciseIDs": [
+        "sloper-hang",
+        "pinch-hang",
+        "sloper-pinch-boulder-intervals"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien-2023"
+      ],
+      "statement": "A systematic review and meta-analysis of RCTs found that adding finger-flexor resistance training to climbing improved finger strength, rate of force development and forearm endurance more than climbing alone. It also found that interval-style bouldering may improve climbing performance. This supports combining off-wall loaded holds with sloper and pinch boulder intervals. Evidence in climbers is limited."
+    },
+    {
+      "exerciseIDs": [
+        "pinch-hang"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "saul-2021"
+      ],
+      "statement": "Recreational climbers had stronger pinch grips than non-climbing athletes in almost all pinch types tested. Pinch strength is therefore a climbing-relevant quality worth training specifically with pinch holds."
+    },
+    {
+      "exerciseIDs": [
+        "wrist-flexion-iso",
+        "wrist-extension-iso"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "nelson-wrist-wrench"
+      ],
+      "statement": "Practitioner guidance: loading the flexor side of the wrist with a wrist wrench trains open-hand finger and wrist strength, and loading the extensor side trains extension. Suggested protocols are 5-second maximal holds for 5-7 sets, 5 s on / 3 s off repeaters for strength-endurance, and 20-40 s holds for hypertrophy. Keeping the wrist neutral and the thumb opposite the fingers avoids carpal-tunnel compression. Self-resisted or band variants follow the same idea when no equipment is available. This is practitioner evidence, not trial evidence."
+    },
+    {
+      "exerciseIDs": [
+        "ulnar-deviation-hold"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "nelson-ulnar-wrist"
+      ],
+      "statement": "Practitioner guidance: climbing on volumes and open-hand holds often puts the wrist in ulnar deviation. A progressive sequence of weighted-hammer or band ulnar-deviation loading builds tolerance for that position. The sequence moves from 5:3 repeaters and 30 s yielding holds to 5-second overcoming efforts, then slow and fast reps."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues": [
+        "Use a large, rounded sloper on a hangboard or wall. Keep the hand open and press the palm into the hold.",
+        "Keep your feet on a foothold or box so the load is below your maximum. Raise the intensity by taking weight off your feet before you add weight.",
+        "Keep a slight bend in the elbows, set the shoulders and keep the wrist firm. Don't let the wrist drop and roll off the hold.",
+        "Pain should stay at or below 3/10 during the hang and be gone by the next morning. If not, go back to the previous level."
+      ],
+      "demand": "strength",
+      "id": "sloper-hang",
+      "media": "https://peerj.com/articles/15464/",
+      "mode": "timed",
+      "name": "Sloper hang (open-hand, two-arm)",
+      "regions": [
+        "fingers",
+        "pull",
+        "elbows"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "weight-belt",
+            "hangboard"
+          ],
+          "load": "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers",
+        "elbows"
+      ],
+      "cues": [
+        "Squeeze a wide pinch with the thumb opposing the fingers. Keep the wrist neutral, not bent.",
+        "On the wall, keep your feet on and shift weight onto the hands until the effort matches the target RPE.",
+        "With a pinch block, lift the weight just off the floor and hold it.",
+        "Pain should stay at or below 3/10 and be gone by the next morning."
+      ],
+      "demand": "strength",
+      "id": "pinch-hang",
+      "mode": "timed",
+      "name": "Pinch hold (wide pinch, feet-assisted or block)",
+      "regions": [
+        "fingers",
+        "elbows"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "pinch-block"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows"
+      ],
+      "cues": [
+        "Without equipment: rest the forearm on a table, palm up. Push the working palm up against your other hand or the underside of the table, and don't let the wrist move.",
+        "With a wrench or dumbbell: hang the load on the thumb side so it tries to pull the wrist into extension, then resist it.",
+        "Keep the wrist close to neutral and the thumb on the opposite side to the fingers. This avoids compressing the tendons in the carpal tunnel.",
+        "Build up to the target effort over 1-2 seconds. Pain should stay at or below 3/10."
+      ],
+      "demand": "strength",
+      "id": "wrist-flexion-iso",
+      "media": "https://www.camp4humanperformance.com/blog/wrist-wrench",
+      "mode": "timed",
+      "name": "Wrist flexion isometric (wrist-wrench style)",
+      "regions": [
+        "fingers",
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "wrist-wrench"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows"
+      ],
+      "cues": [
+        "Without equipment: rest the forearm palm down. Press the back of the hand up into your other hand or the underside of the table, and don't let the wrist move.",
+        "With a wrench: hang the load on the finger side so it works the extensor side of the forearm.",
+        "Keep the wrist neutral and build effort smoothly.",
+        "This balances the flexor work. Pain should stay at or below 3/10."
+      ],
+      "demand": "strength",
+      "id": "wrist-extension-iso",
+      "media": "https://www.camp4humanperformance.com/blog/wrist-wrench",
+      "mode": "timed",
+      "name": "Wrist extension isometric",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "wrist-wrench"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows"
+      ],
+      "cues": [
+        "Stand with the arm by your side and hold a hammer behind the hand, or loop a band. Tilt the hand toward the little-finger side and hold.",
+        "Without equipment: put the edge of your little finger against your other hand and push into it isometrically.",
+        "Progress in order: long holds, then short 5-second efforts, then slow reps, then faster reps.",
+        "Pain should stay at or below 3/10 and be gone by the next morning."
+      ],
+      "demand": "strength",
+      "id": "ulnar-deviation-hold",
+      "media": "https://www.camp4humanperformance.com/blog/wrist-videos",
+      "mode": "timed",
+      "name": "Ulnar deviation hold (hammer, band or self-resisted)",
+      "regions": [
+        "elbows",
+        "fingers"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "hammer"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "shoulders",
+        "fingers"
+      ],
+      "cues": [
+        "Pick 4 short problems a few grades below your limit that are dominated by slopers and pinches. Each rep is one problem.",
+        "Climb them one after another as a single set, then rest.",
+        "Keep the hips close to the wall on slopers and keep the wrists firm.",
+        "Stop when the quality of your movement drops."
+      ],
+      "demand": "power",
+      "id": "sloper-pinch-boulder-intervals",
+      "mode": "reps",
+      "name": "Sloper and pinch boulder intervals",
+      "regions": [
+        "elbows",
+        "shoulders",
+        "fingers",
+        "pull",
+        "core"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal": "Wrist and forearm strength for slopers and pinches",
+  "id": "1B9881C4-7A21-4FA0-B174-80AD815D2F9B",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "All sets are completed at RPE 6 or below. Pain stays at or below 3/10 during the work and is gone by the next morning, for 2 weeks in a row.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "wrist-flexion-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "wrist-extension-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "ulnar-deviation-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "sloper-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "pinch-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Base: submaximal isometrics",
+      "sessionsPerWeek": 2,
+      "weeks": 3
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Sloper and pinch holds need noticeably less foot assistance at the same RPE, or about 1.25 kg can be added each week. Pain stays at or below 3/10 and is gone by the next morning.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "sloper-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "pinch-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                5000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "wrist-flexion-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                5000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "wrist-extension-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                5000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "ulnar-deviation-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        }
+      ],
+      "name": "Max strength: heavy short isometrics",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": false,
+      "exitCriteria": "You can complete the sloper and pinch circuits without movement quality falling apart. For the 40-second wrist sets, do 5-second efforts with 3 seconds of rest, 5 times. Pain stays at or below 3/10.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 4
+            }
+          },
+          "exerciseID": "sloper-pinch-boulder-intervals",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            13,
+            192327041775828992
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "sloper-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                3106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "wrist-flexion-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                3106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "wrist-extension-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                3106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "ulnar-deviation-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        }
+      ],
+      "name": "Strength-endurance and transfer to the wall",
+      "sessionsPerWeek": 2,
+      "weeks": 3
+    },
+    {
+      "deload": true,
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "wrist-flexion-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "wrist-extension-iso",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "sloper-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Deload",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Stien N",
+        "Riiser A",
+        "Shaw MP",
+        "Saeterbakken AH",
+        "Andersen V"
+      ],
+      "doi": "10.5114/biolsport.2023.113295",
+      "id": "stien-2023",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url": "https://doi.org/10.5114/biolsport.2023.113295",
+      "verification": "resolved",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Mundry S",
+        "Steinmetz G",
+        "Atkinson EJ",
+        "Schilling AF",
+        "Sch\u00f6ffl VR",
+        "Saul D"
+      ],
+      "doi": "10.1038/s41598-021-92898-2",
+      "id": "mundry-2021",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Hangboard training in advanced climbers: A randomized controlled trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8241953/",
+      "verification": "resolved",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Ferrer-Uris B"
+      ],
+      "doi": "10.7717/peerj.15464",
+      "id": "ferrer-uris-2023",
+      "kind": "caseSeries",
+      "peerReviewed": true,
+      "title": "Exploring forearm muscle coordination and training applications of various grip positions during maximal isometric finger dead-hangs in rock climbers",
+      "url": "https://peerj.com/articles/15464/",
+      "verification": "resolved",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Saul D"
+      ],
+      "doi": "10.3390/ijerph18010129",
+      "id": "saul-2021",
+      "kind": "cohort",
+      "peerReviewed": true,
+      "title": "Comparison of Grip Strength in Recreational Climbers and Non-Climbing Athletes\u2014A Cross-Sectional Study",
+      "url": "https://www.mdpi.com/1660-4601/18/1/129",
+      "verification": "resolved",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Tyler Nelson"
+      ],
+      "id": "nelson-wrist-wrench",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Using the Wrist Wrench for Rock Climbers",
+      "url": "https://www.camp4humanperformance.com/blog/wrist-wrench",
+      "verification": "reviewed",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Tyler Nelson"
+      ],
+      "id": "nelson-ulnar-wrist",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "10 Exercises for Climbers With Ulnar Sided Wrist Pain",
+      "url": "https://www.camp4humanperformance.com/blog/wrist-videos",
+      "verification": "reviewed",
+      "year": 2022
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "hangboard-repeaters-7-3",
+        "open-hand-max-hang",
+        "half-crimp-max-hang"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien-2023-sr"
+      ],
+      "statement": "A systematic review and meta-analysis of RCTs found that resistance training of the finger flexors (hangboard or isolated finger training) improved finger strength more than climbing alone (SDM 0.41, 95% CI 0.03-0.80). It also improved rate of force development (SDM 0.91) and forearm endurance (SDM 1.23). This supports adding structured hangboard hangs to normal climbing. The certainty is limited because the trials were small and unblinded."
+    },
+    {
+      "exerciseIDs": [
+        "half-crimp-max-hang"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "stien-2023-sr"
+      ],
+      "statement": "The review reports a trial by L\u00f3pez-Rivera and Gonz\u00e1lez-Badillo in which dead hangs with maximal added load on a deep edge produced a larger gain in finger strength than bodyweight hangs on the smallest possible edge. The between-method difference was significant, but neither group's strength change was. This is the reason the max hangs here use a 20 mm edge with added load rather than shrinking the edge. Minimum-edge hangs remain a supported alternative."
+    },
+    {
+      "exerciseIDs": [
+        "hangboard-repeaters-7-3"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "hermans-2022-rct"
+      ],
+      "statement": "In an RCT of intermediate-to-advanced climbers, 10 weeks of hangboard repeaters on top of normal climbing raised peak force on a 23 mm rung by about 17% (ES 1.12), with no change in the control group. Each series was 7 reps of 7 s on and 3 s off, with 2.5 min between series. Training started with 2 weeks at low resistance and then progressed when series could be completed without failure. RFD and dead-hang endurance did not improve more than in the control group."
+    },
+    {
+      "exerciseIDs": [
+        "open-hand-max-hang",
+        "half-crimp-max-hang"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "levernier-laffaye-2019-rct",
+        "camp4-2024-finger-grip"
+      ],
+      "statement": "In a small RCT of elite climbers, 4 weeks of training 3 times a week improved early rate of force development by about 27-32% across slope, half-crimp and full-crimp grips. Each session was two series of 4-6 s maximal isometric hangs on hard edges in slope and half-crimp grips, with 3 min rest. Full crimp was left out of training to limit pulley strain, yet full-crimp RFD still improved. Gains in maximal force were small and limited to specific grips."
+    },
+    {
+      "exerciseIDs": [
+        "abrahangs-low-intensity-hang",
+        "half-crimp-max-hang"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "gilmore-2024-cohort"
+      ],
+      "statement": "A large retrospective cohort of app users found that a daily 10-minute low-intensity hang protocol (feet on the ground, about 40% of max, at least 6 h between sessions) raised grip strength about as much as max hangs (about 85-95% of 1RM held for roughly 10 s). Doing both together gave additive gains. Because the study was uncontrolled and observational, the low-intensity hangs are used here as a gentle extra, and max hangs stay the main stimulus."
+    },
+    {
+      "exerciseIDs": [
+        "open-hand-max-hang",
+        "half-crimp-max-hang"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "stien-2023-sr"
+      ],
+      "statement": "The review notes that campus-board training is another supported way to build finger strength and RFD, and that 4 sessions a week improved RFD more than 2. It is left out of this program to keep the load on the fingers conservative for an intermediate climber and to focus on hangboarding."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [
+        "fingers",
+        "elbows"
+      ],
+      "cues": [
+        "Two-arm hang on a 20 mm edge using a four-finger half crimp (about 90\u00b0 at the middle finger joint). Do not use a full crimp.",
+        "Hang for 10 s with a load that leaves about 2-3 s in reserve. Rest 3 min between hangs.",
+        "Shoulders engaged, slight bend in the elbows, and step on and off the board under control.",
+        "Add 2-5% load only when every hang feels like RPE 8 or less. Put weight on a belt, or use a pulley or your feet to take weight off.",
+        "Stop if finger pain goes above 3/10 or you feel a pop or sharp pain. Soreness must be gone by the next morning."
+      ],
+      "demand": "strength",
+      "id": "half-crimp-max-hang",
+      "mode": "timed",
+      "name": "Half-crimp max hang (10 s)",
+      "regions": [
+        "shoulders",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard",
+            "weight-belt"
+          ],
+          "load": "weightedEdge"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "weights",
+            "hangboard",
+            "pulley"
+          ],
+          "load": "addedKg"
+        },
+        {
+          "equipment": [
+            "resistance-band",
+            "hangboard"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "fingers"
+      ],
+      "cues": [
+        "Use an open-hand (drag/slope) grip on an edge you can hold for only a few seconds at the target load.",
+        "Make each hang 4-6 s at near-maximal intent and pull hard right from the start. Rest 3 min.",
+        "Keep the fingers open. The middle finger joints should not come up into a crimp.",
+        "Pain must stay at 3/10 or lower and settle by the next morning."
+      ],
+      "demand": "neural",
+      "id": "open-hand-max-hang",
+      "mode": "timed",
+      "name": "Open-hand short max hang (4-6 s)",
+      "regions": [
+        "shoulders",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard",
+            "weight-belt"
+          ],
+          "load": "weightedEdge"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "weights",
+            "hangboard",
+            "pulley"
+          ],
+          "load": "addedKg"
+        },
+        {
+          "equipment": [
+            "resistance-band",
+            "hangboard"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "fingers"
+      ],
+      "cues": [
+        "Each rep is a 7 s hang followed by 3 s off. Do 7 reps per series and rest 2.5 min between series.",
+        "Weeks 1-2: use easy settings (big edge, all four fingers) and never hang to failure.",
+        "Progress (smaller edge, harder grip) only when a series can be completed without failing a hang.",
+        "Use a half crimp or open hand, and keep the shoulders engaged."
+      ],
+      "demand": "strength",
+      "id": "hangboard-repeaters-7-3",
+      "mode": "reps",
+      "name": "Hangboard repeaters 7:3",
+      "regions": [
+        "fingers",
+        "shoulders"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "hangboard",
+            "resistance-band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "pulley",
+            "hangboard",
+            "weights"
+          ],
+          "load": "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers"
+      ],
+      "cues": [
+        "Keep your feet on the floor or a chair and load the edge only until you feel a light strain in the forearms (about 40% effort).",
+        "Hang 10 s, rest 20 s, for 10 minutes total. This on/off split is a conservative choice made for this app.",
+        "Leave at least 6 h between this and a hard finger session or climbing.",
+        "It should feel easy. There should be no pain at all."
+      ],
+      "demand": "strength",
+      "id": "abrahangs-low-intensity-hang",
+      "mode": "timed",
+      "name": "Low-intensity feet-assisted hangs (Abrahangs)",
+      "regions": [
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "campus-rung"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "climbing-wall-holds"
+          ],
+          "load": "edge"
+        }
+      ]
+    }
+  ],
+  "goal": "Maximal finger strength for bouldering and sport climbing (hangboard)",
+  "id": "86D15986-CD8C-41A3-AF33-B28A757E92D8",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "All repeater series finished without failing a hang at RPE 6 or lower. Finger pain stays at 3/10 or lower during sessions and is gone by the next morning.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "abrahangs-low-intensity-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            1,
+            1553255926290448384
+          ],
+          "sets": 20,
+          "targetRPE": {
+            "value": 3
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 7
+            }
+          },
+          "exerciseID": "hangboard-repeaters-7-3",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            8,
+            2426047410323587072
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Foundation: low-resistance repeaters + low-intensity hangs",
+      "sessionsPerWeek": 3,
+      "weeks": 3
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Every 10 s half-crimp hang held with good form at RPE 8 for 2 sessions in a row, so you can add about 2-5% load. No finger pain above 3/10.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "half-crimp-max-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                6000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "open-hand-max-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 8
+          }
+        }
+      ],
+      "name": "Max hangs block 1",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": true,
+      "exitCriteria": "Fingers feel fresh and have no lingering soreness.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "abrahangs-low-intensity-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            1,
+            1553255926290448384
+          ],
+          "sets": 20,
+          "targetRPE": {
+            "value": 3
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "half-crimp-max-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Deload",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Planned load completed across the block with no finger pain above 3/10. After this, deload and retest your 10 s max hang.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "half-crimp-max-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                5000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "open-hand-max-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 9
+          }
+        }
+      ],
+      "name": "Max hangs block 2 (heavier)",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": true,
+      "exitCriteria": "Retest your 10 s half-crimp max hang at the end of the week and use the result to set loads for the next cycle.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "abrahangs-low-intensity-hang",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            1,
+            1553255926290448384
+          ],
+          "sets": 20,
+          "targetRPE": {
+            "value": 3
+          }
+        }
+      ],
+      "name": "Deload and retest",
+      "sessionsPerWeek": 3,
+      "weeks": 1
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Nicolay Stien",
+        "Atle Riiser",
+        "Matthew P. Shaw",
+        "Atle H. Saeterbakken",
+        "Vidar Andersen"
+      ],
+      "doi": "10.5114/biolsport.2023.113295",
+      "id": "stien-2023-sr",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/",
+      "verification": "resolved",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Espen Hermans",
+        "Atle H. Saeterbakken",
+        "Vegard Vereide",
+        "Ivar S. O. Nord",
+        "Nicolay Stien",
+        "Vidar Andersen"
+      ],
+      "doi": "10.3389/fspor.2022.888158",
+      "id": "hermans-2022-rct",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9092147/",
+      "verification": "resolved",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Guillaume Levernier",
+        "Guillaume Laffaye"
+      ],
+      "doi": "10.1519/JSC.0000000000002230",
+      "id": "levernier-laffaye-2019-rct",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Four Weeks of Finger Grip Training Increases the Rate of Force Development and the Maximal Force in Elite and Top World-Ranking Climbers",
+      "url": "https://doi.org/10.1519/JSC.0000000000002230",
+      "verification": "resolved",
+      "year": 2019
+    },
+    {
+      "authors": [
+        "Natalie K. Gilmore",
+        "Peter Klimek",
+        "Emil Abrahamsson",
+        "Keith Baar"
+      ],
+      "doi": "10.1186/s40798-024-00793-7",
+      "id": "gilmore-2024-cohort",
+      "kind": "cohort",
+      "peerReviewed": true,
+      "title": "Effects of Different Loading Programs on Finger Strength in Rock Climbers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576708/",
+      "verification": "resolved",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Tyler Nelson"
+      ],
+      "id": "camp4-2024-finger-grip",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Four Weeks of Finger Grip Training for Elite Performance",
+      "url": "https://www.camp4humanperformance.com/research/finger-grip-training-performance",
+      "verification": "reviewed",
+      "year": 2024
+    }
+  ]
+}

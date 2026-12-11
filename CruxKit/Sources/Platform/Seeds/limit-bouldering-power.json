@@ -1,0 +1,522 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "intermittent-hangs",
+        "max-hangs",
+        "limit-bouldering"
+      ],
+      "grade": 5,
+      "sourceIDs": [
+        "stien-2023-meta"
+      ],
+      "statement": "A systematic review and meta-analysis of randomised trials in climbers found that adding finger-flexor (hangboard-type) resistance training to climbing improved finger strength (SDM 0.41) and rate of force development (SDM 0.91) more than climbing alone. This is why the program adds hangs alongside limit bouldering instead of replacing it."
+    },
+    {
+      "exerciseIDs": [
+        "intermittent-hangs"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "hermans-2022-rct"
+      ],
+      "statement": "In an RCT, intermediate-to-advanced climbers who added 10 weeks of 7 s on / 3 s off hangboard repeaters twice a week (2 easy weeks first, then a harder edge or grip only when there was no failure) gained more peak force on a 23 mm rung than climbers who kept to normal climbing. The training group also showed a 28% within-group rise in rate of force development."
+    },
+    {
+      "exerciseIDs": [
+        "campus-ladders"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien-2021-campus-rct"
+      ],
+      "statement": "In an RCT, five weeks of campus board training improved bouldering performance more than normal climbing when done twice a week (ES 2.59). The training used 1-4-7-10 ladders, single-hand ladders, 1-2-3 max reaches and 10-move sets, 4 sets each with 2\u20133 minutes rest, on the shallowest 15\u201325 mm rung the climber could manage and without full crimp. Four sessions a week improved rate of force development more. The participants were advanced-to-elite climbers, so for intermediates this program uses deeper rungs and lower volume."
+    },
+    {
+      "exerciseIDs": [
+        "limit-bouldering"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien-2023-meta",
+        "hermans-2022-rct",
+        "stien-2021-campus-rct"
+      ],
+      "statement": "In the trials reviewed, finger training was added on top of continued regular climbing and bouldering, and the meta-analysis notes that interval-style bouldering may also improve climbing performance. No trial directly testing a limit-bouldering dose was found. Limit bouldering is therefore kept in every phase as the sport-specific stimulus that the supplementary finger work supports."
+    },
+    {
+      "exerciseIDs": [
+        "max-hangs",
+        "intermittent-hangs",
+        "campus-ladders"
+      ],
+      "grade": 1,
+      "sourceIDs": [
+        "stien-2023-meta"
+      ],
+      "statement": "The meta-analysis authors suggest that because finger training is very high-intensity work on small muscles, roughly four-week training blocks are likely a reasonable way to avoid overuse injuries. This is the basis for this program's 4\u20135-week blocks followed by a deload."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues": [
+        "Warm up for about 15 minutes first: easy climbing, then gradually harder boulders.",
+        "Pick problems at or just above your best send. Each set is one high-quality attempt or one hard section.",
+        "Rest fully, about 3 minutes, between attempts. Stop the session when your attempts get sloppy or slow.",
+        "Stop if finger pain goes above 3/10 or is still there the next morning."
+      ],
+      "demand": "power",
+      "id": "limit-bouldering",
+      "mode": "reps",
+      "name": "Limit bouldering",
+      "regions": [
+        "pull",
+        "shoulders",
+        "fingers",
+        "core"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "bouldering-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "system-board"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "fingers"
+      ],
+      "cues": [
+        "Each set is 7 hangs of 7 s on and 3 s off. Rest 2.5 minutes between sets.",
+        "Use a half-crimp or open-hand grip with your arms straight and shoulders engaged.",
+        "For the first 2 weeks use an easy edge or grip. Only make it harder when you can finish every set without failing.",
+        "Progress by using a smaller edge or fewer fingers, not by hanging longer.",
+        "Stop if pain goes above 3/10."
+      ],
+      "demand": "strength",
+      "id": "intermittent-hangs",
+      "mode": "timed",
+      "name": "Intermittent hangs (repeaters 7:3)",
+      "regions": [
+        "elbows",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "resistance-band",
+            "hangboard"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "campus-board"
+          ],
+          "load": "edge"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "fingers",
+        "shoulders"
+      ],
+      "cues": [
+        "Hang for 10 s on an 18 mm edge with a load you could hold for about 13 s, keeping about 3 s in reserve.",
+        "Use a half-crimp grip with straight arms. Never use a full crimp.",
+        "Rest 3 minutes between sets.",
+        "Add 1.25 kg when the last set feels easy at 10 s. If you have no weights, use a smaller edge.",
+        "Stop if pain goes above 3/10."
+      ],
+      "demand": "strength",
+      "id": "max-hangs",
+      "mode": "timed",
+      "name": "Max hangs (added weight)",
+      "regions": [
+        "elbows",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard",
+            "weight-belt"
+          ],
+          "load": "weightedEdge"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "resistance-band",
+            "hangboard"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers",
+        "shoulders",
+        "elbows"
+      ],
+      "cues": [
+        "Do this only if the earlier phases were pain-free and you have had no finger injury recently.",
+        "Use the shallowest rung you can control, starting at 25 mm. Use open-hand or half-crimp grips, never full crimp.",
+        "Rotate between 1-4-7 ladders, single-hand ladders, 1-2-3 max reaches and a 10-move set. Alternate the leading hand.",
+        "Move as fast and explosively as you can. Rest 2\u20133 minutes between sets.",
+        "Stop at the first sign of finger pain."
+      ],
+      "demand": "power",
+      "id": "campus-ladders",
+      "mode": "reps",
+      "name": "Campus board ladders",
+      "regions": [
+        "pull",
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "campus-board"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "system-board"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal": "Limit bouldering power",
+  "id": "1B38D06C-267A-48B1-91AF-48B391C0A42B",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "You completed at least 7 of 8 sessions. You finished all 6 repeater sets on 20 mm without failing a hang. Finger and elbow pain stayed at 3/10 or lower during training and was gone by the next morning.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "limit-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 10,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                7000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "intermittent-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            8,
+            2426047410323587072
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 7
+          }
+        }
+      ],
+      "name": "Finger base: repeaters + limit bouldering",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": false,
+      "exitCriteria": "You added max-hang load at least once (+1.25 kg steps, or a smaller edge if you have no weights). Every set was finished with about 3 s still in reserve. Pain stayed at 3/10 or lower and was gone by the next morning.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "limit-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 10,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 18
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        }
+      ],
+      "name": "Max finger strength: max hangs + limit bouldering",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": false,
+      "exitCriteria": "You completed the block with no finger or elbow pain above 3/10. Your campus moves stayed fast and controlled with no full-crimp grips. You sent or made clear progress on at least one project at your limit.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "limit-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 10,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 6
+            }
+          },
+          "exerciseID": "campus-ladders",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 25
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 18
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 8
+          }
+        }
+      ],
+      "name": "Power: campus ladders + limit bouldering",
+      "sessionsPerWeek": 2,
+      "weeks": 5
+    },
+    {
+      "deload": true,
+      "exitCriteria": "You feel fresh. Retest your max-hang load and your hardest boulder before starting a new cycle.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "limit-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 18
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Deload and retest",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Nicolay Stien",
+        "Amund Riiser",
+        "Matthew P Shaw",
+        "Atle H Saeterbakken",
+        "Vidar Andersen"
+      ],
+      "doi": "10.5114/biolsport.2023.113295",
+      "id": "stien-2023-meta",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/",
+      "verification": "resolved",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Espen Hermans",
+        "Atle H Saeterbakken",
+        "Vegard Vereide",
+        "Ivar S O Nord",
+        "Nicolay Stien",
+        "Vidar Andersen"
+      ],
+      "doi": "10.3389/fspor.2022.888158",
+      "id": "hermans-2022-rct",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092147/",
+      "verification": "resolved",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Nicolay Stien",
+        "Helene Pedersen",
+        "Vegard A Vereide",
+        "Atle H Saeterbakken",
+        "Espen Hermans",
+        "Jarle Kalland",
+        "Brad J Schoenfeld",
+        "Vidar Andersen"
+      ],
+      "doi": "10.52082/jssm.2021.438",
+      "id": "stien-2021-campus-rct",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Effects of Two vs. Four Weekly Campus Board Training Sessions on Bouldering Performance and Climbing-Specific Tests in Advanced and Elite Climbers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8256519/",
+      "verification": "resolved",
+      "year": 2021
+    }
+  ]
+}

@@ -1,0 +1,1246 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "doorway-pec-biceps-stretch",
+        "isometric-elbow-flexion-hold",
+        "prone-iytw",
+        "side-lying-external-rotation",
+        "eccentric-biceps-curl"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "mcdevitt-2024-biceps-scoping"
+      ],
+      "statement": "No clinical practice guideline specific to biceps tendinopathy was found. A 2024 scoping review found only six randomised trials on long-head biceps tendinopathy, and most of them tested passive treatments such as shockwave, laser and ultrasound. Literature reviews, clinical commentaries and an expert-consensus (Delphi) study describe a multimodal approach. It includes eccentric biceps loading, isometrics that progress to moving exercises, rotator cuff and shoulder-blade strengthening, and stretching. This program is built on that approach, which has limited evidence behind it."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-biceps-curl"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "mcdevitt-2024-biceps-scoping"
+      ],
+      "statement": "In the scoping review, the eccentric protocol for biceps tendinopathy lowered the weight over 3\u20134 s and lifted it in 1 s, for 3 sets of 15. The Phase 2 eccentric curl uses the same 3 \u00d7 15 slow-lowering dose with a light load."
+    },
+    {
+      "exerciseIDs": [
+        "prone-iytw",
+        "push-up-plus",
+        "side-lying-external-rotation",
+        "slow-biceps-curl"
+      ],
+      "grade": 5,
+      "sourceIDs": [
+        "desmeules-2025-rc-cpg",
+        "mcdevitt-2024-biceps-scoping"
+      ],
+      "statement": "Long-head biceps tendinopathy often occurs alongside rotator cuff and other shoulder problems. The 2025 JOSPT rotator cuff tendinopathy guideline makes exercise therapy the core treatment, including progressive resistance and movement-control work. It advises against therapeutic ultrasound and treats taping as a short-term add-on at best. That is why the external rotations, I-Y-T-W raises and push-up plus get heavier across the phases."
+    },
+    {
+      "exerciseIDs": [
+        "isometric-elbow-flexion-hold",
+        "slow-biceps-curl",
+        "eccentric-biceps-curl"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "clifford-2020-isometric-sr"
+      ],
+      "statement": "A meta-analysis of randomised trials found that isometric (static hold) exercise was not better than moving exercise for long-standing tendinopathy, and responses varied between people. It can still be part of a progressive loading program. Here, isometric elbow flexion is only a gentle starting point and warm-up, and moving eccentric and slow curls take over from it."
+    },
+    {
+      "exerciseIDs": [
+        "isometric-elbow-flexion-hold",
+        "supine-long-lever-eccentric-curl",
+        "prone-iytw",
+        "doorway-pec-biceps-stretch"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "climbing-doctor-2022-lhb"
+      ],
+      "statement": "A climbing physical therapy resource gives this sequence for long-head biceps tendinopathy. First, isometric elbow flexion at 90\u00b0 (about 10 s, 10\u201312 times). Then lying-down long-lever eccentric curls (3 \u00d7 10\u201312). Face pulls and face-down I/T/Y raises are added for the shoulder, and chest and biceps stretches are done 3 \u00d7 30 s, 2\u20133 times a day. Strengthening starts only once you can raise the arm overhead with little or no pain, and you go back a stage if symptoms return."
+    },
+    {
+      "exerciseIDs": [
+        "supine-long-lever-eccentric-curl",
+        "eccentric-biceps-curl"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2020-distal-biceps"
+      ],
+      "statement": "Jason Hooper, a physical therapist (Hooper's Beta), recommends eccentric elbow flexion with a band or free weight. It starts thumb-up, moves to palm-up, and then to lowering with the shoulder raised to 90\u00b0, which works the long head of the biceps more. The eccentric and long-lever curls follow this grip and position progression."
+    },
+    {
+      "exerciseIDs": [
+        "side-lying-external-rotation",
+        "push-up-plus",
+        "prone-iytw"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2020-proximal-biceps"
+      ],
+      "statement": "Pain from the long head of the biceps is usually felt at the front of the shoulder but can spread down over the biceps muscle. This may explain mid-biceps pain, though it is not a diagnosis. Hooper's main advice is to improve shoulder-blade control with the arms overhead by strengthening the middle and lower trapezius and the serratus anterior, plus the rotator cuff. The I-Y-T-W raises, push-up plus and external rotations target these muscles."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-biceps-curl",
+        "isometric-elbow-flexion-hold"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "jaiswal-2024-volleyball-case"
+      ],
+      "statement": "A single case report on a volleyball player with proximal biceps tendinopathy used isometric holds at several shoulder angles and palm-up eccentric curls lowered over 3\u20135 s. The dose was 3 \u00d7 10\u201315, 2\u20133 times a week, with a 2 kg kettlebell, increased as tolerated. This is low-level evidence, but it matches the light starting loads in Phase 2."
+    },
+    {
+      "exerciseIDs": [
+        "doorway-pec-biceps-stretch",
+        "side-lying-external-rotation",
+        "eccentric-biceps-curl",
+        "slow-biceps-curl",
+        "prone-iytw"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "holshouser-2020-distal-biceps-case"
+      ],
+      "statement": "In a case report on suspected distal biceps tendinopathy, eccentric loading started in mid-range (3 \u00d7 7) and was done with palm-up, thumb-up and palm-down grips. It then progressed to ordinary curls at 3 \u00d7 10, with a load where the last two reps were hard. Face-down shoulder-blade exercises avoided pulling with the elbow, and rotator cuff exercises and 3 \u00d7 30 s stretches were included. These details set the slow-curl dose and the grip rotation."
+    },
+    {
+      "exerciseIDs": [
+        "straight-arm-easy-climbing",
+        "slow-biceps-curl"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "silbernagel-2007-pain-monitoring"
+      ],
+      "statement": "In a randomised trial in Achilles tendinopathy, patients who kept running and jumping while following a pain-monitoring model did as well as those who rested. This supports keeping some easy climbing during rehab instead of resting completely. This program uses a stricter rule: no more than 3/10 pain during exercise, and symptoms back to normal by the next morning."
+    },
+    {
+      "exerciseIDs": [
+        "straight-arm-easy-climbing"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "climbing-doctor-2022-lhb",
+        "hooper-2020-distal-biceps"
+      ],
+      "statement": "Climbing sources link biceps overload to bent-arm climbing, poor footwork, underclings, sidepulls, campusing, weighted pull-ups and lock-offs. They recommend climbing on straight arms with better footwork. The return-to-climbing phases therefore use easy straight-arm climbing and bring those harder moves back only at the end."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-biceps-curl",
+        "supine-long-lever-eccentric-curl",
+        "slow-biceps-curl"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2020-proximal-biceps",
+        "hooper-2020-distal-biceps"
+      ],
+      "statement": "Warning signs from these sources: a sudden pop with sharp pain, bruising, or a 'Popeye' bulge in the upper arm may mean the tendon has torn. Shoulder pain may also come from the shoulder's cartilage rim (labrum), which can need further testing. Any of these needs a clinician's assessment before starting. Pain at the elbow crease may come from a trapped nerve rather than the tendon."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [
+        "elbows"
+      ],
+      "cues": [
+        "Bend the elbow to 90\u00b0 with the upper arm by your side, thumb up to start",
+        "Push up into your other hand or the underside of a table at moderate effort, without letting the elbow move",
+        "Hold still and keep breathing; pain must stay at or below 3/10",
+        "Switch to palm-up only once thumb-up feels easy"
+      ],
+      "demand": "rehab",
+      "id": "isometric-elbow-flexion-hold",
+      "mode": "timed",
+      "name": "Isometric elbow flexion hold (90\u00b0)",
+      "regions": [
+        "pull",
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "resistance-band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows"
+      ],
+      "cues": [
+        "Use your other hand to help lift the weight, then lower it with the working arm alone over 3\u20135 s",
+        "Start thumb-up; switch to palm-up once thumb-up is pain-free",
+        "Keep the upper arm still and the shoulder blade pulled slightly back",
+        "Stop the set if pain goes above 3/10"
+      ],
+      "demand": "rehab",
+      "id": "eccentric-biceps-curl",
+      "mode": "reps",
+      "name": "Eccentric biceps curl (thumb-up to palm-up)",
+      "regions": [
+        "pull",
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "backpack"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "water-jug"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "kettlebell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "resistance-band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "elbows"
+      ],
+      "cues": [
+        "Lie on your back on a bed or bench, holding the weight with the arm pointing at the ceiling",
+        "Lower the weight slowly over 3\u20134 s toward your side and just below body level, letting the arm drop back past the shoulder",
+        "Use the other hand to help bring it back up",
+        "Only go as far as you can while pain stays at or below 3/10"
+      ],
+      "demand": "rehab",
+      "id": "supine-long-lever-eccentric-curl",
+      "mode": "reps",
+      "name": "Lying long-lever eccentric biceps lowering",
+      "regions": [
+        "elbows",
+        "pull",
+        "shoulders"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "resistance-band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows"
+      ],
+      "cues": [
+        "3 s up and 3 s down, through the full range",
+        "Choose a load where the last 2 of 10 reps are hard but your form stays clean",
+        "Alternate thumb-up and palm-up grips across the week",
+        "Keep pain at or below 3/10 and back to normal by the next morning"
+      ],
+      "demand": "strength",
+      "id": "slow-biceps-curl",
+      "mode": "reps",
+      "name": "Slow biceps curl (heavy-slow)",
+      "regions": [
+        "elbows",
+        "pull"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "backpack"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "water-jug"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "resistance-band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders"
+      ],
+      "cues": [
+        "Lie face down on the floor or at the edge of a bed, thumbs up",
+        "Pull the shoulder blades back and down before each lift",
+        "Raise the arms into I, Y, T and W shapes, a few reps of each, without shrugging",
+        "Lift slowly and pause for 1 s at the top"
+      ],
+      "demand": "strength",
+      "id": "prone-iytw",
+      "mode": "reps",
+      "name": "Face-down I-Y-T-W shoulder-blade raises",
+      "regions": [
+        "pull",
+        "shoulders"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders"
+      ],
+      "cues": [
+        "Lie on your side with a rolled towel between your elbow and ribs",
+        "With the elbow bent to 90\u00b0, rotate the forearm up toward the ceiling, then lower over 3 s",
+        "Keep the elbow against the towel and the shoulder blade back"
+      ],
+      "demand": "strength",
+      "id": "side-lying-external-rotation",
+      "mode": "reps",
+      "name": "Side-lying shoulder external rotation",
+      "regions": [
+        "shoulders"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "resistance-band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "push"
+      ],
+      "cues": [
+        "Start against a wall or on your knees, and move to a full plank as it gets easy",
+        "Keep the elbows straight and push the floor away so the shoulder blades spread apart",
+        "Slowly let the shoulder blades come back together, then push again",
+        "Keep the body rigid"
+      ],
+      "demand": "strength",
+      "id": "push-up-plus",
+      "mode": "reps",
+      "name": "Push-up plus (serratus anterior)",
+      "regions": [
+        "core",
+        "shoulders",
+        "push"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Put your forearm on the door frame with the elbow at or below shoulder height",
+        "Step through gently until you feel a stretch across the chest and front of the shoulder",
+        "To stretch the biceps more, place the straight arm on a wall and turn your body away",
+        "Keep it a gentle stretch with no sharp pain"
+      ],
+      "demand": "mobility",
+      "id": "doorway-pec-biceps-stretch",
+      "mode": "timed",
+      "name": "Doorway chest and front-of-shoulder stretch",
+      "regions": [
+        "shoulders",
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "doorway"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "pull"
+      ],
+      "cues": [
+        "Choose climbs well below your limit with big holds, on slabs or vertical walls",
+        "Hang on straight arms and move with your legs and hips",
+        "Avoid underclings, hard sidepulls, lock-offs and campusing at first",
+        "Keep pain at or below 3/10 while climbing and back to normal by the next morning"
+      ],
+      "demand": "endurance",
+      "id": "straight-arm-easy-climbing",
+      "mode": "timed",
+      "name": "Easy straight-arm technique climbing",
+      "regions": [
+        "pull",
+        "shoulders",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal": "Biceps tendinopathy and mid-biceps pain in climbers",
+  "id": "6E97D59F-5673-4218-8746-23FB124B169D",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "You can lift the arm fully overhead and fully bend and straighten the elbow without pain. Thumb-up and palm-up isometric holds stay at or below 3/10 pain, and symptoms are back to normal by the next morning, for at least 5 days in a row. Pause climbing during this phase, or climb only as much as stays pain-free.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "isometric-elbow-flexion-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            1,
+            1553255926290448384
+          ],
+          "sets": 10,
+          "targetRPE": {
+            "value": 4
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "doorway-pec-biceps-stretch",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            15000000000000000000
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 3
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "prone-iytw",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 4
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "side-lying-external-rotation",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            2,
+            8106511852580896768
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 4
+          }
+        }
+      ],
+      "name": "Phase 1 \u2013 Settle and isometric loading",
+      "sessionsPerWeek": 5,
+      "weeks": 2
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Palm-up eccentric curls and long-lever lowering with about 4 kg stay at or below 3/10 pain, with no flare the next morning, for 2 weeks. Bending the elbow palm-up against resistance and lifting the arm overhead are both pain-free.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "isometric-elbow-flexion-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            1,
+            1553255926290448384
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "eccentric-biceps-curl",
+          "load": {
+            "weight": {
+              "_0": 2
+            }
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "supine-long-lever-eccentric-curl",
+          "load": {
+            "weight": {
+              "_0": 2
+            }
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "prone-iytw",
+          "load": {
+            "weight": {
+              "_0": 0.5
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "side-lying-external-rotation",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "push-up-plus",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "doorway-pec-biceps-stretch",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            15000000000000000000
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 3
+          }
+        }
+      ],
+      "name": "Phase 2 \u2013 Eccentric biceps loading and shoulder control",
+      "sessionsPerWeek": 3,
+      "weeks": 4
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Slow curls with about 8 kg stay at or below 2/10 pain. At least 30 minutes of easy straight-arm climbing does not make symptoms worse the next day. Underclings and lock-offs on moderate climbs are pain-free.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "slow-biceps-curl",
+          "load": {
+            "weight": {
+              "_0": 5
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "supine-long-lever-eccentric-curl",
+          "load": {
+            "weight": {
+              "_0": 4
+            }
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "side-lying-external-rotation",
+          "load": {
+            "weight": {
+              "_0": 2
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "prone-iytw",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "push-up-plus",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                65,
+                961635208879144960
+              ]
+            }
+          },
+          "exerciseID": "straight-arm-easy-climbing",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            0
+          ],
+          "sets": 1,
+          "targetRPE": {
+            "value": 4
+          }
+        }
+      ],
+      "name": "Phase 3 \u2013 Heavy-slow strength and gradual return to easy climbing",
+      "sessionsPerWeek": 3,
+      "weeks": 4
+    },
+    {
+      "deload": true,
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 8
+            }
+          },
+          "exerciseID": "slow-biceps-curl",
+          "load": {
+            "weight": {
+              "_0": 5
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "side-lying-external-rotation",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "prone-iytw",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                65,
+                961635208879144960
+              ]
+            }
+          },
+          "exerciseID": "straight-arm-easy-climbing",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            0
+          ],
+          "sets": 1,
+          "targetRPE": {
+            "value": 3
+          }
+        }
+      ],
+      "name": "Deload week",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    },
+    {
+      "deload": false,
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 8
+            }
+          },
+          "exerciseID": "slow-biceps-curl",
+          "load": {
+            "weight": {
+              "_0": 8
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "supine-long-lever-eccentric-curl",
+          "load": {
+            "weight": {
+              "_0": 5
+            }
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "side-lying-external-rotation",
+          "load": {
+            "weight": {
+              "_0": 2
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "prone-iytw",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "push-up-plus",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                146,
+                6775365238405464064
+              ]
+            }
+          },
+          "exerciseID": "straight-arm-easy-climbing",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            0
+          ],
+          "sets": 1,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Phase 4 \u2013 Return to full climbing and maintenance",
+      "sessionsPerWeek": 2,
+      "weeks": 6
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Fran\u00e7ois Desmeules",
+        "Jean-S\u00e9bastien Roy",
+        "Simon Lafrance"
+      ],
+      "doi": "10.2519/jospt.2025.13182",
+      "id": "desmeules-2025-rc-cpg",
+      "kind": "practitioner",
+      "peerReviewed": true,
+      "title": "Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline",
+      "url": "https://www.jospt.org/doi/10.2519/jospt.2025.13182",
+      "verification": "resolved",
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Amy W. McDevitt",
+        "Jodi L. Young",
+        "Joshua A. Cleland",
+        "Paisley Hiefield",
+        "Suzanne J. Snodgrass"
+      ],
+      "doi": "10.1016/j.bjpt.2023.100586",
+      "id": "mcdevitt-2024-biceps-scoping",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Physical therapy interventions used to treat individuals with biceps tendinopathy: a scoping review",
+      "url": "https://www.rbf-bjpt.org.br/en-physical-therapy-interventions-used-treat-articulo-S1413355523001077",
+      "verification": "resolved",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Christopher Clifford",
+        "Dimitris Challoumas",
+        "Lorna Paul",
+        "Grant Syme",
+        "Neal L Millar"
+      ],
+      "doi": "10.1136/bmjsem-2020-000760",
+      "id": "clifford-2020-isometric-sr",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406028/",
+      "verification": "resolved",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Karin Gr\u00e4vare Silbernagel",
+        "Roland Thome\u00e9",
+        "Bengt I. Eriksson",
+        "Jon Karlsson"
+      ],
+      "doi": "10.1177/0363546506298279",
+      "id": "silbernagel-2007-pain-monitoring",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study",
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/0363546506298279",
+      "verification": "resolved",
+      "year": 2007
+    },
+    {
+      "authors": [
+        "Pratik R Jaiswal",
+        "Swapnil U Ramteke",
+        "Priya Tikhile"
+      ],
+      "doi": "10.7759/cureus.62887",
+      "id": "jaiswal-2024-volleyball-case",
+      "kind": "caseSeries",
+      "peerReviewed": true,
+      "title": "Rehabilitation With Eccentric Training Using Kettlebell and Kinesio Taping in a Young Volleyball Player With Proximal Biceps Tendinopathy: A Case Report",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11262752/",
+      "verification": "resolved",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Cameron Holshouser",
+        "Dhinu J Jayaseelan"
+      ],
+      "doi": "10.3390/jfmk5030056",
+      "id": "holshouser-2020-distal-biceps-case",
+      "kind": "caseSeries",
+      "peerReviewed": true,
+      "title": "Multifaceted Exercise Prescription in the Management of an Overhead Athlete with Suspected Distal Biceps Tendinopathy: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7739288/",
+      "verification": "resolved",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Jason Hooper"
+      ],
+      "id": "hooper-2020-proximal-biceps",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "How to Fix Proximal Biceps Pain for Climbers (Shoulder Pain, Biceps Tendinitis)",
+      "url": "https://www.hoopersbeta.com/library/rock-climbers-shoulder-pain-cause-amp-treatment-biceps-tendinopathy-pt-2",
+      "verification": "reviewed",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Jason Hooper"
+      ],
+      "id": "hooper-2020-distal-biceps",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "How to Fix Distal Biceps Pain for Climbers (Biceps Tendinitis)",
+      "url": "https://www.hoopersbeta.com/library/biceps-pain-from-climbing-heres-the-cause-amp-treatment",
+      "verification": "reviewed",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "The Climbing Doctor"
+      ],
+      "id": "climbing-doctor-2022-lhb",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Long Head of the Biceps Tendinopathy",
+      "url": "https://theclimbingdoctor.com/long-head-of-the-biceps-tendinopathy/",
+      "verification": "reviewed",
+      "year": 2022
+    }
+  ]
+}

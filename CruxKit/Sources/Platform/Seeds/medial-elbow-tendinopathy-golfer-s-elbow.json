@@ -1,0 +1,735 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-flexion"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "see-2026-eccentric-sr"
+      ],
+      "statement": "Eccentric wrist flexion is the core of this program because it has the most direct evidence for medial epicondylitis. A 2026 systematic review found 5 studies (143 patients) of eccentric flexor-pronator loading, with less pain and better function. However, certainty was low and only one RCT showed it worked better than a comparison. The trials typically used 3 sets of 10 with at least 1 minute of rest."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-flexion"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "svernlov-2012-eccentric",
+        "see-2026-eccentric-sr"
+      ],
+      "statement": "Daily eccentric wrist flexion for 12 weeks is based on the Svernl\u00f6v protocol, which started at 0.5-1 kg and progressed about 10% per week. That uncontrolled study reported less pain and better grip strength after 12 weeks, which lasted at long-term follow-up."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-pronation-hammer"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "horst-2025-climbers-elbow",
+        "tahir-2026-review",
+        "see-2026-eccentric-sr"
+      ],
+      "statement": "Eccentric pronation with a hammer targets the pronator teres and flexor-pronator origin. For rehab, H\u00f6rst recommends lowering only, about 5 s per rep, 2 sets of 15-20, with the free hand returning the hammer to the top. A narrative review lists eccentric flexor-pronator loading as the main strengthening step of conservative care."
+    },
+    {
+      "exerciseIDs": [
+        "isometric-pronation-hold",
+        "isometric-wrist-flexion-hold"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "clifford-2020-isometric-sr",
+        "horst-2025-climbers-elbow"
+      ],
+      "statement": "Isometric wrist-flexion and pronation holds are used only as a short low-irritability starting point and as a minor extra later. A systematic review of RCTs found isometric exercise no better than isotonic exercise for chronic tendinopathy, with responses that vary between people. It can still be one step in a progressive loading program. A climbing practitioner (H\u00f6rst) also recommends isometric and slow eccentric loading for medial elbow tendinopathy."
+    },
+    {
+      "exerciseIDs": [
+        "flexor-pronator-stretch"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "horst-2025-climbers-elbow",
+        "tahir-2026-review"
+      ],
+      "statement": "The flexor and pronator stretch, about 20 s each in palm-down and palm-out positions, follows H\u00f6rst's medial elbow protocol. A narrative review considers stretching a helpful add-on to strengthening, not a replacement for it."
+    },
+    {
+      "exerciseIDs": [
+        "neutral-grip-lock-off-hang"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "horst-2025-climbers-elbow"
+      ],
+      "statement": "Neutral-grip mid-range lock-off holds (2-3 holds of 15-20 s) are a practitioner method from H\u00f6rst for gently loading the medial elbow before returning to climbing. There is no trial evidence for them, so feet-assisted dosing is used."
+    },
+    {
+      "exerciseIDs": [
+        "easy-vertical-climbing"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "horst-2025-climbers-elbow",
+        "nelson-2022-golfers-elbow",
+        "tahir-2026-review"
+      ],
+      "statement": "Returning to easy vertical climbing over 1-2 months after several weeks of rehab follows H\u00f6rst. Nelson advises changing terrain, speed and volume rather than stopping climbing completely, and making the flexor-pronator muscles strong. A narrative review describes a final phase of gradually bringing back task-specific gripping and lifting."
+    },
+    {
+      "exerciseIDs": [
+        "eccentric-wrist-flexion",
+        "eccentric-pronation-hammer"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "nelson-2022-golfers-elbow",
+        "tahir-2026-review"
+      ],
+      "statement": "Progressive non-operative loading is the foundation of care. Nelson notes most cases resolve over 1-3 years and that injections have not shown long-term benefit. A narrative review keeps surgery for chronic cases that do not respond to treatment. This supports continuing eccentric loading for maintenance after symptoms settle."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [],
+      "cues": [
+        "Sit with your forearm resting on your thigh or a table, palm up, wrist level",
+        "Push your palm up into your other hand, which stops any movement (or hold a light weight still), at about 30-50% effort",
+        "Keep your elbow relaxed and breathe steadily",
+        "Pain should stay at 3/10 or lower during the hold and be gone by the next morning"
+      ],
+      "demand": "rehab",
+      "id": "isometric-wrist-flexion-hold",
+      "mode": "timed",
+      "name": "Isometric wrist flexion hold",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Sit with your forearm on your thigh, elbow bent to about 90 degrees, thumb pointing up",
+        "Try to turn your palm down while your other hand holds it still (or hold a hammer upright and still)",
+        "Use about 30-50% effort and keep the hold smooth",
+        "Pain should stay at 3/10 or lower and be gone by the next morning"
+      ],
+      "demand": "rehab",
+      "id": "isometric-pronation-hold",
+      "mode": "timed",
+      "name": "Isometric forearm pronation hold",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "hammer"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Rest your forearm on your thigh or a table, palm up, with your hand past the edge",
+        "Use your other hand to lift the weight up into wrist flexion",
+        "Lower it slowly with the sore arm only, taking 3-5 s",
+        "Start at 0.5-1 kg and add about 10% per week, but only while pain stays at 3/10 or lower and settles by morning"
+      ],
+      "demand": "rehab",
+      "id": "eccentric-wrist-flexion",
+      "mode": "reps",
+      "name": "Eccentric wrist flexion (slow lowering)",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "water-bottle"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Sit with your forearm on your thigh, palm up, holding a hammer by the handle with the heavy end out to the side",
+        "Use your free hand to help turn the hammer upright, palm facing down",
+        "Lower it slowly back toward horizontal over about 5 s, using the sore arm only",
+        "Hold the handle closer to the head (choke up) to make it easier and farther away to make it harder"
+      ],
+      "demand": "rehab",
+      "id": "eccentric-pronation-hammer",
+      "mode": "reps",
+      "name": "Eccentric pronation with hammer",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "hammer"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "dumbbell"
+          ],
+          "load": "weight"
+        },
+        {
+          "equipment": [
+            "band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Straighten your arm in front of you, palm facing down",
+        "Use your other hand to gently pull your fingers and wrist back until you feel a mild stretch",
+        "Repeat with your palm turned outward and thumb pointing to the side",
+        "A mild dull pull is fine. Stop if the pain is sharp or you feel tingling"
+      ],
+      "demand": "mobility",
+      "id": "flexor-pronator-stretch",
+      "mode": "timed",
+      "name": "Finger, wrist flexor and pronator stretch",
+      "regions": [
+        "elbows"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "fingers"
+      ],
+      "cues": [
+        "Use a neutral (palms facing each other) or comfortable grip on large jugs or a bar",
+        "Hold a mid-range lock-off with your elbows bent to about 90 degrees",
+        "Keep your feet on a box to take off weight until the hold causes no pain",
+        "Stop if medial elbow pain goes above 3/10"
+      ],
+      "demand": "rehab",
+      "id": "neutral-grip-lock-off-hang",
+      "mode": "timed",
+      "name": "Neutral-grip lock-off hold (density hang)",
+      "regions": [
+        "elbows",
+        "pull"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "pull-up-bar"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "jugs"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "rings"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers",
+        "shoulders"
+      ],
+      "cues": [
+        "Climb easy vertical routes well below your limit, on big holds",
+        "Climb slowly and smoothly. Avoid fast, dynamic moves and hard pulling on fatigued arms",
+        "Leave out steep terrain, small crimps, campusing and fingerboarding for now",
+        "Over 1-2 months, increase only one thing at a time: volume, steepness or grade"
+      ],
+      "demand": "endurance",
+      "id": "easy-vertical-climbing",
+      "mode": "timed",
+      "name": "Graded easy vertical climbing",
+      "regions": [
+        "pull",
+        "elbows",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal": "Medial elbow tendinopathy (golfer's elbow)",
+  "id": "3DAE8151-E9FE-461D-8F0E-405EA8DD8514",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "Two weeks completed. Isometric holds at about 50% effort cause pain of 3/10 or lower, settling by the next morning. Resisted wrist flexion and pronation are only mildly sore in daily life.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "isometric-wrist-flexion-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 3
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "isometric-pronation-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 3
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                1553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "flexor-pronator-stretch",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            15000000000000000000
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 2
+          }
+        }
+      ],
+      "name": "Phase 1 \u2013 Calm and isometric loading",
+      "sessionsPerWeek": 7,
+      "weeks": 2
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Six weeks completed. Weight increased by about 10% per week without pain going above 3/10 or lingering the next morning. Everyday gripping and carrying cause pain of 2/10 or lower.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "eccentric-wrist-flexion",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "eccentric-pronation-hammer",
+          "load": {
+            "weight": {
+              "_0": 0.5
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "isometric-pronation-hold",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 4
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                1553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "flexor-pronator-stretch",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            15000000000000000000
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 2
+          }
+        }
+      ],
+      "name": "Phase 2 \u2013 Daily eccentric flexor-pronator loading",
+      "sessionsPerWeek": 7,
+      "weeks": 6
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Back to your usual climbing level over 1-2 months with medial elbow pain of 2/10 or lower that settles by the next morning. Keep 2 sessions a week of eccentric loading for maintenance.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "eccentric-wrist-flexion",
+          "load": {
+            "weight": {
+              "_0": 2
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 15
+            }
+          },
+          "exerciseID": "eccentric-pronation-hammer",
+          "load": {
+            "weight": {
+              "_0": 1
+            }
+          },
+          "rest": [
+            3,
+            4659767778871345152
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                15000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "neutral-grip-lock-off-hang",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                32,
+                9704189641294348288
+              ]
+            }
+          },
+          "exerciseID": "easy-vertical-climbing",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 4
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                1553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "flexor-pronator-stretch",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            0,
+            15000000000000000000
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 2
+          }
+        }
+      ],
+      "name": "Phase 3 \u2013 Graded return to climbing",
+      "sessionsPerWeek": 4,
+      "weeks": 4
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Zhi Huang See",
+        "Ching Ee Loo",
+        "Zulkarnain Jaafar"
+      ],
+      "doi": "10.1016/j.ctim.2026.103364",
+      "id": "see-2026-eccentric-sr",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Eccentric Exercise Therapy for Medial Epicondylitis: A Systematic Review of Clinical Outcomes",
+      "url": "https://doi.org/10.1016/j.ctim.2026.103364",
+      "verification": "resolved",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Birgitta Svernl\u00f6v",
+        "Eva Hultgren",
+        "Lars Adolfsson"
+      ],
+      "doi": "10.1111/j.1758-5740.2011.00152.x",
+      "id": "svernlov-2012-eccentric",
+      "kind": "caseSeries",
+      "peerReviewed": true,
+      "title": "Medial epicondylalgia (golfer's elbow) treated by eccentric exercise",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1758-5740.2011.00152.x",
+      "verification": "resolved",
+      "year": 2012
+    },
+    {
+      "authors": [
+        "Abdullah Tahir",
+        "Nihal Chanian",
+        "Simrat Tiwana",
+        "Muhammad Arham Sahu",
+        "John Blackwell"
+      ],
+      "doi": "10.7759/cureus.102264",
+      "id": "tahir-2026-review",
+      "kind": "opinion",
+      "peerReviewed": true,
+      "title": "Medial Epicondylitis: A Review of Clinical Presentation, Diagnosis, and Management in the United Kingdom",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931734/",
+      "verification": "resolved",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Christopher Clifford",
+        "Dimitris Challoumas",
+        "Lorna Paul",
+        "Grant Syme",
+        "Neal L Millar"
+      ],
+      "doi": "10.1136/bmjsem-2020-000760",
+      "id": "clifford-2020-isometric-sr",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7406028/",
+      "verification": "resolved",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Eric H\u00f6rst"
+      ],
+      "id": "horst-2025-climbers-elbow",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Treating \"Climber's Elbow\" \u2013 Rehab and Prehab Protocol",
+      "url": "https://trainingforclimbing.com/treating-climbers-elbow-medial-epicondylitis/",
+      "verification": "reviewed",
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Tyler Nelson"
+      ],
+      "id": "nelson-2022-golfers-elbow",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Understanding Golfer's Elbow",
+      "url": "https://www.camp4humanperformance.com/blog/golfers-elbow",
+      "verification": "reviewed",
+      "year": 2022
+    }
+  ]
+}

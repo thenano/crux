@@ -1,0 +1,1193 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "max-hangs"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "mundry2021-hangboard",
+        "devise2022-intensities",
+        "stien2023-meta"
+      ],
+      "statement": "Max hangs with weight added a little each week have the strongest support for building maximal finger strength. In an 8-week RCT of intermediate to advanced climbers, adding 1.25 kg per week improved grip strength more than climbing alone. A protocol that used smaller and smaller edges did not differ from climbing alone. In another RCT, 4 weeks of maximal-intensity hangs twice a week on a 12 mm edge increased maximal finger strength but not stamina. A meta-analysis also found that finger-flexor resistance training improved finger strength more than climbing alone (SDM 0.41)."
+    },
+    {
+      "exerciseIDs": [
+        "repeaters"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "hermans2022-hangboard",
+        "devise2022-intensities",
+        "stien2023-meta"
+      ],
+      "statement": "Repeaters (7 s on, 3 s off) are a well-supported alternative to max hangs that also build finger endurance. In a 10-week RCT, intermediate and advanced climbers added two weekly sessions of progressive 7:3 hangs to their normal climbing. Their peak finger force rose 17%, more than in the control group. In another RCT, intermittent hangs at about 80% of maximal force improved both maximal strength and stamina, while hangs at 60% improved only stamina and endurance. The meta-analysis reports that intermittent dead-hangs improved forearm endurance by about 25%, while maximal weighted hangs did not."
+    },
+    {
+      "exerciseIDs": [
+        "interval-bouldering"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "medernach2015-interval",
+        "stien2023-meta"
+      ],
+      "statement": "Interval bouldering (several problems linked with short rests) is the power-endurance work in Block 2. In a controlled trial it increased climbing time to exhaustion by about 36 s, compared with about 6 s for normal bouldering. It also increased intermittent hang time. The systematic review concludes that interval-style bouldering may improve climbing performance."
+    },
+    {
+      "exerciseIDs": [
+        "lead-volume",
+        "lead-hard-routes"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien2023-meta"
+      ],
+      "statement": "Every phase includes route climbing: easy to moderate volume plus hard attempts. In the systematic review, 5 weeks of lead-climbing training improved intermittent forearm endurance (ES 0.55), while bouldering alone did not. A programme mixing hard and easy lead climbing improved onsight lead performance about as much as a programme built on bouldering and campus-board work."
+    },
+    {
+      "exerciseIDs": [
+        "limit-bouldering"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien2023-meta",
+        "saeterbakken2024-review"
+      ],
+      "statement": "Limit bouldering replaces campus-board training as the high-intensity climbing work. In the systematic review, 5 weeks of bouldering training increased isolated finger strength (ES 0.35). Campus-board training twice a week did improve bouldering performance in advanced and elite climbers. However, a 2024 review advises limiting campus and explosive finger training for beginners and intermediates because it puts high stress on the finger flexors."
+    },
+    {
+      "exerciseIDs": [
+        "pull-ups"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "saeterbakken2024-review",
+        "stien2023-meta"
+      ],
+      "statement": "Pull-ups build pulling strength, which is closely linked to climbing performance. A 2024 review cites a study of 73 climbers in which the number of consecutive pull-ups and bent-arm hang time were the strongest predictors of climbing performance. In a trial included in the meta-analysis, upper-body resistance training improved lead performance by 11-12%, though not significantly. Heavy loads with few reps and light loads with many reps worked equally well."
+    },
+    {
+      "exerciseIDs": [
+        "wall-foot-lift",
+        "prone-bridge",
+        "side-bridge"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "saeterbakken2018-core"
+      ],
+      "statement": "The core exercises come from an RCT in advanced and elite climbers. They did foot lifts on an overhanging wall, side bridges and prone bridges twice a week for 10 weeks, using 3-4 sets of 4-10 RM with 2 min rest. Both the isometric and dynamic versions improved core-strength tests and a climbing-specific body-lift test, and neither was better than the other. The trial did not show an effect on climbing grade, so the core work in this plan is kept short."
+    },
+    {
+      "exerciseIDs": [
+        "repeaters",
+        "lead-hard-routes",
+        "max-hangs"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "lopez2018-periodization",
+        "saeterbakken2024-review"
+      ],
+      "statement": "The block structure and doses follow practitioner guidance. Eva L\u00f3pez recommends hangboarding 2 days a week with 48-72 h between sessions. For intermediates she suggests building sets over four weeks (about 3, 4, 4, 5) and then taking a rest week. She describes a 12-15-week cycle: max hangs for strength first, then intermittent hangs for endurance, then a short block of max hangs with shorter hang times before performance. A 2024 review also suggests block periodisation, with blocks of about 5 weeks that each focus on one quality. It also recommends ending hangs a few seconds before failure ('seconds in reserve'). Linear and undulating periodisation are alternatives, but no study has compared them directly in climbers."
+    },
+    {
+      "exerciseIDs": [
+        "repeaters",
+        "max-hangs",
+        "limit-bouldering",
+        "lead-hard-routes"
+      ],
+      "grade": 4,
+      "sourceIDs": [
+        "stien2023-meta",
+        "hermans2022-hangboard"
+      ],
+      "statement": "Caveat: no clinical practice guideline or Cochrane review covers training for climbing performance. The strongest evidence available is a meta-analysis of RCTs. It shows that adding finger training to climbing improves climbing-specific fitness more than climbing alone. Direct evidence that this raises climbing grade is sparse, so pair the hangboard work with plenty of climbing in your target style."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [
+        "elbows",
+        "fingers",
+        "shoulders"
+      ],
+      "cues": [
+        "Warm up first: 15 min of easy climbing, then hangs that get gradually harder",
+        "Use a half-crimp grip, keep your shoulders engaged and your elbows slightly bent",
+        "Choose an edge or added weight you could hold for about 3 s longer than the set time (about 13 s in total)",
+        "Only add about 1.25 kg or move to a smaller edge once every set feels easy",
+        "Stop if your fingers hurt. Never hang until you fail"
+      ],
+      "demand": "strength",
+      "id": "max-hangs",
+      "mode": "timed",
+      "name": "Max hangs (half-crimp, 10 s)",
+      "regions": [
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard",
+            "weight-belt"
+          ],
+          "load": "weightedEdge"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "edge"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues": [
+        "One rep is a 7 s hang followed by 3 s of rest. Do 6 reps per set",
+        "Choose an edge where you could still do 1-2 more reps at the end of each set",
+        "Only move to a smaller edge or fewer fingers after you finish a whole session without failing a rep",
+        "Use the same grip (half-crimp or open-hand) for every rep"
+      ],
+      "demand": "endurance",
+      "id": "repeaters",
+      "mode": "reps",
+      "name": "Repeaters 7:3 intermittent hangs",
+      "regions": [
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "resistance-band",
+            "hangboard"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues": [
+        "Pick problems at or near your hardest grade, 3-6 moves long",
+        "Give every attempt full effort and rest 2-3 min between attempts",
+        "Choose hold types and wall angles that match your target route",
+        "Stop once your movement gets sloppy"
+      ],
+      "demand": "strength",
+      "id": "limit-bouldering",
+      "mode": "reps",
+      "name": "Limit bouldering",
+      "regions": [
+        "shoulders",
+        "core",
+        "fingers",
+        "pull"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "system-board"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "fingers"
+      ],
+      "cues": [
+        "One set is 4 moderate problems climbed back to back with as little rest as possible",
+        "Pick problems about 3-4 grades below your maximum",
+        "Rest about 4 min between sets",
+        "You should get pumped, but keep your footwork precise"
+      ],
+      "demand": "endurance",
+      "id": "interval-bouldering",
+      "mode": "reps",
+      "name": "Interval bouldering (4x4 style)",
+      "regions": [
+        "pull",
+        "fingers",
+        "core"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "fingers"
+      ],
+      "cues": [
+        "Pick routes 2-3 grades below your redpoint grade",
+        "Climb steadily and smoothly, and practise resting and clipping positions",
+        "Aim for only a light pump",
+        "Use these routes to practise technique on your target style"
+      ],
+      "demand": "endurance",
+      "id": "lead-volume",
+      "mode": "reps",
+      "name": "Lead or top-rope route volume (easy to moderate)",
+      "regions": [
+        "legs",
+        "fingers",
+        "pull"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "rope",
+            "climbing-wall",
+            "harness"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "climbing-wall",
+            "auto-belay"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "fingers"
+      ],
+      "cues": [
+        "Pick routes at or just below your target grade",
+        "Work the route in sections, then try it from the ground to the top",
+        "Rest 10-15 min between full attempts",
+        "Plan your clips and rest spots before each attempt"
+      ],
+      "demand": "power",
+      "id": "lead-hard-routes",
+      "mode": "reps",
+      "name": "Hard route attempts (redpoint and onsight practice)",
+      "regions": [
+        "legs",
+        "fingers",
+        "pull",
+        "core"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall",
+            "harness",
+            "rope"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "rope",
+            "crag",
+            "quickdraws",
+            "harness"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "elbows"
+      ],
+      "cues": [
+        "Use the full range of motion and lower yourself under control",
+        "Stop each set when you could still do 1-2 more reps",
+        "Add weight once 5 clean reps feel easy",
+        "Use a band for help if you can't do 5 reps"
+      ],
+      "demand": "strength",
+      "id": "pull-ups",
+      "mode": "reps",
+      "name": "Pull-ups",
+      "regions": [
+        "elbows",
+        "pull",
+        "shoulders"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "pull-up-bar"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "weight-belt",
+            "pull-up-bar"
+          ],
+          "load": "addedKg"
+        },
+        {
+          "equipment": [
+            "resistance-band",
+            "pull-up-bar"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "core"
+      ],
+      "cues": [
+        "Hang from two good holds on an overhanging wall",
+        "Lift one knee or foot to a high foothold and place it precisely",
+        "Make it harder with a steeper wall or higher, further footholds",
+        "Keep your shoulders engaged"
+      ],
+      "demand": "strength",
+      "id": "wall-foot-lift",
+      "mode": "reps",
+      "name": "Foot lifts on overhanging wall",
+      "regions": [
+        "core",
+        "hips"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "pull-up-bar"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "core"
+      ],
+      "cues": [
+        "Put your elbow under your shoulder and keep your body in a straight line",
+        "Make it harder by raising your top leg or narrowing your base",
+        "Keep breathing steadily"
+      ],
+      "demand": "strength",
+      "id": "side-bridge",
+      "mode": "timed",
+      "name": "Side bridge",
+      "regions": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "core"
+      ],
+      "cues": [
+        "Forearms under your shoulders, ribs pulled down, glutes squeezed",
+        "Make it harder by lifting one arm or one leg",
+        "Stop before your lower back sags"
+      ],
+      "demand": "strength",
+      "id": "prone-bridge",
+      "mode": "timed",
+      "name": "Prone bridge (front plank)",
+      "regions": [
+        "shoulders",
+        "core"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal": "Periodised plan to reach a harder sport grade",
+  "id": "97D9A4AD-CBC9-46D0-A00E-EC0C30C35DEB",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "Build max-hang sets over the 4 weeks: about 3, then 4, 4 and 5. Move on when you can do every max-hang set on a 20 mm edge (or with added weight) with about 3 s to spare, and no finger pain is still there the next morning. Leave 48-72 h between these sessions and keep other climbing days easy.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 3
+            }
+          },
+          "exerciseID": "limit-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 5
+            }
+          },
+          "exerciseID": "pull-ups",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 8
+            }
+          },
+          "exerciseID": "wall-foot-lift",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "side-bridge",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-volume",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Block 1: Max finger strength and limit bouldering",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": true,
+      "exitCriteria": "Your fingers and shoulders feel fresh. If you like, retest your max-hang load.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-volume",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "prone-bridge",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Deload 1",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Move on when you can finish every repeater set without failing a rep and have moved to a harder edge or grip at least once. You should also be able to finish all 4 interval-bouldering sets with clean footwork.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 6
+            }
+          },
+          "exerciseID": "repeaters",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            8,
+            2426047410323587072
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 4
+            }
+          },
+          "exerciseID": "interval-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            13,
+            192327041775828992
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 8
+            }
+          },
+          "exerciseID": "pull-ups",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID": "prone-bridge",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-volume",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Block 2: Strength-endurance with repeaters and interval bouldering",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": true,
+      "exitCriteria": "You have recovered, with no lingering pump fatigue or finger soreness.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 6
+            }
+          },
+          "exerciseID": "repeaters",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            8,
+            2426047410323587072
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-volume",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 5
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "side-bridge",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Deload 2",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Move on when you can climb every section of the target route and do it in two halves, or when the 4 weeks are up.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                7000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 3
+            }
+          },
+          "exerciseID": "limit-bouldering",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-hard-routes",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            48,
+            14556284461941522432
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 8
+            }
+          },
+          "exerciseID": "wall-foot-lift",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-volume",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Block 3: Performance, with route-specific work and a strength top-up",
+      "sessionsPerWeek": 2,
+      "weeks": 4
+    },
+    {
+      "deload": true,
+      "exitCriteria": "Make your redpoint attempts while you are fresh. Afterwards, retest max hangs and repeaters, then start a new cycle with harder starting loads.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                0,
+                7000000000000000000
+              ]
+            }
+          },
+          "exerciseID": "max-hangs",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-hard-routes",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            48,
+            14556284461941522432
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 9
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 1
+            }
+          },
+          "exerciseID": "lead-volume",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            16,
+            4852094820647174144
+          ],
+          "sets": 2,
+          "targetRPE": {
+            "value": 4
+          }
+        }
+      ],
+      "name": "Taper and send",
+      "sessionsPerWeek": 2,
+      "weeks": 1
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Stien N",
+        "Riiser A",
+        "Shaw MP",
+        "Saeterbakken AH",
+        "Andersen V"
+      ],
+      "doi": "10.5114/biolsport.2023.113295",
+      "id": "stien2023-meta",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/",
+      "verification": "resolved",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Saeterbakken AH",
+        "Stien N",
+        "Pedersen H",
+        "Langer K",
+        "Scott S",
+        "Michailov ML"
+      ],
+      "doi": "10.1186/s40798-024-00677-w",
+      "id": "saeterbakken2024-review",
+      "kind": "opinion",
+      "peerReviewed": true,
+      "title": "The Connection Between Resistance Training, Climbing Performance, and Injury Prevention",
+      "url": "https://link.springer.com/article/10.1186/s40798-024-00677-w",
+      "verification": "resolved",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Hermans E",
+        "Saeterbakken AH",
+        "Vereide V",
+        "Nord ISO",
+        "Stien N",
+        "Andersen V"
+      ],
+      "doi": "10.3389/fspor.2022.888158",
+      "id": "hermans2022-hangboard",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092147/",
+      "verification": "resolved",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Devise M",
+        "Lechaptois C",
+        "Berton E",
+        "Vigouroux L"
+      ],
+      "doi": "10.3389/fspor.2022.862782",
+      "id": "devise2022-intensities",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Effects of Different Hangboard Training Intensities on Finger Grip Strength, Stamina, and Endurance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039162/",
+      "verification": "resolved",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Mundry S",
+        "Steinmetz G",
+        "Atkinson EJ",
+        "Schilling AF",
+        "Sch\u00f6ffl VR",
+        "Saul D"
+      ],
+      "doi": "10.1038/s41598-021-92898-2",
+      "id": "mundry2021-hangboard",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Hangboard training in advanced climbers: A randomized controlled trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8241953/",
+      "verification": "resolved",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Saeterbakken AH",
+        "Loken E",
+        "Scott S",
+        "Hermans E",
+        "Vereide VA",
+        "Andersen V"
+      ],
+      "doi": "10.1371/journal.pone.0203766",
+      "id": "saeterbakken2018-core",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Effects of ten weeks dynamic or isometric core training on climbing performance among highly trained climbers",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0203766",
+      "verification": "resolved",
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Medernach JP",
+        "Klein\u00f6der H",
+        "L\u00f6tzerich HHH"
+      ],
+      "doi": "10.1080/19346182.2015.1063643",
+      "id": "medernach2015-interval",
+      "kind": "rct",
+      "peerReviewed": true,
+      "title": "Effect of interval bouldering on hanging and climbing time to exhaustion",
+      "url": "https://www.semanticscholar.org/paper/Effect-of-interval-bouldering-on-hanging-and-time-Medernach-Klein%C3%B6der/ea12d5c2f137a7f9dca681427df870c130375436",
+      "verification": "resolved",
+      "year": 2015
+    },
+    {
+      "authors": [
+        "L\u00f3pez E"
+      ],
+      "id": "lopez2018-periodization",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Fingerboard Training Guide (III). Program design and Periodization of MaxHangs, IntHangs and SubHangs. Samples of MaxHangs training programs",
+      "url": "https://en-eva-lopez.blogspot.com/2018/07/fingerboard-training-guide-iii-periodization-samples-of-maxhangs-training-programs-.html",
+      "verification": "reviewed",
+      "year": 2018
+    }
+  ]
+}

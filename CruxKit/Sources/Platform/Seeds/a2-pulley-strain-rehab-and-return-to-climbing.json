@@ -1,0 +1,1059 @@
+{
+  "claims": [
+    {
+      "exerciseIDs": [
+        "moderate-climbing-half-crimp",
+        "submax-edge-holds",
+        "hard-climbing-return",
+        "tendon-glides",
+        "easy-climbing-open-hand"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "schoffl-2003-pulley-injuries",
+        "miro-2021-pulley-review"
+      ],
+      "statement": "Sch\u00f6ffl et al. followed 604 injured climbers prospectively and treated grade 1-3 pulley injuries without surgery: short initial protection, then early functional therapy (finger exercises) under pulley protection. 73 of the 80 conservatively treated climbers returned to their full climbing level. For grade 3, easy climbing was allowed at 6-8 weeks and full climbing at about 3 months; grade 2 can progress faster. This supports the staged plan used here, which is about 12 weeks and suits grade I-II injuries. Grade IV (multiple pulleys) needs surgical assessment."
+    },
+    {
+      "exerciseIDs": [
+        "easy-climbing-open-hand",
+        "submax-edge-holds"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "miro-2021-pulley-review",
+        "hooper-2026-a2-guide",
+        "lattice-2018-finger-injuries"
+      ],
+      "statement": "Grade-specific protection: a 2021 review (Miro, Sch\u00f6ffl et al.) recommends 2-4 weeks of H-tape or a thermoplastic pulley ring for grade I, and 6-8 weeks of a pulley-protection splint for grade III. Hooper suggests 7-10 days off climbing for grade I, 2 weeks for grade II and 6 weeks for grade III. Lattice advises specialist assessment and imaging if there is bowstringing, deformity or loss of function. This program assumes a grade I-II strain and does not replace a clinical diagnosis."
+    },
+    {
+      "exerciseIDs": [
+        "tendon-glides"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2026-a2-guide",
+        "lattice-2018-finger-injuries",
+        "vagy-2022-pulley-rehab"
+      ],
+      "statement": "Early range-of-motion work is recommended over immobilising the whole finger: arc-style finger flexion to three palm positions, 4-6 reps per position several times a day (Hooper). Tendon glides are listed as a key low-load early exercise after acute finger injuries (Lattice). Gliding the FDP and FDS tendons under the pulleys is part of the mobility stage of pulley rehab (Vagy)."
+    },
+    {
+      "exerciseIDs": [
+        "submax-edge-holds"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2026-a2-guide",
+        "climbing-sig-2025-finger-training"
+      ],
+      "statement": "First loading stage: low-intensity, high-volume holds on a 20-35 mm edge, 30 s on and 30 s off for 8-12 reps, at RPE 5-6 and pain at or below 2/10, mostly in a drag grip. Hooper starts these immediately for grade I-II, twice a day. The Climbing SIG gentle-loading phase gives a similar dose (20-30 mm edge, 30-45 s holds below bodyweight, 4-5 times a week) and says pain should not increase after the session or the next day."
+    },
+    {
+      "exerciseIDs": [
+        "edge-band-rows"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2026-a2-guide",
+        "vagy-2022-pulley-rehab"
+      ],
+      "statement": "Band-resisted rows while holding an edge load the pulley with a resistance that ramps up gradually: 4-6 sets of 10-12 reps at RPE 6-7, about 3 times a week, half in drag and half in half crimp (Hooper). Vagy describes the same method, an isometric grip with an isotonic pull, as one way to progressively load an injured pulley."
+    },
+    {
+      "exerciseIDs": [
+        "repeater-hangs-7-3"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "vagy-2022-pulley-rehab"
+      ],
+      "statement": "Vagy's staged hang progression starts with no-pain repeaters: 7 s on and 3 s off, 7 reps x 3 sets, 3 min rest, 3 times a week, open hand first and then adding half crimp. Low-pain stages follow (pain up to 3/10 that fades within 3 minutes), rotating open hand, half crimp and pocket grips. He notes that no clinical research favours one set-and-rep scheme over another; what matters is gradual progressive loading."
+    },
+    {
+      "exerciseIDs": [
+        "recruitment-pulls"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2026-a2-guide",
+        "climbing-sig-2025-finger-training"
+      ],
+      "statement": "Recruitment pulls, about 4 sets of 3 reps of 5-8 s ramped isometric pulls on a 20-25 mm edge in half crimp, about 3 times a week, add a neural recruitment stimulus and help normalise protective guarding (Hooper). The Climbing SIG rebuilding phase likewise adds recruitment-focused pulls for rate of force development: 10-20 mm edges, 5-10 s efforts, 3 times a week, with 36-72 h of recovery after heavy tendon loading."
+    },
+    {
+      "exerciseIDs": [
+        "block-pulls"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2026-a2-guide"
+      ],
+      "statement": "Block pulls in half crimp are a measurable way to progress finger strength in late rehab: 2-3 warm-up sets of 6-10 reps, then 3-4 working sets of 3-5 reps with 2-3 reps in reserve, pain at or below 2/10, up to 3 times a week, cutting frequency when climbing volume rises."
+    },
+    {
+      "exerciseIDs": [
+        "rapid-edge-band-rows"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "hooper-2026-a2-guide",
+        "climbing-sig-2025-finger-training"
+      ],
+      "statement": "Fast band-resisted edge rows retrain rate of force development before dynamic climbing returns (Hooper). The Climbing SIG notes that a recovering finger initially cannot tolerate high-speed forces such as latches, so speed should be reintroduced gradually."
+    },
+    {
+      "exerciseIDs": [
+        "hard-climbing-return",
+        "easy-climbing-open-hand",
+        "moderate-climbing-half-crimp"
+      ],
+      "grade": 2,
+      "sourceIDs": [
+        "vagy-2022-pulley-rehab",
+        "climbing-sig-2025-finger-training"
+      ],
+      "statement": "Return-to-climbing staging for a moderate or grade II pulley injury (Vagy): easy climbing (open hand, big holds, vertical or less steep, 2 grades below onsight) at about weeks 4-6; moderate climbing (half crimp, mildly overhanging, 1 grade below) at weeks 6-9; hard climbing (crimps on overhanging walls up to onsight level) at weeks 9-12. Board climbing should start with slow, controlled movement (Climbing SIG)."
+    },
+    {
+      "exerciseIDs": [
+        "easy-climbing-open-hand",
+        "moderate-climbing-half-crimp",
+        "hard-climbing-return"
+      ],
+      "grade": 3,
+      "sourceIDs": [
+        "larsson-2022-taping-sr",
+        "h-taping-cadaver-2022",
+        "schoffl-2003-pulley-injuries"
+      ],
+      "statement": "Taping is an adjunct, not a substitute for graded loading. A systematic review (low-certainty evidence) found circular tape or H-tape reduced bowstringing by 15-22% in injured climbers, and H-tape raised single-finger full-crimp strength by 13% in previously injured fingers. Tape had no effect on strength in uninjured climbers, and the authors recommend H-taping in the late phase of rehab. A cadaver study, however, found H-taping did not stabilise partially torn A2 pulleys. Sch\u00f6ffl advised continued taping for at least 6 months after grade 3 injuries."
+    }
+  ],
+  "exercises": [
+    {
+      "contraindications": [],
+      "cues": [
+        "Move slowly through each position: straight fingers, hook fist, full fist, tabletop, straight fist",
+        "Curl the fingers in an arc toward three targets on the palm (base, middle, top) instead of snapping into a fist",
+        "Open fully between reps",
+        "Keep pain at 0-2/10. Stop if it goes above 3/10",
+        "Do several short bouts through the day. Do not immobilise the whole finger"
+      ],
+      "demand": "mobility",
+      "id": "tendon-glides",
+      "mode": "reps",
+      "name": "Tendon glides (full-arc finger flexion/extension)",
+      "regions": [
+        "fingers"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Use a 20-35 mm edge that feels comfortable. Keep your feet on the floor and take only part of your bodyweight",
+        "30 s hold, then 30 s rest",
+        "Effort about RPE 5-6. You should not feel fatigued at the start of each rep",
+        "Start mostly in an open-hand drag grip and add a few half-crimp reps. Move toward a 50/50 split as tolerance allows",
+        "Keep pain at or below 2-3/10, and it should be settled by the next morning"
+      ],
+      "demand": "rehab",
+      "id": "submax-edge-holds",
+      "mode": "timed",
+      "name": "Feet-assisted submaximal edge holds",
+      "regions": [
+        "fingers"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "table-edge"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "portable-hangboard",
+            "band"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "elbows"
+      ],
+      "cues": [
+        "Grip a comfortable edge and keep the fingers still while you row with the arm",
+        "Make it harder with a thicker band, a longer stretch or a faster pull",
+        "Do half the sets in drag and half in half crimp",
+        "RPE 6-7, no fatigue at the start of each set, pain at or below 2-3/10"
+      ],
+      "demand": "rehab",
+      "id": "edge-band-rows",
+      "mode": "reps",
+      "name": "Band-resisted rows on an edge (isometric grip, isotonic pull)",
+      "regions": [
+        "pull",
+        "fingers"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "band",
+            "portable-hangboard"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "portable-hangboard",
+            "cable-machine"
+          ],
+          "load": "weight"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Each rep is a 7 s hang followed by 3 s rest. Take weight off with your feet or a chair",
+        "No-pain stage: open hand only, then add half crimp",
+        "Low-pain stage: rotate open hand, half crimp and 3-finger pocket. Pain up to 3/10 is acceptable only if it fades within 3 minutes",
+        "Use whichever grip or method gives the least pain"
+      ],
+      "demand": "rehab",
+      "id": "repeater-hangs-7-3",
+      "mode": "reps",
+      "name": "Feet-assisted repeater hangs (7 s on / 3 s off)",
+      "regions": [
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "table-edge"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "band",
+            "portable-hangboard"
+          ],
+          "load": "band"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Use a 20-25 mm edge that cannot move, in a half-crimp position",
+        "Press and curl the fingertips into the edge, building force gradually over 5-8 s",
+        "The fingers should not move. This is not a crimp curl",
+        "Rest 1-2 s between reps. Start at RPE 6-7 and progress to RPE 8 while keeping pain at or below 2-3/10"
+      ],
+      "demand": "rehab",
+      "id": "recruitment-pulls",
+      "mode": "reps",
+      "name": "Recruitment pulls (overcoming isometric, half crimp)",
+      "regions": [
+        "fingers"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "hangboard"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "table-edge"
+          ],
+          "load": "edge"
+        },
+        {
+          "equipment": [
+            "portable-hangboard",
+            "sling"
+          ],
+          "load": "edge"
+        }
+      ]
+    },
+    {
+      "contraindications": [],
+      "cues": [
+        "Lift the weight off the floor by straightening your legs, not by pulling with your back or arm",
+        "Hold 1-2 s at the top, then lower under control",
+        "Reduce the load if the half crimp opens during a rep",
+        "Stop with 2-3 reps in reserve and keep pain at or below 2-3/10",
+        "Do 2-3 warm-up sets first. If you are climbing 3 times a week, cut block pulls to twice a week"
+      ],
+      "demand": "strength",
+      "id": "block-pulls",
+      "mode": "reps",
+      "name": "Block pulls (yielding isometric lift, half crimp)",
+      "regions": [
+        "fingers"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "loading-pin",
+            "portable-hangboard",
+            "weights"
+          ],
+          "load": "weightedEdge"
+        },
+        {
+          "equipment": [
+            "portable-hangboard",
+            "water-jug"
+          ],
+          "load": "weightedEdge"
+        },
+        {
+          "equipment": [
+            "cable-machine",
+            "portable-hangboard"
+          ],
+          "load": "weight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "elbows"
+      ],
+      "cues": [
+        "Same setup as the band edge rows, but pull as fast as you comfortably can",
+        "Use a light band. Speed matters here, not load",
+        "Stop the set if pain goes above 2-3/10 or the grip starts to open"
+      ],
+      "demand": "power",
+      "id": "rapid-edge-band-rows",
+      "mode": "reps",
+      "name": "Rapid band-resisted edge rows (rate of force development)",
+      "regions": [
+        "fingers",
+        "pull"
+      ],
+      "sided": true,
+      "variants": [
+        {
+          "equipment": [
+            "portable-hangboard",
+            "band"
+          ],
+          "load": "band"
+        },
+        {
+          "equipment": [
+            "cable-machine",
+            "portable-hangboard"
+          ],
+          "load": "weight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "shoulders"
+      ],
+      "cues": [
+        "Use big holds on vertical or slabby walls, 2 full grades below your onsight level",
+        "Avoid half and full crimps and dynamic moves",
+        "Consider H-taping the injured finger",
+        "Pain at or below 2-3/10 and settled by the next morning"
+      ],
+      "demand": "rehab",
+      "id": "easy-climbing-open-hand",
+      "mode": "reps",
+      "name": "Easy climbing (open hand, big holds)",
+      "regions": [
+        "fingers",
+        "pull"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "finger-tape",
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "shoulders",
+        "elbows"
+      ],
+      "cues": [
+        "Climb about 1 grade below onsight on walls that are only mildly overhanging",
+        "Reintroduce the half crimp on good edges. Still no full crimp or latching",
+        "Climb slowly and in control, with weight on your feet",
+        "Stop the session if the pulley pain goes above 3/10"
+      ],
+      "demand": "rehab",
+      "id": "moderate-climbing-half-crimp",
+      "mode": "reps",
+      "name": "Moderate climbing (reintroduce half crimp)",
+      "regions": [
+        "fingers",
+        "pull"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "finger-tape",
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications": [
+        "elbows",
+        "shoulders"
+      ],
+      "cues": [
+        "Build up to crimps on overhanging walls, up to onsight level",
+        "Bring back dynamic moves and board climbing last, starting with slow controlled moves",
+        "Keep H-taping the finger while climbing if a clinician advises it",
+        "Back off one stage if there is pain the next morning"
+      ],
+      "demand": "strength",
+      "id": "hard-climbing-return",
+      "mode": "reps",
+      "name": "Return to hard climbing",
+      "regions": [
+        "pull",
+        "fingers"
+      ],
+      "sided": false,
+      "variants": [
+        {
+          "equipment": [
+            "climbing-wall",
+            "finger-tape"
+          ],
+          "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "climbing-wall"
+          ],
+          "load": "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal": "A2 pulley strain rehab and return to climbing",
+  "id": "35802DC6-C508-4319-82A4-0885A184148C",
+  "phases": [
+    {
+      "deload": false,
+      "exitCriteria": "Pain-free full finger flexion and extension, daily tasks pain-free, and submax holds tolerated at 2-3/10 pain or less with no increase the next morning. See a clinician first if there was a pop with marked swelling or bruising, visible bowstringing, or loss of finger motion.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 5
+            }
+          },
+          "exerciseID": "tendon-glides",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            1,
+            11553255926290448384
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 2
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "submax-edge-holds",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 25
+            }
+          },
+          "rest": [
+            1,
+            11553255926290448384
+          ],
+          "sets": 10,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Phase 1 - Protect and mobilise (weeks 1-2, no climbing)",
+      "sessionsPerWeek": 7,
+      "weeks": 2
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Open-hand repeaters and band rows at 2/10 pain or less with no next-morning flare. Half-crimp submax holds comfortable.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 6
+            }
+          },
+          "exerciseID": "tendon-glides",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            1,
+            11553255926290448384
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 2
+          }
+        },
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "submax-edge-holds",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            1,
+            11553255926290448384
+          ],
+          "sets": 8,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 10
+            }
+          },
+          "exerciseID": "edge-band-rows",
+          "load": {
+            "band": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 7
+            }
+          },
+          "exerciseID": "repeater-hangs-7-3",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 5
+          }
+        }
+      ],
+      "name": "Phase 2 - Early progressive loading (weeks 3-4)",
+      "sessionsPerWeek": 4,
+      "weeks": 2
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Two weeks of easy climbing plus half-crimp repeaters and recruitment pulls at 2-3/10 pain or less, settled by the next morning.",
+      "items": [
+        {
+          "dose": {
+            "time": {
+              "_0": [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID": "submax-edge-holds",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            1,
+            11553255926290448384
+          ],
+          "sets": 6,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 12
+            }
+          },
+          "exerciseID": "edge-band-rows",
+          "load": {
+            "band": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 7
+            }
+          },
+          "exerciseID": "repeater-hangs-7-3",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 3
+            }
+          },
+          "exerciseID": "recruitment-pulls",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 5
+            }
+          },
+          "exerciseID": "easy-climbing-open-hand",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 4
+          }
+        }
+      ],
+      "name": "Phase 3 - Half-crimp loading and easy climbing (weeks 5-6)",
+      "sessionsPerWeek": 3,
+      "weeks": 2
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Moderate climbing with half crimps, low-pain hangs and block pulls with pain at or below 3/10 that fades within minutes and is settled by the next morning.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 3
+            }
+          },
+          "exerciseID": "recruitment-pulls",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 5
+            }
+          },
+          "exerciseID": "block-pulls",
+          "load": {
+            "edge": {
+              "kg": 10,
+              "mm": 20
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 4
+            }
+          },
+          "exerciseID": "repeater-hangs-7-3",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 20
+            }
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 7
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 5
+            }
+          },
+          "exerciseID": "moderate-climbing-half-crimp",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 6
+          }
+        }
+      ],
+      "name": "Phase 4 - Rebuild strength and moderate climbing (weeks 7-9)",
+      "sessionsPerWeek": 3,
+      "weeks": 3
+    },
+    {
+      "deload": false,
+      "exitCriteria": "Climbing at pre-injury grade, including crimps and dynamic moves, with no pain above 2-3/10 and no next-day flare. Keep H-taping while climbing if a clinician advises it.",
+      "items": [
+        {
+          "dose": {
+            "reps": {
+              "_0": 4
+            }
+          },
+          "exerciseID": "block-pulls",
+          "load": {
+            "edge": {
+              "kg": 15,
+              "mm": 20
+            }
+          },
+          "rest": [
+            8,
+            2426047410323587072
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 3
+            }
+          },
+          "exerciseID": "recruitment-pulls",
+          "load": {
+            "edge": {
+              "kg": 0,
+              "mm": 18
+            }
+          },
+          "rest": [
+            6,
+            9319535557742690304
+          ],
+          "sets": 4,
+          "targetRPE": {
+            "value": 8
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 6
+            }
+          },
+          "exerciseID": "rapid-edge-band-rows",
+          "load": {
+            "band": {}
+          },
+          "rest": [
+            4,
+            16213023705161793536
+          ],
+          "sets": 3,
+          "targetRPE": {
+            "value": 6
+          }
+        },
+        {
+          "dose": {
+            "reps": {
+              "_0": 4
+            }
+          },
+          "exerciseID": "hard-climbing-return",
+          "load": {
+            "bodyweight": {}
+          },
+          "rest": [
+            9,
+            13979303336614035456
+          ],
+          "sets": 5,
+          "targetRPE": {
+            "value": 8
+          }
+        }
+      ],
+      "name": "Phase 5 - Return to hard climbing (weeks 10-12)",
+      "sessionsPerWeek": 3,
+      "weeks": 3
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Volker Sch\u00f6ffl",
+        "Thomas Hochholzer",
+        "Hans Peter Winkelmann",
+        "Wolf Strecker"
+      ],
+      "doi": "10.1580/1080-6032(2003)014[0094:PIIRC]2.0.CO;2",
+      "id": "schoffl-2003-pulley-injuries",
+      "kind": "cohort",
+      "peerReviewed": true,
+      "title": "Pulley Injuries in Rock Climbers",
+      "url": "https://journals.sagepub.com/doi/full/10.1580/1080-6032(2003)014%5B0094:PIIRC%5D2.0.CO;2",
+      "verification": "resolved",
+      "year": 2003
+    },
+    {
+      "authors": [
+        "Paulo H. Miro",
+        "Eric vanSonnenberg",
+        "Dylan M. Sabb",
+        "Volker Sch\u00f6ffl"
+      ],
+      "doi": "10.1016/j.wem.2021.01.011",
+      "id": "miro-2021-pulley-review",
+      "kind": "practitioner",
+      "peerReviewed": true,
+      "title": "Finger Flexor Pulley Injuries in Rock Climbers",
+      "url": "https://journals.sagepub.com/doi/10.1016/j.wem.2021.01.011",
+      "verification": "resolved",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Robin Larsson",
+        "Lena Nordeman",
+        "Christina Blomdahl"
+      ],
+      "doi": "10.1186/s13102-022-00539-6",
+      "id": "larsson-2022-taping-sr",
+      "kind": "systematicReview",
+      "peerReviewed": true,
+      "title": "To tape or not to tape: annular ligament (pulley) injuries in rock climbers\u2014a systematic review",
+      "url": "https://link.springer.com/article/10.1186/s13102-022-00539-6",
+      "verification": "resolved",
+      "year": 2022
+    },
+    {
+      "authors": [],
+      "id": "h-taping-cadaver-2022",
+      "kind": "caseSeries",
+      "peerReviewed": true,
+      "title": "A Biomechanical Analysis of the H-Taping Method Used by Rock Climbers as Prophylactic or Stabilizing Fixation of Partial A2 Pulley Tears",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35870957/",
+      "verification": "unchecked",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Jason Hooper"
+      ],
+      "id": "hooper-2026-a2-guide",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Ultimate A2 Pulley Injury Recovery Guide (PT's Full Protocol)",
+      "url": "https://www.hoopersbeta.com/library/ultimate-a2-pulley-injury-recovery-guide",
+      "verification": "reviewed",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Jared Vagy"
+      ],
+      "id": "vagy-2022-pulley-rehab",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "How To Rehab a Climbing Finger Pulley Injury",
+      "url": "https://theclimbingdoctor.com/how-to-rehab-a-climbing-pulley-injury/",
+      "verification": "reviewed",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Climbing SIG (The Climbing Doctor)"
+      ],
+      "id": "climbing-sig-2025-finger-training",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Finger Training Recommendations After Pulley Injury",
+      "url": "https://theclimbingdoctor.com/finger-training-recommendations-after-pulley-injury/",
+      "verification": "reviewed",
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Tom Randall",
+        "Sam Radcliffe"
+      ],
+      "id": "lattice-2018-finger-injuries",
+      "kind": "practitioner",
+      "peerReviewed": false,
+      "title": "Lattice Training Series with Tom Randall - Part 6: Finger Injuries",
+      "url": "https://www.ukclimbing.com/articles/skills/series/lattice_training_series_with_tom_randall/part_6_finger_injuries-11469",
+      "verification": "reviewed",
+      "year": 2018
+    }
+  ]
+}
