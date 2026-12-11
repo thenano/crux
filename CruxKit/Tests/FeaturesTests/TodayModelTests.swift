@@ -274,6 +274,9 @@ struct TodayModelTests {
         demo.play()
         #expect(plays == 1 && demo.player().url == video)
         demo.player().load()
+        #expect(VideoSheet.allows(video) && VideoSheet.allows(URL(string: "about:blank")))
+        #expect(!VideoSheet.allows(URL(string: "http://example.com")) && !VideoSheet.allows(nil))
+        #expect(!VideoSheet.allows(URL(string: "itms-apps://x")) && !VideoSheet.allows(URL(string: "youtube://x")))
         #expect(ImageRenderer(content: demo.player().frame(width: 390, height: 600)).cgImage != nil)
         m.videoOpened()
         for _ in 0..<50 where await usage.events.count < 2 { await Task.yield() }

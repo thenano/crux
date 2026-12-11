@@ -1,3 +1,5 @@
 # Paths (substring match) excluded from the 100% gate. Keep near-empty; justify each.
 # Thin SecItem bindings; logic lives in KeychainKeyStore.swift, tested with injected calls.
 Platform/Keychain/SystemKeychain.swift
+# WebKit navigation binding; the rule is VideoSheet.allows, tested.
+Features/Today/HTTPSOnly.swift
