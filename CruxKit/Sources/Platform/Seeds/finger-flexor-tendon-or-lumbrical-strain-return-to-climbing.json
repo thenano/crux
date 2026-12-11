@@ -337,6 +337,12 @@
             "table-edge"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -441,6 +447,12 @@
             "weight"
           ],
           "load": "weight"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },

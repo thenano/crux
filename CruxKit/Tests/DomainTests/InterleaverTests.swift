@@ -57,6 +57,13 @@ struct InterleaverTests {
         #expect(steps[2].fills == nil && steps[3].recovery == .seconds(120))
     }
 
+    @Test func edgeLiftIsOneHandAtATime() throws {
+        var item = rx(Self.row, sets: 1, dose: .time(.seconds(10)))
+        item.load = .edgeLift(mm: 20, kg: 30)
+        #expect(trace(try interleaver.steps(for: [item], library: Self.library)) == ["row1l", "row1r"])
+        #expect(Load.edgeLift(mm: 20, kg: 30).isOneHanded && !Load.edge(mm: 20, kg: 0).isOneHanded)
+    }
+
     @Test func sidedFillerCostsBothSides() throws {
         // Split squat: (30s + 15s) × 2 = 90s fits 90s exactly.
         let items = [rx(Self.row, sets: 1, rest: .seconds(90)), rx(Self.split, sets: 1)]

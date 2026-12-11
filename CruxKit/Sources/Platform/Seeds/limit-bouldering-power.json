@@ -136,6 +136,12 @@
             "campus-board"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -181,6 +187,12 @@
             "hangboard"
           ],
           "load": "band"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -220,6 +232,12 @@
             "system-board"
           ],
           "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     }

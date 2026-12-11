@@ -117,6 +117,12 @@
             "hangboard"
           ],
           "load": "band"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -168,6 +174,12 @@
             "hangboard"
           ],
           "load": "band"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -212,6 +224,12 @@
             "weights"
           ],
           "load": "addedKg"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -251,6 +269,12 @@
             "climbing-wall-holds"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     }

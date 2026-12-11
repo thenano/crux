@@ -123,5 +123,7 @@ struct ClaudeResearchTests {
         #expect(try item("weight") == .weight(0))
         #expect(try item("weightedEdge", kg: "4", mm: "15") == .edge(mm: 15, kg: 4))
         #expect(try item("band") == .band)
+        #expect(try item("edgeLift", kg: "30", mm: "18") == .edgeLift(mm: 18, kg: 30))
+        #expect(try item("edgeLift") == .edgeLift(mm: 20, kg: 0))
     }
 }

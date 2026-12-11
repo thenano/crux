@@ -247,6 +247,12 @@
             "climbing-wall"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     }

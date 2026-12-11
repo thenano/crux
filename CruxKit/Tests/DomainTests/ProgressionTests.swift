@@ -50,6 +50,17 @@ struct ProgressionTests {
         #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(.time(.seconds(7)))]).decision == .decrease)
     }
 
+    @Test func edgeLiftProgressesLiftedKg() {
+        // Like external weight: 40 × 2.5% = 1 kg up, 40 × 7.5% = 3 kg down; edge unchanged.
+        let up = strategy.next(after: rx(.edgeLift(mm: 20, kg: 40)), logs: [log(rpe: 6)])
+        #expect(up.prescription.load == .edgeLift(mm: 20, kg: 41))
+        let down = strategy.next(after: rx(.edgeLift(mm: 20, kg: 40)), logs: [log(rpe: 10)])
+        #expect(down.prescription.load == .edgeLift(mm: 20, kg: 37))
+        #expect(
+            strategy.next(after: rx(.edgeLift(mm: 20, kg: 0)), logs: [log(rpe: 10)]).prescription.load
+                == .edgeLift(mm: 20, kg: 0))
+    }
+
     @Test func externalWeightIgnoresBodyweight() {
         // 40 × 2.5% = 1 kg up; 40 × 7.5% = 3 kg down; never below zero.
         #expect(strategy.next(after: rx(.weight(40)), logs: [log(rpe: 6)]).prescription.load == .weight(41))

@@ -114,7 +114,8 @@ struct ResearchGateTests {
 
     @Test(arguments: [
         Load.addedKg(-61), .addedKg(61), .weight(-1), .weight(201), .edge(mm: 5, kg: 0), .edge(mm: 41, kg: 0),
-        .edge(mm: 20, kg: 61), .edge(mm: 20, kg: -61),
+        .edge(mm: 20, kg: 61), .edge(mm: 20, kg: -61), .edgeLift(mm: 5, kg: 20), .edgeLift(mm: 20, kg: -1),
+        .edgeLift(mm: 20, kg: 151),
     ])
     func rejectsUnsafeLoads(_ load: Load) {
         var p = F.program
@@ -131,7 +132,16 @@ struct ResearchGateTests {
         #expect(throws: GateError.invalidDose("wrist-curl", "load")) {
             try ResearchGate.apply(F.review, to: p, for: F.request)
         }
+        p.phases[0].items[0].load = .edgeLift(mm: 20, kg: 20)
+        #expect(throws: GateError.invalidDose("wrist-curl", "load")) {
+            try ResearchGate.apply(F.review, to: p, for: F.request)
+        }
+        p.phases[0].items[0].load = .edge(mm: 20, kg: 0)
         p.phases[0].items[0].dose = .time(.seconds(10))
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+        p.phases[0].items[0].load = .edgeLift(mm: 20, kg: 20)
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+        p.phases[0].items[0].dose = .reps(5)
         #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
         p.phases[0].items[0].dose = .reps(5)
         #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)

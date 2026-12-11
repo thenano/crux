@@ -124,6 +124,7 @@ extension ProgramDraft.ItemDraft {
             case .weight: .weight(loadKg ?? 0)
             case .edge, .weightedEdge: .edge(mm: edgeMm.flatMap { $0 > 0 ? $0 : nil } ?? 20, kg: loadKg ?? 0)
             case .band: .band
+            case .edgeLift: .edgeLift(mm: edgeMm.flatMap { $0 > 0 ? $0 : nil } ?? 20, kg: loadKg ?? 0)
             }
         return Prescription(
             exerciseID: exerciseId, sets: sets, dose: doseKind == "seconds" ? .time(.seconds(dose)) : .reps(dose),

@@ -218,6 +218,12 @@
             "bouldering-wall"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -261,6 +267,12 @@
             "hangboard"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },

@@ -88,6 +88,8 @@ public struct RPEProgression: ProgressionStrategy {
             } else {
                 rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
             }
+        case .edgeLift(let mm, let kg):
+            rx.load = .edgeLift(mm: mm, kg: max(0, kg + step(kg, harder: harder, pct: pct)))
         case .bodyweight, .band:
             rx.dose = Self.scale(rx.dose, harder: harder, pct: pct)
         }

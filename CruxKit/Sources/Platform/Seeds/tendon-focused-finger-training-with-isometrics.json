@@ -92,6 +92,12 @@
             "door-frame"
           ],
           "load": "bodyweight"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -135,6 +141,12 @@
             "weights"
           ],
           "load": "weight"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -184,6 +196,12 @@
             "climbing-wall"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -228,6 +246,12 @@
             "weights"
           ],
           "load": "weight"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     }

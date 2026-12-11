@@ -12,7 +12,8 @@ public enum StepMode: String, Codable, Sendable {
 
 /// How a variant is loaded; picks the progression rule.
 public enum LoadKind: String, Codable, Sendable {
-    case bodyweight, addedKg, weight, edge, weightedEdge, band
+    /// edgeLift: lift a weight from an edge (lifting block), one hand at a time.
+    case bodyweight, addedKg, weight, edge, weightedEdge, band, edgeLift
 }
 
 /// One way to do an exercise with given equipment (squat: barbell | dumbbells | band | bodyweight).

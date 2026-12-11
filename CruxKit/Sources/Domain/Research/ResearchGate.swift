@@ -109,6 +109,10 @@ public enum ResearchGate {
             guard (6...40).contains(mm), (-60...60).contains(kg) else { return false }
             if case .time(let t) = dose { return t <= .seconds(60) }
             return true
+        case .edgeLift(let mm, let kg):
+            guard (6...40).contains(mm), (0...150).contains(kg) else { return false }
+            if case .time(let t) = dose { return t <= .seconds(60) }
+            return true
         }
     }
 }

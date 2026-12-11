@@ -193,6 +193,12 @@
             "band"
           ],
           "load": "band"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -268,6 +274,12 @@
             "portable-hangboard"
           ],
           "load": "band"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -306,6 +318,12 @@
             "sling"
           ],
           "load": "edge"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },
@@ -348,6 +366,12 @@
             "portable-hangboard"
           ],
           "load": "weight"
+        },
+        {
+          "equipment": [
+            "lifting-edge"
+          ],
+          "load": "edgeLift"
         }
       ]
     },

@@ -16,7 +16,8 @@ enum Prompts {
         Lattice Training, Eva López, Anderson brothers, Eric Hörst, Hooper's Beta) are allowed for climbing-specific \
         methods: mark them kind "practitioner".
         List equipment variants per exercise, most preferred first, including a no-equipment or band variant when one \
-        is valid. Use short lowercase equipment names. Prefer variants the user has.
+        is valid. Give every hang on an edge an edgeLift variant (lifting block, one hand at a time) unless a source \
+        says it does not apply. Use short lowercase equipment names. Prefer variants the user has.
         Dose conservatively for rehab: pain ≤ 3/10 during and settled by next morning. Do not diagnose. \
         Use kebab-case ids. Exercise and source ids must be unique.
         """

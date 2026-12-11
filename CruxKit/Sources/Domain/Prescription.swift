@@ -14,6 +14,13 @@ public enum Load: Hashable, Codable, Sendable {
     case edge(mm: Int, kg: Double)
     /// Band resistance; progresses by dose.
     case band
+    /// Lift `kg` total from an edge of `mm`, one hand at a time.
+    case edgeLift(mm: Int, kg: Double)
+
+    /// Done per hand, so each set needs a left and a right timer.
+    public var isOneHanded: Bool {
+        if case .edgeLift = self { true } else { false }
+    }
 }
 
 /// One exercise in a session.

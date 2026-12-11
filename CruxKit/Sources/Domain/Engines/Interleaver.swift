@@ -60,7 +60,7 @@ public struct Interleaver: Sendable {
             case .time(let t): t
             case .reps(let n): secondsPerRep * n
             }
-        return (work + transition) * (slot.exercise.sided ? 2 : 1)
+        return (work + transition) * (slot.sided ? 2 : 1)
     }
 
     static func canFill(_ main: Exercise, with filler: Exercise) -> Bool {
@@ -79,8 +79,10 @@ public struct Interleaver: Sendable {
         let exercise: Exercise
         var remaining: Int
 
+        var sided: Bool { exercise.sided || item.load.isOneHanded }
+
         func steps(set: Int, recovery: Duration? = nil, fills: Exercise.ID? = nil) -> [Step] {
-            let sides: [Side] = exercise.sided ? [.left, .right] : [.both]
+            let sides: [Side] = sided ? [.left, .right] : [.both]
             return sides.enumerated().map { i, side in
                 Step(
                     exerciseID: item.exerciseID, set: set, side: side, dose: item.dose, load: item.load,
