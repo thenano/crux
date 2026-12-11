@@ -21,6 +21,7 @@ public struct WorkoutView: View {
         .background(Palette.bg)
         .sensoryFeedback(.impact, trigger: runner.workout.index)
         .task(runner.run)
+        .sensoryFeedback(.impact(weight: .heavy), trigger: runner.cueKey)
     }
 
     func content(_ screen: WorkoutScreen) -> some View {

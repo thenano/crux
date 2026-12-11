@@ -48,7 +48,7 @@ struct CruxApp: App {
         runner = WorkoutRunner(
             sessionID: program.id, steps: session.steps, names: session.names,
             logs: SwiftDataLogStore(modelContainer: container),
-            usage: SwiftDataUsageCounter(modelContainer: container), now: Date.init)
+            usage: SwiftDataUsageCounter(modelContainer: container), now: Date.init, cues: ToneCues())
     }
 }
 

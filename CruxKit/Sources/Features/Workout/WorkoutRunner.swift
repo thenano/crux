@@ -64,6 +64,9 @@ public final class WorkoutRunner {
     let usage: any UsageCounter
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
+    let cues: (any CuePlayer)?
+    /// Identity of the last cue played; observed so the view can pair it with a haptic.
+    public private(set) var cueKey = ""
     let started: Date
     /// Saved as soon as the last step ends; the post-session answers then update it.
     public private(set) var session: SessionLog?
@@ -73,8 +76,9 @@ public final class WorkoutRunner {
     public init(
         sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
-        makeID: @escaping @Sendable () -> UUID = UUID.init
+        makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil
     ) {
+        self.cues = cues
         self.sessionID = sessionID
         self.names = names
         self.logs = logs
@@ -101,6 +105,23 @@ public final class WorkoutRunner {
     public func tick() {
         workout.tick(read())
         finishIfDone()
+        cue()
+    }
+
+    /// Plays the cue for now unless it was already played.
+    func cue() {
+        guard let (key, cue) = cueEvent(at: date), key != cueKey else { return }
+        cueKey = key
+        cues?.play(cue)
+    }
+
+    /// Go when work (or a rep) starts, stop when a rest starts, a count in a rest's last 3 s.
+    func cueEvent(at t: Date) -> (String, Cue)? {
+        let screen = screen(at: t)
+        guard screen.phase != .finished else { return nil }
+        let base = "\(workout.index)|\(screen.label)|\(screen.detail)"
+        if screen.resting, let n = Int(screen.big), (1...3).contains(n) { return ("\(base)|\(n)", .count(n)) }
+        return (base, screen.resting ? .stop : .go)
     }
 
     func read() -> Date {

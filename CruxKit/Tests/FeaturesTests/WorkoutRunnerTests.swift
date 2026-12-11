@@ -17,6 +17,11 @@ actor FakeUsage: UsageCounter {
     func counts() -> [UsageEvent: Int] { events.reduce(into: [:]) { $0[$1, default: 0] += 1 } }
 }
 
+@MainActor final class Cues: CuePlayer {
+    var played: [Cue] = []
+    func play(_ cue: Cue) { played.append(cue) }
+}
+
 final class Clock: @unchecked Sendable {
     var now = Date(timeIntervalSinceReferenceDate: 0)
 }
@@ -227,6 +232,24 @@ struct WorkoutRunnerTests {
         task.cancel()
         await task.value
         #expect(r.screen.phase == .finished)
+    }
+
+    @Test func cuesMarkStartsRestsAndTheLastSecondsOfARest() {
+        let cues = Cues()
+        let r = WorkoutRunner(
+            sessionID: id,
+            steps: [
+                step("hang", dose: .intervals(reps: 2, on: .seconds(7), off: .seconds(3)), recovery: 5),
+                step("hang", set: 2),
+            ],
+            names: [:], logs: logs, usage: usage, now: { [clock] in clock.now }, cues: cues)
+        for _ in 0..<26 { advance(1, r) }
+        // Rep 1 on, its 3 s off is all countdown; rep 2 on, set rest (stop, then the last 3 s); set 2.
+        #expect(
+            cues.played == [.go, .count(3), .count(2), .count(1), .go, .stop, .count(3), .count(2), .count(1), .go])
+        let finished = runner([])
+        finished.tick()
+        #expect(finished.cueKey == "")
     }
 
     @Test func clockFormat() {

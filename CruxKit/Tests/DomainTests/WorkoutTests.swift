@@ -114,6 +114,11 @@ struct WorkoutTests {
         #expect(w.logs.map(\.side) == [.left, .right] && w.state == .finished)
     }
 
+    @Test func cueTonesRiseToStartAndFallToStop() {
+        #expect(Cue.go.tone.hertz > Cue.count(1).tone.hertz && Cue.count(2).tone.hertz > Cue.stop.tone.hertz)
+        #expect(Cue.stop.tone.seconds > Cue.go.tone.seconds && Cue.go.tone.seconds > Cue.count(3).tone.seconds)
+    }
+
     @Test func amendingASetReachesBothSidesPastItsFillers() {
         var w = Workout(
             steps: [
