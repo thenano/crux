@@ -1,5 +1,16 @@
 import Domain
 
+/// Model per pass. Research does the heavy reading; review is a separate, cheaper check.
+public struct ResearchModels: Sendable {
+    public var research: String
+    public var review: String
+
+    public init(research: String = "claude-opus-5-5", review: String = "claude-opus-5-5") {
+        self.research = research
+        self.review = review
+    }
+}
+
 /// Builds the research pipeline from the stored key. Nil without a key: the app offers handoff instead.
 public enum ResearchFactory {
     public static func pipeline(
@@ -10,12 +21,15 @@ public enum ResearchFactory {
     }
 
     public static func pipeline(
-        credential: Credential, http: any HTTPClient, onUsage: @escaping @Sendable (AIUsage) -> Void
+        credential: Credential, http: any HTTPClient, models: ResearchModels = .init(),
+        onUsage: @escaping @Sendable (AIUsage) -> Void
     ) -> ResearchPipeline {
-        let client = AnthropicClient(http: http, credential: credential, onUsage: onUsage)
+        func client(_ model: String) -> AnthropicClient {
+            AnthropicClient(http: http, credential: credential, model: model, onUsage: onUsage)
+        }
         return ResearchPipeline(
-            researcher: ClaudeResearcher(client: client), verifier: CrossrefVerifier(http: http),
-            reviewer: ClaudeReviewer(client: client)
+            researcher: ClaudeResearcher(client: client(models.research)), verifier: CrossrefVerifier(http: http),
+            reviewer: ClaudeReviewer(client: client(models.review))
         )
     }
 }

@@ -1,5 +1,6 @@
 // Dev-only: runs the research pipeline for each goal and writes reviewed Programs as JSON seeds.
-// Auth: `ant auth login` once; a fresh token is fetched per goal. Usage: swift run crux-seed <goals.txt> <out-dir>
+// Auth: `ant auth login` once; a fresh token is fetched per goal.
+// Usage: swift run crux-seed <goals.txt> <out-dir> [research-model] [review-model]
 import Domain
 import Foundation
 import Platform
@@ -44,8 +45,9 @@ func summary(_ usage: [AIUsage]) -> (String, Double) {
 }
 
 let args = CommandLine.arguments
-guard args.count == 3 else {
-    FileHandle.standardError.write(Data("usage: crux-seed <goals.txt> <out-dir>\n".utf8))
+guard (3...5).contains(args.count) else {
+    FileHandle.standardError.write(
+        Data("usage: crux-seed <goals.txt> <out-dir> [research-model] [review-model]\n".utf8))
     exit(2)
 }
 let goals = try String(contentsOfFile: args[1], encoding: .utf8)
@@ -59,6 +61,10 @@ let http = URLSessionHTTPClient(session: URLSession(configuration: config))
 let encoder = JSONEncoder()
 encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
 let meter = Meter()
+var models = ResearchModels()
+if args.count > 3 { models.research = args[3] }
+if args.count > 4 { models.review = args[4] }
+print("models: research \(models.research), review \(models.review)")
 
 var failed = 0
 var total = 0.0
@@ -66,7 +72,8 @@ for goal in goals {
     let slug = goal.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).joined(separator: "-")
     print("→ \(goal)")
     do {
-        let pipeline = ResearchFactory.pipeline(credential: .bearer(try token()), http: http, onUsage: meter.add)
+        let pipeline = ResearchFactory.pipeline(
+            credential: .bearer(try token()), http: http, models: models, onUsage: meter.add)
         let program = try await pipeline.run(ResearchRequest(goal: goal, experience: .intermediate, ageBand: .adult))
         try encoder.encode(program).write(to: out.appending(path: "\(slug).json"))
         let grades = program.exercises.map { "\($0.id)=\(program.grade(of: $0.id))" }.joined(separator: ", ")

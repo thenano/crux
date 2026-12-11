@@ -19,6 +19,21 @@ struct ResearchFactoryTests {
         #expect(http.requests.count >= 1)
     }
 
+    @Test func usesModelPerPass() async throws {
+        let http = FakeHTTP([
+            (200, AIFixture.response(AIFixture.programJSON)), (404, ""),
+            (200, AIFixture.response(AIFixture.reviewJSON)),
+        ])
+        let pipeline = ResearchFactory.pipeline(
+            credential: .apiKey("k"), http: http,
+            models: ResearchModels(research: "claude-sonnet-5-5", review: "claude-haiku-5-5"),
+            onUsage: { _ in })
+        _ = try? await pipeline.run(ResearchRequest(goal: "g", experience: .new, ageBand: .adult))
+        let models = try http.requests.filter { $0.url?.host() == "api.anthropic.com" }
+            .map { try JSONDecoder().decode(JSONValue.self, from: $0.httpBody!)["model"]?.string }
+        #expect(models == ["claude-sonnet-5-5", "claude-haiku-5-5"])
+    }
+
     @Test func noKeyMeansNoPipeline() throws {
         #expect(try ResearchFactory.pipeline(keys: MemoryKeys(key: nil), http: FakeHTTP()) == nil)
         #expect(try ResearchFactory.pipeline(keys: MemoryKeys(key: ""), http: FakeHTTP()) == nil)

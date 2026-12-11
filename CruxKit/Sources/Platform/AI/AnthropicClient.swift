@@ -24,25 +24,36 @@ public struct AnthropicClient: Sendable {
     let credential: Credential
     public var model: String
     public var maxPauses: Int
+    /// Cap per request on each web tool; searches are billed and every result is re-read by the model.
+    public var maxWebUses: Int
     /// Called with every response's usage, including paused ones.
     let onUsage: @Sendable (AIUsage) -> Void
 
     public init(
         http: any HTTPClient, credential: Credential, model: String = "claude-opus-5-5", maxPauses: Int = 5,
-        onUsage: @escaping @Sendable (AIUsage) -> Void = { _ in }
+        maxWebUses: Int = 10, onUsage: @escaping @Sendable (AIUsage) -> Void = { _ in }
     ) {
         self.http = http
         self.credential = credential
         self.model = model
         self.maxPauses = maxPauses
+        self.maxWebUses = maxWebUses
         self.onUsage = onUsage
     }
 
     static let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
-    static let tools: JSONValue = .array([
-        .object(["type": .string("web_search_20260318"), "name": .string("web_search")]),
-        .object(["type": .string("web_fetch_20260318"), "name": .string("web_fetch")]),
-    ])
+
+    var tools: JSONValue {
+        .array(
+            [("web_search_20260318", "web_search"), ("web_fetch_20260318", "web_fetch")].map {
+                .object(["type": .string($0.0), "name": .string($0.1), "max_uses": .number(Double(maxWebUses))])
+            })
+    }
+
+    /// Server-side refusal fallback exists only on these model lines (not Haiku).
+    var hasFallback: Bool {
+        ["claude-opus-5", "claude-sonnet-5-5", "claude-fable-5"].contains { model.hasPrefix($0) }
+    }
 
     /// Returns the final answer's JSON text, which matches `schema`.
     public func answer(system: String, prompt: String, schema: JSONValue) async throws -> Data {
@@ -54,14 +65,15 @@ public struct AnthropicClient: Sendable {
                 "max_tokens": .number(16000),
                 "system": .string(system),
                 "messages": .array(messages),
-                "tools": Self.tools,
-                "fallbacks": .string("default"),
+                "tools": tools,
+                "cache_control": .object(["type": .string("ephemeral")]),
                 "output_config": .object([
                     "effort": .string("high"),
                     "format": .object(["type": .string("json_schema"), "schema": schema]),
                 ]),
             ]
             body["container"] = container
+            if hasFallback { body["fallbacks"] = .string("default") }
             let response = try await send(.object(body))
             onUsage(Self.usage(response, fallbackModel: model))
             if let id = response["container"]?["id"] { container = id }
@@ -85,7 +97,7 @@ public struct AnthropicClient: Sendable {
         case .bearer(let token): request.setValue("Bearer \(token)", forHTTPHeaderField: "authorization")
         }
         request.setValue("2026-10-21", forHTTPHeaderField: "anthropic-version")
-        request.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta")
+        if hasFallback { request.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta") }
         request.httpBody = try JSONEncoder().encode(body)
         let (data, response) = try await http.data(for: request)
         switch response.statusCode {

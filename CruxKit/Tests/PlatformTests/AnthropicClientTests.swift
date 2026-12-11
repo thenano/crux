@@ -65,6 +65,17 @@ struct AnthropicClientTests {
         #expect(b["fallbacks"]?.string == "default" && b["container"] == nil)
         #expect(b["output_config"]?["format"]?["schema"] == schema)
         #expect(b["tools"]?.array?.compactMap { $0["type"]?.string } == ["web_search_20260318", "web_fetch_20260318"])
+        #expect(b["tools"]?.array?.allSatisfy { $0["max_uses"] == .number(10) } == true)
+        #expect(b["cache_control"]?["type"]?.string == "ephemeral")
+    }
+
+    @Test func haikuSendsNoFallback() async throws {
+        let http = FakeHTTP([(200, AIFixture.response("{}"))])
+        _ = try await AnthropicClient(http: http, credential: .apiKey("k"), model: "claude-haiku-5-5", maxWebUses: 3)
+            .answer(system: "s", prompt: "p", schema: schema)
+        let b = try body(http.requests[0])
+        #expect(b["fallbacks"] == nil && http.requests[0].value(forHTTPHeaderField: "anthropic-beta") == nil)
+        #expect(b["tools"]?.array?.first?["max_uses"] == .number(3))
     }
 
     @Test func resumesPausedTurnsWithContainer() async throws {
