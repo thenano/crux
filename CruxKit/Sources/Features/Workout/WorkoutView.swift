@@ -66,10 +66,7 @@ struct Dial: View {
 
     var body: some View {
         ZStack {
-            Circle().stroke(Palette.surface2, lineWidth: 14)
-            Circle().trim(from: 0, to: screen.progress)
-                .stroke(tint, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                .rotationEffect(.degrees(-90))
+            Track(shape: Circle().rotation(.degrees(-90)), progress: screen.progress, tint: tint, lineWidth: 14)
             VStack(spacing: Space.xs) {
                 Text(screen.label.uppercased()).font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(tint)
                 Text(screen.big).font(.system(size: 64, weight: .bold).monospacedDigit())
@@ -119,40 +116,6 @@ struct RatingView: View {
     }
 }
 
-/// A row of chips, ≥ 44 pt each; `options` pairs a value with its label.
-struct ChoiceRow: View {
-    let options: [(value: Int, label: String)]
-    let selected: Int?
-    let tint: Color
-    let columns: Int
-    let select: (Int) -> Void
-
-    var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s), count: columns), spacing: Space.s)
-        {
-            ForEach(options, id: \.value) { option in
-                Button(action: action(option.value)) {
-                    Text(option.label).font(.headline.monospacedDigit())
-                        .frame(maxWidth: .infinity, minHeight: Target.standard)
-                        .foregroundStyle(option.value == selected ? Palette.bg : Palette.text)
-                        .background(
-                            option.value == selected ? tint : Palette.surface2,
-                            in: RoundedRectangle(cornerRadius: Radius.s))
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-
-    static func numbers(_ range: ClosedRange<Int>) -> [(value: Int, label: String)] {
-        range.map { ($0, "\($0)") }
-    }
-
-    func action(_ value: Int) -> () -> Void {
-        { select(value) }
-    }
-}
-
 struct Card: View {
     let label: String
     let value: String
@@ -178,7 +141,7 @@ struct RecoveryView: View {
                 Spacer()
                 Text(bar.left).font(.body.monospaced().bold()).foregroundStyle(Palette.text)
             }
-            ProgressView(value: bar.fraction).tint(Palette.rest)
+            Track(shape: Bar(width: 6), progress: bar.fraction, tint: Palette.rest, lineWidth: 6).frame(height: 6)
         }
         .padding(Space.m)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))

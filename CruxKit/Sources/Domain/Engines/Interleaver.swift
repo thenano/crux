@@ -54,7 +54,8 @@ public struct Interleaver: Sendable {
                 for f in fillers where queue[f].remaining > 0 && cost(queue[f]) <= budget {
                     budget -= cost(queue[f])
                     steps += queue[f].steps(
-                        set: queue[f].item.sets - queue[f].remaining + 1, fills: main.item.exerciseID)
+                        set: queue[f].item.sets - queue[f].remaining + 1, sideSwitch: timing.sideSwitch,
+                        fills: main.item.exerciseID)
                     queue[f].remaining -= 1
                 }
             }
@@ -63,9 +64,10 @@ public struct Interleaver: Sendable {
         return steps
     }
 
-    /// Time one filler set takes out of a rest window (both sides if sided).
+    /// Time one filler set takes out of a rest window (both sides and the switch if sided).
     func cost(_ slot: Slot) -> Duration {
-        (timing.work(slot.item.dose) + timing.transition) * SessionTiming.sides(slot.item, slot.exercise)
+        let sides = SessionTiming.sides(slot.item, slot.exercise)
+        return (timing.work(slot.item.dose) + timing.transition) * sides + timing.sideSwitch * (sides - 1)
     }
 
     static func canFill(_ main: Exercise, with filler: Exercise) -> Bool {
@@ -86,7 +88,7 @@ public struct Interleaver: Sendable {
 
         var sided: Bool { SessionTiming.sides(item, exercise) == 2 }
 
-        /// Main sets rest `sideSwitch` between sides; fillers go straight on, inside the main rest.
+        /// Sided sets rest `sideSwitch` between sides; the last side opens the main set's rest.
         func steps(
             set: Int, recovery: Duration? = nil, sideSwitch: Duration? = nil, fills: Exercise.ID? = nil
         ) -> [Step] {

@@ -64,12 +64,15 @@ struct InterleaverTests {
         #expect(Load.edgeLift(mm: 20, kg: 30).isOneHanded && !Load.edge(mm: 20, kg: 0).isOneHanded)
     }
 
-    @Test func sidedFillerCostsBothSides() throws {
-        // Split squat: (30s + 15s) × 2 = 90s fits 90s exactly.
-        let items = [rx(Self.row, sets: 1, rest: .seconds(90)), rx(Self.split, sets: 1)]
+    @Test func sidedFillerCostsBothSidesAndTheSwitch() throws {
+        // Split squat: (30s + 15s) × 2 + 10s switch = 100s fits 100s exactly.
+        let items = [rx(Self.row, sets: 1, rest: .seconds(100)), rx(Self.split, sets: 1)]
         let steps = try interleaver.steps(for: items, library: Self.library)
         #expect(trace(steps) == ["row1", "split1l", "split1r"])
         #expect(steps.dropFirst().allSatisfy { $0.fills == "row" })
+        #expect(steps[1].recovery == .seconds(10) && steps[2].recovery == nil)
+        let tight = [rx(Self.row, sets: 1, rest: .seconds(99)), rx(Self.split, sets: 1)]
+        #expect(try interleaver.steps(for: tight, library: Self.library).allSatisfy { $0.fills == nil })
     }
 
     @Test func leftoverFillerSetsBecomeTheirOwnMain() throws {

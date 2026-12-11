@@ -67,8 +67,7 @@ public struct Workout: Equatable, Sendable {
             guard let length = current?.dose.length, let left = remaining(at: now), left <= .zero else { return }
             complete(at: started.addingTimeInterval(Self.seconds(length - banked)), dose: current!.dose)
         case .ready(let until) where now >= until, .resting(let until) where now >= until:
-            recoveryUntil = nil
-            state = .working(started: until, banked: .zero)
+            endRest(at: until)
         default:
             return
         }
@@ -86,8 +85,7 @@ public struct Workout: Equatable, Sendable {
         case .working, .paused:
             complete(at: now, dose: current!.dose, skipped: true)
         case .ready, .resting:
-            recoveryUntil = nil
-            state = .working(started: now, banked: .zero)
+            endRest(at: now)
         case .finished:
             return
         }
@@ -123,17 +121,27 @@ public struct Workout: Equatable, Sendable {
         logs.indices.first { steps[$0].exerciseID == exerciseID && steps[$0].set == set }.map { logs[$0] }
     }
 
+    /// A filler's side switch ends inside the main recovery, which keeps running.
+    mutating func endRest(at time: Date) {
+        if current?.fills == nil { recoveryUntil = nil }
+        state = .working(started: time, banked: .zero)
+    }
+
     mutating func complete(at time: Date, dose: Dose, skipped: Bool = false) {
         let step = current!
         logs.append(
             SetLog(exerciseID: step.exerciseID, side: step.side, load: step.load, dose: dose, skipped: skipped))
-        if let recovery = step.recovery { recoveryUntil = time.addingTimeInterval(Self.seconds(recovery)) }
         index += 1
         guard let next = current else {
             state = .finished
             recoveryUntil = nil
             return
         }
+        if step.fills != nil, let switchRest = step.recovery {
+            state = .resting(until: time.addingTimeInterval(Self.seconds(switchRest)))
+            return
+        }
+        if let recovery = step.recovery { recoveryUntil = time.addingTimeInterval(Self.seconds(recovery)) }
         if next.fills == nil, let until = recoveryUntil, until > time {
             state = .resting(until: until)
         } else {

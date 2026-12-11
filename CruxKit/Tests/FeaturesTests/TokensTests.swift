@@ -29,3 +29,10 @@ struct TokensTests {
         #expect(Target.workout == 64)
     }
 }
+
+struct TrackTests {
+    @Test func barIsInsetByHalfItsWidth() {
+        let path = Bar(width: 6).path(in: CGRect(x: 0, y: 0, width: 100, height: 6))
+        #expect(path.boundingRect == CGRect(x: 3, y: 3, width: 94, height: 0))
+    }
+}

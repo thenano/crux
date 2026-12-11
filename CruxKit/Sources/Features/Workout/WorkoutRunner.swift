@@ -223,7 +223,8 @@ public final class WorkoutRunner {
 
     /// The main set whose rest is running, unless it was skipped or only one side is done.
     var rateable: Step? {
-        guard case .resting = workout.state, let main = mainStep, let current = workout.current,
+        guard case .resting = workout.state, restOwner?.fills == nil, let main = mainStep,
+            let current = workout.current,
             current.exerciseID != main.exerciseID || current.set != main.set,
             let log = workout.log(set: main.set, of: main.exerciseID), !log.skipped
         else { return nil }
@@ -300,9 +301,9 @@ public final class WorkoutRunner {
             screen.resting = true
             return screen
         }
-        if case .resting(let until) = workout.state, let main = mainStep, let length = main.recovery {
+        if case .resting(let until) = workout.state, let owner = restOwner, let length = owner.recovery {
             let left = Duration.seconds(until.timeIntervalSince(t))
-            let switching = main.exerciseID == step.exerciseID && main.set == step.set
+            let switching = owner.exerciseID == step.exerciseID && owner.set == step.set
             screen.phase = .rest
             screen.label = switching ? "Switch" : "Rest"
             if switching { screen.detail = Self.hand(step.side) }
@@ -356,6 +357,12 @@ public final class WorkoutRunner {
     func name(of id: Exercise.ID) -> String { names[id] ?? id }
 
     /// The last main step before the current one; its recovery is the rest or filler window.
+    /// The step whose rest is running: a side switch belongs to the side just done, else the main set's recovery.
+    var restOwner: Step? {
+        let previous = workout.steps[..<min(workout.index, workout.steps.count)].last
+        return previous?.recovery != nil ? previous : mainStep
+    }
+
     var mainStep: Step? {
         workout.steps[..<min(workout.index, workout.steps.count)].last { $0.fills == nil }
     }

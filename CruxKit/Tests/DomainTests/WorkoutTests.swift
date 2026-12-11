@@ -36,6 +36,24 @@ struct WorkoutTests {
         #expect(Workout(steps: [], now: t0, leadIn: .seconds(5)).state == .finished)
     }
 
+    @Test func aSidedFillerSwitchRestKeepsTheMainRecovery() {
+        var w = Workout(
+            steps: [
+                step("hang", recovery: 120), step("bridge", side: .left, recovery: 10, fills: "hang"),
+                step("bridge", side: .right, fills: "hang"), step("hang", set: 2),
+            ], now: t0)
+        w.tick(at(10))
+        w.tick(at(20))
+        #expect(w.state == .resting(until: at(30)) && w.recoveryUntil == at(130) && w.current?.side == .right)
+        var skipped = w
+        skipped.skip(at(22))
+        #expect(skipped.state == .working(started: at(22), banked: .zero) && skipped.recoveryUntil == at(130))
+        w.tick(at(30))
+        #expect(w.state == .working(started: at(30), banked: .zero) && w.recoveryUntil == at(130))
+        w.tick(at(40))
+        #expect(w.state == .resting(until: at(130)))
+    }
+
     @Test func timedStepRunsOutThenRests() {
         var w = Workout(steps: [step("hang", recovery: 60), step("hang", set: 2)], now: t0)
         #expect(w.remaining(at: at(4)) == .seconds(6))
