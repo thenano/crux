@@ -35,7 +35,9 @@ struct VarietyTests {
         let varied = Variety(seed: 1).apply(to: program(blocks: 4), available: ["dumbbells", "barbell"])
         let chosen = picks(varied)
         #expect(zip(chosen, chosen.dropFirst()).allSatisfy { $0 != $1 })
-        #expect(varied.phases.allSatisfy { $0.items[0].alternatives.isEmpty })
+        #expect(
+            varied.phases.allSatisfy { $0.items[0].slot == "dumbbell-press" && $0.items[0].alternatives.count == 3 })
+        #expect(varied.phases.allSatisfy { !$0.items[0].alternatives.contains($0.items[0].exerciseID) })
         #expect(Set(chosen).isSubset(of: Set(press.map(\.id))))
     }
 
@@ -47,6 +49,20 @@ struct VarietyTests {
         let across = Set(
             (0..<20).map { picks(Variety(seed: UInt64($0)).apply(to: p, available: ["dumbbells", "barbell"]))[0] })
         #expect(across.count > 1)
+    }
+
+    @Test func aSwapWinsWhereTheEquipmentAllowsAndLeavesOtherPicksAlone() {
+        let p = program(blocks: 4)
+        let gear: Set<Equipment> = ["dumbbells", "barbell"]
+        #expect(
+            picks(Variety(seed: 2).apply(to: p, available: gear, swaps: ["dumbbell-press": "pike-push-up"]))
+                == Array(repeating: "pike-push-up", count: 4))
+        #expect(
+            picks(Variety(seed: 2).apply(to: p, available: [], swaps: ["dumbbell-press": "arnold-press"]))
+                == Array(repeating: "pike-push-up", count: 4))
+        #expect(
+            picks(Variety(seed: 2).apply(to: p, available: gear, swaps: ["other": "x"]))
+                == picks(Variety(seed: 2).apply(to: p, available: gear)))
     }
 
     @Test func sameSeedSamePlanOtherSeedsVary() {

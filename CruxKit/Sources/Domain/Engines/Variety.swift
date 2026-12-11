@@ -18,7 +18,11 @@ public struct Variety: Sendable {
         self.init(seed: fnv ^ (day &* 0x9E37_79B9_7F4A_7C15))
     }
 
-    public func apply(to program: Program, available: Set<Equipment>) -> Program {
+    /// `swaps` maps a slot to the exercise the user picked for it; it wins wherever the equipment allows it. Each pick
+    /// keeps the slot's other fitting options as `alternatives`, to swap to.
+    public func apply(
+        to program: Program, available: Set<Equipment>, swaps: [Exercise.ID: Exercise.ID] = [:]
+    ) -> Program {
         var rng = SplitMix64(state: seed)
         var previous: [Set<Exercise.ID>: Exercise.ID] = [:]
         var result = program
@@ -31,18 +35,16 @@ public struct Variety: Sendable {
                     }
                 }
                 let pool = fitting.isEmpty ? [item.exerciseID] : fitting
-                if !item.rotates, let held = previous[Set(options)] {
-                    var chosen = item
-                    chosen.exerciseID = held
-                    chosen.alternatives = []
-                    return chosen
-                }
                 let fresh = pool.filter { $0 != previous[Set(options)] }
                 let from = fresh.isEmpty ? pool : fresh
+                let drawn = from[Int(rng.next() % UInt64(from.count))]
+                let held = item.rotates ? nil : previous[Set(options)]
+                let picked = swaps[item.exerciseID].flatMap { pool.contains($0) ? $0 : nil } ?? held ?? drawn
+                previous[Set(options)] = held ?? drawn
                 var chosen = item
-                chosen.exerciseID = from[Int(rng.next() % UInt64(from.count))]
-                chosen.alternatives = []
-                previous[Set(options)] = chosen.exerciseID
+                chosen.slot = item.exerciseID
+                chosen.exerciseID = picked
+                chosen.alternatives = pool.filter { $0 != picked }
                 return chosen
             }
         }
