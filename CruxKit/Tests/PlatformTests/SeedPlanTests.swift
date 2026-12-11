@@ -7,7 +7,9 @@ import Testing
 /// Integration: real seeds through onboarding's goal mapping and the Planner.
 struct SeedPlanTests {
     static let programs = try! SeedPrograms.load()
+    /// Exercises only the base Programs use (a shared one may sit in a lead session that's long on its own).
     static let base = Set(programs.filter { BroadGoal.base.contains($0.goal) }.flatMap { $0.exercises.map(\.id) })
+        .subtracting(programs.filter { !BroadGoal.base.contains($0.goal) }.flatMap { $0.exercises.map(\.id) })
 
     func schedule(_ broad: BroadGoal, days: Set<Weekday>, minutes: Int) -> Schedule {
         let goals =

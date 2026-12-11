@@ -1,0 +1,1889 @@
+{
+  "claims" : [
+    {
+      "exerciseIDs" : [
+        "front-plank",
+        "wall-foot-lift",
+        "side-plank"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "saeterbakken-2018"
+      ],
+      "statement" : "In a 10-week RCT in advanced climbers, twice-weekly core training with foot-lifts on a steep wall, side-bridges and prone-bridges (3-4 sets of 4-10 RM, 2 min rest, progressed by wall steepness, reach and smaller base of support) improved a climbing body-lift test by about 30% and trunk strength; dynamic and isometric versions did not differ."
+    },
+    {
+      "exerciseIDs" : [
+        "pallof-press",
+        "tuck-front-lever",
+        "hanging-leg-raise",
+        "suitcase-carry",
+        "ab-wheel-rollout",
+        "side-plank"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "saeterbakken-2022"
+      ],
+      "statement" : "A meta-analysis of 31 controlled studies found trunk muscle training gives small-to-large gains in maximal strength and muscular endurance and a moderate gain in sport-specific performance; more than 18 sessions and sessions of 30 min or less worked better, supporting a 2\/wk base-plus-strength block of short sessions."
+    },
+    {
+      "exerciseIDs" : [
+        "ab-wheel-rollout"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "escamilla-2006",
+        "youdas-2008"
+      ],
+      "statement" : "Wheel roll-outs produced among the highest rectus abdominis, oblique and latissimus activity of the abdominal exercises tested, with low lumbar paraspinal activity; the Ab-Slide rollout gave the highest abdominal and lowest rectus femoris activity versus crunch, leg thrust and side bridge."
+    },
+    {
+      "exerciseIDs" : [
+        "ab-wheel-rollout",
+        "ring-rollout"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "pincus-2018",
+        "anderson-2015"
+      ],
+      "statement" : "The ab rollout trains the core as a stabiliser resisting extension and suits a low-rep strength protocol (about 3 x 5), progressed by ring height and foot position rather than more reps."
+    },
+    {
+      "exerciseIDs" : [
+        "ring-rollout"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "anderson-2015"
+      ],
+      "statement" : "Ring rollouts allow fine progression by lowering the rings and moving the knees, then the feet, further behind the rings, from kneeling to standing."
+    },
+    {
+      "exerciseIDs" : [
+        "swiss-ball-pike",
+        "swiss-ball-rollout"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "escamilla-2010"
+      ],
+      "statement" : "Swiss ball roll-out (63% MVIC upper rectus abdominis) and pike (84% MVIC external oblique) were the most effective of 10 exercises for abdominal activation while keeping lumbar paraspinal activity under 10% MVIC."
+    },
+    {
+      "exerciseIDs" : [
+        "suspended-side-plank",
+        "side-plank",
+        "front-plank",
+        "suspended-plank"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "calatayud-2017"
+      ],
+      "statement" : "Suspended prone and roll-out planks produced the highest abdominal activity of eight plank variants, and suspended and stable lateral planks the highest lumbar erector activity, so plank variants can be ordered as a progression."
+    },
+    {
+      "exerciseIDs" : [
+        "side-plank",
+        "pallof-press",
+        "front-plank"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-2018"
+      ],
+      "statement" : "Static core holds of 15-30 s and low, non-failing reps, done more than once a week year-round, are a practical starting dose for climbers."
+    },
+    {
+      "exerciseIDs" : [
+        "hanging-knee-raise",
+        "reverse-crunch-incline"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "escamilla-2006"
+      ],
+      "statement" : "Hanging knee-ups in straps were among the highest-activating abdominal exercises; the reverse crunch on a 30 degree incline was similarly high but with high rectus femoris activity, which may not suit people with low back problems."
+    },
+    {
+      "exerciseIDs" : [
+        "hanging-leg-raise",
+        "hanging-knee-raise"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "pincus-2018"
+      ],
+      "statement" : "Hanging leg raises are climbing-specific for cut-feet moves; progress hanging knee raise, straight-leg raise to 90 degrees, knees-to-elbows, toes-to-bar once 3 x 5 strict reps are clean."
+    },
+    {
+      "exerciseIDs" : [
+        "one-leg-front-lever",
+        "tuck-front-lever"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "anderson-2015"
+      ],
+      "statement" : "Front lever strength helps place and release feet in roofs; progress from a full tuck to one leg straight, using multiple reps with a 2-3 s horizontal hold rather than long holds."
+    },
+    {
+      "exerciseIDs" : [
+        "side-plank",
+        "side-plank-thread-the-needle"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "youdas-2014"
+      ],
+      "statement" : "Side-bridge variations activate external oblique and gluteus medius above the 50% MVIC strengthening threshold; the rotational side-bridge produced the most activation in 3 of 4 trunk muscles."
+    },
+    {
+      "exerciseIDs" : [
+        "side-plank"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "choi-2020"
+      ],
+      "statement" : "Modified side bridges with leg or torso lift match the traditional side bridge for oblique and quadratus lumborum activity, giving harder side-plank options."
+    },
+    {
+      "exerciseIDs" : [
+        "suitcase-carry"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "mcgill-2009",
+        "oliva-lozano-2020"
+      ],
+      "statement" : "Loaded carries challenge the torso stabilising system differently from lifting, with quadratus lumborum and torso stiffness supporting the frontal plane; the authors suggest carrying complements lifting-based strength programs. Free-weight exercises gave the highest rectus abdominis, external oblique and erector activity in a systematic review."
+    },
+    {
+      "exerciseIDs" : [
+        "pallof-press",
+        "split-stance-pallof-press"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "juan-recio-2025"
+      ],
+      "statement" : "Pallof press difficulty rises from kneeling to feet-together standing to tandem stance (lumbopelvic acceleration 0.17 to 0.31 m\/s2), so half-kneeling then split-stance is a graded anti-rotation progression."
+    },
+    {
+      "exerciseIDs" : [
+        "ab-wheel-rollout",
+        "side-plank",
+        "pallof-press",
+        "suitcase-carry"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "kavcic-2004"
+      ],
+      "statement" : "No single torso muscle dominates spine stability and roles change by task, supporting training anti-extension, lateral and rotational patterns rather than one exercise."
+    },
+    {
+      "exerciseIDs" : [
+        "windshield-wiper"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "anderson-2015"
+      ],
+      "statement" : "Windshield wipers train resistance to trunk rotation and are regressed by bending the knees or shortening the range, but can be hard on the low back; skip them with back trouble."
+    },
+    {
+      "exerciseIDs" : [
+        "one-arm-inverted-row-roof"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "anderson-2015"
+      ],
+      "statement" : "A one-arm inverted row on a roof with the opposite foot on a hold and the other leg flagging trains a rigid core against hip sag and rotation; progress by steeper angle and worse or farther footholds."
+    },
+    {
+      "exerciseIDs" : [
+        "windshield-wiper",
+        "ab-wheel-rollout",
+        "hanging-leg-raise",
+        "tuck-front-lever"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "pincus-2018",
+        "acsm-2009"
+      ],
+      "statement" : "Strength gains come from high intensity, low reps, full rest and progressive overload; core circuits of 25+ reps with little rest train endurance, not strength."
+    },
+    {
+      "exerciseIDs" : [
+        "ab-wheel-rollout",
+        "hanging-leg-raise",
+        "suitcase-carry",
+        "tuck-front-lever"
+      ],
+      "grade" : 1,
+      "sourceIDs" : [
+        "spiering-2021"
+      ],
+      "statement" : "Strength can be maintained for up to 32 weeks with 1 session per week and as little as 1 set per exercise if intensity is kept high, which sets the maintenance dose."
+    },
+    {
+      "exerciseIDs" : [
+        "windshield-wiper",
+        "pallof-press",
+        "hanging-leg-raise",
+        "tuck-front-lever",
+        "ab-wheel-rollout"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "fonseca-2014",
+        "kassiano-2022"
+      ],
+      "statement" : "Keep the main lift constant within a block and vary accessories systematically: planned exercise variation with constant intensity gave the best strength gains, while excessive random rotation may hinder adaptation."
+    }
+  ],
+  "exercises" : [
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Brace before rolling; ribs down",
+        "Roll only as far as the low back stays neutral",
+        "Pull back with the abs, not the hips",
+        "Progress kneeling to standing"
+      ],
+      "demand" : "strength",
+      "id" : "ab-wheel-rollout",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/ab-wheel-roll-out\/",
+      "mode" : "reps",
+      "name" : "Ab wheel rollout",
+      "regions" : [
+        "core",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "ab-wheel"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "barbell"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "towel"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Lower rings or move feet back to make it harder",
+        "Keep a slight low-back bow; never sag",
+        "Pause briefly at full reach"
+      ],
+      "demand" : "strength",
+      "id" : "ring-rollout",
+      "media" : "https:\/\/www.youtube.com\/watch?v=wJI64KfnjYw",
+      "mode" : "reps",
+      "name" : "Ring rollout",
+      "regions" : [
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Forearms on ball, knees on floor",
+        "Roll out until hips and shoulders line up",
+        "Keep low back neutral"
+      ],
+      "demand" : "strength",
+      "id" : "swiss-ball-rollout",
+      "mode" : "reps",
+      "name" : "Swiss ball rollout",
+      "regions" : [
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "swiss-ball"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Elbows under shoulders",
+        "Squeeze glutes, ribs down",
+        "Stop when hips sag"
+      ],
+      "demand" : "endurance",
+      "id" : "front-plank",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/plank\/",
+      "mode" : "timed",
+      "name" : "Front plank",
+      "regions" : [
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "plate"
+          ],
+          "load" : "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Feet or forearms in straps",
+        "Body in one line",
+        "Hold without swaying"
+      ],
+      "demand" : "strength",
+      "id" : "suspended-plank",
+      "mode" : "timed",
+      "name" : "Suspended plank",
+      "regions" : [
+        "core",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers"
+      ],
+      "cues" : [
+        "Active shoulders, no swing",
+        "Curl pelvis up as knees rise",
+        "Lower under control"
+      ],
+      "demand" : "strength",
+      "id" : "hanging-knee-raise",
+      "mode" : "reps",
+      "name" : "Hanging knee raise",
+      "regions" : [
+        "pull",
+        "core",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "ab-straps"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers"
+      ],
+      "cues" : [
+        "No kipping",
+        "Straight legs to 90 degrees, then toes to bar",
+        "Move to a harder version once 3 x 5 is clean"
+      ],
+      "demand" : "strength",
+      "id" : "hanging-leg-raise",
+      "mode" : "reps",
+      "name" : "Hanging leg raise to toes-to-bar",
+      "regions" : [
+        "hips",
+        "core",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "ankle-weight",
+            "pull-up-bar"
+          ],
+          "load" : "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "core"
+      ],
+      "cues" : [
+        "Bench inclined about 30 degrees, head high",
+        "Roll pelvis off the bench",
+        "Slow lowering"
+      ],
+      "demand" : "strength",
+      "id" : "reverse-crunch-incline",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/reverse-crunch\/",
+      "mode" : "reps",
+      "name" : "Incline reverse crunch",
+      "regions" : [
+        "core",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "incline-bench"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Shins on ball, hands under shoulders",
+        "Lift hips high keeping legs straight",
+        "Return to plank without sagging"
+      ],
+      "demand" : "strength",
+      "id" : "swiss-ball-pike",
+      "mode" : "reps",
+      "name" : "Swiss ball pike",
+      "regions" : [
+        "core",
+        "shoulders",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "swiss-ball"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Thighs to chest, heels to butt",
+        "Squeeze glutes before each rep",
+        "Rise to horizontal, hold 2-3 s, lower slowly"
+      ],
+      "demand" : "strength",
+      "id" : "tuck-front-lever",
+      "media" : "https:\/\/www.youtube.com\/watch?v=JRjnXeUlH0g",
+      "mode" : "reps",
+      "name" : "Tuck front lever raise",
+      "regions" : [
+        "pull",
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "One leg straight, the other tucked",
+        "Body rigid from shoulders to straight foot",
+        "Hold 2-3 s at horizontal"
+      ],
+      "demand" : "strength",
+      "id" : "one-leg-front-lever",
+      "media" : "https:\/\/www.youtube.com\/watch?v=JRjnXeUlH0g",
+      "mode" : "reps",
+      "name" : "One-leg front lever raise",
+      "regions" : [
+        "pull",
+        "core",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers"
+      ],
+      "cues" : [
+        "Hang from two good holds on a steep wall",
+        "Lift one knee or foot to a foothold without swinging",
+        "Steeper wall or farther foothold to progress"
+      ],
+      "demand" : "strength",
+      "id" : "wall-foot-lift",
+      "mode" : "reps",
+      "name" : "Steep wall foot lift",
+      "regions" : [
+        "pull",
+        "core",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Elbow under shoulder",
+        "Hips high, body straight",
+        "Knees bent to regress"
+      ],
+      "demand" : "endurance",
+      "id" : "side-plank",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/side-plank\/",
+      "mode" : "timed",
+      "name" : "Side plank",
+      "regions" : [
+        "core",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Feet in straps, elbow under shoulder",
+        "Hips stacked and high",
+        "No rotation"
+      ],
+      "demand" : "strength",
+      "id" : "suspended-side-plank",
+      "mode" : "timed",
+      "name" : "Suspended side plank",
+      "regions" : [
+        "hips",
+        "core"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Weight in one hand",
+        "Stand tall; do not lean toward or away from the load",
+        "Slow, even steps"
+      ],
+      "demand" : "strength",
+      "id" : "suitcase-carry",
+      "mode" : "timed",
+      "name" : "Suitcase carry",
+      "regions" : [
+        "hips",
+        "core"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "From side plank, reach top arm under the body",
+        "Rotate from the trunk, hips stay high",
+        "Return to open side plank"
+      ],
+      "demand" : "strength",
+      "id" : "side-plank-thread-the-needle",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/side-plank-thread-the-needle\/",
+      "mode" : "reps",
+      "name" : "Side plank thread the needle",
+      "regions" : [
+        "core",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "addedKg"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Band at chest height, side-on to anchor",
+        "Press straight out and resist rotation",
+        "Hips square, ribs down"
+      ],
+      "demand" : "strength",
+      "id" : "pallof-press",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/pallof-press\/",
+      "mode" : "reps",
+      "name" : "Half-kneeling Pallof press",
+      "regions" : [
+        "core"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Tandem or split stance, side-on to anchor",
+        "Press and hold 2 s without trunk rotation",
+        "Narrower stance to progress"
+      ],
+      "demand" : "strength",
+      "id" : "split-stance-pallof-press",
+      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/split-stance-pallof-press\/",
+      "mode" : "reps",
+      "name" : "Split-stance Pallof press",
+      "regions" : [
+        "hips",
+        "core"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "core"
+      ],
+      "cues" : [
+        "Pike to legs vertical, back near horizontal",
+        "Rotate legs side to side under control",
+        "Bend knees or shorten range to regress; stop if the back complains"
+      ],
+      "demand" : "strength",
+      "id" : "windshield-wiper",
+      "mode" : "reps",
+      "name" : "Hanging windshield wiper",
+      "regions" : [
+        "shoulders",
+        "pull",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "One hand on a jug, opposite foot on a roof foothold, other leg flagging",
+        "Keep foot pressure; hips do not sag",
+        "Steeper wall, worse or farther foothold to progress"
+      ],
+      "demand" : "strength",
+      "id" : "one-arm-inverted-row-roof",
+      "media" : "https:\/\/www.youtube.com\/watch?v=A5QYcxf8FD8",
+      "mode" : "reps",
+      "name" : "Roof one-arm inverted row",
+      "regions" : [
+        "core",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal" : "Core strength for climbing, periodised base to strength with a maintenance phase",
+  "id" : "E84A6106-1F3B-418C-9891-FD18A8D3ED17",
+  "phases" : [
+    {
+      "deload" : false,
+      "exitCriteria" : "3 x 10 kneeling rollouts, 3 x 10 hanging knee raises and 3 x 30 s side plank each side with clean form at RPE 7 or less",
+      "items" : [
+        {
+          "alternatives" : [
+            "ring-rollout",
+            "swiss-ball-rollout"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "ab-wheel-rollout",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "swiss-ball-pike",
+            "reverse-crunch-incline"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "hanging-knee-raise",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "suspended-side-plank",
+            "suitcase-carry"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "side-plank",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "split-stance-pallof-press",
+            "side-plank-thread-the-needle"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "pallof-press",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "base",
+      "sessionsPerWeek" : 2,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "4 x 5 rollouts from the feet or lowest ring height and 4 x 5 tuck front levers with a 2 s hold at RPE 8 or less",
+      "items" : [
+        {
+          "alternatives" : [
+            "ring-rollout",
+            "swiss-ball-rollout"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "ab-wheel-rollout",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "swiss-ball-pike",
+            "reverse-crunch-incline"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "hanging-leg-raise",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "one-leg-front-lever",
+            "wall-foot-lift"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "tuck-front-lever",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "side-plank",
+            "suspended-side-plank"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "suitcase-carry",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "split-stance-pallof-press",
+            "one-arm-inverted-row-roof"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "windshield-wiper",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
+          }
+        }
+      ],
+      "name" : "strength",
+      "sessionsPerWeek" : 2,
+      "weeks" : 6
+    },
+    {
+      "deload" : true,
+      "items" : [
+        {
+          "alternatives" : [
+            "ring-rollout",
+            "swiss-ball-rollout"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "ab-wheel-rollout",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "swiss-ball-pike",
+            "reverse-crunch-incline"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "hanging-leg-raise",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "one-leg-front-lever",
+            "wall-foot-lift"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "tuck-front-lever",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "side-plank",
+            "suspended-side-plank"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "suitcase-carry",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        }
+      ],
+      "name" : "deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Performance block or trip ends",
+      "items" : [
+        {
+          "alternatives" : [
+            "one-leg-front-lever",
+            "wall-foot-lift"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "tuck-front-lever",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "swiss-ball-pike",
+            "reverse-crunch-incline"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "hanging-leg-raise",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "ring-rollout",
+            "swiss-ball-rollout"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "ab-wheel-rollout",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        },
+        {
+          "alternatives" : [
+            "windshield-wiper",
+            "split-stance-pallof-press"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "one-arm-inverted-row-roof",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        }
+      ],
+      "name" : "peak",
+      "sessionsPerWeek" : 2,
+      "weeks" : 3
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Return to base after 8 weeks, or sooner if reps at the same level drop at the same RPE",
+      "items" : [
+        {
+          "alternatives" : [
+            "ring-rollout",
+            "swiss-ball-rollout"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "ab-wheel-rollout",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "swiss-ball-pike",
+            "reverse-crunch-incline"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "hanging-leg-raise",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "one-leg-front-lever",
+            "wall-foot-lift"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "tuck-front-lever",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8.5
+          }
+        },
+        {
+          "alternatives" : [
+            "side-plank",
+            "suspended-side-plank"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "suitcase-carry",
+          "load" : {
+            "weight" : {
+              "_0" : 24
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
+          }
+        }
+      ],
+      "name" : "maintenance",
+      "sessionsPerWeek" : 1,
+      "weeks" : 8
+    }
+  ],
+  "sources" : [
+    {
+      "authors" : [
+        "Saeterbakken AH",
+        "Loken E",
+        "Scott S",
+        "Hermans E",
+        "Vereide VA",
+        "Andersen V"
+      ],
+      "doi" : "10.1371\/journal.pone.0203766",
+      "id" : "saeterbakken-2018",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of ten weeks dynamic or isometric core training on climbing performance among highly trained climbers",
+      "url" : "https:\/\/journals.plos.org\/plosone\/article?id=10.1371\/journal.pone.0203766",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Saeterbakken AH",
+        "Stien N",
+        "Andersen V",
+        "Scott S",
+        "Cumming KT",
+        "Behm DG",
+        "Granacher U",
+        "Prieske O"
+      ],
+      "doi" : "10.1007\/s40279-021-01637-0",
+      "id" : "saeterbakken-2022",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "The Effects of Trunk Muscle Training on Physical Fitness and Sport-Specific Performance in Young and Adult Athletes: A Systematic Review and Meta-Analysis",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9213339\/",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Spiering BA",
+        "Mujika I",
+        "Sharp MA",
+        "Foulis SA"
+      ],
+      "doi" : "10.1519\/JSC.0000000000003964",
+      "id" : "spiering-2021",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/33629972\/",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "American College of Sports Medicine"
+      ],
+      "doi" : "10.1249\/MSS.0b013e3181915670",
+      "id" : "acsm-2009",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/19204579\/",
+      "verification" : "mismatch",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Escamilla RF",
+        "Babb E",
+        "DeWitt R",
+        "Jew P",
+        "Kelleher P",
+        "Burnham T",
+        "Busch J",
+        "D'Anna K",
+        "Mowbray R",
+        "Imamura RT"
+      ],
+      "doi" : "10.1093\/ptj\/86.5.656",
+      "id" : "escamilla-2006",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/16649890\/",
+      "verification" : "resolved",
+      "year" : 2006
+    },
+    {
+      "authors" : [
+        "Escamilla RF",
+        "Lewis C",
+        "Bell D",
+        "Bramblet G",
+        "Daffron J",
+        "Lambert S",
+        "Pecson A",
+        "Imamura R",
+        "Paulos L",
+        "Andrews JR"
+      ],
+      "doi" : "10.2519\/jospt.2010.3073",
+      "id" : "escamilla-2010",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Core muscle activation during Swiss ball and traditional abdominal exercises",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/20436242\/",
+      "verification" : "resolved",
+      "year" : 2010
+    },
+    {
+      "authors" : [
+        "Youdas JW",
+        "Guck BR",
+        "Hebrink RC",
+        "Rugotzke JD",
+        "Madson TJ",
+        "Hollman JH"
+      ],
+      "doi" : "10.1519\/JSC.0b013e31818745bf",
+      "id" : "youdas-2008",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "An electromyographic analysis of the Ab-Slide exercise, abdominal crunch, supine double leg thrust, and side bridge in healthy young adults: implications for rehabilitation professionals",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/18978615\/",
+      "verification" : "resolved",
+      "year" : 2008
+    },
+    {
+      "authors" : [
+        "Calatayud J",
+        "Casaña J",
+        "Martín F",
+        "Jakobsen MD",
+        "Colado JC",
+        "Andersen LL"
+      ],
+      "doi" : "10.1097\/PHM.0000000000000713",
+      "id" : "calatayud-2017",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Progression of Core Stability Exercises Based on the Extent of Muscle Activity",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/28157133\/",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Youdas JW",
+        "Boor MM",
+        "Darfler AL",
+        "Koenig MK",
+        "Mills KM",
+        "Hollman JH"
+      ],
+      "doi" : "10.1177\/1941738114539266",
+      "id" : "youdas-2014",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Surface electromyographic analysis of core trunk and hip muscles during selected rehabilitation exercises in the side-bridge to neutral spine position",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC4137676\/",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "Choi CW",
+        "Koo JW",
+        "Jeong YG"
+      ],
+      "doi" : "10.1123\/jsr.2019-0052",
+      "id" : "choi-2020",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Comparison of Trunk Muscle Activity During Modified Side-Bridge Exercises and Traditional Side Bridge Exercise",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/31816597\/",
+      "verification" : "resolved",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "McGill SM",
+        "McDermott A",
+        "Fenwick CM"
+      ],
+      "doi" : "10.1519\/JSC.0b013e318198f8f7",
+      "id" : "mcgill-2009",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Comparison of different strongman events: trunk muscle activation and lumbar spine motion, load, and stiffness",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/19528856\/",
+      "verification" : "resolved",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Juan-Recio C",
+        "Prat-Luri A",
+        "Rondón-Espinosa H",
+        "Barbado D",
+        "Vera-Garcia FJ"
+      ],
+      "doi" : "10.3390\/medicina61020312",
+      "id" : "juan-recio-2025",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Effect of Body Position and Support Surface on the Postural Control Challenge During the Pallof Press Exercise: A Smartphone Accelerometer-Based Study",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/40005429\/",
+      "verification" : "resolved",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Kavcic N",
+        "Grenier S",
+        "McGill SM"
+      ],
+      "doi" : "10.1097\/00007632-200406010-00016",
+      "id" : "kavcic-2004",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Determining the stabilizing role of individual torso muscles during rehabilitation exercises",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/15167666\/",
+      "verification" : "resolved",
+      "year" : 2004
+    },
+    {
+      "authors" : [
+        "Oliva-Lozano JM",
+        "Muyor JM"
+      ],
+      "doi" : "10.3390\/ijerph17124306",
+      "id" : "oliva-lozano-2020",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/32560185\/",
+      "verification" : "resolved",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Kassiano W",
+        "Nunes JP",
+        "Costa B",
+        "Ribeiro AS",
+        "Schoenfeld BJ",
+        "Cyrino ES"
+      ],
+      "doi" : "10.1519\/JSC.0000000000004258",
+      "id" : "kassiano-2022",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/35438660\/",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Fonseca RM",
+        "Roschel H",
+        "Tricoli V",
+        "de Souza EO",
+        "Wilson JM",
+        "Laurentino GC",
+        "Aihara AY",
+        "de Souza Leão AR",
+        "Ugrinowitsch C"
+      ],
+      "doi" : "10.1519\/JSC.0000000000000539",
+      "id" : "fonseca-2014",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Changes in exercises are more effective than in loading schemes to improve muscle strength",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/24832974\/",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "Anderson M"
+      ],
+      "id" : "anderson-2015",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Functional Core Training",
+      "url" : "https:\/\/rockclimberstrainingmanual.com\/2015\/05\/27\/functional-core-training\/",
+      "verification" : "reviewed",
+      "year" : 2015
+    },
+    {
+      "authors" : [
+        "Pincus M"
+      ],
+      "id" : "pincus-2018",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Matt Pincus: Principles of Core Training",
+      "url" : "https:\/\/www.trainingbeta.com\/matt-pincus-principles-of-core-training\/",
+      "verification" : "reviewed",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Torr O",
+        "Randall T"
+      ],
+      "id" : "lattice-2018",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Lattice Training: Core Training Video",
+      "url" : "https:\/\/trainingbeta.com\/?p=20639",
+      "verification" : "reviewed",
+      "year" : 2018
+    }
+  ]
+}
