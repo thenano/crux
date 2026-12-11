@@ -50,7 +50,7 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 - **Generate:** remote model with web search, asked for exercises, dosing, progression and the sources behind each claim. Practitioner sources (Camp4/Nelson, Lattice, López, Anderson, Hooper's Beta) allowed, labelled as such.
 - **Verify (deterministic):** DOI → Crossref title/authors/year match; retraction → reject. Sends only DOIs. The device never fetches model-supplied URLs; link-only practitioner sources count only once the reviewer confirms them.
 - **Review (separate model call):** per source — type (systematic review, RCT, cohort, case, expert/practitioner, opinion), peer review, sample size, conflicts, whether it supports the claim. Grades each claim; unsupported or bogus → dropped.
-- **Gate:** no source or only rejected sources → Program rejected. Grade capped by source kind. Load/dose bounds; exercises contraindicated by active conditions dropped. Evidence grade shown per exercise.
+- **Gate:** no source or only rejected sources → Program rejected. Grade capped by source kind, and by how many exercises a claim covers (2 → moderate, 3+ → low). Load/dose bounds; exercises contraindicated by active conditions dropped. Evidence grade shown per exercise.
 - **Privacy:** request is de-identified; conditions sent only with per-provider health opt-in. Review prompt marks model/web text as untrusted data.
 - **Seed:** bundled Programs (climbing core, common rehab) made by the same pipeline at dev time, for offline use.
 

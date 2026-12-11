@@ -50,7 +50,16 @@ public struct Program: Identifiable, Hashable, Codable, Sendable {
         return
             claims
             .filter { $0.exerciseIDs.contains(exerciseID) && !verified.isDisjoint(with: $0.sourceIDs) }
-            .map(\.grade)
+            .map { min($0.grade, Self.cap(sharedBy: Set($0.exerciseIDs).count)) }
             .max() ?? .unsupported
+    }
+
+    /// A claim about several exercises is weaker evidence for each one ("exercise helps" ≠ "this exercise helps").
+    static func cap(sharedBy count: Int) -> EvidenceGrade {
+        switch count {
+        case ...1: .high
+        case 2: .moderate
+        default: .low
+        }
     }
 }

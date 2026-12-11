@@ -8,7 +8,11 @@ enum Prompts {
         Research the goal with web search before answering. Every exercise must be backed by at least one claim, \
         and every claim must cite sources you actually found and read. Never invent a source, author, year, DOI or URL; \
         omit anything you cannot cite. Give the DOI whenever one exists.
-        Prefer systematic reviews and randomised trials. Practitioner sources (Tyler Nelson / Camp4 Human Performance, \
+        Search in this order: clinical practice guidelines, then the most recent systematic and Cochrane reviews, \
+        then randomised trials, then practitioner sources. Build the program on the strongest evidence found; when \
+        several approaches are supported, prefer the one the best evidence supports and mention the others in claims.
+        Make each claim about the specific exercises it supports, not a general "exercise helps" statement.
+        Practitioner sources (Tyler Nelson / Camp4 Human Performance, \
         Lattice Training, Eva López, Anderson brothers, Eric Hörst, Hooper's Beta) are allowed for climbing-specific \
         methods: mark them kind "practitioner".
         List equipment variants per exercise, most preferred first, including a no-equipment or band variant when one \

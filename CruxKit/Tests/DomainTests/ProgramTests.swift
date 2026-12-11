@@ -50,6 +50,22 @@ struct ProgramTests {
         #expect(try Fixture.roundTrip(p) == p)
     }
 
+    @Test func sharedClaimsCannotLiftEachExerciseFully() {
+        let p = program(
+            sources: [source("ok", .resolved)],
+            claims: [
+                Claim(statement: "pair", exerciseIDs: ["a", "b"], sourceIDs: ["ok"], grade: .high),
+                Claim(statement: "broad", exerciseIDs: ["c", "d", "e"], sourceIDs: ["ok"], grade: .high),
+                Claim(statement: "own", exerciseIDs: ["e"], sourceIDs: ["ok"], grade: .high),
+                Claim(statement: "weak pair", exerciseIDs: ["f", "g"], sourceIDs: ["ok"], grade: .opinion),
+            ]
+        )
+        #expect(p.grade(of: "a") == .moderate)
+        #expect(p.grade(of: "c") == .low)
+        #expect(p.grade(of: "e") == .high)
+        #expect(p.grade(of: "f") == .opinion)
+    }
+
     @Test func gradesOrder() {
         #expect(EvidenceGrade.practitioner < .low && EvidenceGrade.unsupported < .opinion)
     }
