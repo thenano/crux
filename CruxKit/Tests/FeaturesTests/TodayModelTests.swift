@@ -79,9 +79,26 @@ struct TodayModelTests {
         let id = first.today!.sessionID
         await logs.save(SessionLog(id: UUID(), sessionID: id, date: monday))
         let m = await model(setup())
-        #expect(m.today?.isToday == false && m.today?.sessionID != id)
+        #expect(m.today?.isToday == false && m.today?.sessionID != id && m.trainedToday)
         #expect(
             m.today?.date == Self.calendar.date(byAdding: .day, value: 2, to: Self.calendar.startOfDay(for: monday)))
+        _ = render(m)
+    }
+
+    @Test func aDayWithNothingPlannedIsARestDayThatCanStillTrain() async {
+        let tuesday = monday.addingTimeInterval(86_400)
+        let m = await model(setup(), at: tuesday)
+        #expect(m.today?.isToday == false && !m.trainedToday)
+        #expect(TodayView.next(m.today!).hasPrefix("Next: Wednesday · Finger strength, "))
+        var started: [Session.ID] = []
+        let view = render(m) { started.append($0.sessionID) }
+        view.anyway(m.today!)()
+        #expect(started == [m.today!.sessionID])
+        await m.trainAnyway().value
+        #expect(await usage.events.filter { $0 == .trainedOnRestDay }.count == 2)
+        var bare = setup()
+        bare.profile.locations = []
+        _ = render(await model(bare, at: tuesday))
     }
 
     @Test func sessionIDsAreStableAcrossLaunches() async {

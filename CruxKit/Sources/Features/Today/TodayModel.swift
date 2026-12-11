@@ -23,6 +23,8 @@ public final class TodayModel {
     public private(set) var today: TodaySession?
     /// The Plan tab's view of the current week.
     public private(set) var week: PlanWeek?
+    /// Today's planned session is logged, so today reads as done rather than rest.
+    public private(set) var trainedToday = false
     /// The location chips are open under the pill.
     public private(set) var choosingPlace = false
     let programs: [Program]
@@ -70,8 +72,17 @@ public final class TodayModel {
     public func refresh() async {
         let done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
         today = build(skipping: done)
+        trainedToday =
+            plan.next(from: now(), calendar: calendar).map {
+                calendar.isDate($0.date, inSameDayAs: now()) && done.contains($0.session.id)
+            } ?? false
         week = PlanWeek(
             plan: plan, at: now(), done: done, names: library.mapValues(\.name), calendar: calendar)
+    }
+
+    /// Starting the next session on a rest day is counted, to see whether rest days hold.
+    @discardableResult public func trainAnyway() -> Task<Void, Never> {
+        Task { [usage] in await usage.record(.trainedOnRestDay) }
     }
 
     public func togglePlaces() {

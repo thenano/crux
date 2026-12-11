@@ -1,8 +1,8 @@
 import Domain
 import SwiftUI
 
-/// Today (design 2): the next session before it starts. One action: Start. The location pill changes where sessions
-/// are built for.
+/// Today (design 2): today's session before it starts. One action: Start. The location pill changes where sessions
+/// are built for. With nothing planned today it says rest (or done), names the next session and offers it anyway.
 public struct TodayView: View {
     let model: TodayModel
     let start: (TodaySession) -> Void
@@ -16,8 +16,10 @@ public struct TodayView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            if let today = model.today {
+            if let today = model.today, today.isToday {
                 session(today)
+            } else if let next = model.today {
+                rest(next)
             } else {
                 Text("Nothing planned").font(.title.bold()).foregroundStyle(Palette.text)
                 Text(Self.empty(model.needsResearch)).foregroundStyle(Palette.muted)
@@ -31,8 +33,36 @@ public struct TodayView: View {
         .task(model.refresh)
     }
 
+    @ViewBuilder func rest(_ next: TodaySession) -> some View {
+        Text("Today").font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
+            .foregroundStyle(Palette.accent)
+        Text(model.trainedToday ? "Done for today" : "Rest day").font(.title.bold()).foregroundStyle(Palette.text)
+        Text(Self.next(next)).foregroundStyle(Palette.muted)
+        researchRows
+        Spacer()
+        if next.canStart {
+            Button(action: anyway(next)) {
+                Text("Train anyway").font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
+            }
+            .foregroundStyle(Palette.accent)
+            .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.accent.opacity(0.5)))
+        }
+    }
+
+    /// "Next: Wednesday · Finger strength, 60 min".
+    static func next(_ session: TodaySession) -> String {
+        "Next: \(session.date.formatted(.dateTime.weekday(.wide))) · \(session.plan.title), \(session.plan.minutes) min"
+    }
+
+    func anyway(_ next: TodaySession) -> () -> Void {
+        {
+            model.trainAnyway()
+            start(next)
+        }
+    }
+
     @ViewBuilder func session(_ today: TodaySession) -> some View {
-        Text(today.isToday ? "Today" : today.date.formatted(.dateTime.weekday(.wide)))
+        Text("Today")
             .font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase).foregroundStyle(Palette.accent)
         Text(today.plan.title).font(.title.bold()).foregroundStyle(Palette.text)
         HStack(spacing: Space.s) {
