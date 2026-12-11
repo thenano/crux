@@ -106,10 +106,10 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
 - **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Deferred: outdoor fun days (needs onboarding input, M4).*
 - **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs. *Done, including 13 bundled seed Programs. Security review done and fixed.*
 - **M3** Workout runner + logging. *Done: state machine (recovery windows, pause, skip, back, left/right), session builder (variant per location, load adapt, edge snap), runner screen, SwiftData session logs + usage counts, app wiring (seed → first session), set rating in rest (RPE, pain), post-session (feel, amount), tone + haptic cues, Live Activity (lock screen + Dynamic Island).*
-- **M4** Onboarding (free-text goals, on-demand equipment), Today/Plan, contexts. *Done: onboarding (6 pages, seeds first, typed goals kept for research), saved setup, Today (next planned session, sticky location chips, on-demand equipment, Start). Left: Plan tab, grades/target date, opt-ins, AI provider step, research for unmatched goals, tab bar.*
+- **M4** Onboarding (free-text goals, on-demand equipment), Today/Plan, contexts. *Done: onboarding (6 pages, seeds first, typed goals kept for research), saved setup, Today (next planned session, sticky location chips, on-demand equipment, Start). Plan tab (week strip, sessions, block bars), tab bar, Settings export + delete-all. Left: grades/target date, opt-ins, AI provider step, research for unmatched goals.*
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
 - **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
-- **M7** Progress, motivation, voice/photo, sync, TestFlight.
+- **M7** Progress, motivation, voice/photo, sync, TestFlight. Setup sync (holds conditions, free-text goals) is opt-in, never default.
 - **Every milestone** Ship usage counters with each new control; prune by usage.
 
 ## Later

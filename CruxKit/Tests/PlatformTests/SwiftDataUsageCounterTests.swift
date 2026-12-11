@@ -12,6 +12,8 @@ struct SwiftDataUsageCounterTests {
         await counter.record(.workoutSkip)
         await counter.record(.workoutBack)
         #expect(await counter.counts() == [.workoutSkip: 2, .workoutBack: 1])
+        await counter.deleteAll()
+        #expect(await counter.counts().isEmpty)
     }
 
     @Test func usageCountsHaveTheirOwnStore() {

@@ -5,10 +5,12 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case sessionFeel, sessionAmount, sessionSaved
     case onboardingNext, onboardingBack, onboardingGoal, onboardingCondition, onboardingFinished
     case equipmentAnswered, locationChanged
+    case dataExported
 }
 
 /// On-device counters. They leave only through the user's own share.
 public protocol UsageCounter: Sendable {
     func record(_ event: UsageEvent) async
     func counts() async -> [UsageEvent: Int]
+    func deleteAll() async
 }

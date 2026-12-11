@@ -89,14 +89,18 @@ struct OnboardingTests {
         o.toggle(place: "Home board")
         o.toggle(place: "Gym")
         o.toggle(place: "Crag")
-        let now = Date(timeIntervalSinceReferenceDate: 100)
-        let setup = o.finish(now: now)
+        var calendar = Calendar(identifier: .iso8601)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = Date(timeIntervalSinceReferenceDate: 3 * 86_400 + 100)  // Thursday 2001-01-04
+        let setup = o.finish(now: now, calendar: calendar)
         #expect(setup.goals.map(\.text) == ["surf pop-up", elbow.goal])
         #expect(setup.goals.map(\.role) == [.primary, .rehab] && setup.goals.map(\.programID) == [nil, elbow.id])
         #expect(setup.profile.experience == .advanced && setup.profile.ageBand == .over40)
         #expect(setup.profile.days == [.tuesday] && setup.profile.minutesPerSession == 45)
         #expect(setup.profile.locations.map(\.name) == ["Home board", "Crag"])
-        #expect(setup.location?.name == "Home board" && setup.start == now && setup.profile.grades.isEmpty)
+        #expect(
+            setup.location?.name == "Home board" && setup.start == Date(timeIntervalSinceReferenceDate: 0)
+                && setup.profile.grades.isEmpty)
         await o.pending?.value
         #expect(await usage.events.contains(.onboardingFinished))
     }
@@ -143,8 +147,7 @@ struct OnboardingTests {
         #expect(o.page == .conditions)
         o.page = .places
         o.toggle(place: "Gym")
-        view.primary(now: .distantPast)
-        #expect(
-            finished.map(\.start) == [.distantPast] && finished[0].goals[0].id != finished[0].profile.locations[0].id)
+        view.primary(now: .now)
+        #expect(finished.count == 1 && finished[0].goals[0].id != finished[0].profile.locations[0].id)
     }
 }

@@ -89,7 +89,7 @@ public final class Onboarding {
         if let k = places.firstIndex(of: place) { places.remove(at: k) } else { places.append(place) }
     }
 
-    public func finish(now: Date) -> Setup {
+    public func finish(now: Date, calendar: Calendar = .current) -> Setup {
         let picked = [goalID].compactMap { id in programs.first { $0.id == id } }
         let typed = goalText.trimmingCharacters(in: .whitespaces)
         let main = picked.map(goal) + (typed.isEmpty ? [] : [Goal(id: makeID(), text: typed, role: .primary)])
@@ -100,7 +100,7 @@ public final class Onboarding {
             profile: Profile(
                 ageBand: ageBand, experience: experience, grades: [], days: days, minutesPerSession: minutes,
                 locations: locations),
-            goals: main + side, locationID: locations.first?.id, start: now)
+            goals: main + side, locationID: locations.first?.id, start: Plan.monday(of: now, calendar: calendar))
     }
 
     func goal(_ program: Program) -> Goal {

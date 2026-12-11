@@ -16,7 +16,10 @@ struct CruxApp: App {
     @State private var onboarding: Onboarding
     @State private var today: TodayModel?
     @State private var loaded = false
+    /// The saved setup exists but can't be read (e.g. after a format change); never overwritten silently.
+    @State private var unreadable = false
     @State private var runner: WorkoutRunner?
+    @State private var settings: DataSettings?
 
     init() {
         do {
@@ -36,7 +39,20 @@ struct CruxApp: App {
         WindowGroup {
             Group {
                 if let today {
-                    TodayView(model: today, start: start)
+                    TabView {
+                        Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start) }
+                        Tab("Plan", systemImage: "calendar") { PlanView(week: today.week) }
+                        if let settings {
+                            Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
+                        }
+                    }
+                    .tint(Palette.accent)
+                } else if unreadable, let settings {
+                    VStack(spacing: Space.l) {
+                        Text("Your saved plan couldn't be read.").font(.title2.bold()).foregroundStyle(Palette.text)
+                        Text("Update Crux, or erase it and start again.").foregroundStyle(Palette.muted)
+                        SettingsView(settings: settings)
+                    }
                 } else if loaded {
                     OnboardingView(model: onboarding, done: finish)
                 } else {
@@ -65,13 +81,25 @@ struct CruxApp: App {
     }
 
     func load() async {
-        if let saved = try? await setups.setup() { show(saved) }
-        loaded = true
+        settings = DataSettings(setups: setups, logs: logs, usage: usage, erased: erased)
+        do {
+            if let saved = try await setups.setup() { show(saved) }
+            loaded = true
+        } catch {
+            unreadable = true
+        }
     }
 
     func finish(_ setup: Setup) {
         Task { try? await setups.save(setup) }
         show(setup)
+    }
+
+    func erased() {
+        today = nil
+        unreadable = false
+        onboarding = Onboarding(programs: programs, usage: usage)
+        loaded = true
     }
 
     func show(_ setup: Setup) {

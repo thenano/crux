@@ -45,12 +45,34 @@ public struct Plan: Hashable, Codable, Sendable {
 
     public var weeks: [Week] { blocks.flatMap(\.weeks) }
 
+    /// Where a date falls: block, week within it, and week overall. Before the start counts as the first week.
+    public struct Position: Hashable, Sendable {
+        public let block: Int
+        public let week: Int
+        public let index: Int
+    }
+
+    public func position(at date: Date, calendar: Calendar) -> Position? {
+        let index = weekIndex(of: date, calendar)
+        var first = 0
+        for (b, block) in blocks.enumerated() {
+            if index < first + block.weeks.count { return Position(block: b, week: index - first, index: index) }
+            first += block.weeks.count
+        }
+        return nil
+    }
+
+    func weekIndex(of date: Date, _ calendar: Calendar) -> Int {
+        let first = calendar.startOfDay(for: start)
+        let day = max(calendar.startOfDay(for: date), first)
+        return calendar.dateComponents([.day], from: first, to: day).day! / 7
+    }
+
     /// The first session on or after `date`'s day, with the day it falls on; nil once the plan is over.
     public func next(from date: Date, calendar: Calendar) -> (session: Session, date: Date)? {
         let first = calendar.startOfDay(for: start)
         let today = max(calendar.startOfDay(for: date), first)
-        let elapsed = calendar.dateComponents([.day], from: first, to: today).day!
-        for (w, week) in weeks.enumerated().dropFirst(elapsed / 7) {
+        for (w, week) in weeks.enumerated().dropFirst(weekIndex(of: date, calendar)) {
             for session in week.sessions.sorted(by: { $0.day < $1.day }) {
                 let offset = w * 7 + session.day.rawValue - Self.weekday(first, calendar).rawValue
                 let day = calendar.date(byAdding: .day, value: offset, to: first)!
@@ -60,7 +82,13 @@ public struct Plan: Hashable, Codable, Sendable {
         return nil
     }
 
-    static func weekday(_ date: Date, _ calendar: Calendar) -> Weekday {
+    /// Start of the Monday of `date`'s week; plans start there so their weeks are Mon–Sun.
+    public static func monday(of date: Date, calendar: Calendar) -> Date {
+        let day = calendar.startOfDay(for: date)
+        return calendar.date(byAdding: .day, value: 1 - weekday(day, calendar).rawValue, to: day)!
+    }
+
+    public static func weekday(_ date: Date, _ calendar: Calendar) -> Weekday {
         Weekday(rawValue: (calendar.component(.weekday, from: date) + 5) % 7 + 1)!
     }
 }

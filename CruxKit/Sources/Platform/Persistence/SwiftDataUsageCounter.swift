@@ -36,4 +36,9 @@ public actor SwiftDataUsageCounter: UsageCounter {
         }
         return counts
     }
+
+    public func deleteAll() {
+        try? modelContext.delete(model: StoredUsageCount.self)
+        try? modelContext.save()
+    }
 }

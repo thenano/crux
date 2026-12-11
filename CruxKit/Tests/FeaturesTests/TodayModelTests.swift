@@ -62,6 +62,7 @@ struct TodayModelTests {
         let m = await model(setup())
         #expect(m.today?.plan.title == "Finger strength" && m.today?.plan.location == "Home")
         #expect(m.today?.canStart == true)
+        #expect(m.week?.week == 1 && m.week?.days.first?.today == true)
         #expect(m.today?.plan.rows.map(\.name) == ["Max hang"] && m.today?.isToday == true)
         #expect(m.today?.question == "pull-up-bar")
     }

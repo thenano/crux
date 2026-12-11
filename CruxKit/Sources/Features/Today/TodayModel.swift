@@ -24,6 +24,8 @@ public struct TodaySession: Equatable, Sendable {
 public final class TodayModel {
     public private(set) var setup: Setup
     public private(set) var today: TodaySession?
+    /// The Plan tab's view of the current week.
+    public private(set) var week: PlanWeek?
     /// The location chips are open under the pill.
     public private(set) var choosingPlace = false
     let programs: [Program]
@@ -63,6 +65,8 @@ public final class TodayModel {
     public func refresh() async {
         let done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
         today = build(skipping: done)
+        week = PlanWeek(
+            plan: schedule.plan, at: now(), done: done, names: schedule.library.mapValues(\.name), calendar: calendar)
     }
 
     public func answer(has: Bool) async {

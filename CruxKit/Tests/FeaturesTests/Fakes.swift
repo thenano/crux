@@ -14,6 +14,7 @@ actor FakeUsage: UsageCounter {
     var events: [UsageEvent] = []
     func record(_ event: UsageEvent) { events.append(event) }
     func counts() -> [UsageEvent: Int] { events.reduce(into: [:]) { $0[$1, default: 0] += 1 } }
+    func deleteAll() { events = [] }
 }
 
 @MainActor final class Live: LivePresenter {

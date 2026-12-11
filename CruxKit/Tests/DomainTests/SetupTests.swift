@@ -66,3 +66,30 @@ struct SetupTests {
         #expect(plan.next(from: day(-3), calendar: calendar)?.session == w1[0])
     }
 }
+
+struct PlanWeekTests {
+    @Test func findsTheBlockAndWeekForADate() {
+        var calendar = Calendar(identifier: .iso8601)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let monday = Date(timeIntervalSince1970: 4 * 86_400)
+        let week = Week(sessions: [])
+        let plan = Plan(
+            start: monday,
+            blocks: [Block(name: "Base", weeks: [week, week]), Block(name: "Deload", deload: true, weeks: [week])])
+        let at = { (days: Double) in plan.position(at: monday.addingTimeInterval(days * 86_400), calendar: calendar) }
+        #expect(at(0) == Plan.Position(block: 0, week: 0, index: 0))
+        #expect(at(13) == Plan.Position(block: 0, week: 1, index: 1))
+        #expect(at(14) == Plan.Position(block: 1, week: 0, index: 2))
+        #expect(at(-5) == Plan.Position(block: 0, week: 0, index: 0))
+        #expect(at(21) == nil)
+    }
+
+    @Test func plansStartOnTheMondayOfTheirWeek() {
+        var calendar = Calendar(identifier: .iso8601)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let monday = Date(timeIntervalSince1970: 4 * 86_400)
+        #expect(Plan.monday(of: monday.addingTimeInterval(4.5 * 86_400), calendar: calendar) == monday)
+        #expect(Plan.monday(of: monday.addingTimeInterval(6.9 * 86_400), calendar: calendar) == monday)
+        #expect(Plan.monday(of: monday, calendar: calendar) == monday)
+    }
+}
