@@ -190,8 +190,14 @@ struct PlannerTests {
         #expect(!Planner.sameMovement(a, exercise("b", "Max hangs", regions: [.fingers], demand: .endurance)))
     }
 
-    @Test func estimatesRepsAtSecondsPerRep() {
-        // 2 × (10 reps × 3 s + 50 s) = 160 s.
-        #expect(planner.duration(of: [item("a", sets: 2, dose: .reps(10))]) == .seconds(160))
+    @Test func oneHandedWorkTakesTwiceTheTime() {
+        // A lift: 2 × 10 s + 50 s = 70 s, over a 1-minute session; the same as a hang fits (60 s).
+        var lift = item("lift")
+        lift.load = .edgeLift(mm: 20, kg: 20)
+        let primary = program([phase("Climb", weeks: 1, items: [])])
+        let s = plan([(primary, .primary), (program([phase("L", weeks: 1, items: [lift])]), .secondary)], minutes: 1)
+        #expect(s.tradeoffs.map(\.reason) == [.time])
+        #expect(
+            plan([(primary, .primary), (program([phase("H", weeks: 1)]), .secondary)], minutes: 1).tradeoffs.isEmpty)
     }
 }

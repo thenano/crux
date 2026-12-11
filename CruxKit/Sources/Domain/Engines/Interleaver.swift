@@ -16,13 +16,10 @@ public enum InterleaverError: Error, Equatable {
 /// Orders a session's sets so one exercise's rest holds sets of another with disjoint regions that fit the rest.
 /// Neural work goes first and is filled only with mobility or antagonist work.
 public struct Interleaver: Sendable {
-    public var secondsPerRep: Duration
-    /// Setup time added to every filler set.
-    public var transition: Duration
+    public var timing: SessionTiming
 
-    public init(secondsPerRep: Duration = .seconds(3), transition: Duration = .seconds(15)) {
-        self.secondsPerRep = secondsPerRep
-        self.transition = transition
+    public init(timing: SessionTiming = SessionTiming()) {
+        self.timing = timing
     }
 
     public func steps(for items: [Prescription], library: [Exercise.ID: Exercise]) throws -> [Step] {
@@ -55,12 +52,7 @@ public struct Interleaver: Sendable {
 
     /// Time one filler set takes out of a rest window (both sides if sided).
     func cost(_ slot: Slot) -> Duration {
-        let work: Duration =
-            switch slot.item.dose {
-            case .time(let t): t
-            case .reps(let n): secondsPerRep * n
-            }
-        return (work + transition) * (slot.sided ? 2 : 1)
+        (timing.work(slot.item.dose) + timing.transition) * SessionTiming.sides(slot.item, slot.exercise)
     }
 
     static func canFill(_ main: Exercise, with filler: Exercise) -> Bool {
@@ -79,7 +71,7 @@ public struct Interleaver: Sendable {
         let exercise: Exercise
         var remaining: Int
 
-        var sided: Bool { exercise.sided || item.load.isOneHanded }
+        var sided: Bool { SessionTiming.sides(item, exercise) == 2 }
 
         func steps(set: Int, recovery: Duration? = nil, fills: Exercise.ID? = nil) -> [Step] {
             let sides: [Side] = sided ? [.left, .right] : [.both]

@@ -38,14 +38,14 @@ public struct Schedule: Hashable, Sendable {
 /// region has a weekly hard-set limit shared by all Programs. What doesn't fit comes back as `tradeoffs`.
 public struct Planner: Sendable {
     public var deloadEvery: Int
-    public var secondsPerRep: Duration
+    public var timing: SessionTiming
     let makeID: @Sendable () -> UUID
 
     public init(
-        deloadEvery: Int = 3, secondsPerRep: Duration = .seconds(3), makeID: @escaping @Sendable () -> UUID
+        deloadEvery: Int = 3, timing: SessionTiming = SessionTiming(), makeID: @escaping @Sendable () -> UUID
     ) {
         self.deloadEvery = deloadEvery
-        self.secondsPerRep = secondsPerRep
+        self.timing = timing
         self.makeID = makeID
     }
 
@@ -72,7 +72,7 @@ public struct Planner: Sendable {
             }
             let placed = place(
                 allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted(),
-                minutes: minutesPerSession)
+                minutes: minutesPerSession, library: library)
             tradeoffs += placed.unplaced.map { Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .time) }
             built.append(Week(sessions: placed.sessions.map { Session(id: makeID(), day: $0.0, items: $0.1) }))
         }
@@ -133,7 +133,8 @@ public struct Planner: Sendable {
     /// The lead's sessions spread over `days`; the rest, in priority order, join a session with room, else take a free
     /// day (not accessories), else come back unplaced. Empty days are left out.
     func place(
-        _ allotted: [ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday], minutes: Int
+        _ allotted: [ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday], minutes: Int,
+        library: [Exercise.ID: Exercise]
     ) -> (sessions: [(Weekday, [Prescription])], unplaced: [(Program.ID, [Prescription])]) {
         let limit = Duration.seconds(minutes * 60)
         var sessions: [Weekday: [Prescription]] = [:]
@@ -149,7 +150,10 @@ public struct Planner: Sendable {
             var placed = 0
             for day in candidates where placed < spec.sessions {
                 let items = sessions[day, default: []] + spec.items
-                guard duration(of: items) <= limit else { continue }
+                let length = items.reduce(Duration.zero) {
+                    $0 + timing.length(of: $1, exercise: library[$1.exerciseID])
+                }
+                guard length <= limit else { continue }
                 sessions[day] = items
                 placed += 1
             }
@@ -226,17 +230,5 @@ public struct Planner: Sendable {
         guard !days.isEmpty else { return [] }
         let n = min(count, days.count)
         return (0..<n).map { days[$0 * days.count / n] }
-    }
-
-    /// Rough session length: every set's work plus its rest.
-    func duration(of items: [Prescription]) -> Duration {
-        items.reduce(.zero) { total, item in
-            let work: Duration =
-                switch item.dose {
-                case .time(let t): t
-                case .reps(let n): secondsPerRep * n
-                }
-            return total + (work + item.rest) * item.sets
-        }
     }
 }
