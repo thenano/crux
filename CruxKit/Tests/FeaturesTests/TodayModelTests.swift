@@ -85,6 +85,27 @@ struct TodayModelTests {
         _ = render(m)
     }
 
+    @Test func aDayOfThisWeekOpensWithItsExercises() async {
+        let m = await model(setup())
+        await m.open(.wednesday)?.value
+        #expect(m.openDay == .wednesday && m.dayPlan?.rows.map(\.name) == ["Max hang"])
+        #expect(await usage.events == [.planDayOpened])
+        var opened: [Weekday] = []
+        let view = PlanView(
+            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, edit: {})
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        view.select(.monday)()
+        #expect(opened == [.monday])
+        #expect(m.open(.wednesday) == nil && m.openDay == nil && m.dayPlan == nil)
+        await m.open(.tuesday)?.value
+        #expect(m.openDay == .tuesday && m.dayPlan == nil)
+        let empty = PlanView(week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, edit: {})
+        #expect(ImageRenderer(content: empty.frame(width: 390, height: 844)).cgImage != nil)
+        let ended = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
+        ended.open(.monday)
+        #expect(ended.dayPlan == nil)
+    }
+
     @Test func aDayWithNothingPlannedIsARestDayThatCanStillTrain() async {
         let tuesday = monday.addingTimeInterval(86_400)
         let m = await model(setup(), at: tuesday)

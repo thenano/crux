@@ -48,7 +48,9 @@ struct CruxApp: App {
                 if let today {
                     TabView {
                         Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start, research: open) }
-                        Tab("Plan", systemImage: "calendar") { PlanView(week: today.week, edit: edit) }
+                        Tab("Plan", systemImage: "calendar") { PlanView(
+                                week: today.week, openDay: today.openDay, dayPlan: today.dayPlan, open: today.open,
+                                edit: edit) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
                         }

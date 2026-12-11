@@ -60,7 +60,11 @@ struct PlanWeekTests {
     @Test func renders() {
         let (plan, a, _) = plan()
         let week = PlanWeek(plan: plan, at: monday, done: [a.id], names: [:], calendar: Self.calendar)
-        #expect(ImageRenderer(content: PlanView(week: week, edit: {}).frame(width: 390, height: 844)).cgImage != nil)
-        #expect(ImageRenderer(content: PlanView(week: nil, edit: {}).frame(width: 390, height: 844)).cgImage != nil)
+        #expect(
+            ImageRenderer(content: PlanView(week: week, open: { _ in }, edit: {}).frame(width: 390, height: 844))
+                .cgImage != nil)
+        #expect(
+            ImageRenderer(content: PlanView(week: nil, open: { _ in }, edit: {}).frame(width: 390, height: 844))
+                .cgImage != nil)
     }
 }

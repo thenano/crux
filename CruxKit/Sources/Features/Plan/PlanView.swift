@@ -1,13 +1,23 @@
 import Domain
 import SwiftUI
 
-/// Plan tab (design 7): where you are in the block and what this week holds. Edit plan reopens the setup.
+/// Plan tab (design 7): where you are in the block and what this week holds. Tapping a session opens its
+/// exercises as built for the current place. Edit plan reopens the setup.
 public struct PlanView: View {
     let week: PlanWeek?
+    let openDay: Weekday?
+    let dayPlan: TodayPlan?
+    let open: (Weekday) -> Void
     let edit: () -> Void
 
-    public init(week: PlanWeek?, edit: @escaping () -> Void) {
+    public init(
+        week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
+        edit: @escaping () -> Void
+    ) {
         self.week = week
+        self.openDay = openDay
+        self.dayPlan = dayPlan
+        self.open = open
         self.edit = edit
     }
 
@@ -21,25 +31,16 @@ public struct PlanView: View {
                 HStack(spacing: Space.xs) {
                     ForEach(week.days, id: \.weekday) { DayMark(day: $0) }
                 }
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(week.sessions, id: \.day) { item in
-                        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-                            Text(DayMark.short(item.day)).font(.headline).foregroundStyle(Palette.muted)
-                                .frame(width: 44, alignment: .leading)
-                            Text(item.names).foregroundStyle(item.done ? Palette.muted : Palette.text)
-                            Spacer(minLength: 0)
-                            if item.done {
-                                Image(systemName: "checkmark").foregroundStyle(Palette.accent)
-                                    .accessibilityLabel("Done")
-                            }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(week.sessions, id: \.day) { item in
+                            Button(action: select(item.day)) { row(item) }
+                            if item.day == openDay { detail }
                         }
-                        .padding(.vertical, Space.m)
-                        .frame(minHeight: Target.standard)
-                        .accessibilityElement(children: .combine)
                     }
+                    .padding(.horizontal, Space.l)
+                    .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
                 }
-                .padding(.horizontal, Space.l)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
                 Text("Block").font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
                     .foregroundStyle(Palette.muted)
                 HStack(spacing: Space.xs) {
@@ -64,6 +65,38 @@ public struct PlanView: View {
         .padding(Space.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Palette.bg)
+    }
+
+    func select(_ day: Weekday) -> () -> Void {
+        { open(day) }
+    }
+
+    func row(_ item: PlanWeek.Item) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
+            Text(DayMark.short(item.day)).font(.headline).foregroundStyle(Palette.muted)
+                .frame(width: 44, alignment: .leading)
+            Text(item.names).foregroundStyle(item.done ? Palette.muted : Palette.text)
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            if item.done {
+                Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
+            }
+            Image(systemName: item.day == openDay ? "chevron.up" : "chevron.down").foregroundStyle(Palette.muted)
+        }
+        .padding(.vertical, Space.m)
+        .frame(minHeight: Target.standard)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// The opened day's exercises, or why there are none.
+    @ViewBuilder var detail: some View {
+        if let dayPlan, !dayPlan.rows.isEmpty {
+            Text("\(dayPlan.minutes) min at \(dayPlan.location)").font(.subheadline).foregroundStyle(Palette.muted)
+            ForEach(Array(dayPlan.rows.enumerated()), id: \.offset) { _, row in TodayRow(row: row) }
+        } else {
+            Text("Nothing here can be done with the equipment ticked for this place.").font(.subheadline)
+                .foregroundStyle(Palette.muted).padding(.vertical, Space.m)
+        }
     }
 }
 

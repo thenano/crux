@@ -25,6 +25,9 @@ public final class TodayModel {
     public private(set) var week: PlanWeek?
     /// Today's planned session is logged, so today reads as done rather than rest.
     public private(set) var trainedToday = false
+    /// The Plan tab's opened day this week, and its session as built for the current location.
+    public private(set) var openDay: Weekday?
+    public private(set) var dayPlan: TodayPlan?
     /// The location chips are open under the pill.
     public private(set) var choosingPlace = false
     let programs: [Program]
@@ -85,6 +88,20 @@ public final class TodayModel {
         Task { [usage] in await usage.record(.trainedOnRestDay) }
     }
 
+    /// Opens a day of this week on the Plan tab, or closes it when it's already open.
+    @discardableResult public func open(_ day: Weekday) -> Task<Void, Never>? {
+        guard openDay != day else {
+            openDay = nil
+            dayPlan = nil
+            return nil
+        }
+        openDay = day
+        dayPlan = plan.position(at: now(), calendar: calendar).flatMap { at in
+            plan.blocks[at.block].weeks[at.week].sessions.first { $0.day == day }
+        }.flatMap { built($0)?.plan }
+        return Task { [usage] in await usage.record(.planDayOpened) }
+    }
+
     public func togglePlaces() {
         choosingPlace.toggle()
     }
@@ -111,14 +128,19 @@ public final class TodayModel {
     }
 
     func build(_ session: Session, on date: Date) -> TodaySession? {
+        guard let built = built(session) else { return nil }
+        return TodaySession(
+            sessionID: session.id, date: date, isToday: calendar.isDate(date, inSameDayAs: now()), steps: built.steps,
+            names: built.names, plan: built.plan)
+    }
+
+    /// A session as the current location can run it.
+    func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
         let location = setup.location ?? Location(id: UUID(), name: "No equipment", equipment: [])
         guard let built = try? SessionBuilder(library: library, location: location).build(session.items)
         else { return nil }
         let names = library.mapValues(\.name)
-        return TodaySession(
-            sessionID: session.id, date: date, isToday: calendar.isDate(date, inSameDayAs: now()), steps: built.steps,
-            names: names,
-            plan: TodayPlan(title: title, location: location.name, steps: built.steps, names: names))
+        return (built.steps, names, TodayPlan(title: title, location: location.name, steps: built.steps, names: names))
     }
 
     static func lead(_ planned: PlannedProgram) -> (Int, Int) {
