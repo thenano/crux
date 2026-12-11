@@ -1,0 +1,68 @@
+import Foundation
+import Testing
+
+@testable import Domain
+
+struct SetupTests {
+    let home = Location(id: UUID(), name: "Home", equipment: ["hangboard"])
+    let gym = Location(id: UUID(), name: "Gym", equipment: ["hangboard", "weight-belt", "campus-board"])
+
+    func setup(_ locationID: Location.ID?) -> Setup {
+        Setup(
+            profile: Profile(
+                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday, .thursday],
+                minutesPerSession: 60, locations: [home, gym]),
+            goals: [], locationID: locationID, start: Date(timeIntervalSince1970: 0))
+    }
+
+    @Test func locationIsStickyAndFallsBackToTheFirst() {
+        #expect(setup(gym.id).location == gym)
+        #expect(setup(nil).location == home)
+        var s = setup(nil)
+        s.use(gym.id)
+        #expect(s.location == gym)
+    }
+
+    @Test func answersAreSavedToTheLocation() {
+        var s = setup(home.id)
+        s.answer("band", has: true)
+        s.answer("rings", has: false)
+        #expect(s.location?.equipment == ["hangboard", "band"] && s.location?.lacks == ["rings"])
+        s.answer("rings", has: true)
+        #expect(s.location?.equipment.contains("rings") == true && s.location?.lacks.isEmpty == true)
+        var none = Setup(profile: setup(nil).profile, goals: [], locationID: nil, start: .now)
+        none.profile.locations = []
+        none.answer("band", has: true)
+        #expect(none.location == nil)
+    }
+
+    @Test func asksForTheSmallestUnlockNotAlreadyRefused() {
+        var place = home
+        place.lacks = ["rings"]
+        let missing: [Exercise.ID: [Set<Equipment>]] = [
+            "row": [["rings"], ["band", "anchor"], ["band"]],
+            "curl": [["dumbbell"]],
+        ]
+        #expect(place.question(for: missing, order: ["row", "curl"]) == "band")
+        #expect(place.question(for: missing, order: ["curl", "row"]) == "dumbbell")
+        place.lacks = ["rings", "band", "dumbbell"]
+        #expect(place.question(for: missing, order: ["row", "curl"]) == nil)
+    }
+
+    @Test func nextSessionIsTodayOrTheNextPlannedDay() {
+        var calendar = Calendar(identifier: .iso8601)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let monday = Date(timeIntervalSince1970: 4 * 86_400)  // 1970-01-05
+        let s = { (day: Weekday) in Session(id: UUID(), day: day, items: []) }
+        let w1 = [s(.monday), s(.thursday)]
+        let w2 = [s(.tuesday)]
+        let plan = Plan(start: monday, blocks: [Block(name: "A", weeks: [Week(sessions: w1), Week(sessions: w2)])])
+        let day = { (n: Double) in monday.addingTimeInterval(n * 86_400 + 3_600) }
+        #expect(plan.next(from: day(0), calendar: calendar)?.session == w1[0])
+        #expect(plan.next(from: day(1), calendar: calendar)?.session == w1[1])
+        #expect(plan.next(from: day(1), calendar: calendar)?.date == calendar.startOfDay(for: day(3)))
+        #expect(plan.next(from: day(4), calendar: calendar)?.session == w2[0])
+        #expect(plan.next(from: day(9), calendar: calendar) == nil)
+        #expect(plan.next(from: day(-3), calendar: calendar)?.session == w1[0])
+    }
+}

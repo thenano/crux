@@ -44,4 +44,23 @@ public struct Plan: Hashable, Codable, Sendable {
     }
 
     public var weeks: [Week] { blocks.flatMap(\.weeks) }
+
+    /// The first session on or after `date`'s day, with the day it falls on; nil once the plan is over.
+    public func next(from date: Date, calendar: Calendar) -> (session: Session, date: Date)? {
+        let first = calendar.startOfDay(for: start)
+        let today = max(calendar.startOfDay(for: date), first)
+        let elapsed = calendar.dateComponents([.day], from: first, to: today).day!
+        for (w, week) in weeks.enumerated().dropFirst(elapsed / 7) {
+            for session in week.sessions.sorted(by: { $0.day < $1.day }) {
+                let offset = w * 7 + session.day.rawValue - Self.weekday(first, calendar).rawValue
+                let day = calendar.date(byAdding: .day, value: offset, to: first)!
+                if day >= today { return (session, day) }
+            }
+        }
+        return nil
+    }
+
+    static func weekday(_ date: Date, _ calendar: Calendar) -> Weekday {
+        Weekday(rawValue: (calendar.component(.weekday, from: date) + 5) % 7 + 1)!
+    }
 }

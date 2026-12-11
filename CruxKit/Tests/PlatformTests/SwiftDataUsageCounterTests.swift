@@ -16,8 +16,8 @@ struct SwiftDataUsageCounterTests {
 
     @Test func usageCountsHaveTheirOwnStore() {
         let configs = Persistence.configurations(inMemory: false)
-        #expect(configs.map(\.name) == ["logs", "usage"])
-        #expect(configs[1].schema?.entities.map(\.name) == ["StoredUsageCount"])
+        #expect(configs.map(\.name) == ["logs", "setup", "usage"])
+        #expect(configs[2].schema?.entities.map(\.name) == ["StoredUsageCount"])
         #expect(configs.allSatisfy { !$0.isStoredInMemoryOnly })
     }
 
