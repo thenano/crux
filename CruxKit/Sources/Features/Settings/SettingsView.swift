@@ -21,8 +21,10 @@ public struct SettingsView: View {
             .foregroundStyle(Palette.text)
             .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
             if settings.confirmingDelete {
-                Text("This erases your plan, sessions and usage counts from this phone. It can't be undone.")
-                    .foregroundStyle(Palette.alert)
+                Text(
+                    "This erases your plan, sessions, researched programs and usage counts from this phone. It can't be undone."
+                )
+                .foregroundStyle(Palette.alert)
                 HStack(spacing: Space.s) {
                     action("Cancel", tint: Palette.surface2, text: Palette.text, run: settings.cancelDelete)
                     action("Delete", tint: Palette.alert, text: Palette.bg, run: delete)

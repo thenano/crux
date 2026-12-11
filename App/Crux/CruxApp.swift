@@ -13,6 +13,7 @@ struct CruxApp: App {
     let logs: SwiftDataLogStore
     let usage: SwiftDataUsageCounter
     let setups: SwiftDataSetupStore
+    let researched: SwiftDataProgramStore
     @State private var onboarding: Onboarding
     @State private var today: TodayModel?
     @State private var loaded = false
@@ -29,6 +30,7 @@ struct CruxApp: App {
             logs = SwiftDataLogStore(modelContainer: container)
             usage = SwiftDataUsageCounter(modelContainer: container)
             setups = SwiftDataSetupStore(modelContainer: container)
+            researched = SwiftDataProgramStore(modelContainer: container)
         } catch {
             fatalError("Store or bundled seeds failed to open: \(error)")
         }
@@ -81,7 +83,7 @@ struct CruxApp: App {
     }
 
     func load() async {
-        settings = DataSettings(setups: setups, logs: logs, usage: usage, erased: erased)
+        settings = DataSettings(setups: setups, logs: logs, programs: researched, usage: usage, erased: erased)
         do {
             if let saved = try await setups.setup() { show(saved) }
             loaded = true

@@ -44,3 +44,10 @@ actor BrokenLogs: SessionLogRepository {
     func logs() throws -> [SessionLog] { throw Broken() }
     func deleteAll() throws { throw Broken() }
 }
+
+actor FakePrograms: ProgramRepository {
+    var stored: [Program] = []
+    func programs() -> [Program] { stored }
+    func save(_ program: Program) { stored.removeAll { $0.id == program.id }; stored.append(program) }
+    func deleteAll() { stored = [] }
+}

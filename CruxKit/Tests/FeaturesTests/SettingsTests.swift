@@ -11,30 +11,35 @@ struct SettingsTests {
     let logs = FakeLogs()
     let usage = FakeUsage()
     let setups = FakeSetups()
+    let programs = FakePrograms()
     let setup = Setup(
         profile: Profile(
             ageBand: .adult, experience: .new, grades: [], days: [.monday], minutesPerSession: 30, locations: []),
         goals: [], locationID: nil, start: Date(timeIntervalSinceReferenceDate: 0))
 
     func settings(erased: @escaping () -> Void = {}) -> DataSettings {
-        DataSettings(setups: setups, logs: logs, usage: usage, erased: erased)
+        DataSettings(setups: setups, logs: logs, programs: programs, usage: usage, erased: erased)
     }
 
     @Test func exportHoldsEverythingStored() async throws {
         await setups.save(setup)
         await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: setup.start))
         await usage.record(.workoutDone)
+        await programs.save(Program(id: UUID(), goal: "surf", exercises: [], phases: [], claims: [], sources: []))
         let data = try await settings().export()
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let export = try decoder.decode(Export.self, from: data)
-        #expect(export.setup == setup && export.sessions.count == 1 && export.usage == ["workoutDone": 1])
+        #expect(
+            export.setup == setup && export.sessions.count == 1 && export.programs.map(\.goal) == ["surf"]
+                && export.usage == ["workoutDone": 1])
         #expect(await usage.events.last == .dataExported)
     }
 
     @Test func deleteAllAsksFirstThenErasesEverything() async {
         await setups.save(setup)
         await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: setup.start))
+        await programs.save(Program(id: UUID(), goal: "surf", exercises: [], phases: [], claims: [], sources: []))
         var erased = 0
         let s = settings { erased += 1 }
         s.askToDelete()
@@ -43,12 +48,13 @@ struct SettingsTests {
         let stored = await setups.stored
         let saved = await logs.saved
         let events = await usage.events
-        #expect(stored == nil && saved.isEmpty && events.isEmpty)
+        let researched = await programs.stored
+        #expect(stored == nil && saved.isEmpty && events.isEmpty && researched.isEmpty)
         #expect(erased == 1 && !s.confirmingDelete)
     }
 
     @Test func failuresAreReportedNotSwallowed() async {
-        let s = DataSettings(setups: setups, logs: BrokenLogs(), usage: usage, erased: {})
+        let s = DataSettings(setups: setups, logs: BrokenLogs(), programs: programs, usage: usage, erased: {})
         await #expect(throws: BrokenLogs.Broken.self) { try await s.export() }
         await s.deleteAll()
         #expect(s.failed)
@@ -70,7 +76,7 @@ struct SettingsTests {
         view.delete()
         for _ in 0..<50 where erased == 0 { await Task.yield() }
         #expect(erased == 1)
-        let broken = DataSettings(setups: setups, logs: BrokenLogs(), usage: usage, erased: {})
+        let broken = DataSettings(setups: setups, logs: BrokenLogs(), programs: programs, usage: usage, erased: {})
         await broken.deleteAll()
         #expect(ImageRenderer(content: SettingsView(settings: broken).frame(width: 390, height: 844)).cgImage != nil)
     }
