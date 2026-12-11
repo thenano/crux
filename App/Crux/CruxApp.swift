@@ -13,10 +13,9 @@ struct CruxApp: App {
     @State private var runner: WorkoutRunner?
 
     init() {
-        // Sync to the user's CloudKit private DB comes in M7; until then nothing leaves the device.
-        let config = ModelConfiguration(schema: Persistence.schema, cloudKitDatabase: .none)
         do {
-            container = try ModelContainer(for: Persistence.schema, configurations: config)
+            container = try ModelContainer(
+                for: Persistence.schema, configurations: Persistence.configurations(inMemory: false))
             programs = try SeedPrograms.load()
         } catch {
             fatalError("Store or bundled seeds failed to open: \(error)")

@@ -8,6 +8,8 @@ public enum GateError: Error, Equatable, Sendable {
     case invalidPhase(String)
     case duplicateExercise(Exercise.ID)
     case duplicateSource(Source.ID)
+    /// Which part is over its limit (exercises, phases, items, claims, cues, variants, text).
+    case tooLarge(String)
 }
 
 /// Applies the review to a researched Program. Keeps only claims backed by a verified (or, for practitioner
@@ -39,7 +41,8 @@ public enum ResearchGate {
             c.grade = min(grade, ceiling)
             return c
         }
-        let safe = Specification<Exercise>.safe(with: Set(request.conditions.filter(\.isActive).map(\.region)))
+        let injured = Set(request.conditions.filter(\.isActive).map(\.region))
+        let safe = Specification<Exercise>.safe(with: injured) && .spares(injured)
         let kept = Set(
             result.exercises
                 .filter { safe.isSatisfied(by: $0) && result.grade(of: $0.id) > .unsupported }
@@ -67,8 +70,28 @@ public enum ResearchGate {
         }
     }
 
+    /// Bounds on model output, so a runaway or hostile reply can't flood storage or the UI.
+    static let limits = (exercises: 40, phases: 12, items: 30, claims: 60, cues: 10, variants: 8, text: 1000)
+
+    static func checkSize(_ program: Program) throws(GateError) {
+        let l = limits
+        let texts =
+            [program.goal] + program.claims.map(\.statement) + program.phases.map(\.name)
+            + program.exercises.flatMap { [$0.name] + $0.cues } + program.sources.map(\.title)
+        let over = [
+            (program.exercises.count > l.exercises, "exercises"), (program.phases.count > l.phases, "phases"),
+            (program.phases.contains { $0.items.count > l.items }, "items"),
+            (program.claims.count > l.claims, "claims"),
+            (program.exercises.contains { $0.cues.count > l.cues }, "cues"),
+            (program.exercises.contains { $0.variants.count > l.variants }, "variants"),
+            (texts.contains { $0.count > l.text }, "text"),
+        ].first { $0.0 }
+        if let over { throw .tooLarge(over.1) }
+    }
+
     public static func validate(_ program: Program) throws(GateError) {
         guard program.sources.count <= maxSources else { throw .tooManySources }
+        try checkSize(program)
         var sourceIDs: Set<Source.ID> = []
         for s in program.sources {
             guard sourceIDs.insert(s.id).inserted else { throw .duplicateSource(s.id) }

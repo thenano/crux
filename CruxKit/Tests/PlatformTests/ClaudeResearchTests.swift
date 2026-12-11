@@ -36,7 +36,7 @@ struct ClaudeResearchTests {
 
     @Test func reviewerMapsGradesAndSeesOnlyClaimsAndSources() async throws {
         let http = FakeHTTP([(200, AIFixture.response(AIFixture.reviewJSON))])
-        let program = try Handoff.program(fromPasted: AIFixture.programJSON, id: Self.id)
+        let program = try Handoff.draft(fromPasted: AIFixture.programJSON, id: Self.id)
         let review = try await ClaudeReviewer(client: AnthropicClient(http: http, credential: .apiKey("k"))).review(
             program)
         #expect(review.claimGrades == [.moderate, .unsupported])
@@ -49,18 +49,31 @@ struct ClaudeResearchTests {
         #expect(prompt.contains(#""doi":"10.1186\/x""#) && prompt.contains(#""authors":["Cullinane FL"]"#))
     }
 
-    @Test func handoffRoundTrip() throws {
+    struct Verifies: SourceVerifier {
+        func verify(_ source: Source) async -> Verification { .resolved }
+    }
+
+    @Test func handoffRunsVerificationReviewAndTheGate() async throws {
         let prompt = try Handoff.researchPrompt(request)
         #expect(prompt.contains(Prompts.research) && prompt.contains(Schemas.program))
         let pasted = "Here you go:\n```json\n\(AIFixture.programJSON)\n```"
-        #expect(try Handoff.program(fromPasted: pasted, id: Self.id).exercises.count == 2)
-        let program = try Handoff.program(fromPasted: AIFixture.programJSON, id: Self.id)
-        #expect(try Handoff.reviewPrompt(program).contains(Schemas.review))
-        #expect(try Handoff.review(fromPasted: AIFixture.reviewJSON).claimGrades.count == 2)
+        let pending = try await Handoff.program(fromPasted: pasted, id: Self.id, verifier: Verifies())
+        #expect(pending.goal == "Tennis elbow")
+        #expect(pending.program.sources.allSatisfy { $0.verification == .resolved })
+        #expect(try Handoff.reviewPrompt(pending).contains(Schemas.review))
+        let review = AIFixture.reviewJSON.replacingOccurrences(of: #"["moderate","bogus"]"#, with: #"["moderate"]"#)
+        let program = try Handoff.finish(pending, reviewPasted: review, for: request)
+        #expect(program.claims.count == 1 && program.claims[0].grade == .moderate)
+    }
+
+    @Test func oversizedPastesAreRefused() {
+        #expect(throws: HandoffError.tooLong) {
+            try Handoff.extractJSON(String(repeating: " ", count: Handoff.maxPastedCharacters + 1))
+        }
     }
 
     @Test func reviewPromptListsURLWhenNoDOI() throws {
-        var program = try Handoff.program(fromPasted: AIFixture.programJSON, id: Self.id)
+        var program = try Handoff.draft(fromPasted: AIFixture.programJSON, id: Self.id)
         program.sources[0].doi = nil
         program.sources[0].url = URL(string: "https://lattice.com/x")
         #expect(try Prompts.review(program).contains(#""url":"https:\/\/lattice.com\/x""#))
@@ -71,7 +84,7 @@ struct ClaudeResearchTests {
             .replacingOccurrences(of: #""exit_criteria":"Pain ≤ 2/10""#, with: #""exit_criteria":"""#)
             .replacingOccurrences(of: #""doi":"10.1186/x""#, with: #""doi":"""#)
             .replacingOccurrences(of: #""edge_mm":null,"rest_seconds":120"#, with: #""edge_mm":0,"rest_seconds":120"#)
-        let p = try Handoff.program(fromPasted: json, id: Self.id)
+        let p = try Handoff.draft(fromPasted: json, id: Self.id)
         #expect(p.phases[0].exitCriteria == nil && p.sources[0].doi == nil)
         #expect(p.phases[0].items[1].load == .edge(mm: 20, kg: 0))
         let review = try Handoff.review(fromPasted: AIFixture.reviewJSON.replacingOccurrences(of: "null", with: "0"))
@@ -80,9 +93,9 @@ struct ClaudeResearchTests {
         #expect(sized.sources[0].sampleSize == 42)
     }
 
-    @Test func handoffRejectsNonJSON() {
-        #expect(Handoff.extractJSON("no json") == "no json")
-        #expect(throws: (any Error).self) { try Handoff.program(fromPasted: "nope", id: Self.id) }
+    @Test func handoffRejectsNonJSON() throws {
+        #expect(try Handoff.extractJSON("no json") == "no json")
+        #expect(throws: (any Error).self) { try Handoff.draft(fromPasted: "nope", id: Self.id) }
     }
 
     @Test func schemasAreValidJSONWithClosedObjects() throws {
@@ -122,7 +135,7 @@ struct ClaudeResearchTests {
 
     @Test func badRPEFailsTheWholeProgram() {
         let bad = AIFixture.programJSON.replacingOccurrences(of: #""target_rpe":6"#, with: #""target_rpe":11"#)
-        #expect(throws: DraftError.invalidRPE("wrist-ext")) { try Handoff.program(fromPasted: bad, id: Self.id) }
+        #expect(throws: DraftError.invalidRPE("wrist-ext")) { try Handoff.draft(fromPasted: bad, id: Self.id) }
     }
 
     @Test func draftLoadKindsMap() throws {

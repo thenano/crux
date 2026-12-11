@@ -5,7 +5,7 @@ import Testing
 @testable import Platform
 
 struct SeedProgramsTests {
-    static let program = try! Handoff.program(fromPasted: AIFixture.programJSON, id: UUID())
+    static let program = try! Handoff.draft(fromPasted: AIFixture.programJSON, id: UUID())
 
     @Test func decodesSortedByGoal() throws {
         var b = Self.program

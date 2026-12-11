@@ -1,11 +1,23 @@
 import SwiftData
 
-/// One SwiftData schema for everything stored on device. The app opens it on disk (file protection from the
-/// entitlement); tests and previews in memory.
+/// Everything stored on device. Two stores: session logs (may sync to the user's CloudKit private DB from M7) and
+/// usage counts, which never sync: they leave only through the user's own share. The app opens them on disk (file
+/// protection from the entitlement); tests and previews in memory.
 public enum Persistence {
     public static let schema = Schema([StoredSessionLog.self, StoredUsageCount.self])
 
+    public static func configurations(inMemory: Bool) -> [ModelConfiguration] {
+        [
+            ModelConfiguration(
+                "logs", schema: Schema([StoredSessionLog.self]), isStoredInMemoryOnly: inMemory,
+                cloudKitDatabase: .none),
+            ModelConfiguration(
+                "usage", schema: Schema([StoredUsageCount.self]), isStoredInMemoryOnly: inMemory,
+                cloudKitDatabase: .none),
+        ]
+    }
+
     public static func inMemory() throws -> ModelContainer {
-        try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true))
+        try ModelContainer(for: schema, configurations: configurations(inMemory: true))
     }
 }

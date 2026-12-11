@@ -37,6 +37,11 @@ extension Specification where Candidate == Exercise {
         Self { $0.demand == demand }
     }
 
+    /// Loads no injured region, unless it is rehab or mobility work. Doesn't rely on the model's contraindications.
+    public static func spares(_ injured: Set<Region>) -> Self {
+        Self { $0.regions.isDisjoint(with: injured) || $0.demand == .rehab || $0.demand == .mobility }
+    }
+
     /// Not contraindicated by any of these injured regions.
     public static func safe(with injured: Set<Region>) -> Self {
         Self { $0.contraindications.isDisjoint(with: injured) }

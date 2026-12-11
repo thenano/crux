@@ -13,13 +13,13 @@ public struct ResearchPipeline: Sendable {
     public func run(_ request: ResearchRequest) async throws -> Program {
         var program = try await researcher.research(request)
         try ResearchGate.validate(program)
-        program.sources = await verified(program.sources)
+        program.sources = await Self.verified(program.sources, by: verifier)
         let review = try await reviewer.review(program)
         return try ResearchGate.apply(review, to: program, for: request)
     }
 
     /// One at a time: registries rate-limit bursts.
-    func verified(_ sources: [Source]) async -> [Source] {
+    public static func verified(_ sources: [Source], by verifier: any SourceVerifier) async -> [Source] {
         var result = sources
         for i in result.indices { result[i].verification = await verifier.verify(result[i]) }
         return result

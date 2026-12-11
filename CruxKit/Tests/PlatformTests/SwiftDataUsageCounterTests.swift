@@ -14,6 +14,13 @@ struct SwiftDataUsageCounterTests {
         #expect(await counter.counts() == [.workoutSkip: 2, .workoutBack: 1])
     }
 
+    @Test func usageCountsHaveTheirOwnStore() {
+        let configs = Persistence.configurations(inMemory: false)
+        #expect(configs.map(\.name) == ["logs", "usage"])
+        #expect(configs[1].schema?.entities.map(\.name) == ["StoredUsageCount"])
+        #expect(configs.allSatisfy { !$0.isStoredInMemoryOnly })
+    }
+
     @Test func sharesTheContainerWithLogs() async throws {
         let container = try Persistence.inMemory()
         await SwiftDataUsageCounter(modelContainer: container).record(.workoutDone)

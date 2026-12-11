@@ -161,6 +161,47 @@ struct ResearchGateTests {
         #expect(throws: GateError.tooManySources) { try ResearchGate.apply(F.review, to: p, for: F.request) }
     }
 
+    @Test func injuredRegionsOnlyTakeRehabOrMobilityWhateverTheModelSays() throws {
+        var p = F.program
+        p.exercises[0].demand = .strength
+        p.claims[1].sourceIDs = ["rct"]
+        var request = F.request
+        request.conditions = [ConditionSummary(Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4)))]
+        #expect(try ResearchGate.apply(F.review, to: p, for: request).exercises.map(\.id) == ["crystals"])
+        p.exercises[0].demand = .mobility
+        #expect(try ResearchGate.apply(F.review, to: p, for: request).exercises.count == 2)
+    }
+
+    @Test(arguments: [
+        ("exercises", 41), ("phases", 13), ("items", 31), ("claims", 61), ("cues", 11), ("variants", 9), ("text", 1001),
+    ])
+    func oversizedProgramsAreRejected(_ part: String, _ n: Int) {
+        var p = F.program
+        let long = String(repeating: "x", count: n)
+        switch part {
+        case "exercises":
+            p.exercises = (0..<n).map {
+                var e = F.crystals; e.id = "e\($0)"; return e
+            }
+        case "phases": p.phases = Array(repeating: p.phases[0], count: n)
+        case "items": p.phases[0].items = Array(repeating: p.phases[0].items[0], count: n)
+        case "claims": p.claims = Array(repeating: p.claims[0], count: n)
+        case "cues": p.exercises[0].cues = Array(repeating: "c", count: n)
+        case "variants": p.exercises[0].variants = Array(repeating: .bodyweight, count: n)
+        default: p.exercises[0].cues = [long]
+        }
+        #expect(throws: GateError.tooLarge(part)) { try ResearchGate.validate(p) }
+    }
+
+    @Test func longGoalAndNamesAreRejected() {
+        var p = F.program
+        p.goal = String(repeating: "g", count: 1001)
+        #expect(throws: GateError.tooLarge("text")) { try ResearchGate.validate(p) }
+        p = F.program
+        p.claims[0].statement = String(repeating: "s", count: 1001)
+        #expect(throws: GateError.tooLarge("text")) { try ResearchGate.validate(p) }
+    }
+
     @Test func dropsExercisesContraindicatedByActiveConditions() throws {
         var p = F.program
         p.exercises[0].contraindications = [.elbows]
