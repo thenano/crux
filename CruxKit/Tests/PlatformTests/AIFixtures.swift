@@ -15,7 +15,7 @@ enum AIFixture {
         "rest_seconds":120,"target_rpe":7}]}],
         "claims":[{"statement":"Eccentric loading reduces pain","exercise_ids":["wrist-ext"],"source_ids":["cullinane-2014"]}],
         "sources":[{"id":"cullinane-2014","title":"Eccentric exercise for lateral elbow tendinopathy","authors":["Cullinane FL"],
-        "year":2014,"kind":"systematicReview","doi":"10.1/x","url":null,"peer_reviewed":true}]}
+        "year":2014,"kind":"systematicReview","doi":"10.1186/x","url":null,"peer_reviewed":true}]}
         """#
 
     static let reviewJSON = #"""

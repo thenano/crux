@@ -6,7 +6,8 @@ import Testing
 
 struct CrossrefVerifierTests {
     static func source(
-        doi: String? = "10.1/abc", url: URL? = nil, title: String = "Eccentric training for lateral elbow tendinopathy",
+        doi: String? = "10.1186/abc", url: URL? = nil,
+        title: String = "Eccentric training for lateral elbow tendinopathy",
         authors: [String] = ["Tyler TF"], year: Int = 2010
     ) -> Source {
         Source(id: "s", title: title, authors: authors, year: year, kind: .rct, doi: doi, url: url, peerReviewed: true)
@@ -29,7 +30,7 @@ struct CrossrefVerifierTests {
     @Test func matchingWorkResolvesAndSendsOnlyTheDOI() async {
         let (v, http) = await verify(Self.source(), [(200, Self.work())])
         #expect(v == .resolved)
-        #expect(http.requests.map(\.url?.absoluteString) == ["https://api.crossref.org/works/10.1/abc"])
+        #expect(http.requests.map(\.url?.absoluteString) == ["https://api.crossref.org/works/10.1186/abc"])
         #expect(http.requests[0].value(forHTTPHeaderField: "User-Agent") == "Crux/1.0")
     }
 
@@ -66,27 +67,25 @@ struct CrossrefVerifierTests {
     }
 
     @Test func doiIsPathEncoded() async {
-        let (_, http) = await verify(Self.source(doi: "10.1016/S0140-6736(97)11096-0 x"), [(404, "")])
+        let (_, http) = await verify(Self.source(doi: "10.1016/S0140-6736(97)11096-0"), [(404, "")])
         #expect(
-            http.requests[0].url?.absoluteString == "https://api.crossref.org/works/10.1016/S0140-6736(97)11096-0%20x")
+            http.requests[0].url?.absoluteString == "https://api.crossref.org/works/10.1016/S0140-6736(97)11096-0")
     }
 
-    @Test func urlSourcesAreFetched() async {
-        let url = URL(string: "https://latticetraining.com/blog/x")!
-        let (ok, http) = await verify(Self.source(doi: nil, url: url), [(200, "")])
-        #expect(ok == .resolved && http.requests[0].url == url)
-        #expect(await verify(Self.source(doi: nil, url: url), [(404, "")]).0 == .mismatch)
-        #expect(await verify(Self.source(doi: nil, url: url), [(500, "")]).0 == .unchecked)
-        #expect(await verify(Self.source(doi: nil, url: url), error: URLError(.timedOut)).0 == .unchecked)
+    @Test func linkOnlySourcesAreNeverFetched() async {
+        let (v, http) = await verify(Self.source(doi: nil, url: URL(string: "https://evil.example/?pain=6")!))
+        #expect(v == .unchecked && http.requests.isEmpty)
     }
 
-    @Test func nonWebURLsAreRejectedWithoutRequest() async {
-        let (v, http) = await verify(Self.source(doi: nil, url: URL(string: "file:///etc/passwd")!))
+    @Test(arguments: ["10.1/x", "not-a-doi", "10.1186/../../members", "10.1186/x?q=1", "10.1186/a b"])
+    func malformedDOIsAreRejectedWithoutRequest(_ doi: String) async {
+        let (v, http) = await verify(Self.source(doi: doi))
         #expect(v == .mismatch && http.requests.isEmpty)
     }
 
-    @Test func noDOIOrURLStaysUnchecked() async {
-        #expect(await verify(Self.source(doi: nil)).0 == .unchecked)
+    @Test func authorsMatchWholeWordsOnly() async {
+        #expect(await verify(Self.source(authors: ["Lin X"]), [(200, Self.work(family: "Li"))]).0 == .mismatch)
+        #expect(await verify(Self.source(authors: ["Li X"]), [(200, Self.work(family: "Li"))]).0 == .resolved)
     }
 
     @Test func similarityIsJaccard() {

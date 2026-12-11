@@ -61,8 +61,19 @@ struct ProgramDraft: Codable, Sendable {
     let sources: [SourceDraft]
 
     /// Claims start ungraded and sources unchecked: the verifier and reviewer decide.
-    func program(id: UUID) -> Program {
-        Program(
+    func program(id: UUID) throws(DraftError) -> Program {
+        var mapped: [ProgramPhase] = []
+        for p in phases {
+            var items: [Prescription] = []
+            for item in p.items { items.append(try item.prescription()) }
+            mapped.append(
+                ProgramPhase(
+                    name: p.name, weeks: p.weeks, sessionsPerWeek: p.sessionsPerWeek, items: items,
+                    exitCriteria: p.exitCriteria, deload: p.deload
+                )
+            )
+        }
+        return Program(
             id: id, goal: goal,
             exercises: exercises.map { e in
                 Exercise(
@@ -74,13 +85,7 @@ struct ProgramDraft: Codable, Sendable {
                     media: Self.webURL(e.mediaUrl)
                 )
             },
-            phases: phases.map { p in
-                ProgramPhase(
-                    name: p.name, weeks: p.weeks, sessionsPerWeek: p.sessionsPerWeek,
-                    items: p.items.map(\.prescription),
-                    exitCriteria: p.exitCriteria, deload: p.deload
-                )
-            },
+            phases: mapped,
             claims: claims.map {
                 Claim(
                     statement: $0.statement, exerciseIDs: Set($0.exerciseIds), sourceIDs: $0.sourceIds,
@@ -95,16 +100,22 @@ struct ProgramDraft: Codable, Sendable {
         )
     }
 
-    /// Only http(s) links survive.
+    /// Only https links with a host survive.
     static func webURL(_ string: String?) -> URL? {
-        guard let string, let url = URL(string: string), ["https", "http"].contains(url.scheme?.lowercased())
+        guard let string, let url = URL(string: string), url.scheme?.lowercased() == "https", url.host() != nil
         else { return nil }
         return url
     }
 }
 
+enum DraftError: Error, Equatable {
+    case invalidRPE(String)
+}
+
 extension ProgramDraft.ItemDraft {
-    var prescription: Prescription {
+    /// RPE outside 1...10 is rejected, not clamped.
+    func prescription() throws(DraftError) -> Prescription {
+        guard (1...10).contains(targetRpe) else { throw .invalidRPE(exerciseId) }
         let load: Load =
             switch loadKind {
             case .bodyweight: .bodyweight

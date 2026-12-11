@@ -1,7 +1,8 @@
 import Domain
 import Foundation
 
-/// Checks a source against Crossref (DOI) or by fetching its URL. Sends only the DOI or URL.
+/// Checks a source's DOI against Crossref. Sends only the DOI. Model-supplied URLs are never fetched from the
+/// device (privacy, SSRF): link-only sources stay `unchecked` and only the reviewer can confirm practitioner ones.
 public struct CrossrefVerifier: SourceVerifier {
     let http: any HTTPClient
 
@@ -10,9 +11,9 @@ public struct CrossrefVerifier: SourceVerifier {
     }
 
     public func verify(_ source: Source) async -> Verification {
-        if let doi = source.doi { return await check(doi: doi, against: source) }
-        if let url = source.url { return await check(url: url) }
-        return .unchecked
+        guard let doi = source.doi else { return .unchecked }
+        guard doi.wholeMatch(of: /10\.\d{4,9}\/[^\s?#]+/) != nil, !doi.contains("..") else { return .mismatch }
+        return await check(doi: doi, against: source)
     }
 
     func check(doi: String, against source: Source) async -> Verification {
@@ -25,16 +26,6 @@ public struct CrossrefVerifier: SourceVerifier {
         return Self.compare(work, with: source)
     }
 
-    func check(url: URL) async -> Verification {
-        guard ["https", "http"].contains(url.scheme?.lowercased()) else { return .mismatch }
-        guard let (_, response) = try? await http.data(for: URLRequest(url: url)) else { return .unchecked }
-        switch response.statusCode {
-        case 200..<400: return .resolved
-        case 404, 410: return .mismatch
-        default: return .unchecked
-        }
-    }
-
     static func compare(_ work: Work, with source: Source) -> Verification {
         let title = work.title?.first ?? ""
         if work.updatedBy?.contains(where: { $0.type == "retraction" }) == true
@@ -43,20 +34,21 @@ public struct CrossrefVerifier: SourceVerifier {
             return .retracted
         }
         let year = work.issued?.dateParts.first?.first
-        let cited = source.authors.joined(separator: " ").lowercased()
+        let cited = Set(source.authors.flatMap(words))
         let authorMatches =
             source.authors.isEmpty
-            || (work.author ?? []).contains { $0.family.map { cited.contains($0.lowercased()) } ?? false }
+            || (work.author ?? []).contains { $0.family.map { !cited.isDisjoint(with: words($0)) } ?? false }
         let matches =
             similarity(title, source.title) >= 0.6 && year.map { abs($0 - source.year) <= 1 } == true && authorMatches
         return matches ? .resolved : .mismatch
     }
 
+    static func words(_ s: String) -> Set<Substring> {
+        Set(s.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }))
+    }
+
     /// Jaccard similarity of lowercase word sets.
     static func similarity(_ a: String, _ b: String) -> Double {
-        func words(_ s: String) -> Set<Substring> {
-            Set(s.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }))
-        }
         let (x, y) = (words(a), words(b))
         guard !x.isEmpty || !y.isEmpty else { return 0 }
         return Double(x.intersection(y).count) / Double(x.union(y).count)

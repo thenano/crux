@@ -11,9 +11,10 @@ public enum SourceKind: String, Codable, Sendable {
     case systematicReview, rct, cohort, caseSeries, practitioner, opinion
 }
 
-/// Deterministic check result: DOI/URL resolves and metadata matches.
+/// Source check result. `resolved`: DOI found and metadata matches. `reviewed`: practitioner link with no DOI,
+/// confirmed by the independent reviewer (the device never fetches model-supplied URLs).
 public enum Verification: String, Codable, Sendable {
-    case unchecked, resolved, mismatch, retracted
+    case unchecked, resolved, reviewed, mismatch, retracted
 }
 
 /// A study, book, or practitioner protocol cited by a Program.
@@ -44,7 +45,7 @@ public struct Source: Identifiable, Hashable, Codable, Sendable {
     }
 
     /// Only verified sources count as support.
-    public var counts: Bool { verification == .resolved }
+    public var counts: Bool { verification == .resolved || verification == .reviewed }
 }
 
 /// A statement in a Program ("eccentric wrist extension reduces lateral elbow pain"), the exercises it backs,

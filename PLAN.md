@@ -48,9 +48,10 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 ## Research
 `Researcher` strategy → Program + sources → source review → safety → user reviews (sources shown) → stored, reused.
 - **Generate:** remote model with web search, asked for exercises, dosing, progression and the sources behind each claim. Practitioner sources (Camp4/Nelson, Lattice, López, Anderson, Hooper's Beta) allowed, labelled as such.
-- **Verify (deterministic):** DOI/URL resolves; Crossref title/authors/year match; retraction notice → reject. Sends only DOIs/URLs.
+- **Verify (deterministic):** DOI → Crossref title/authors/year match; retraction → reject. Sends only DOIs. The device never fetches model-supplied URLs; link-only practitioner sources count only once the reviewer confirms them.
 - **Review (separate model call):** per source — type (systematic review, RCT, cohort, case, expert/practitioner, opinion), peer review, sample size, conflicts, whether it supports the claim. Grades each claim; unsupported or bogus → dropped.
-- **Gate:** no source or only rejected sources → Program rejected. Evidence grade shown per exercise.
+- **Gate:** no source or only rejected sources → Program rejected. Grade capped by source kind. Load/dose bounds; exercises contraindicated by active conditions dropped. Evidence grade shown per exercise.
+- **Privacy:** request is de-identified; conditions sent only with per-provider health opt-in. Review prompt marks model/web text as untrusted data.
 - **Seed:** bundled Programs (climbing core, common rehab) made by the same pipeline at dev time, for offline use.
 
 ## AI
@@ -99,7 +100,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
 ## Milestones
 - **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. Left: app project (needs Xcode), personal team.*
 - **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Deferred: outdoor fun days (needs onboarding input, M4).*
-- **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs.
+- **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs. *Done: all but seed Programs (needs a live key run). Security review done and fixed.*
 - **M3** Workout runner + logging.
 - **M4** Onboarding (free-text goals, on-demand equipment), Today/Plan, contexts.
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.

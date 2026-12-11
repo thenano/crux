@@ -12,9 +12,10 @@ public struct ResearchPipeline: Sendable {
 
     public func run(_ request: ResearchRequest) async throws -> Program {
         var program = try await researcher.research(request)
+        try ResearchGate.validate(program)
         program.sources = await verified(program.sources)
         let review = try await reviewer.review(program)
-        return try ResearchGate.apply(review, to: program)
+        return try ResearchGate.apply(review, to: program, for: request)
     }
 
     func verified(_ sources: [Source]) async -> [Source] {

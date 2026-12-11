@@ -37,6 +37,8 @@ enum ResearchFixture {
         )
     }
 
+    static let request = ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult)
+
     static let review = Review(
         sources: [
             SourceAssessment(sourceID: "rct", kind: .rct, peerReviewed: true, sampleSize: 60, credible: true),
@@ -50,7 +52,7 @@ struct ResearchGateTests {
     typealias F = ResearchFixture
 
     @Test func keepsOnlyWhatCredibleVerifiedSourcesSupport() throws {
-        let result = try ResearchGate.apply(F.review, to: F.program)
+        let result = try ResearchGate.apply(F.review, to: F.program, for: F.request)
         #expect(result.exercises.map(\.id) == ["wrist-curl"])
         #expect(result.phases.map(\.name) == ["Loading"])
         #expect(result.phases[0].items.map(\.exerciseID) == ["wrist-curl"])
@@ -64,23 +66,27 @@ struct ResearchGateTests {
     @Test func firstAssessmentOfASourceWins() throws {
         var review = F.review
         review.sources.append(SourceAssessment(sourceID: "rct", kind: .opinion, peerReviewed: false, credible: false))
-        #expect(try ResearchGate.apply(review, to: F.program).sources.map(\.id) == ["rct"])
+        #expect(try ResearchGate.apply(review, to: F.program, for: F.request).sources.map(\.id) == ["rct"])
     }
 
     @Test func rejectsWhenNothingSurvives() {
         let review = Review(sources: F.review.sources, claimGrades: [.unsupported, .high])
-        #expect(throws: GateError.noSupportedExercises) { try ResearchGate.apply(review, to: F.program) }
+        #expect(throws: GateError.noSupportedExercises) {
+            try ResearchGate.apply(review, to: F.program, for: F.request)
+        }
     }
 
     @Test func rejectsReviewOfDifferentClaims() {
         let review = Review(sources: [], claimGrades: [.high])
-        #expect(throws: GateError.reviewMismatch) { try ResearchGate.apply(review, to: F.program) }
+        #expect(throws: GateError.reviewMismatch) { try ResearchGate.apply(review, to: F.program, for: F.request) }
     }
 
     @Test func rejectsDuplicateExercises() {
         var p = F.program
         p.exercises.append(F.wristCurl)
-        #expect(throws: GateError.duplicateExercise("wrist-curl")) { try ResearchGate.apply(F.review, to: p) }
+        #expect(throws: GateError.duplicateExercise("wrist-curl")) {
+            try ResearchGate.apply(F.review, to: p, for: F.request)
+        }
     }
 
     @Test(arguments: [(0, 1), (53, 1), (4, 0), (4, 8)])
@@ -88,7 +94,7 @@ struct ResearchGateTests {
         var p = F.program
         p.phases[0].weeks = weeks
         p.phases[0].sessionsPerWeek = sessions
-        #expect(throws: GateError.invalidPhase("Loading")) { try ResearchGate.apply(F.review, to: p) }
+        #expect(throws: GateError.invalidPhase("Loading")) { try ResearchGate.apply(F.review, to: p, for: F.request) }
     }
 
     @Test(arguments: [
@@ -100,13 +106,115 @@ struct ResearchGateTests {
     func rejectsUnsafeDosing(_ item: Prescription) {
         var p = F.program
         p.phases[0].items = [item]
-        #expect(throws: GateError.invalidDose(item.exerciseID)) { try ResearchGate.apply(F.review, to: p) }
+        #expect(throws: GateError.invalidDose(item.exerciseID)) {
+            try ResearchGate.apply(F.review, to: p, for: F.request)
+        }
+    }
+
+    @Test(arguments: [
+        Load.addedKg(-61), .addedKg(61), .weight(-1), .weight(201), .edge(mm: 5, kg: 0), .edge(mm: 41, kg: 0),
+        .edge(mm: 20, kg: 61), .edge(mm: 20, kg: -61),
+    ])
+    func rejectsUnsafeLoads(_ load: Load) {
+        var p = F.program
+        p.phases[0].items[0].load = load
+        #expect(throws: GateError.invalidDose("wrist-curl")) { try ResearchGate.apply(F.review, to: p, for: F.request) }
+    }
+
+    @Test func fingerHangsCapAtSixtySeconds() throws {
+        var p = F.program
+        p.phases[0].items = [F.rx("wrist-curl", dose: .time(.seconds(61)))]
+        p.phases[0].items[0].load = .edge(mm: 20, kg: 0)
+        #expect(throws: GateError.invalidDose("wrist-curl")) { try ResearchGate.apply(F.review, to: p, for: F.request) }
+        p.phases[0].items[0].dose = .time(.seconds(10))
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+        p.phases[0].items[0].dose = .reps(5)
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+        p.phases[0].items[0].load = .addedKg(10)
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+        p.phases[0].items[0].load = .band
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
+    }
+
+    @Test func rejectsDuplicateSources() {
+        var p = F.program
+        p.sources.append(F.source("rct"))
+        #expect(throws: GateError.duplicateSource("rct")) { try ResearchGate.apply(F.review, to: p, for: F.request) }
+    }
+
+    @Test func rejectsTooManySources() {
+        var p = F.program
+        p.sources = (0...ResearchGate.maxSources).map { F.source("s\($0)") }
+        #expect(throws: GateError.tooManySources) { try ResearchGate.apply(F.review, to: p, for: F.request) }
+    }
+
+    @Test func dropsExercisesContraindicatedByActiveConditions() throws {
+        var p = F.program
+        p.exercises[0].contraindications = [.elbows]
+        p.claims[1].sourceIDs = ["rct"]
+        let sore = Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4))
+        var request = F.request
+        request.conditions = [ConditionSummary(sore)]
+        let result = try ResearchGate.apply(F.review, to: p, for: request)
+        #expect(result.exercises.map(\.id) == ["crystals"])
+        var healed = sore
+        healed.phase = .healed
+        request.conditions = [ConditionSummary(healed)]
+        #expect(try ResearchGate.apply(F.review, to: p, for: request).exercises.count == 2)
+    }
+
+    @Test(arguments: [
+        (SourceKind.systematicReview, EvidenceGrade.high), (.rct, .high), (.cohort, .low), (.caseSeries, .low),
+        (.practitioner, .practitioner), (.opinion, .opinion),
+    ])
+    func gradeIsCappedBySourceKind(kind: SourceKind, cap: EvidenceGrade) throws {
+        var review = F.review
+        review.sources[0].kind = kind
+        review.claimGrades = [.high, .high]
+        #expect(try ResearchGate.apply(review, to: F.program, for: F.request).claims[0].grade == cap)
+    }
+
+    @Test func reviewerConfirmsPractitionerLinksOnly() throws {
+        var p = F.program
+        p.sources[0] = Source(
+            id: "rct", title: "Lattice", authors: [], year: 2020, kind: .opinion,
+            url: URL(string: "https://lattice.com"),
+            peerReviewed: false
+        )
+        var review = F.review
+        review.sources[0].kind = .practitioner
+        let result = try ResearchGate.apply(review, to: p, for: F.request)
+        #expect(result.sources[0].verification == .reviewed && result.grade(of: "wrist-curl") == .practitioner)
+        review.sources[0].kind = .rct
+        #expect(throws: GateError.noSupportedExercises) { try ResearchGate.apply(review, to: p, for: F.request) }
+        p.sources[0].url = nil
+        review.sources[0].kind = .practitioner
+        #expect(throws: GateError.noSupportedExercises) { try ResearchGate.apply(review, to: p, for: F.request) }
+    }
+
+    @Test func deidentifiedRequestSendsHealthOnlyWhenOptedIn() {
+        let profile = Profile(
+            ageBand: .over40, experience: .advanced, grades: [], days: [], minutesPerSession: 60, locations: [],
+            weightKg: 70
+        )
+        var old = Condition(id: Fixture.id, region: .legs, side: .left, pain: Pain(2))
+        old.phase = .healed
+        let conditions = [Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4)), old]
+        let shared = ResearchRequest.deidentified(
+            goal: "g", profile: profile, conditions: conditions, equipment: ["band"], shareHealth: true
+        )
+        #expect(shared.conditions.map(\.region) == [.elbows] && shared.ageBand == .over40)
+        #expect(shared.experience == .advanced && shared.equipment == ["band"])
+        let withheld = ResearchRequest.deidentified(
+            goal: "g", profile: profile, conditions: conditions, equipment: [], shareHealth: false
+        )
+        #expect(withheld.conditions.isEmpty)
     }
 
     @Test func acceptsTimedDose() throws {
         var p = F.program
         p.phases[0].items = [F.rx("wrist-curl", dose: .time(.seconds(45)))]
-        #expect(try ResearchGate.apply(F.review, to: p).phases.count == 1)
+        #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
     }
 
     @Test func requestKeepsOnlyConditionSummary() throws {
