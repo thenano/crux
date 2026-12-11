@@ -5,9 +5,11 @@ import Foundation
 /// device (privacy, SSRF): link-only sources stay `unchecked` and only the reviewer can confirm practitioner ones.
 public struct CrossrefVerifier: SourceVerifier {
     let http: any HTTPClient
+    let retryDelay: Duration
 
-    public init(http: any HTTPClient) {
+    public init(http: any HTTPClient, retryDelay: Duration = .seconds(2)) {
         self.http = http
+        self.retryDelay = retryDelay
     }
 
     public func verify(_ source: Source) async -> Verification {
@@ -19,7 +21,12 @@ public struct CrossrefVerifier: SourceVerifier {
     func check(doi: String, against source: Source) async -> Verification {
         var request = URLRequest(url: URL(string: "https://api.crossref.org/works/")!.appending(path: doi))
         request.setValue("Crux/1.0", forHTTPHeaderField: "User-Agent")
-        guard let (data, response) = try? await http.data(for: request) else { return .unchecked }
+        var reply = try? await http.data(for: request)
+        for _ in 0..<2 where reply?.1.statusCode == 429 {
+            try? await Task.sleep(for: retryDelay)
+            reply = try? await http.data(for: request)
+        }
+        guard let (data, response) = reply else { return .unchecked }
         if response.statusCode == 404 { return .mismatch }
         guard response.statusCode == 200, let work = try? JSONDecoder().decode(Envelope.self, from: data).message
         else { return .unchecked }

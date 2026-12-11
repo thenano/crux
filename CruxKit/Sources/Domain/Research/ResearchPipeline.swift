@@ -18,14 +18,10 @@ public struct ResearchPipeline: Sendable {
         return try ResearchGate.apply(review, to: program, for: request)
     }
 
+    /// One at a time: registries rate-limit bursts.
     func verified(_ sources: [Source]) async -> [Source] {
-        await withTaskGroup(of: (Int, Verification).self) { group in
-            for (i, source) in sources.enumerated() {
-                group.addTask { (i, await verifier.verify(source)) }
-            }
-            var result = sources
-            for await (i, verification) in group { result[i].verification = verification }
-            return result
-        }
+        var result = sources
+        for i in result.indices { result[i].verification = await verifier.verify(result[i]) }
+        return result
     }
 }

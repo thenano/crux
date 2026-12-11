@@ -24,7 +24,7 @@ struct CrossrefVerifierTests {
         Verification, FakeHTTP
     ) {
         let http = FakeHTTP(responses, error: error)
-        return (await CrossrefVerifier(http: http).verify(source), http)
+        return (await CrossrefVerifier(http: http, retryDelay: .zero).verify(source), http)
     }
 
     @Test func matchingWorkResolvesAndSendsOnlyTheDOI() async {
@@ -54,6 +54,17 @@ struct CrossrefVerifierTests {
 
     @Test func missingFieldsMismatch() async {
         #expect(await verify(Self.source(), [(200, #"{"message":{}}"#)]).0 == .mismatch)
+    }
+
+    @Test func retriesRateLimitTwice() async {
+        let (ok, http) = await verify(Self.source(), [(429, ""), (429, ""), (200, Self.work())])
+        #expect(ok == .resolved && http.requests.count == 3)
+        let (limited, again) = await verify(Self.source(), [(429, ""), (429, ""), (429, ""), (200, Self.work())])
+        #expect(limited == .unchecked && again.requests.count == 3)
+    }
+
+    @Test func defaultRetryDelayIsTwoSeconds() {
+        #expect(CrossrefVerifier(http: FakeHTTP()).retryDelay == .seconds(2))
     }
 
     @Test func unknownDOIMismatches() async {
