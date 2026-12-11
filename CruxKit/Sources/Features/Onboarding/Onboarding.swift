@@ -8,7 +8,7 @@ import Observation
 @MainActor @Observable
 public final class Onboarding {
     public enum Page: Int, CaseIterable, Sendable {
-        case goal, conditions, you, days, minutes, places
+        case goal, conditions, you, days, minutes, places, equipment
     }
 
     public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
@@ -34,6 +34,8 @@ public final class Onboarding {
     public var minutes = 60
     /// In the order picked; the first is where sessions are built for.
     public private(set) var places: [String] = []
+    /// What each place has; a newly picked place starts from its type's defaults.
+    public private(set) var equipment: [String: Set<Equipment>] = [:]
     public private(set) var pending: Task<Void, Never>?
 
     let programs: [Program]
@@ -75,6 +77,7 @@ public final class Onboarding {
         days = setup.profile.days
         minutes = setup.profile.minutesPerSession
         places = setup.profile.locations.map(\.name)
+        equipment = setup.profile.locations.reduce(into: [:]) { $0[$1.name] = $1.equipment }
     }
 
     public var isEditing: Bool { saved != nil }
@@ -93,7 +96,7 @@ public final class Onboarding {
     public var canAdvance: Bool {
         switch page {
         case .goal: broad != nil || goalID != nil || !goalText.trimmingCharacters(in: .whitespaces).isEmpty
-        case .conditions, .you, .minutes: true
+        case .conditions, .you, .minutes, .equipment: true
         case .days: !days.isEmpty
         case .places: !places.isEmpty
         }
@@ -140,7 +143,24 @@ public final class Onboarding {
     }
 
     public func toggle(place: String) {
-        if let k = places.firstIndex(of: place) { places.remove(at: k) } else { places.append(place) }
+        if let k = places.firstIndex(of: place) {
+            places.remove(at: k)
+        } else {
+            places.append(place)
+            if equipment[place] == nil { equipment[place] = Equipment.defaults(for: place) }
+        }
+    }
+
+    public func toggle(_ item: Equipment, at place: String) {
+        equipment[place] = equipment(at: place).symmetricDifference([item])
+        record(.onboardingEquipment)
+    }
+
+    public func equipment(at place: String) -> Set<Equipment> { equipment[place] ?? [] }
+
+    /// For a place's checklist row.
+    public func toggler(at place: String) -> (Equipment) -> Void {
+        { [weak self] in self?.toggle($0, at: place) }
     }
 
     public func finish(now: Date, calendar: Calendar = .current) -> Setup {
@@ -153,7 +173,9 @@ public final class Onboarding {
         let base = BroadGoal.baseGoals(in: programs, makeID: makeID)
         let kept = saved?.profile.locations ?? []
         let locations = places.map { name in
-            kept.first { $0.name == name } ?? Location(id: makeID(), name: name, equipment: [])
+            var place = kept.first { $0.name == name } ?? Location(id: makeID(), name: name, equipment: [])
+            place.equipment = equipment(at: name)
+            return place
         }
         var seen = Set<Goal.ID>()
         let goals = (main + side + base).map(reuse).filter { seen.insert($0.id).inserted }

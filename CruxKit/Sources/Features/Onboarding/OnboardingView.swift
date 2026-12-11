@@ -104,6 +104,17 @@ public struct OnboardingView: View {
                     options: model.placeOptions.map { ($0, $0) }, selected: Set(model.places), columns: 2,
                     select: model.toggle(place:))
             }
+        case .equipment:
+            VStack(alignment: .leading, spacing: Space.l) {
+                Text("Tick what each place has. Household items are assumed. Change it any time with Edit plan.")
+                    .font(.subheadline).foregroundStyle(Palette.muted)
+                ForEach(model.places, id: \.self) { place in
+                    Text(place).font(.headline).foregroundStyle(Palette.text)
+                    ChoiceRow(
+                        options: Equipment.checklist.map { ($0, Equipment.label($0)) },
+                        selected: model.equipment(at: place), columns: 2, select: model.toggler(at: place))
+                }
+            }
         }
     }
 
@@ -115,6 +126,7 @@ public struct OnboardingView: View {
         case .days: "Which days?"
         case .minutes: "How long per session?"
         case .places: "Where do you train?"
+        case .equipment: "What's there?"
         }
     }
 

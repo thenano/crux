@@ -95,11 +95,14 @@ struct OnboardingTests {
         o.toggle(place: "Home board")
         #expect(o.canAdvance)
         o.next()
-        #expect(o.page == .places)
+        #expect(o.page == .equipment && o.canAdvance && o.isLast)
+        o.next()
+        #expect(o.page == .equipment)
+        o.back()
         o.back()
         #expect(o.page == .minutes)
         await o.pending?.value
-        #expect(await usage.events.filter { $0 == .onboardingNext }.count == 5)
+        #expect(await usage.events.filter { $0 == .onboardingNext }.count == 6)
         #expect(await usage.events.contains(.onboardingBack))
     }
 
@@ -276,6 +279,31 @@ struct OnboardingTests {
         return ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil
     }
 
+    @Test func eachPlaceStartsFromItsDefaultsAndCanBeTicked() async {
+        let o = onboarding()
+        o.toggle(place: "Home board")
+        o.toggle(place: "Garage")
+        #expect(o.equipment["Home board"] == Equipment.defaults(for: "Home board") && o.equipment["Garage"] == [])
+        o.toggler(at: "Garage")("rings")
+        #expect(o.equipment(at: "Moon") == [])
+        o.toggle("hangboard", at: "Home board")
+        o.toggle(place: "Home board")
+        o.toggle(place: "Home board")
+        #expect(o.equipment["Home board"] == ["pull-up-bar", "band"])
+        o.toggle(.monday)
+        let setup = o.finish(now: .now)
+        #expect(setup.profile.locations.map(\.equipment) == [["rings"], ["pull-up-bar", "band"]])
+        await o.pending?.value
+        #expect(await usage.events.contains(.onboardingEquipment))
+        let edit = Onboarding(editing: setup, programs: [], usage: usage)
+        #expect(edit.equipment["Garage"] == ["rings"])
+        edit.toggle("rings", at: "Garage")
+        let after = edit.finish(now: .now)
+        #expect(
+            after.profile.locations[0].equipment.isEmpty
+                && after.profile.locations[0].id == setup.profile.locations[0].id)
+    }
+
     @Test func choicesAndThePrimaryButton() {
         let o = Onboarding(programs: [fingers], usage: usage)
         o.choose(.new)
@@ -289,8 +317,8 @@ struct OnboardingTests {
         o.pick(goal: fingers.id)
         view.primary()
         #expect(o.page == .conditions)
-        o.page = .places
         o.toggle(place: "Gym")
+        o.page = .equipment
         view.primary(now: .now)
         #expect(finished.count == 1 && finished[0].goals[0].id != finished[0].profile.locations[0].id)
     }
