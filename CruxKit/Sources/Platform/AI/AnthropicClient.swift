@@ -3,7 +3,8 @@ import Foundation
 
 public enum AIError: Error, Equatable, Sendable {
     case badKey
-    case http(Int)
+    /// Status and the API's error message (never contains the key).
+    case http(Int, String)
     case refused
     case truncated
     case tooManyPauses
@@ -90,7 +91,9 @@ public struct AnthropicClient: Sendable {
         switch response.statusCode {
         case 200: return try JSONDecoder().decode(JSONValue.self, from: data)
         case 401, 403: throw AIError.badKey
-        default: throw AIError.http(response.statusCode)
+        default:
+            let message = (try? JSONDecoder().decode(JSONValue.self, from: data))?["error"]?["message"]?.string ?? ""
+            throw AIError.http(response.statusCode, message)
         }
     }
 

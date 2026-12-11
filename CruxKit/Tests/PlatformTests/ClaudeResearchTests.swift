@@ -66,6 +66,20 @@ struct ClaudeResearchTests {
         #expect(try Prompts.review(program).contains(#""url":"https:\/\/lattice.com\/x""#))
     }
 
+    @Test func emptyAndZeroMeanNone() throws {
+        let json = AIFixture.programJSON
+            .replacingOccurrences(of: #""exit_criteria":"Pain ≤ 2/10""#, with: #""exit_criteria":"""#)
+            .replacingOccurrences(of: #""doi":"10.1186/x""#, with: #""doi":"""#)
+            .replacingOccurrences(of: #""edge_mm":null,"rest_seconds":120"#, with: #""edge_mm":0,"rest_seconds":120"#)
+        let p = try Handoff.program(fromPasted: json, id: Self.id)
+        #expect(p.phases[0].exitCriteria == nil && p.sources[0].doi == nil)
+        #expect(p.phases[0].items[1].load == .edge(mm: 20, kg: 0))
+        let review = try Handoff.review(fromPasted: AIFixture.reviewJSON.replacingOccurrences(of: "null", with: "0"))
+        #expect(review.sources[0].sampleSize == nil)
+        let sized = try Handoff.review(fromPasted: AIFixture.reviewJSON.replacingOccurrences(of: "null", with: "42"))
+        #expect(sized.sources[0].sampleSize == 42)
+    }
+
     @Test func handoffRejectsNonJSON() {
         #expect(Handoff.extractJSON("no json") == "no json")
         #expect(throws: (any Error).self) { try Handoff.program(fromPasted: "nope", id: Self.id) }

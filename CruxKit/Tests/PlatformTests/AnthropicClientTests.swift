@@ -94,10 +94,18 @@ struct AnthropicClientTests {
         await #expect(throws: error) { try await client(http).answer(system: "s", prompt: "p", schema: schema) }
     }
 
-    @Test(arguments: [(401, AIError.badKey), (403, AIError.badKey), (529, AIError.http(529))])
+    @Test(arguments: [(401, AIError.badKey), (403, AIError.badKey), (529, AIError.http(529, ""))])
     func httpErrors(status: Int, error: AIError) async {
         let http = FakeHTTP([(status, "{}")])
         await #expect(throws: error) { try await client(http).answer(system: "s", prompt: "p", schema: schema) }
+    }
+
+    @Test func httpErrorCarriesAPIMessage() async {
+        let http = FakeHTTP([(400, #"{"type":"error","error":{"type":"invalid_request_error","message":"bad field"}}"#)]
+        )
+        await #expect(throws: AIError.http(400, "bad field")) {
+            try await client(http).answer(system: "s", prompt: "p", schema: schema)
+        }
     }
 
     @Test func emptyAnswerThrows() async {

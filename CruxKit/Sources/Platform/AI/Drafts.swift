@@ -69,7 +69,7 @@ struct ProgramDraft: Codable, Sendable {
             mapped.append(
                 ProgramPhase(
                     name: p.name, weeks: p.weeks, sessionsPerWeek: p.sessionsPerWeek, items: items,
-                    exitCriteria: p.exitCriteria, deload: p.deload
+                    exitCriteria: p.exitCriteria.flatMap { $0.isEmpty ? nil : $0 }, deload: p.deload
                 )
             )
         }
@@ -93,7 +93,8 @@ struct ProgramDraft: Codable, Sendable {
             },
             sources: sources.map {
                 Source(
-                    id: $0.id, title: $0.title, authors: $0.authors, year: $0.year, kind: $0.kind, doi: $0.doi,
+                    id: $0.id, title: $0.title, authors: $0.authors, year: $0.year, kind: $0.kind,
+                    doi: $0.doi.flatMap { $0.isEmpty ? nil : $0 },
                     url: Self.webURL($0.url), peerReviewed: $0.peerReviewed
                 )
             }
@@ -121,7 +122,7 @@ extension ProgramDraft.ItemDraft {
             case .bodyweight: .bodyweight
             case .addedKg: .addedKg(loadKg ?? 0)
             case .weight: .weight(loadKg ?? 0)
-            case .edge, .weightedEdge: .edge(mm: edgeMm ?? 20, kg: loadKg ?? 0)
+            case .edge, .weightedEdge: .edge(mm: edgeMm.flatMap { $0 > 0 ? $0 : nil } ?? 20, kg: loadKg ?? 0)
             case .band: .band
             }
         return Prescription(
@@ -148,7 +149,8 @@ struct ReviewDraft: Codable, Sendable {
         Review(
             sources: sources.map {
                 SourceAssessment(
-                    sourceID: $0.sourceId, kind: $0.kind, peerReviewed: $0.peerReviewed, sampleSize: $0.sampleSize,
+                    sourceID: $0.sourceId, kind: $0.kind, peerReviewed: $0.peerReviewed,
+                    sampleSize: $0.sampleSize.flatMap { $0 > 0 ? $0 : nil },
                     conflictsOfInterest: $0.conflictsOfInterest, credible: $0.credible, note: $0.note
                 )
             },
