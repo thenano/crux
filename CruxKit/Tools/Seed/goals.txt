@@ -17,3 +17,9 @@ Medial elbow tendinopathy (golfer's elbow)
 Biceps tendinopathy and mid-biceps pain in climbers
 # Shoulder
 Shoulder impingement and rotator cuff resilience for climbers
+# Base strength (every plan; see design/strength-research.md)
+Antagonist and shoulder resilience for climbers, periodised base to peak with a maintenance phase
+Upper-body pulling strength for climbers (non-finger), periodised base to power with a maintenance phase
+Core strength for climbing, periodised base to strength with a maintenance phase
+Lower body strength and hip adductors for climbers, periodised base to power with a maintenance phase
+Mobility and flexibility for climbers: dynamic before climbing, static and loaded mobility after or on rest days
