@@ -45,6 +45,7 @@ public struct PlanView: View {
             .foregroundStyle(Palette.text)
             .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
             .padding(Space.xl)
+            .background(Palette.bg)
         }
         .background(Palette.bg)
     }

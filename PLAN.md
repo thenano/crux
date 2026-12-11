@@ -114,6 +114,8 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
   - Open: some lead seeds alone exceed the chosen session length (endurance ~87 min, harder grade ~78 at 60 min). Lead items are never trimmed yet; decide trim-to-fit vs. tradeoff shown to the user.
   - **Library + variety:** Programs hold more exercises than a plan uses. A Prescription is a slot with `alternatives`; `Variety` (seeded by plan start + goal) picks one per block, changing from the last block where it can and preferring what the equipment allows. Same plan, same picks; new plans differ.
   - **Videos:** research adds a demo-video link per exercise from a credible source; opened in-app.
+  - **Done (redesign):** broad goals + base add-ons in onboarding, equipment page, rest day, plan day and block inspection, videos (https only, nothing kept), swap to the slot's next alternative and remove/restore, both kept for the plan (`Setup.swaps`, `Setup.removed`). Left: grade/target date, move a session, "I don't have X" from a row, M5 loop.
+  - Seeds reuse one id per exercise across Programs, so a session never lists it twice.
   - Edit plan (Plan tab) reopens the onboarding pages prefilled. Saving rebuilds the plan and keeps logs; changed goals restart the plan from this Monday, changed days/minutes/places keep the start.
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
 - **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
