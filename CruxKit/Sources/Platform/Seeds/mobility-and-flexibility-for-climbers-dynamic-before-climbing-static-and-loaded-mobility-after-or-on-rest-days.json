@@ -1,0 +1,2149 @@
+{
+  "claims" : [
+    {
+      "exerciseIDs" : [
+        "quadruped-thoracic-rotation",
+        "side-lying-arm-circle",
+        "down-dog-alternating-knee",
+        "runners-lunge-rotation",
+        "cossack-squat",
+        "plank-knee-driver",
+        "hip-internal-rotation-drop"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "behm-2016",
+        "opplert-babault-2018"
+      ],
+      "statement" : "Dynamic stretching done within minutes of activity gives small-to-moderate performance gains, whereas static stretching of 60 s or more per muscle causes larger acute deficits; so runner's lunge rotations, cossack squats, plank knee drivers, hip IR drops, down-dog pedals and thoracic rotations go before climbing."
+    },
+    {
+      "exerciseIDs" : [
+        "half-kneeling-hip-flexor-stretch",
+        "deep-squat-hold",
+        "doorway-pec-stretch",
+        "childs-pose-side-reach",
+        "pigeon-pose",
+        "sleeper-stretch",
+        "rectus-femoris-stretch",
+        "cross-body-stretch"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "kay-blazevich-2012",
+        "behm-2016"
+      ],
+      "statement" : "Static holds under about 45 s show little acute strength loss, with decrements likely at 60 s or more; static holds here (pigeon, hip flexor, sleeper, cross-body, doorway pec, deep squat) are capped at 45 s and placed after climbing or on rest days."
+    },
+    {
+      "exerciseIDs" : [
+        "half-kneeling-hip-flexor-stretch",
+        "deep-squat-hold",
+        "childs-pose-side-reach",
+        "rectus-femoris-stretch",
+        "pigeon-pose"
+      ],
+      "grade" : 5,
+      "sourceIDs" : [
+        "konrad-2024"
+      ],
+      "statement" : "For long-term range of motion, static and PNF stretching beat ballistic\/dynamic stretching, and volume, intensity and frequency did not moderate gains; this supports post-climb static holds of pigeon, child's pose and hip flexor stretches at a modest dose."
+    },
+    {
+      "exerciseIDs" : [
+        "pigeon-pose",
+        "half-kneeling-hip-flexor-stretch",
+        "sleeper-stretch"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "thomas-2018"
+      ],
+      "statement" : "An older review found weekly static stretching time of at least 5 min and higher weekly frequency associated with range of motion gains, informing 3-4 sessions per week of static hip and shoulder holds in the base phase."
+    },
+    {
+      "exerciseIDs" : [
+        "goddess-squat",
+        "deep-squat-hold",
+        "loaded-wide-leg-forward-fold",
+        "cossack-squat"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "alizadeh-2023",
+        "afonso-2021"
+      ],
+      "statement" : "Externally loaded resistance training improved range of motion as much as stretching (bodyweight-only resistance training did not), supporting loaded goddess squats, cossack squats, wide-leg forward folds and deep squat holds as alternatives to passive stretching."
+    },
+    {
+      "exerciseIDs" : [
+        "nordic-hamstring-curl"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "osullivan-2012",
+        "medeiros-2020"
+      ],
+      "statement" : "Eccentric training consistently increased lower-limb flexibility, and Nordic hamstring training increased biceps femoris fascicle length and eccentric strength, so Nordic curls serve as the loaded hamstring mobility basic."
+    },
+    {
+      "exerciseIDs" : [
+        "deep-squat-hold",
+        "goddess-squat",
+        "runners-lunge-rotation",
+        "hip-internal-rotation-drop",
+        "pigeon-pose",
+        "cossack-squat"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "draper-2009"
+      ],
+      "statement" : "Climbing-specific hip flexibility (foot-loading, lateral foot reach, foot raise) correlated with climbing ability while generic tests did not, so hip work targets high-step, wide-stance and turned-out positions: cossack, goddess, pigeon, runner's lunge and hip IR drops."
+    },
+    {
+      "exerciseIDs" : [
+        "half-kneeling-hip-flexor-stretch",
+        "rectus-femoris-stretch"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "watt-2011",
+        "aslan-2018"
+      ],
+      "statement" : "A 10-week twice-daily hip flexor stretching program increased passive hip extension in a randomised trial, and hold-relax stretching beat dynamic stretching for acute hip extension gains."
+    },
+    {
+      "exerciseIDs" : [
+        "cross-body-stretch",
+        "sleeper-stretch"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "sudhan-2023"
+      ],
+      "statement" : "Modified sleeper and modified cross-body stretches (3-5 reps daily for 4 weeks) both improved shoulder internal rotation and DASH scores with no difference between them, so they are interchangeable posterior-shoulder alternatives."
+    },
+    {
+      "exerciseIDs" : [
+        "doorway-pec-stretch"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "wohlann-2024"
+      ],
+      "statement" : "Eight weeks of pectoralis static stretching increased flexibility more than resistance training while matching strength gains, supporting doorway pec stretching for anterior shoulder range."
+    },
+    {
+      "exerciseIDs" : [
+        "quadruped-thoracic-rotation",
+        "side-lying-arm-circle",
+        "foam-roller-thoracic-extension"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "bayram-2026"
+      ],
+      "statement" : "Adding six weeks of thoracic exercises (foam-roller extension, quadruped rotation, side-lying open book) three times per week improved thoracic rotation with large effects versus training alone."
+    },
+    {
+      "exerciseIDs" : [
+        "down-dog-alternating-knee",
+        "childs-pose-side-reach",
+        "runners-lunge-rotation",
+        "loaded-wide-leg-forward-fold",
+        "pigeon-pose",
+        "plank-knee-driver",
+        "rectus-femoris-stretch",
+        "side-lying-arm-circle",
+        "cossack-squat",
+        "goddess-squat",
+        "hip-internal-rotation-drop",
+        "deep-squat-hold",
+        "puppy-to-upward-dog"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-mobility-2023"
+      ],
+      "statement" : "A climbing physiotherapist prescribes runner's lunge rotation, cossack and goddess squats, loaded deep squat and wide-leg fold, pigeon, hip IR, rectus femoris stretch, plank knee drivers, down-dog pedals, child's pose, puppy-to-upward-dog and side-lying arm circles to build usable range for high steps, drop knees, heel hooks and shoulder\/thoracic mobility."
+    },
+    {
+      "exerciseIDs" : [
+        "band-external-rotation"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-warmup-2020"
+      ],
+      "statement" : "Band external rotation with scapular retraction (10-12 reps, brief end hold) is a practitioner-recommended shoulder warm-up before climbing."
+    },
+    {
+      "exerciseIDs" : [
+        "cross-body-stretch",
+        "puppy-to-upward-dog",
+        "sleeper-stretch"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-shoulder-tests-2021"
+      ],
+      "statement" : "Shoulder, scapula and thoracic mobility should be tested and trained without pushing into pain; stretches like sleeper and cross-body stay comfortable."
+    }
+  ],
+  "exercises" : [
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Back leg long, front knee bent",
+        "Hand down inside front foot, other arm reaches to sky",
+        "Rotate from trunk, eyes follow hand, move slowly"
+      ],
+      "demand" : "mobility",
+      "id" : "runners-lunge-rotation",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Runner's lunge with spine rotation",
+      "regions" : [
+        "hips",
+        "core",
+        "legs"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips",
+        "legs"
+      ],
+      "cues" : [
+        "Wide stance, feet forward",
+        "Sit into one hip, other leg straight",
+        "Whole foot down; hold support or counterweight if needed"
+      ],
+      "demand" : "mobility",
+      "id" : "cossack-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Cossack squat",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips",
+        "legs"
+      ],
+      "cues" : [
+        "Feet wide, toes out",
+        "Chest up, sink as deep as comfortable",
+        "Squeeze glutes to stand; go slow"
+      ],
+      "demand" : "mobility",
+      "id" : "goddess-squat",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Goddess squat",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "High plank, hips low",
+        "Drive knee to same-side arm, then to opposite arm",
+        "Reach as high as you can without lifting hips"
+      ],
+      "demand" : "mobility",
+      "id" : "plank-knee-driver",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Plank knee drivers",
+      "regions" : [
+        "hips",
+        "core"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "mini-band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Inverted V, long spine",
+        "Bend one knee, straighten the other, alternate",
+        "Hands closer to feet to ease the stretch"
+      ],
+      "demand" : "mobility",
+      "id" : "down-dog-alternating-knee",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Downward dog with alternating knee bend",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips"
+      ],
+      "cues" : [
+        "Sit, one leg straight out to side, other knee bent",
+        "Drop bent knee inward to floor, chest stays forward",
+        "Stop short of knee pain"
+      ],
+      "demand" : "mobility",
+      "id" : "hip-internal-rotation-drop",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Seated hip internal rotation drops",
+      "regions" : [
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Side-lying, knees bent and stacked on floor",
+        "Rotate chest open, sweep top arm overhead in a full circle",
+        "Pause a breath where tight"
+      ],
+      "demand" : "mobility",
+      "id" : "side-lying-arm-circle",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Side-lying arm circles (open book)",
+      "regions" : [
+        "core",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hands and knees, one hand behind head",
+        "Rotate elbow up toward ceiling from mid-back",
+        "Hips stay square over knees"
+      ],
+      "demand" : "mobility",
+      "id" : "quadruped-thoracic-rotation",
+      "mode" : "reps",
+      "name" : "Quadruped thoracic rotation",
+      "regions" : [
+        "shoulders",
+        "core"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "From hands and knees drop chest, hips high; hold a breath",
+        "Lower thighs, chest up, arms straight; hold a breath",
+        "Vary hand width to change the stretch"
+      ],
+      "demand" : "mobility",
+      "id" : "puppy-to-upward-dog",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Puppy pose to upward dog",
+      "regions" : [
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Elbows at sides, palms up",
+        "Squeeze shoulder blades down and back, no shrug",
+        "Rotate out to 45-60 degrees, brief hold"
+      ],
+      "demand" : "mobility",
+      "id" : "band-external-rotation",
+      "media" : "https:\/\/www.youtube.com\/watch?v=T_-kvmqCzbs",
+      "mode" : "reps",
+      "name" : "Band external rotation with scapular retraction",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Roller across mid-back, hands support head",
+        "Extend over roller, ribs down",
+        "Move roller up a segment, repeat; pain-free range"
+      ],
+      "demand" : "mobility",
+      "id" : "foam-roller-thoracic-extension",
+      "mode" : "reps",
+      "name" : "Foam roller thoracic extension",
+      "regions" : [
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "foam-roller"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips",
+        "legs"
+      ],
+      "cues" : [
+        "Feet hip width or wider",
+        "Elbows inside knees, chest up at bottom",
+        "Hold weight close to chest when loading"
+      ],
+      "demand" : "mobility",
+      "id" : "deep-squat-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "timed",
+      "name" : "Deep squat hold",
+      "regions" : [
+        "hips",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "hips",
+        "legs"
+      ],
+      "cues" : [
+        "Front shin angled toward perpendicular, back leg long",
+        "Lower chest toward floor, onto elbows if comfortable",
+        "Pad the knee; ease off if knee hurts"
+      ],
+      "demand" : "mobility",
+      "id" : "pigeon-pose",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "timed",
+      "name" : "Pigeon pose",
+      "regions" : [
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Knees wide, sit hips to heels",
+        "Walk both hands to one side, hold, then the other",
+        "Support weight with hands if hips pinch"
+      ],
+      "demand" : "mobility",
+      "id" : "childs-pose-side-reach",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "timed",
+      "name" : "Child's pose with side reach",
+      "regions" : [
+        "hips",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Back knee padded, tuck pelvis",
+        "Squeeze back-side glute, shift hips forward",
+        "Trunk tall, no low-back arch"
+      ],
+      "demand" : "mobility",
+      "id" : "half-kneeling-hip-flexor-stretch",
+      "mode" : "timed",
+      "name" : "Half-kneeling hip flexor stretch",
+      "regions" : [
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Half kneel, pad back knee",
+        "Hold back foot (or strap) toward glute",
+        "Chest upright, drive pelvis forward"
+      ],
+      "demand" : "mobility",
+      "id" : "rectus-femoris-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "timed",
+      "name" : "Half-kneeling rectus femoris (couch) stretch",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "strap"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Feet as wide as comfortable, weight at chest",
+        "Hinge forward into stretch, then stand using legs and glutes",
+        "Reduce load if low back strains"
+      ],
+      "demand" : "mobility",
+      "id" : "loaded-wide-leg-forward-fold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=dkNnTCD0LYI",
+      "mode" : "reps",
+      "name" : "Loaded wide-leg forward fold",
+      "regions" : [
+        "legs",
+        "hips"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "legs"
+      ],
+      "cues" : [
+        "Ankles anchored, hips extended",
+        "Lower as slowly as possible",
+        "Catch with hands, push back up"
+      ],
+      "demand" : "strength",
+      "id" : "nordic-hamstring-curl",
+      "mode" : "reps",
+      "name" : "Nordic hamstring curl",
+      "regions" : [
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "nordic-bench"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "partner"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Lie on stretched side rolled back ~20-30 degrees",
+        "Elbow at shoulder height, bent 90",
+        "Gently press forearm toward floor; no pinching"
+      ],
+      "demand" : "mobility",
+      "id" : "sleeper-stretch",
+      "mode" : "timed",
+      "name" : "Modified sleeper stretch",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Arm across chest at shoulder height",
+        "Pull at the elbow with other hand",
+        "Keep shoulder blade down; stretch at back of shoulder"
+      ],
+      "demand" : "mobility",
+      "id" : "cross-body-stretch",
+      "mode" : "timed",
+      "name" : "Cross-body shoulder stretch",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Forearm on door frame, elbow at shoulder height",
+        "Step through until chest stretches",
+        "No pain or tingling down the arm"
+      ],
+      "demand" : "mobility",
+      "id" : "doorway-pec-stretch",
+      "mode" : "timed",
+      "name" : "Doorway pec stretch",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "doorway"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    }
+  ],
+  "goal" : "Mobility and flexibility for climbers: dynamic before climbing, static and loaded mobility after or on rest days",
+  "id" : "1F3A60F2-55A2-48DF-AE5B-BD5DCD6FED0A",
+  "phases" : [
+    {
+      "deload" : false,
+      "exitCriteria" : "Pain-free through all holds; able to hold 3 x 45 s per stretch",
+      "items" : [
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "band-external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "plank-knee-driver",
+            "hip-internal-rotation-drop",
+            "down-dog-alternating-knee"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "runners-lunge-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "side-lying-arm-circle",
+            "puppy-to-upward-dog",
+            "foam-roller-thoracic-extension"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "quadruped-thoracic-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "goddess-squat",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "rectus-femoris-stretch",
+            "childs-pose-side-reach"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID" : "half-kneeling-hip-flexor-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "deep-squat-hold",
+            "childs-pose-side-reach",
+            "rectus-femoris-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID" : "pigeon-pose",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "cross-body-stretch",
+            "doorway-pec-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                2,
+                8106511852580896768
+              ]
+            }
+          },
+          "exerciseID" : "sleeper-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "quadruped-thoracic-rotation",
+            "puppy-to-upward-dog",
+            "side-lying-arm-circle"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "foam-roller-thoracic-extension",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
+          }
+        }
+      ],
+      "name" : "base",
+      "sessionsPerWeek" : 4,
+      "weeks" : 6
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Loaded mobility reps done at 8 kg with full, controlled range",
+      "items" : [
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "band-external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "plank-knee-driver",
+            "hip-internal-rotation-drop",
+            "down-dog-alternating-knee"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "runners-lunge-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "side-lying-arm-circle",
+            "puppy-to-upward-dog",
+            "foam-roller-thoracic-extension"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "quadruped-thoracic-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "goddess-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 8
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "rectus-femoris-stretch",
+            "childs-pose-side-reach"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "half-kneeling-hip-flexor-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "deep-squat-hold",
+            "childs-pose-side-reach",
+            "rectus-femoris-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "pigeon-pose",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "cross-body-stretch",
+            "doorway-pec-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "sleeper-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "quadruped-thoracic-rotation",
+            "puppy-to-upward-dog",
+            "side-lying-arm-circle"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "foam-roller-thoracic-extension",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
+          }
+        }
+      ],
+      "name" : "strength",
+      "sessionsPerWeek" : 3,
+      "weeks" : 6
+    },
+    {
+      "deload" : false,
+      "items" : [
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "band-external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "plank-knee-driver",
+            "hip-internal-rotation-drop",
+            "down-dog-alternating-knee"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "runners-lunge-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "side-lying-arm-circle",
+            "puppy-to-upward-dog",
+            "foam-roller-thoracic-extension"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "quadruped-thoracic-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "goddess-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 8
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "rectus-femoris-stretch",
+            "childs-pose-side-reach"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "half-kneeling-hip-flexor-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "deep-squat-hold",
+            "childs-pose-side-reach",
+            "rectus-femoris-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "pigeon-pose",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "cross-body-stretch",
+            "doorway-pec-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "sleeper-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "quadruped-thoracic-rotation",
+            "puppy-to-upward-dog",
+            "side-lying-arm-circle"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "foam-roller-thoracic-extension",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
+          }
+        }
+      ],
+      "name" : "peak",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "items" : [
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "band-external-rotation",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "plank-knee-driver",
+            "hip-internal-rotation-drop",
+            "down-dog-alternating-knee"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "runners-lunge-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "side-lying-arm-circle",
+            "puppy-to-upward-dog",
+            "foam-roller-thoracic-extension"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "quadruped-thoracic-rotation",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "cossack-squat",
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "goddess-squat",
+          "load" : {
+            "weight" : {
+              "_0" : 8
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "rectus-femoris-stretch",
+            "childs-pose-side-reach"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "half-kneeling-hip-flexor-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "deep-squat-hold",
+            "childs-pose-side-reach",
+            "rectus-femoris-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "pigeon-pose",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "loaded-wide-leg-forward-fold"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 3
+            }
+          },
+          "exerciseID" : "nordic-hamstring-curl",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "cross-body-stretch",
+            "doorway-pec-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "sleeper-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "quadruped-thoracic-rotation",
+            "puppy-to-upward-dog",
+            "side-lying-arm-circle"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "foam-roller-thoracic-extension",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
+          }
+        }
+      ],
+      "name" : "maintenance",
+      "sessionsPerWeek" : 2,
+      "weeks" : 8
+    }
+  ],
+  "sources" : [
+    {
+      "authors" : [
+        "Behm DG",
+        "Blazevich AJ",
+        "Kay AD",
+        "McHugh M"
+      ],
+      "doi" : "10.1139\/apnm-2015-0235",
+      "id" : "behm-2016",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+      "url" : "https:\/\/doi.org\/10.1139\/apnm-2015-0235",
+      "verification" : "resolved",
+      "year" : 2016
+    },
+    {
+      "authors" : [
+        "Kay AD",
+        "Blazevich AJ"
+      ],
+      "doi" : "10.1249\/MSS.0b013e318225cb27",
+      "id" : "kay-blazevich-2012",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effect of acute static stretch on maximal muscle performance: a systematic review",
+      "url" : "https:\/\/doi.org\/10.1249\/MSS.0b013e318225cb27",
+      "verification" : "resolved",
+      "year" : 2012
+    },
+    {
+      "authors" : [
+        "Opplert J",
+        "Babault N"
+      ],
+      "doi" : "10.1007\/s40279-017-0797-9",
+      "id" : "opplert-babault-2018",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Acute Effects of Dynamic Stretching on Muscle Flexibility and Performance: An Analysis of the Current Literature",
+      "url" : "https:\/\/doi.org\/10.1007\/s40279-017-0797-9",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Konrad A",
+        "Alizadeh S",
+        "Daneshjoo A",
+        "Anvar SH",
+        "Graham A",
+        "Zahiri A",
+        "Goudini R",
+        "Edwards C",
+        "Scharf C",
+        "Behm DG"
+      ],
+      "doi" : "10.1016\/j.jshs.2023.06.002",
+      "id" : "konrad-2024",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Chronic effects of stretching on range of motion with consideration of potential moderating variables: A systematic review with meta-analysis",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jshs.2023.06.002",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Thomas E",
+        "Bianco A",
+        "Paoli A",
+        "Palma A"
+      ],
+      "doi" : "10.1055\/s-0044-101146",
+      "id" : "thomas-2018",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "The Relation Between Stretching Typology and Stretching Duration: The Effects on Range of Motion",
+      "url" : "https:\/\/doi.org\/10.1055\/s-0044-101146",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Afonso J",
+        "Ramirez-Campillo R",
+        "Moscão J",
+        "Rocha T",
+        "Zacca R",
+        "Martins A",
+        "Milheiro AA",
+        "Ferreira J",
+        "Sarmento H",
+        "Clemente FM"
+      ],
+      "doi" : "10.3390\/healthcare9040427",
+      "id" : "afonso-2021",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Strength Training versus Stretching for Improving Range of Motion: A Systematic Review and Meta-Analysis",
+      "url" : "https:\/\/www.mdpi.com\/2227-9032\/9\/4\/427",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Alizadeh S",
+        "Daneshjoo A",
+        "Zahiri A",
+        "Anvar SH",
+        "Goudini R",
+        "Hicks JP",
+        "Konrad A",
+        "Behm DG"
+      ],
+      "doi" : "10.1007\/s40279-022-01804-x",
+      "id" : "alizadeh-2023",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Resistance Training Induces Improvements in Range of Motion: A Systematic Review and Meta-Analysis",
+      "url" : "https:\/\/doi.org\/10.1007\/s40279-022-01804-x",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "O'Sullivan K",
+        "McAuliffe S",
+        "DeBurca N"
+      ],
+      "doi" : "10.1136\/bjsports-2011-090835",
+      "id" : "osullivan-2012",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "The effects of eccentric training on lower limb flexibility: a systematic review",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2011-090835",
+      "verification" : "resolved",
+      "year" : 2012
+    },
+    {
+      "authors" : [
+        "Medeiros DM",
+        "Marchiori C",
+        "Baroni BM"
+      ],
+      "doi" : "10.1123\/jsr.2019-0388",
+      "id" : "medeiros-2020",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effect of Nordic Hamstring Exercise Training on Knee Flexors Eccentric Strength and Fascicle Length: A Systematic Review and Meta-Analysis",
+      "url" : "https:\/\/doi.org\/10.1123\/jsr.2019-0388",
+      "verification" : "resolved",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Draper N",
+        "Brent S",
+        "Hodgson C",
+        "Blackwell G"
+      ],
+      "doi" : "10.1080\/24748668.2009.11868465",
+      "id" : "draper-2009",
+      "kind" : "cohort",
+      "peerReviewed" : true,
+      "title" : "Flexibility assessment and the role of flexibility as a determinant of performance in rock climbing",
+      "url" : "https:\/\/doi.org\/10.1080\/24748668.2009.11868465",
+      "verification" : "resolved",
+      "year" : 2009
+    },
+    {
+      "authors" : [
+        "Watt JR",
+        "Jackson K",
+        "Franz JR",
+        "Dicharry J",
+        "Evans J",
+        "Kerrigan DC"
+      ],
+      "doi" : "10.1016\/j.pmrj.2010.11.012",
+      "id" : "watt-2011",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effect of a supervised hip flexor stretching program on gait in elderly individuals",
+      "url" : "https:\/\/doi.org\/10.1016\/j.pmrj.2010.11.012",
+      "verification" : "resolved",
+      "year" : 2011
+    },
+    {
+      "authors" : [
+        "Aslan H",
+        "Buddhadev HH",
+        "Suprak DN",
+        "San Juan JG"
+      ],
+      "doi" : "10.26603\/ijspt20180846",
+      "id" : "aslan-2018",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Acute effects of two hip flexor stretching techniques on knee joint position sense and balance",
+      "url" : "https:\/\/doi.org\/10.26603\/ijspt20180846",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "D A",
+        "Sudhan M A",
+        "Chandran S",
+        "Nuhmani S",
+        "Ahsan M",
+        "Alghadir AH",
+        "Khan M"
+      ],
+      "doi" : "10.1038\/s41598-023-35977-w",
+      "id" : "sudhan-2023",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of modified sleeper stretch and modified cross-body stretch on upper limb functions and shoulder ROM in tennis players: a randomized trial",
+      "url" : "https:\/\/doi.org\/10.1038\/s41598-023-35977-w",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Wohlann T",
+        "Warneke K",
+        "Kalder V",
+        "Behm DG",
+        "Schmidt T",
+        "Schiemann S"
+      ],
+      "doi" : "10.1007\/s00421-023-05413-y",
+      "id" : "wohlann-2024",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Influence of 8-weeks of supervised static stretching or resistance training of pectoral major muscles on maximal strength, muscle thickness and range of motion",
+      "url" : "https:\/\/doi.org\/10.1007\/s00421-023-05413-y",
+      "verification" : "resolved",
+      "year" : 2024
+    },
+    {
+      "authors" : [
+        "Bayram K",
+        "Kaya DÖ"
+      ],
+      "doi" : "10.1186\/s13102-026-01633-9",
+      "id" : "bayram-2026",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of adding thoracic spine exercises to routine soccer training on spinal alignment and mobility in professional male soccer players: a randomized controlled study",
+      "url" : "https:\/\/doi.org\/10.1186\/s13102-026-01633-9",
+      "verification" : "resolved",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Hooper J"
+      ],
+      "id" : "hooper-mobility-2023",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Unlock Insane Functional Mobility (Full Follow Along)",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/unlock-insane-functional-mobility-full-follow-along",
+      "verification" : "reviewed",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Hooper J"
+      ],
+      "id" : "hooper-warmup-2020",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "A Great 10-Minute Warm-Up for Climbers",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/proper-warm-up-for-climbers",
+      "verification" : "reviewed",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Hooper J"
+      ],
+      "id" : "hooper-shoulder-tests-2021",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Essential Shoulder Mobility Tests for All Climbers",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/shoulder-mobility-tests-for-rock-climbers",
+      "verification" : "reviewed",
+      "year" : 2021
+    }
+  ]
+}
