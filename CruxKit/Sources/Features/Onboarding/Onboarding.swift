@@ -33,25 +33,31 @@ public final class Onboarding {
     let makeID: () -> UUID
     /// The saved setup when editing the plan: its ids, equipment answers and start are kept where nothing changed.
     let saved: Setup?
+    let restart: Bool
 
     public init(programs: [Program], usage: any UsageCounter, makeID: @escaping () -> UUID = UUID.init) {
         self.programs = programs
         self.usage = usage
         self.makeID = makeID
         saved = nil
+        restart = false
     }
 
-    /// The same pages, filled in from the saved setup (Edit plan).
+    /// The same pages, filled in from the saved setup (Edit plan). A goal whose Program isn't a goal chip (missing,
+    /// or one that reads as a condition) shows as its text, so saving keeps it. An ended plan restarts on save.
     public init(
-        editing setup: Setup, programs: [Program], usage: any UsageCounter, makeID: @escaping () -> UUID = UUID.init
+        editing setup: Setup, programs: [Program], usage: any UsageCounter, planEnded: Bool = false,
+        makeID: @escaping () -> UUID = UUID.init
     ) {
         self.programs = programs
         self.usage = usage
         self.makeID = makeID
         saved = setup
+        restart = planEnded
+        let chips = Set(programs.filter { !$0.treatsCondition }.map(\.id))
         let main = setup.goals.filter { $0.role != .rehab }
-        goalID = main.compactMap(\.programID).first
-        goalText = main.filter { $0.programID == nil }.map(\.text).joined()
+        goalID = main.compactMap(\.programID).first { chips.contains($0) }
+        goalText = main.filter { $0.programID.map { !chips.contains($0) } ?? true }.map(\.text).joined()
         conditions = setup.goals.filter { $0.role == .rehab }.compactMap(\.programID)
         experience = setup.profile.experience
         ageBand = setup.profile.ageBand
@@ -127,7 +133,8 @@ public final class Onboarding {
         let locations = places.map { name in
             kept.first { $0.name == name } ?? Location(id: makeID(), name: name, equipment: [])
         }
-        let goals = (main + side).map(reuse)
+        var seen = Set<Goal.ID>()
+        let goals = (main + side).map(reuse).filter { seen.insert($0.id).inserted }
         var profile =
             saved?.profile
             ?? Profile(
@@ -142,7 +149,8 @@ public final class Onboarding {
         record(isEditing ? .planEdited : .onboardingFinished)
         return Setup(
             profile: profile, goals: goals, locationID: place?.id,
-            start: saved.flatMap { $0.goals == goals ? $0.start : nil } ?? Plan.monday(of: now, calendar: calendar))
+            start: saved.flatMap { !restart && $0.goals == goals ? $0.start : nil }
+                ?? Plan.monday(of: now, calendar: calendar))
     }
 
     func goal(_ program: Program) -> Goal {
@@ -150,11 +158,9 @@ public final class Onboarding {
             id: makeID(), text: program.goal, role: program.treatsCondition ? .rehab : .primary, programID: program.id)
     }
 
-    /// A goal the saved setup already has keeps its id (and researched Program).
+    /// A goal the saved setup already has keeps its id and Program; a typed goal matches by its text.
     func reuse(_ goal: Goal) -> Goal {
-        saved?.goals.first { old in
-            goal.programID.map { old.programID == $0 } ?? (old.programID == nil && old.text == goal.text)
-        } ?? goal
+        saved?.goals.first { old in goal.programID.map { old.programID == $0 } ?? (old.text == goal.text) } ?? goal
     }
 
     func record(_ event: UsageEvent) {

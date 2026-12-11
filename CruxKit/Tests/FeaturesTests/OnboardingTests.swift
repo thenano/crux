@@ -179,6 +179,33 @@ struct OnboardingTests {
         #expect(after.locationID == before.profile.locations[0].id)
     }
 
+    @Test func aResearchedGoalWhoseProgramIsMissingIsKept() {
+        let researched = Goal(id: UUID(), text: "surf pop-up", role: .primary, programID: UUID())
+        var setup = saved()
+        setup.goals[0] = researched
+        let o = editing(setup)
+        #expect(o.goalID == nil && o.goalText == "surf pop-up")
+        #expect(o.finish(now: .now).goals == setup.goals)
+    }
+
+    @Test func aGoalPickedTwiceIsKeptOnce() {
+        var setup = saved()
+        setup.goals[0] = Goal(id: UUID(), text: elbow.goal, role: .primary, programID: elbow.id)
+        setup.goals.removeLast()
+        let o = editing(setup)
+        #expect(o.goalID == nil && o.goalText == elbow.goal)
+        o.toggle(condition: elbow.id)
+        #expect(o.finish(now: .now).goals.map(\.id) == [setup.goals[0].id])
+    }
+
+    @Test func anEndedPlanRestartsEvenWithTheSameGoals() {
+        var calendar = Calendar(identifier: .iso8601)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let o = Onboarding(editing: saved(), programs: [fingers, power, elbow], usage: usage, planEnded: true)
+        let thursday = Date(timeIntervalSinceReferenceDate: 3 * 86_400 + 100)
+        #expect(o.finish(now: thursday, calendar: calendar).start == Date(timeIntervalSinceReferenceDate: 0))
+    }
+
     @Test func pickedSeedGoalKeepsItsProgram() {
         let o = onboarding()
         o.pick(goal: fingers.id)

@@ -115,7 +115,7 @@ struct PlanWeekTests {
         #expect(at(21) == nil)
     }
 
-    @Test func sessionIDsComeFromTheirPlaceInThePlan() {
+    @Test func sessionIDsComeFromTheirDate() {
         let s = { (day: Weekday) in Session(id: UUID(), day: day, items: []) }
         let start = Date(timeIntervalSinceReferenceDate: 7 * 86_400)
         let plan = Plan(
@@ -129,7 +129,9 @@ struct PlanWeekTests {
         #expect(Set(keyed.weeks.flatMap(\.sessions).map(\.id)).count == 3)
         let later = Plan(start: start.addingTimeInterval(7 * 86_400), blocks: plan.blocks).keyed()
         #expect(later.weeks[0].sessions[0].id != keyed.weeks[0].sessions[0].id)
-        #expect(keyed.weeks[0].sessions[0].id == UUID(uuidString: "00000007-0000-0001-0000-000000000000"))
+        #expect(later.weeks[0].sessions[0].id == keyed.weeks[1].sessions[0].id)
+        #expect(keyed.weeks[0].sessions[0].id == UUID(uuidString: "00000007-0000-0000-0000-000000000000"))
+        #expect(keyed.weeks[0].sessions[1].id == UUID(uuidString: "0000000B-0000-0000-0000-000000000000"))
     }
 
     @Test func plansStartOnTheMondayOfTheirWeek() {

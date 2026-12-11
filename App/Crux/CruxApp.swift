@@ -24,6 +24,8 @@ struct CruxApp: App {
     @State private var researched: [Program] = []
     @State private var research: ResearchFlow?
     @State private var editing: Onboarding?
+    /// Set on save; research opens once the edit pages have closed (two covers can't change in one update).
+    @State private var pendingResearch = false
 
     init() {
         do {
@@ -81,7 +83,7 @@ struct CruxApp: App {
                             .frame(minWidth: Target.standard, minHeight: Target.standard)
                     }
             }
-            .fullScreenCover(item: $editing) { model in
+            .fullScreenCover(item: $editing, onDismiss: researchNext) { model in
                 OnboardingView(model: model, done: finish) { editing = nil }
             }
             .fullScreenCover(item: $research) { ResearchView(flow: $0) { research = nil } }
@@ -105,9 +107,9 @@ struct CruxApp: App {
     func finish(_ setup: Setup) {
         Task {
             guard (try? await setups.save(setup)) != nil else { return }
-            editing = nil
             show(setup)
-            if let goal = today?.needsResearch.first { open(goal) }
+            pendingResearch = true
+            if editing == nil { researchNext() } else { editing = nil }
         }
     }
 
@@ -130,8 +132,15 @@ struct CruxApp: App {
     }
 
     func edit() {
-        guard let setup = today?.setup else { return }
-        editing = Onboarding(editing: setup, programs: programs + researched, usage: usage)
+        guard let today else { return }
+        editing = Onboarding(
+            editing: today.setup, programs: programs + researched, usage: usage, planEnded: today.week == nil)
+    }
+
+    func researchNext() {
+        guard pendingResearch else { return }
+        pendingResearch = false
+        if let goal = today?.needsResearch.first { open(goal) }
     }
 
     func start(_ session: TodaySession) {
