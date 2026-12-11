@@ -51,7 +51,7 @@ struct CruxApp: App {
                         Tab("Plan", systemImage: "calendar") { PlanView(
                                 week: today.week, openDay: today.openDay, dayPlan: today.dayPlan, open: { today.open($0) },
                                 openBlock: today.openBlock, openStage: { today.open(block: $0) }, played: today.videoOpened,
-                                swap: { swap in Task { await today.swap(swap) } },
+                                change: { change in Task { await today.change(change) } }, removed: today.removed,
                                 edit: edit) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }

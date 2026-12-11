@@ -11,13 +11,14 @@ public struct PlanView: View {
     let openBlock: Int?
     let openStage: (Int) -> Void
     let played: () -> Void
-    let swap: (TodayPlan.Swap) -> Void
+    let change: (TodayPlan.Change) -> Void
+    let removed: [(slot: Exercise.ID, name: String)]
     let edit: () -> Void
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         openBlock: Int? = nil, openStage: @escaping (Int) -> Void, played: @escaping () -> Void,
-        swap: @escaping (TodayPlan.Swap) -> Void,
+        change: @escaping (TodayPlan.Change) -> Void, removed: [(slot: Exercise.ID, name: String)] = [],
         edit: @escaping () -> Void
     ) {
         self.week = week
@@ -27,7 +28,8 @@ public struct PlanView: View {
         self.openBlock = openBlock
         self.openStage = openStage
         self.played = played
-        self.swap = swap
+        self.change = change
+        self.removed = removed
         self.edit = edit
     }
 
@@ -71,6 +73,21 @@ public struct PlanView: View {
                 }
                 .padding(.horizontal, Space.l)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+                if !removed.isEmpty {
+                    Text("Removed").font(.caption.weight(.semibold)).tracking(1).textCase(.uppercase)
+                        .foregroundStyle(Palette.muted)
+                    ForEach(removed, id: \.slot) { item in
+                        HStack {
+                            Text(item.name).foregroundStyle(Palette.muted)
+                            Spacer(minLength: 0)
+                            Button(
+                                "Restore \(item.name)", systemImage: "arrow.uturn.backward", action: restore(item.slot)
+                            )
+                            .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
+                            .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        }
+                    }
+                }
             } else {
                 Text("No plan").font(.title.bold()).foregroundStyle(Palette.text)
                 Text("Nothing is planned. Edit the plan to add a goal or research one.").foregroundStyle(Palette.muted)
@@ -94,6 +111,10 @@ public struct PlanView: View {
 
     func select(block: Int) -> () -> Void {
         { openStage(block) }
+    }
+
+    func restore(_ slot: Exercise.ID) -> () -> Void {
+        { change(.restore(slot: slot)) }
     }
 
     func stageRow(_ stage: PlanWeek.Stage, open: Bool) -> some View {
@@ -134,7 +155,7 @@ public struct PlanView: View {
         if let dayPlan, !dayPlan.rows.isEmpty {
             Text("\(dayPlan.minutes) min at \(dayPlan.location)").font(.subheadline).foregroundStyle(Palette.muted)
             ForEach(Array(dayPlan.rows.enumerated()), id: \.offset) { _, row in
-                TodayRow(row: row, played: played, swap: swap)
+                TodayRow(row: row, played: played, change: change)
             }
         } else {
             Text("Nothing here can be done with the equipment ticked for this place.").font(.subheadline)

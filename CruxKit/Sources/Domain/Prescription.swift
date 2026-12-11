@@ -111,8 +111,12 @@ public struct Prescription: Hashable, Codable, Sendable {
     public var alternatives: [Exercise.ID]
     /// False for a pattern's main lift and for prehab basics: picked once per plan so load can progress.
     public var rotates: Bool
-    /// After `Variety` picks: the slot this came from (its first option), so a swap can be kept. Not stored.
-    public var slot: Exercise.ID? = nil
+    /// The slot this fills: its first option, kept by `Variety` after a pick so a swap or removal sticks.
+    public var slot: Exercise.ID {
+        get { picked ?? exerciseID }
+        set { picked = newValue }
+    }
+    var picked: Exercise.ID? = nil
 
     public init(
         exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,

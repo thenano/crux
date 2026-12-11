@@ -61,10 +61,12 @@ public final class TodayModel {
     static func schedule(_ setup: Setup, _ programs: [Program]) -> (Plan, [Exercise.ID: Exercise], String) {
         let planned = setup.goals.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
-                PlannedProgram(
-                    program: Variety(start: setup.start, goal: goal.id).apply(
-                        to: $0, available: setup.equipment, swaps: setup.swaps),
-                    role: goal.role)
+                var program = Variety(start: setup.start, goal: goal.id).apply(
+                    to: $0, available: setup.equipment, swaps: setup.swaps)
+                for p in program.phases.indices {
+                    program.phases[p].items.removeAll { setup.removed.contains($0.slot) }
+                }
+                return PlannedProgram(program: program, role: goal.role)
             }
         }
         let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
@@ -73,12 +75,30 @@ public final class TodayModel {
         return (schedule.plan.keyed(), schedule.library, title)
     }
 
-    /// Keeps the swap for the rest of the plan and rebuilds it.
-    public func swap(_ swap: TodayPlan.Swap) async {
-        setup.swaps[swap.slot] = swap.to
+    /// Keeps the change for the rest of the plan and rebuilds it.
+    public func change(_ change: TodayPlan.Change) async {
+        switch change {
+        case .swap(let swap):
+            setup.swaps[swap.slot] = swap.to
+            await usage.record(.exerciseSwapped)
+        case .remove(let slot):
+            setup.removed.insert(slot)
+            await usage.record(.exerciseRemoved)
+        case .restore(let slot):
+            setup.removed.remove(slot)
+            await usage.record(.exerciseRestored)
+        }
         (plan, library, title) = Self.schedule(setup, programs)
-        await usage.record(.exerciseSwapped)
         await save()
+    }
+
+    /// Removed slots by name, to restore from the Plan tab.
+    public var removed: [(slot: Exercise.ID, name: String)] {
+        setup.removed.sorted().map { ($0, Self.name($0, in: programs)) }
+    }
+
+    static func name(_ id: Exercise.ID, in programs: [Program]) -> String {
+        programs.lazy.flatMap(\.exercises).first { $0.id == id }?.name ?? id
     }
 
     /// Goals nothing bundled fits; they wait for research.
@@ -176,13 +196,15 @@ public final class TodayModel {
         else { return nil }
         let names = library.mapValues(\.name)
         let swaps = session.items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in
-            if let slot = item.slot, let next = item.alternatives.first {
-                swaps[item.exerciseID] = TodayPlan.Swap(slot: slot, to: next)
+            if let next = item.alternatives.first {
+                swaps[item.exerciseID] = TodayPlan.Swap(slot: item.slot, to: next)
             }
         }
+        let slots = session.items.reduce(into: [Exercise.ID: Exercise.ID]()) { $0[$1.exerciseID] = $1.slot }
         let plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
-            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps)
+            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
+            slots: slots)
         return (built.steps, names, plan)
     }
 

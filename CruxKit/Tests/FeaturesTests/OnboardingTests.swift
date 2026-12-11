@@ -63,9 +63,12 @@ struct OnboardingTests {
         var before = o.finish(now: .now)
         #expect(before.swaps.isEmpty)
         before.swaps = ["pull-up": "inverted-row"]
+        before.removed = ["dead-bug"]
         let edit = Onboarding(editing: before, programs: Self.seeds, usage: usage)
         #expect(edit.broad == .endurance && edit.goalID == nil && edit.goalText.isEmpty)
-        #expect(edit.finish(now: .now).goals == before.goals && edit.finish(now: .now).swaps == before.swaps)
+        #expect(
+            edit.finish(now: .now).goals == before.goals && edit.finish(now: .now).swaps == before.swaps
+                && edit.finish(now: .now).removed == before.removed)
         edit.pick(.routeHarder)
         let after = edit.finish(now: .now).goals
         let shared = BroadGoal.endurance.seeds[1]

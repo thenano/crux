@@ -26,12 +26,14 @@ struct SetupTests {
     @Test func swapsRoundTripAndOlderSetupsDecodeWithoutThem() throws {
         var s = setup(home.id)
         s.swaps = ["pull-up": "inverted-row"]
+        s.removed = ["dead-bug"]
         let data = try JSONEncoder().encode(s)
         #expect(try JSONDecoder().decode(Setup.self, from: data) == s)
         var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         json["swaps"] = nil
+        json["removed"] = nil
         let old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
-        #expect(old.swaps.isEmpty && old.locationID == home.id)
+        #expect(old.swaps.isEmpty && old.removed.isEmpty && old.locationID == home.id)
     }
 
     @Test func researchIsAskedWithoutHealthDataAndAdoptedIntoTheGoal() {

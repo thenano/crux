@@ -9,6 +9,13 @@ public struct TodayPlan: Equatable, Sendable {
         public let to: Exercise.ID
     }
 
+    /// A plan adjustment from a row, kept for the rest of the plan; removing is undone by restoring.
+    public enum Change: Equatable, Sendable {
+        case swap(Swap)
+        case remove(slot: Exercise.ID)
+        case restore(slot: Exercise.ID)
+    }
+
     public struct Row: Equatable, Sendable {
         public var name: String
         public var dose: String
@@ -18,6 +25,8 @@ public struct TodayPlan: Equatable, Sendable {
         /// A researched demo video.
         public var video: URL? = nil
         public var swap: Swap? = nil
+        /// The plan slot this row fills, to remove it.
+        public var slot: Exercise.ID? = nil
     }
 
     public var title: String
@@ -27,7 +36,8 @@ public struct TodayPlan: Equatable, Sendable {
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
-        media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: Swap] = [:], timing: SessionTiming = SessionTiming()
+        media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: Swap] = [:],
+        slots: [Exercise.ID: Exercise.ID] = [:], timing: SessionTiming = SessionTiming()
     ) {
         self.title = title
         self.location = location
@@ -49,7 +59,7 @@ public struct TodayPlan: Equatable, Sendable {
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
                 load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
-                video: media[id], swap: swaps[id])
+                video: media[id], swap: swaps[id], slot: slots[id])
         }
     }
 

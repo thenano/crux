@@ -80,7 +80,7 @@ public struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(today.plan.rows.enumerated()), id: \.offset) { _, row in
-                    TodayRow(row: row, played: model.videoOpened, swap: swap)
+                    TodayRow(row: row, played: model.videoOpened, change: change)
                 }
             }
             .padding(.horizontal, Space.l)
@@ -120,8 +120,8 @@ public struct TodayView: View {
         { start(today) }
     }
 
-    func swap(_ swap: TodayPlan.Swap) {
-        Task { await model.swap(swap) }
+    func change(_ change: TodayPlan.Change) {
+        Task { await model.change(change) }
     }
 
     func use(_ id: Location.ID) {
@@ -149,7 +149,7 @@ struct Pill: View {
 struct TodayRow: View {
     let row: TodayPlan.Row
     let played: () -> Void
-    let swap: (TodayPlan.Swap) -> Void
+    let change: (TodayPlan.Change) -> Void
     @State var playing = false
 
     var body: some View {
@@ -175,6 +175,7 @@ struct TodayRow: View {
         .padding(.vertical, Space.m)
         .frame(minHeight: Target.standard)
         .sheet(isPresented: $playing, content: player)
+        .contextMenu(menuItems: menu)
     }
 
     func play() {
@@ -184,7 +185,18 @@ struct TodayRow: View {
 
     /// Swaps to the slot's next alternative, for the rest of the plan.
     func exchange() {
-        if let s = row.swap { swap(s) }
+        if let s = row.swap { change(.swap(s)) }
+    }
+
+    /// Takes the slot out of the plan; the Plan tab can restore it.
+    func remove() {
+        if let slot = row.slot { change(.remove(slot: slot)) }
+    }
+
+    @ViewBuilder func menu() -> some View {
+        if row.slot != nil {
+            Button("Remove from plan", systemImage: "minus.circle", role: .destructive, action: remove)
+        }
     }
 
     func player() -> VideoSheet { VideoSheet(url: row.video) }

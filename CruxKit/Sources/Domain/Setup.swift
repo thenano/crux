@@ -9,22 +9,26 @@ public struct Setup: Hashable, Codable, Sendable {
     public var start: Date
     /// Exercises the user swapped in, by slot (see `Variety`); kept for the whole plan.
     public var swaps: [Exercise.ID: Exercise.ID]
+    /// Slots the user removed from the plan, until restored.
+    public var removed: Set<Exercise.ID>
 
     public init(
-        profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:]
+        profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
+        removed: Set<Exercise.ID> = []
     ) {
         self.profile = profile
         self.goals = goals
         self.locationID = locationID
         self.start = start
         self.swaps = swaps
+        self.removed = removed
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps
+        case profile, goals, locationID, start, swaps, removed
     }
 
-    /// Setups saved before swaps existed decode with none.
+    /// Setups saved before swaps and removals existed decode with none.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         profile = try c.decode(Profile.self, forKey: .profile)
@@ -32,6 +36,7 @@ public struct Setup: Hashable, Codable, Sendable {
         locationID = try c.decodeIfPresent(Location.ID.self, forKey: .locationID)
         start = try c.decode(Date.self, forKey: .start)
         swaps = try c.decodeIfPresent([Exercise.ID: Exercise.ID].self, forKey: .swaps) ?? [:]
+        removed = try c.decodeIfPresent(Set<Exercise.ID>.self, forKey: .removed) ?? []
     }
 
     public var location: Location? {

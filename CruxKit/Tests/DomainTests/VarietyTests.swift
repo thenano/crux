@@ -38,6 +38,7 @@ struct VarietyTests {
         #expect(
             varied.phases.allSatisfy { $0.items[0].slot == "dumbbell-press" && $0.items[0].alternatives.count == 3 })
         #expect(varied.phases.allSatisfy { !$0.items[0].alternatives.contains($0.items[0].exerciseID) })
+        #expect(Self.item("pike-push-up", or: []).slot == "pike-push-up")
         #expect(Set(chosen).isSubset(of: Set(press.map(\.id))))
     }
 
