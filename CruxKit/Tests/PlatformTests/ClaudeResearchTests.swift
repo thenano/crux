@@ -106,6 +106,12 @@ struct ClaudeResearchTests {
         }
     }
 
+    @Test func doseKindsMap() {
+        #expect(DoseKind.intervals.dose(6, on: 7, off: 3) == .intervals(reps: 6, on: .seconds(7), off: .seconds(3)))
+        #expect(DoseKind.intervals.dose(6, on: nil, off: nil) == .intervals(reps: 6, on: .zero, off: .zero))
+        #expect(DoseKind.seconds.dose(10, on: 0, off: 0) == .time(.seconds(10)))
+    }
+
     @Test func unknownDoseKindFailsToDecode() {
         let json =
             #"{"exercise_id":"x","sets":1,"dose_kind":"minutes","dose":1,"load_kind":"band","load_kg":null,"edge_mm":null,"rest_seconds":0,"target_rpe":5}"#

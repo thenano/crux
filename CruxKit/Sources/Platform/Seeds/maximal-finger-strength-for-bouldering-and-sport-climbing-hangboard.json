@@ -288,11 +288,16 @@
       "items": [
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
+                1,
+                1553255926290448384
+              ],
+              "on": [
                 0,
                 10000000000000000000
-              ]
+              ],
+              "reps": 20
             }
           },
           "exerciseID": "abrahangs-low-intensity-hang",
@@ -303,18 +308,26 @@
             }
           },
           "rest": [
-            1,
-            1553255926290448384
+            3,
+            4659767778871345152
           ],
-          "sets": 20,
+          "sets": 1,
           "targetRPE": {
             "value": 3
           }
         },
         {
           "dose": {
-            "reps": {
-              "_0": 7
+            "intervals": {
+              "off": [
+                0,
+                3000000000000000000
+              ],
+              "on": [
+                0,
+                7000000000000000000
+              ],
+              "reps": 7
             }
           },
           "exerciseID": "hangboard-repeaters-7-3",
@@ -403,11 +416,16 @@
       "items": [
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
+                1,
+                1553255926290448384
+              ],
+              "on": [
                 0,
                 10000000000000000000
-              ]
+              ],
+              "reps": 20
             }
           },
           "exerciseID": "abrahangs-low-intensity-hang",
@@ -418,10 +436,10 @@
             }
           },
           "rest": [
-            1,
-            1553255926290448384
+            3,
+            4659767778871345152
           ],
-          "sets": 20,
+          "sets": 1,
           "targetRPE": {
             "value": 3
           }
@@ -521,11 +539,16 @@
       "items": [
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
+                1,
+                1553255926290448384
+              ],
+              "on": [
                 0,
                 10000000000000000000
-              ]
+              ],
+              "reps": 20
             }
           },
           "exerciseID": "abrahangs-low-intensity-hang",
@@ -536,10 +559,10 @@
             }
           },
           "rest": [
-            1,
-            1553255926290448384
+            3,
+            4659767778871345152
           ],
-          "sets": 20,
+          "sets": 1,
           "targetRPE": {
             "value": 3
           }

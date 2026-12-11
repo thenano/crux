@@ -288,11 +288,16 @@
         },
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
                 3,
                 4659767778871345152
-              ]
+              ],
+              "on": [
+                3,
+                4659767778871345152
+              ],
+              "reps": 10
             }
           },
           "exerciseID": "aerobic-capacity-intervals",
@@ -303,7 +308,7 @@
             3,
             4659767778871345152
           ],
-          "sets": 10,
+          "sets": 1,
           "targetRPE": {
             "value": 5
           }
@@ -385,11 +390,16 @@
         },
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
                 3,
                 4659767778871345152
-              ]
+              ],
+              "on": [
+                3,
+                4659767778871345152
+              ],
+              "reps": 12
             }
           },
           "exerciseID": "aerobic-capacity-intervals",
@@ -400,18 +410,23 @@
             3,
             4659767778871345152
           ],
-          "sets": 12,
+          "sets": 1,
           "targetRPE": {
             "value": 6
           }
         },
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
+                0,
+                5000000000000000000
+              ],
+              "on": [
                 0,
                 10000000000000000000
-              ]
+              ],
+              "reps": 8
             }
           },
           "exerciseID": "intermittent-dead-hangs",
@@ -422,10 +437,10 @@
             }
           },
           "rest": [
-            0,
-            5000000000000000000
+            3,
+            4659767778871345152
           ],
-          "sets": 8,
+          "sets": 1,
           "targetRPE": {
             "value": 6
           }
@@ -485,11 +500,16 @@
       "items": [
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
                 3,
                 4659767778871345152
-              ]
+              ],
+              "on": [
+                3,
+                4659767778871345152
+              ],
+              "reps": 6
             }
           },
           "exerciseID": "aerobic-capacity-intervals",
@@ -500,7 +520,7 @@
             3,
             4659767778871345152
           ],
-          "sets": 6,
+          "sets": 1,
           "targetRPE": {
             "value": 4
           }
@@ -560,11 +580,16 @@
         },
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
                 3,
                 4659767778871345152
-              ]
+              ],
+              "on": [
+                3,
+                4659767778871345152
+              ],
+              "reps": 10
             }
           },
           "exerciseID": "aerobic-capacity-intervals",
@@ -575,7 +600,7 @@
             3,
             4659767778871345152
           ],
-          "sets": 10,
+          "sets": 1,
           "targetRPE": {
             "value": 6
           }

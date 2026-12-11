@@ -469,8 +469,16 @@
       "items": [
         {
           "dose": {
-            "reps": {
-              "_0": 4
+            "intervals": {
+              "off": [
+                0,
+                5000000000000000000
+              ],
+              "on": [
+                0,
+                10000000000000000000
+              ],
+              "reps": 4
             }
           },
           "exerciseID": "intermittent-dead-hangs",
@@ -601,8 +609,16 @@
         },
         {
           "dose": {
-            "reps": {
-              "_0": 4
+            "intervals": {
+              "off": [
+                0,
+                5000000000000000000
+              ],
+              "on": [
+                0,
+                10000000000000000000
+              ],
+              "reps": 4
             }
           },
           "exerciseID": "intermittent-dead-hangs",
@@ -708,8 +724,16 @@
         },
         {
           "dose": {
-            "reps": {
-              "_0": 5
+            "intervals": {
+              "off": [
+                0,
+                5000000000000000000
+              ],
+              "on": [
+                0,
+                10000000000000000000
+              ],
+              "reps": 5
             }
           },
           "exerciseID": "intermittent-dead-hangs",

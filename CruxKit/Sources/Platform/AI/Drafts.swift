@@ -33,6 +33,8 @@ struct ProgramDraft: Codable, Sendable {
         let sets: Int
         let doseKind: DoseKind
         let dose: Int
+        let onSeconds: Int?
+        let offSeconds: Int?
         let loadKind: LoadKind
         let loadKg: Double?
         let edgeMm: Int?
@@ -110,7 +112,16 @@ struct ProgramDraft: Codable, Sendable {
 }
 
 enum DoseKind: String, Codable, Sendable {
-    case reps, seconds
+    case reps, seconds, intervals
+
+    /// Missing interval times become 0, which the gate rejects.
+    func dose(_ n: Int, on: Int?, off: Int?) -> Dose {
+        switch self {
+        case .reps: .reps(n)
+        case .seconds: .time(.seconds(n))
+        case .intervals: .intervals(reps: n, on: .seconds(on ?? 0), off: .seconds(off ?? 0))
+        }
+    }
 }
 
 enum DraftError: Error, Equatable {
@@ -123,7 +134,7 @@ extension ProgramDraft.ItemDraft {
         guard (1...10).contains(targetRpe) else { throw .invalidRPE(exerciseId) }
         return Prescription(
             exerciseID: exerciseId, sets: sets,
-            dose: doseKind == .seconds ? .time(.seconds(dose)) : .reps(dose),
+            dose: doseKind.dose(dose, on: onSeconds, off: offSeconds),
             load: Load(kind: loadKind, kg: loadKg, edgeMM: edgeMm), rest: .seconds(restSeconds),
             targetRPE: RPE(targetRpe)
         )

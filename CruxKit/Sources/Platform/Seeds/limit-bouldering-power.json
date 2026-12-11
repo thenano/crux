@@ -270,11 +270,16 @@
         },
         {
           "dose": {
-            "time": {
-              "_0": [
+            "intervals": {
+              "off": [
+                0,
+                3000000000000000000
+              ],
+              "on": [
                 0,
                 7000000000000000000
-              ]
+              ],
+              "reps": 7
             }
           },
           "exerciseID": "intermittent-hangs",

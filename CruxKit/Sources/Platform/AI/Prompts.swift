@@ -18,6 +18,8 @@ enum Prompts {
         List equipment variants per exercise, most preferred first, including a no-equipment or band variant when one \
         is valid. Give every hang on an edge an edgeLift variant (lifting block, one hand at a time) unless a source \
         says it does not apply. Use short lowercase equipment names. Prefer variants the user has.
+        Timed reps with a set rest (repeaters 7:3, Abrahangs 10:10) are dose_kind intervals, not separate sets: \
+        e.g. 6 sets of 6 × 7 s on / 3 s off with 120 s rest between sets. Use reps only for untimed work.
         Dose conservatively for rehab: pain ≤ 3/10 during and settled by next morning. Do not diagnose. \
         Use kebab-case ids. Exercise and source ids must be unique.
         """
