@@ -1,6 +1,10 @@
 // Dev-only: runs the research pipeline for each goal and writes reviewed Programs as JSON seeds.
 // Auth: `ant auth login` once; a fresh token is fetched per goal.
 // Usage: swift run crux-seed <goals.txt> <out-dir> [research-model] [review-model]
+//        swift run crux-seed handoff <goals.txt> <work-dir> <out-dir>
+// Handoff runs the app's copy/paste path with files: per goal it writes <slug>.prompt.txt; put the reply in
+// <slug>.research.txt and rerun for <slug>.review-prompt.txt; put that reply in <slug>.review.txt and rerun to
+// verify sources, gate and write the seed. No API key needed.
 import Domain
 import Foundation
 import Platform
@@ -81,15 +85,69 @@ func summary(_ usage: [AIUsage]) -> (String, Double) {
     )
 }
 
+func slug(_ goal: String) -> String {
+    goal.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).joined(separator: "-")
+}
+
+func readGoals(_ path: String) throws -> [String] {
+    try String(contentsOfFile: path, encoding: .utf8)
+        .split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter {
+            !$0.isEmpty && !$0.hasPrefix("#")
+        }
+}
+
+func handoff(goals: [String], work: URL, out: URL) async throws -> Int32 {
+    let http = URLSessionHTTPClient(session: URLSession(configuration: .ephemeral))
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+    var pending = 0
+    for goal in goals {
+        let name = slug(goal)
+        let request = ResearchRequest(goal: goal, experience: .intermediate, ageBand: .adult)
+        func file(_ suffix: String) -> URL { work.appending(path: "\(name).\(suffix)") }
+        func read(_ suffix: String) -> String? { try? String(contentsOf: file(suffix), encoding: .utf8) }
+        guard let research = read("research.txt") else {
+            try Handoff.researchPrompt(request).write(to: file("prompt.txt"), atomically: true, encoding: .utf8)
+            print("→ \(goal): research needed (\(name).prompt.txt)")
+            pending += 1
+            continue
+        }
+        do {
+            let paste = try await Handoff.program(
+                fromPasted: research, id: UUID(), verifier: CrossrefVerifier(http: http))
+            guard let review = read("review.txt") else {
+                try paste.reviewPrompt().write(to: file("review-prompt.txt"), atomically: true, encoding: .utf8)
+                print("→ \(goal): review needed (\(name).review-prompt.txt)")
+                pending += 1
+                continue
+            }
+            var program = try paste.finish(review: review, for: request)
+            program.goal = goal
+            try encoder.encode(program).write(to: out.appending(path: "\(name).json"))
+            let grades = program.exercises.map { "\($0.id)=\(program.grade(of: $0.id))" }.joined(separator: ", ")
+            print("→ \(goal): ok, \(program.exercises.count) exercises, \(program.sources.count) sources [\(grades)]")
+        } catch {
+            print("→ \(goal): failed: \(error)")
+            pending += 1
+        }
+    }
+    return pending == 0 ? 0 : 1
+}
+
 setvbuf(stdout, nil, _IOLBF, 0)  // line-buffered, so progress shows while writing to a file
 let args = CommandLine.arguments
+if args.count == 5, args[1] == "handoff" {
+    let work = URL(fileURLWithPath: args[3], isDirectory: true)
+    let out = URL(fileURLWithPath: args[4], isDirectory: true)
+    try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+    exit(try await handoff(goals: try readGoals(args[2]), work: work, out: out))
+}
 guard (3...5).contains(args.count) else {
     FileHandle.standardError.write(
         Data("usage: crux-seed <goals.txt> <out-dir> [research-model] [review-model]\n".utf8))
     exit(2)
 }
-let goals = try String(contentsOfFile: args[1], encoding: .utf8)
-    .split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && !$0.hasPrefix("#") }
+let goals = try readGoals(args[1])
 let out = URL(fileURLWithPath: args[2], isDirectory: true)
 try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 
@@ -108,7 +166,7 @@ print("models: research \(models.research), review \(models.review)")
 var failed = 0
 var total = 0.0
 for goal in goals {
-    let slug = goal.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).joined(separator: "-")
+    let slug = slug(goal)
     print("→ \(goal)")
     do {
         let credential = Credential.bearer(try token())
