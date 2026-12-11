@@ -130,6 +130,15 @@ struct ClaudeResearchTests {
         }
     }
 
+    @Test func slotAlternativesMap() throws {
+        let json =
+            #"{"exercise_id":"x","alternatives":["y","z"],"sets":1,"dose_kind":"reps","dose":1,"load_kind":"band","load_kg":null,"edge_mm":null,"rest_seconds":0,"target_rpe":5}"#
+        let item = try JSONResource.decode(ProgramDraft.ItemDraft.self, from: Data(json.utf8)).prescription()
+        #expect(item.alternatives == ["y", "z"])
+        #expect(Schemas.program.contains(#""required":["exercise_id","alternatives","#))
+        #expect(Prompts.research.contains("media_url") && Prompts.research.contains("alternatives"))
+    }
+
     @Test func doseKindsMap() {
         #expect(DoseKind.intervals.dose(6, on: 7, off: 3) == .intervals(reps: 6, on: .seconds(7), off: .seconds(3)))
         #expect(DoseKind.intervals.dose(6, on: nil, off: nil) == .intervals(reps: 6, on: .zero, off: .zero))

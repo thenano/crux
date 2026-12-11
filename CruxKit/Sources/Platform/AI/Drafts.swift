@@ -30,6 +30,8 @@ struct ProgramDraft: Codable, Sendable {
 
     struct ItemDraft: Codable, Sendable {
         let exerciseId: String
+        /// Optional when decoding: pastes and seeds from before slots had alternatives.
+        let alternatives: [String]?
         let sets: Int
         let doseKind: DoseKind
         let dose: Int
@@ -136,7 +138,7 @@ extension ProgramDraft.ItemDraft {
             exerciseID: exerciseId, sets: sets,
             dose: doseKind.dose(dose, on: onSeconds, off: offSeconds),
             load: Load(kind: loadKind, kg: loadKg, edgeMM: edgeMm), rest: .seconds(restSeconds),
-            targetRPE: RPE(targetRpe)
+            targetRPE: RPE(targetRpe), alternatives: alternatives ?? []
         )
     }
 }

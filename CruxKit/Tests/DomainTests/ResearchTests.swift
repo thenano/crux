@@ -340,3 +340,30 @@ struct ResearchPipelineTests {
         }
     }
 }
+
+struct GateSlotTests {
+    static let source = Source(
+        id: "s", title: "Trial", authors: ["A"], year: 2020, kind: .rct, peerReviewed: true, verification: .resolved)
+
+    func program(alternatives: [Exercise.ID]) -> Program {
+        let item = VarietyTests.item("a", or: alternatives)
+        return Program(
+            id: UUID(), goal: "g", exercises: ["a", "b", "c"].map { VarietyTests.exercise($0) },
+            phases: [ProgramPhase(name: "A", weeks: 1, sessionsPerWeek: 1, items: [item])],
+            claims: [Claim(statement: "b and c work", exerciseIDs: ["b", "c"], sourceIDs: ["s"], grade: .moderate)],
+            sources: [Self.source])
+    }
+
+    @Test func alternativesMustBeListedExercises() {
+        #expect(throws: GateError.invalidDose("a", "unknown alternative")) {
+            try ResearchGate.validate(program(alternatives: ["b", "ghost"]))
+        }
+        #expect(throws: Never.self) { try ResearchGate.validate(program(alternatives: ["b"])) }
+    }
+
+    @Test func anUnsupportedSlotFallsToASupportedAlternative() throws {
+        let spared = try ResearchGate.spare(program(alternatives: ["b", "c"]), injured: [])
+        #expect(spared.phases[0].items[0].exerciseID == "b" && spared.phases[0].items[0].alternatives == ["c"])
+        #expect(try ResearchGate.spare(program(alternatives: []), injured: []).phases.isEmpty)
+    }
+}

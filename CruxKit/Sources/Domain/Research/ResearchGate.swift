@@ -73,7 +73,8 @@ public enum ResearchGate {
         if let over { throw .tooLarge(over.1) }
     }
 
-    /// Drops exercises unsafe for these injured regions or left without support, and whatever only they used.
+    /// Drops exercises unsafe for these injured regions or left without support, and whatever only they used. A slot
+    /// whose exercise is dropped falls to its first kept alternative.
     /// Also run on device with regions the request never carried, so nothing about them leaves the phone.
     public static func spare(_ program: Program, injured: Set<Region>) throws(GateError) -> Program {
         var result = program
@@ -89,7 +90,14 @@ public enum ResearchGate {
         result.exercises = result.exercises.filter { kept.contains($0.id) }
         result.phases = result.phases.compactMap { phase in
             var p = phase
-            p.items = phase.items.filter { kept.contains($0.exerciseID) }
+            p.items = phase.items.compactMap { item in
+                let options = ([item.exerciseID] + item.alternatives).filter(kept.contains)
+                guard let first = options.first else { return nil }
+                var slot = item
+                slot.exerciseID = first
+                slot.alternatives = Array(options.dropFirst())
+                return slot
+            }
             return p.items.isEmpty ? nil : p
         }
         return result
@@ -112,7 +120,9 @@ public enum ResearchGate {
             }
             for item in phase.items {
                 let broken = [
-                    (seen.contains(item.exerciseID), "unknown exercise"), ((1...20).contains(item.sets), "sets"),
+                    (seen.contains(item.exerciseID), "unknown exercise"),
+                    (item.alternatives.allSatisfy(seen.contains), "unknown alternative"),
+                    ((1...20).contains(item.sets), "sets"),
                     (item.rest >= .zero && item.rest <= .seconds(900), "rest"), (isSane(item.dose), "dose"),
                     (isSane(item.load, item.dose), "load"),
                 ].first { !$0.0 }
