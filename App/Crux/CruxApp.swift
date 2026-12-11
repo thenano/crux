@@ -32,6 +32,7 @@ struct CruxApp: App {
                 WorkoutView(runner: runner)
                     .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
                     .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+                    .onChange(of: runner.closed) { self.runner = nil }
                     .overlay(alignment: .topTrailing) {
                         Button("Close", systemImage: "xmark") { self.runner = nil }
                             .labelStyle(.iconOnly).font(.title3).foregroundStyle(Palette.muted).padding(Space.l)

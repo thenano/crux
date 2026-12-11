@@ -11,7 +11,11 @@ public struct WorkoutView: View {
 
     public var body: some View {
         TimelineView(.animation) { context in
-            content(runner.screen(at: context.date))
+            if let session = runner.session, let summary = runner.summary {
+                PostSessionView(runner: runner, session: session, summary: summary)
+            } else {
+                content(runner.screen(at: context.date))
+            }
         }
         .padding(Space.xl)
         .background(Palette.bg)
@@ -99,11 +103,12 @@ struct RatingView: View {
             }
             if askingPain {
                 ChoiceRow(
-                    values: Array(1...10), selected: rating.pain?.value, tint: Palette.alert, columns: 5,
+                    options: ChoiceRow.numbers(1...10), selected: rating.pain?.value, tint: Palette.alert, columns: 5,
                     select: runner.reportPain(level:))
             } else {
                 ChoiceRow(
-                    values: Array(5...10), selected: rating.rpe.map { Int($0.value) }, tint: Palette.accent,
+                    options: ChoiceRow.numbers(5...10), selected: rating.rpe.map { Int($0.value) },
+                    tint: Palette.accent,
                     columns: 6, select: runner.rate(level:))
             }
         }
@@ -112,9 +117,9 @@ struct RatingView: View {
     }
 }
 
-/// A row of numbered chips, ≥ 44 pt each.
+/// A row of chips, ≥ 44 pt each; `options` pairs a value with its label.
 struct ChoiceRow: View {
-    let values: [Int]
+    let options: [(value: Int, label: String)]
     let selected: Int?
     let tint: Color
     let columns: Int
@@ -123,17 +128,22 @@ struct ChoiceRow: View {
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s), count: columns), spacing: Space.s)
         {
-            ForEach(values, id: \.self) { value in
-                Button(action: action(value)) {
-                    Text("\(value)").font(.headline.monospacedDigit())
+            ForEach(options, id: \.value) { option in
+                Button(action: action(option.value)) {
+                    Text(option.label).font(.headline.monospacedDigit())
                         .frame(maxWidth: .infinity, minHeight: Target.standard)
-                        .foregroundStyle(value == selected ? Palette.bg : Palette.text)
+                        .foregroundStyle(option.value == selected ? Palette.bg : Palette.text)
                         .background(
-                            value == selected ? tint : Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+                            option.value == selected ? tint : Palette.surface2,
+                            in: RoundedRectangle(cornerRadius: Radius.s))
                 }
                 .buttonStyle(.plain)
             }
         }
+    }
+
+    static func numbers(_ range: ClosedRange<Int>) -> [(value: Int, label: String)] {
+        range.map { ($0, "\($0)") }
     }
 
     func action(_ value: Int) -> () -> Void {
@@ -225,5 +235,38 @@ struct ControlButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
+    }
+}
+
+/// After the last step (design 12): how it felt and how much, then save. One primary action.
+struct PostSessionView: View {
+    let runner: WorkoutRunner
+    let session: SessionLog
+    let summary: (minutes: Int, sets: Int)
+
+    static let feelings = ["😫", "😐", "🙂", "😄", "🤩"]
+    static let amounts = ["Too much", "Right", "Want more"]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.l) {
+            Text("Done · \(summary.minutes) min".uppercased())
+                .font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(Palette.accent)
+            Text("Nice work. \(summary.sets) sets.").font(.title.bold()).foregroundStyle(Palette.text)
+            Text("How was it?").font(.headline).foregroundStyle(Palette.muted)
+            ChoiceRow(
+                options: Self.feelings.enumerated().map { ($0.offset + 1, $0.element) }, selected: session.enjoyment,
+                tint: Palette.accent, columns: 5, select: runner.feel)
+            Text("Amount").font(.headline).foregroundStyle(Palette.muted)
+            ChoiceRow(
+                options: Self.amounts.enumerated().map { ($0.offset, $0.element) },
+                selected: session.volume.flatMap { VolumeFeel.allCases.firstIndex(of: $0) }, tint: Palette.accent,
+                columns: 3, select: runner.amount(index:))
+            Spacer(minLength: 0)
+            Button(action: runner.save) {
+                Text("Save").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
+                    .foregroundStyle(Palette.bg).background(Palette.accent, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
     }
 }

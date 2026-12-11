@@ -64,7 +64,11 @@ public final class WorkoutRunner {
     let usage: any UsageCounter
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
-    var saved = false
+    let started: Date
+    /// Saved as soon as the last step ends; the post-session answers then update it.
+    public private(set) var session: SessionLog?
+    /// The post-session screen was saved; the app dismisses the workout.
+    public private(set) var closed = false
 
     public init(
         sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], logs: any SessionLogRepository,
@@ -78,6 +82,7 @@ public final class WorkoutRunner {
         self.now = now
         self.makeID = makeID
         let start = now()
+        started = start
         date = start
         workout = Workout(steps: steps, now: start)
         record(.workoutStarted)
@@ -168,11 +173,37 @@ public final class WorkoutRunner {
     }
 
     func finishIfDone() {
-        guard workout.state == .finished, !saved else { return }
-        saved = true
+        guard workout.state == .finished, session == nil else { return }
         let log = SessionLog(id: makeID(), sessionID: sessionID, date: date, sets: workout.logs)
+        session = log
         chain { [logs] in try? await logs.save(log) }
         record(.workoutFinished)
+    }
+
+    /// Whole minutes from start to finish, and sets not skipped.
+    public var summary: (minutes: Int, sets: Int)? {
+        session.map { (Int($0.date.timeIntervalSince(started) / 60), $0.sets.filter { !$0.skipped }.count) }
+    }
+
+    /// 1–5 feel scale.
+    public func feel(_ value: Int) {
+        session?.enjoyment = value
+        record(.sessionFeel)
+    }
+
+    public func amount(_ value: VolumeFeel) {
+        session?.volume = value
+        record(.sessionAmount)
+    }
+
+    /// Index into `VolumeFeel.allCases`, for the chip row.
+    public func amount(index: Int) { amount(VolumeFeel.allCases[index]) }
+
+    public func save() {
+        guard let log = session else { return }
+        chain { [logs] in try? await logs.save(log) }
+        record(.sessionSaved)
+        closed = true
     }
 
     func record(_ event: UsageEvent) {

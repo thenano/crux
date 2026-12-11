@@ -45,8 +45,20 @@ struct WorkoutViewTests {
         #expect(ImageRenderer(content: RatingView(rating: rating, askingPain: false, runner: runner)).cgImage != nil)
         #expect(ImageRenderer(content: RatingView(rating: rating, askingPain: true, runner: runner)).cgImage != nil)
         var picked: [Int] = []
-        ChoiceRow(values: [5, 6], selected: nil, tint: Palette.accent, columns: 2) { picked.append($0) }.action(6)()
+        ChoiceRow(options: ChoiceRow.numbers(5...6), selected: nil, tint: Palette.accent, columns: 2) {
+            picked.append($0)
+        }.action(6)()
         #expect(picked == [6])
+    }
+
+    @Test func rendersThePostSessionScreen() {
+        let runner = WorkoutRunner(
+            sessionID: UUID(), steps: [], names: [:], logs: FakeLogs(), usage: FakeUsage(),
+            now: { [clock] in clock.now })
+        runner.tick()
+        runner.amount(index: 2)
+        #expect(runner.session?.volume == .more)
+        #expect(ImageRenderer(content: WorkoutView(runner: runner).frame(width: 390, height: 844)).cgImage != nil)
     }
 
     @Test(arguments: [

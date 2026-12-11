@@ -165,6 +165,25 @@ struct WorkoutRunnerTests {
         #expect(saved[0].date == clock.now)
     }
 
+    @Test func postSessionAnswersUpdateTheSavedSession() async {
+        let r = runner([step("hang"), step("hang", set: 2)])
+        r.feel(4)
+        r.save()
+        #expect(r.summary == nil && !r.closed)
+        advance(10, r)
+        r.skip()
+        clock.now = clock.now.addingTimeInterval(110)
+        #expect(r.summary?.minutes == 0 && r.summary?.sets == 1)
+        r.feel(4)
+        r.amount(.more)
+        r.save()
+        #expect(r.closed)
+        await r.pending?.value
+        let saved = await logs.saved
+        #expect(saved.count == 2 && saved[1].id == saved[0].id && saved[1].enjoyment == 4 && saved[1].volume == .more)
+        #expect(await usage.events.suffix(3) == [.sessionFeel, .sessionAmount, .sessionSaved])
+    }
+
     @Test func theRestAsksAboutTheSetJustDone() async {
         let r = runner([
             step("hang", side: .left, recovery: 10), step("hang", side: .right, recovery: 60), step("hang", set: 2),

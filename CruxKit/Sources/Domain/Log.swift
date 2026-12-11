@@ -24,7 +24,7 @@ public struct SetLog: Hashable, Codable, Sendable {
 }
 
 /// Post-session volume answer.
-public enum VolumeFeel: String, Codable, Sendable {
+public enum VolumeFeel: String, CaseIterable, Codable, Sendable {
     case tooMuch, right, more
 }
 
