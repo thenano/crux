@@ -25,7 +25,7 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 - **Profile:** age band, experience, grades, days/hours, locations; opt-in sex/cycle, weight.
 - **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals, free text ("tennis elbow", "knee OA range", "surf pop-up"). Each resolves to a Program. Date, metric, priority.
 - **Condition:** injury/pain — region, side, mechanism, pain 0–10, red flags, phase (acute → protected → loading → return → healed).
-- **Context:** location + equipment (gym, home board, travel kit, nothing, crag). Switching re-resolves today only.
+- **Context:** location + equipment (gym, home board, travel kit, nothing, crag). Picked before a session; never changes mid-session.
 - **Plan:** macro (to goal) → 3–4 wk blocks + deload → week → session → exercise prescription (sets, reps/time, load, rest, RPE).
 - **Program:** research output for a goal or condition — exercises, dosing, phase progression, citations, evidence grade.
 - **Exercise:** regions loaded, demand type, contraindications, video/image, cues, `sided` (runner splits into left/right steps), **variants**: each an equipment option + load type (squat: barbell | dumbbells | band | bodyweight). Runner picks the best variant the location has.
@@ -88,7 +88,6 @@ Modes:
 - No videos mid-workout; they live on Today and Plan (learn before, not during).
 - Controls: back, pause (timed) / done (reps), skip.
 - Screen stays awake; Live Activity on lock screen.
-- Mid-session context switch re-resolves remaining steps.
 
 ## Integrations
 - EventKit: write blocks to a "Crux" calendar; optional read for free slots.
@@ -105,7 +104,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
 - **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. App project (`App/Crux.xcodeproj`, runs in simulator). Left: personal team (`App/Config/Signing.local.xcconfig`).*
 - **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Deferred: outdoor fun days (needs onboarding input, M4).*
 - **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs. *Done, including 13 bundled seed Programs. Security review done and fixed.*
-- **M3** Workout runner + logging. *Done: state machine (recovery windows, pause, skip, back, left/right), session builder (variant per location, load adapt, edge snap), runner screen, SwiftData session logs + usage counts, app wiring (seed → first session), set rating in rest (RPE, pain), post-session (feel, amount), tone + haptic cues, context switch in the state machine, Live Activity (lock screen + Dynamic Island). Left: context switch picker (needs M4 locations).*
+- **M3** Workout runner + logging. *Done: state machine (recovery windows, pause, skip, back, left/right), session builder (variant per location, load adapt, edge snap), runner screen, SwiftData session logs + usage counts, app wiring (seed → first session), set rating in rest (RPE, pain), post-session (feel, amount), tone + haptic cues, Live Activity (lock screen + Dynamic Island).*
 - **M4** Onboarding (free-text goals, on-demand equipment), Today/Plan, contexts.
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
 - **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
