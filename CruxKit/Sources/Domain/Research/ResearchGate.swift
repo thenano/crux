@@ -3,7 +3,8 @@ public enum GateError: Error, Equatable, Sendable {
     case noSupportedExercises
     case reviewMismatch
     case tooManySources
-    case invalidDose(Exercise.ID)
+    /// Exercise and the rule it broke, so a rejected draft can be diagnosed.
+    case invalidDose(Exercise.ID, String)
     case invalidPhase(String)
     case duplicateExercise(Exercise.ID)
     case duplicateSource(Source.ID)
@@ -81,9 +82,12 @@ public enum ResearchGate {
                 throw .invalidPhase(phase.name)
             }
             for item in phase.items {
-                guard seen.contains(item.exerciseID), (1...20).contains(item.sets), item.rest >= .zero,
-                    item.rest <= .seconds(900), isSane(item.dose), isSane(item.load, item.dose)
-                else { throw .invalidDose(item.exerciseID) }
+                let broken = [
+                    (seen.contains(item.exerciseID), "unknown exercise"), ((1...20).contains(item.sets), "sets"),
+                    (item.rest >= .zero && item.rest <= .seconds(900), "rest"), (isSane(item.dose), "dose"),
+                    (isSane(item.load, item.dose), "load"),
+                ].first { !$0.0 }
+                if let broken { throw .invalidDose(item.exerciseID, broken.1) }
             }
         }
     }

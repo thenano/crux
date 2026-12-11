@@ -98,15 +98,16 @@ struct ResearchGateTests {
     }
 
     @Test(arguments: [
-        F.rx("wrist-curl", sets: 0), F.rx("wrist-curl", sets: 21), F.rx("wrist-curl", rest: .seconds(-1)),
-        F.rx("wrist-curl", rest: .seconds(901)), F.rx("wrist-curl", dose: .reps(0)),
-        F.rx("wrist-curl", dose: .reps(101)), F.rx("wrist-curl", dose: .time(.zero)),
-        F.rx("wrist-curl", dose: .time(.seconds(3601))), F.rx("unknown"),
+        (F.rx("wrist-curl", sets: 0), "sets"), (F.rx("wrist-curl", sets: 21), "sets"),
+        (F.rx("wrist-curl", rest: .seconds(-1)), "rest"), (F.rx("wrist-curl", rest: .seconds(901)), "rest"),
+        (F.rx("wrist-curl", dose: .reps(0)), "dose"), (F.rx("wrist-curl", dose: .reps(101)), "dose"),
+        (F.rx("wrist-curl", dose: .time(.zero)), "dose"), (F.rx("wrist-curl", dose: .time(.seconds(3601))), "dose"),
+        (F.rx("unknown"), "unknown exercise"),
     ])
-    func rejectsUnsafeDosing(_ item: Prescription) {
+    func rejectsUnsafeDosing(_ item: Prescription, _ rule: String) {
         var p = F.program
         p.phases[0].items = [item]
-        #expect(throws: GateError.invalidDose(item.exerciseID)) {
+        #expect(throws: GateError.invalidDose(item.exerciseID, rule)) {
             try ResearchGate.apply(F.review, to: p, for: F.request)
         }
     }
@@ -118,14 +119,18 @@ struct ResearchGateTests {
     func rejectsUnsafeLoads(_ load: Load) {
         var p = F.program
         p.phases[0].items[0].load = load
-        #expect(throws: GateError.invalidDose("wrist-curl")) { try ResearchGate.apply(F.review, to: p, for: F.request) }
+        #expect(throws: GateError.invalidDose("wrist-curl", "load")) {
+            try ResearchGate.apply(F.review, to: p, for: F.request)
+        }
     }
 
     @Test func fingerHangsCapAtSixtySeconds() throws {
         var p = F.program
         p.phases[0].items = [F.rx("wrist-curl", dose: .time(.seconds(61)))]
         p.phases[0].items[0].load = .edge(mm: 20, kg: 0)
-        #expect(throws: GateError.invalidDose("wrist-curl")) { try ResearchGate.apply(F.review, to: p, for: F.request) }
+        #expect(throws: GateError.invalidDose("wrist-curl", "load")) {
+            try ResearchGate.apply(F.review, to: p, for: F.request)
+        }
         p.phases[0].items[0].dose = .time(.seconds(10))
         #expect(try ResearchGate.apply(F.review, to: p, for: F.request).phases.count == 1)
         p.phases[0].items[0].dose = .reps(5)
