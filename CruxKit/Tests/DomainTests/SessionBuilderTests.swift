@@ -54,6 +54,10 @@ struct SessionBuilderTests {
             .build([rx("squat", .weight(40))])
         #expect(squat.steps[0].load == .bodyweight)
         #expect(SessionBuilder.adapt(.band, to: .addedKg, edges: [], liftKg: nil) == .addedKg(0))
+        #expect(SessionBuilder.adapt(.band, to: .weight, edges: [], liftKg: nil) == .weight(0))
+        #expect(
+            SessionBuilder.adapt(.edge(mm: 15, kg: 4), to: .edgeLift, edges: [], liftKg: nil)
+                == .edgeLift(mm: 15, kg: 0))
         #expect(SessionBuilder.adapt(.bodyweight, to: .edge, edges: [], liftKg: nil) == .edge(mm: 20, kg: 0))
         #expect(SessionBuilder.adapt(.addedKg(3), to: .weightedEdge, edges: [], liftKg: nil) == .edge(mm: 20, kg: 3))
     }
