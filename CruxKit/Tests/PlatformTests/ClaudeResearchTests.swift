@@ -132,10 +132,10 @@ struct ClaudeResearchTests {
 
     @Test func slotAlternativesMap() throws {
         let json =
-            #"{"exercise_id":"x","alternatives":["y","z"],"sets":1,"dose_kind":"reps","dose":1,"load_kind":"band","load_kg":null,"edge_mm":null,"rest_seconds":0,"target_rpe":5}"#
+            #"{"exercise_id":"x","alternatives":["y","z"],"rotates":false,"sets":1,"dose_kind":"reps","dose":1,"load_kind":"band","load_kg":null,"edge_mm":null,"rest_seconds":0,"target_rpe":5}"#
         let item = try JSONResource.decode(ProgramDraft.ItemDraft.self, from: Data(json.utf8)).prescription()
-        #expect(item.alternatives == ["y", "z"])
-        #expect(Schemas.program.contains(#""required":["exercise_id","alternatives","#))
+        #expect(item.alternatives == ["y", "z"] && !item.rotates)
+        #expect(Schemas.program.contains(#""required":["exercise_id","alternatives","rotates","#))
         #expect(Prompts.research.contains("media_url") && Prompts.research.contains("alternatives"))
     }
 

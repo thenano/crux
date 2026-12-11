@@ -109,10 +109,12 @@ public struct Prescription: Hashable, Codable, Sendable {
     public var targetRPE: RPE
     /// Interchangeable exercises for this slot (same pattern, same dose); `Variety` picks one per block.
     public var alternatives: [Exercise.ID]
+    /// False for a pattern's main lift and for prehab basics: picked once per plan so load can progress.
+    public var rotates: Bool
 
     public init(
         exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,
-        alternatives: [Exercise.ID] = []
+        alternatives: [Exercise.ID] = [], rotates: Bool = true
     ) {
         self.exerciseID = exerciseID
         self.sets = sets
@@ -121,13 +123,14 @@ public struct Prescription: Hashable, Codable, Sendable {
         self.rest = rest
         self.targetRPE = targetRPE
         self.alternatives = alternatives
+        self.rotates = rotates
     }
 
     enum CodingKeys: String, CodingKey {
-        case exerciseID, sets, dose, load, rest, targetRPE, alternatives
+        case exerciseID, sets, dose, load, rest, targetRPE, alternatives, rotates
     }
 
-    /// Seeds and stores written before alternatives existed decode with none.
+    /// Seeds and stores written before slots decode as a rotating slot with no alternatives.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         exerciseID = try c.decode(Exercise.ID.self, forKey: .exerciseID)
@@ -137,5 +140,6 @@ public struct Prescription: Hashable, Codable, Sendable {
         rest = try c.decode(Duration.self, forKey: .rest)
         targetRPE = try c.decode(RPE.self, forKey: .targetRPE)
         alternatives = try c.decodeIfPresent([Exercise.ID].self, forKey: .alternatives) ?? []
+        rotates = try c.decodeIfPresent(Bool.self, forKey: .rotates) ?? true
     }
 }

@@ -1,7 +1,8 @@
 import Foundation
 
 /// Picks one exercise per slot for each block of a Program, from the slot's exercise and its alternatives. The pick
-/// holds for the block and changes from the previous block's when another fits; options the equipment allows come
+/// holds for the block and changes from the previous block's when another fits (a slot that doesn't rotate keeps its
+/// first pick for the whole plan); options the equipment allows come
 /// first. Seeded per plan and goal: the same plan always gets the same picks, another plan likely different ones.
 public struct Variety: Sendable {
     public let seed: UInt64
@@ -30,6 +31,12 @@ public struct Variety: Sendable {
                     }
                 }
                 let pool = fitting.isEmpty ? [item.exerciseID] : fitting
+                if !item.rotates, let held = previous[Set(options)] {
+                    var chosen = item
+                    chosen.exerciseID = held
+                    chosen.alternatives = []
+                    return chosen
+                }
                 let fresh = pool.filter { $0 != previous[Set(options)] }
                 let from = fresh.isEmpty ? pool : fresh
                 var chosen = item

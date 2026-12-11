@@ -39,6 +39,16 @@ struct VarietyTests {
         #expect(Set(chosen).isSubset(of: Set(press.map(\.id))))
     }
 
+    @Test func mainLiftsHoldForThePlan() {
+        var p = program(blocks: 4)
+        for i in p.phases.indices { p.phases[i].items[0].rotates = false }
+        let chosen = picks(Variety(seed: 1).apply(to: p, available: ["dumbbells", "barbell"]))
+        #expect(Set(chosen).count == 1)
+        let across = Set(
+            (0..<20).map { picks(Variety(seed: UInt64($0)).apply(to: p, available: ["dumbbells", "barbell"]))[0] })
+        #expect(across.count > 1)
+    }
+
     @Test func sameSeedSamePlanOtherSeedsVary() {
         let p = program(blocks: 6)
         let a = picks(Variety(seed: 7).apply(to: p, available: ["dumbbells", "barbell"]))
@@ -75,10 +85,11 @@ struct VarietyTests {
     @Test func oldSeedsWithoutAlternativesStillDecode() throws {
         let encoded = try JSONEncoder().encode(Self.item("a", or: []))
         let decoded = try JSONDecoder().decode(Prescription.self, from: encoded)
-        #expect(decoded.alternatives.isEmpty)
+        #expect(decoded.alternatives.isEmpty && decoded.rotates)
         var dict = try JSONSerialization.jsonObject(with: encoded) as! [String: Any]
         dict.removeValue(forKey: "alternatives")
+        dict.removeValue(forKey: "rotates")
         let old = try JSONDecoder().decode(Prescription.self, from: JSONSerialization.data(withJSONObject: dict))
-        #expect(old.alternatives.isEmpty && old.exerciseID == "a")
+        #expect(old.alternatives.isEmpty && old.rotates && old.exerciseID == "a")
     }
 }
