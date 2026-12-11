@@ -92,14 +92,14 @@ struct TodayModelTests {
         #expect(await usage.events == [.planDayOpened])
         var opened: [Weekday] = []
         let view = PlanView(
-            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, edit: {})
+            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, played: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         view.select(.monday)()
         #expect(opened == [.monday])
         #expect(m.open(.wednesday) == nil && m.openDay == nil && m.dayPlan == nil)
         await m.open(.tuesday)?.value
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
-        let empty = PlanView(week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, edit: {})
+        let empty = PlanView(week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, played: {}, edit: {})
         #expect(ImageRenderer(content: empty.frame(width: 390, height: 844)).cgImage != nil)
         let ended = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
         ended.open(.monday)
@@ -208,8 +208,20 @@ struct TodayModelTests {
         #expect(await usage.events == [.locationChanged])
         for _ in 0..<50 where m.choosingPlace { await Task.yield() }
         #expect(!m.choosingPlace)
-        let row = TodayRow(row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true))
+        let row = TodayRow(row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), played: {})
         #expect(ImageRenderer(content: row.frame(width: 390)).cgImage != nil)
+        var plays = 0
+        let video = URL(string: "https://example.com/hips")!
+        let demo = TodayRow(
+            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: false, video: video), played: { plays += 1 })
+        #expect(ImageRenderer(content: demo.frame(width: 390)).cgImage != nil)
+        demo.play()
+        #expect(plays == 1 && demo.player().url == video)
+        demo.player().load()
+        #expect(ImageRenderer(content: demo.player().frame(width: 390, height: 600)).cgImage != nil)
+        m.videoOpened()
+        for _ in 0..<50 where await usage.events.count < 2 { await Task.yield() }
+        #expect(await usage.events.last == .videoOpened)
     }
 
     @Test func viewRendersFutureAndEmptyDays() async {

@@ -8,16 +8,18 @@ public struct PlanView: View {
     let openDay: Weekday?
     let dayPlan: TodayPlan?
     let open: (Weekday) -> Void
+    let played: () -> Void
     let edit: () -> Void
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
-        edit: @escaping () -> Void
+        played: @escaping () -> Void, edit: @escaping () -> Void
     ) {
         self.week = week
         self.openDay = openDay
         self.dayPlan = dayPlan
         self.open = open
+        self.played = played
         self.edit = edit
     }
 
@@ -92,7 +94,9 @@ public struct PlanView: View {
     @ViewBuilder var detail: some View {
         if let dayPlan, !dayPlan.rows.isEmpty {
             Text("\(dayPlan.minutes) min at \(dayPlan.location)").font(.subheadline).foregroundStyle(Palette.muted)
-            ForEach(Array(dayPlan.rows.enumerated()), id: \.offset) { _, row in TodayRow(row: row) }
+            ForEach(Array(dayPlan.rows.enumerated()), id: \.offset) { _, row in
+                TodayRow(row: row, played: played)
+            }
         } else {
             Text("Nothing here can be done with the equipment ticked for this place.").font(.subheadline)
                 .foregroundStyle(Palette.muted).padding(.vertical, Space.m)

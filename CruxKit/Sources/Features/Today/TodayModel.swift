@@ -102,6 +102,10 @@ public final class TodayModel {
         return Task { [usage] in await usage.record(.planDayOpened) }
     }
 
+    public func videoOpened() {
+        Task { [usage] in await usage.record(.videoOpened) }
+    }
+
     public func togglePlaces() {
         choosingPlace.toggle()
     }
@@ -140,7 +144,10 @@ public final class TodayModel {
         guard let built = try? SessionBuilder(library: library, location: location).build(session.items)
         else { return nil }
         let names = library.mapValues(\.name)
-        return (built.steps, names, TodayPlan(title: title, location: location.name, steps: built.steps, names: names))
+        let plan = TodayPlan(
+            title: title, location: location.name, steps: built.steps, names: names,
+            media: library.compactMapValues(\.media))
+        return (built.steps, names, plan)
     }
 
     static func lead(_ planned: PlannedProgram) -> (Int, Int) {

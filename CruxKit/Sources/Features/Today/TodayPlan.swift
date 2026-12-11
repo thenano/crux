@@ -1,4 +1,5 @@
 import Domain
+import Foundation
 
 /// Today's session at a glance (design 2): one row per exercise, in run order, and roughly how long it takes.
 public struct TodayPlan: Equatable, Sendable {
@@ -8,6 +9,8 @@ public struct TodayPlan: Equatable, Sendable {
         public var load: String
         /// Runs inside another exercise's rest.
         public var inRest: Bool
+        /// A researched demo video.
+        public var video: URL? = nil
     }
 
     public var title: String
@@ -17,7 +20,7 @@ public struct TodayPlan: Equatable, Sendable {
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
-        timing: SessionTiming = SessionTiming()
+        media: [Exercise.ID: URL] = [:], timing: SessionTiming = SessionTiming()
     ) {
         self.title = title
         self.location = location
@@ -38,7 +41,8 @@ public struct TodayPlan: Equatable, Sendable {
             let step = first[id]!
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
-                load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil)
+                load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
+                video: media[id])
         }
     }
 

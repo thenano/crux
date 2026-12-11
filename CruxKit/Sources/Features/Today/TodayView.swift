@@ -80,7 +80,7 @@ public struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(today.plan.rows.enumerated()), id: \.offset) { _, row in
-                    TodayRow(row: row)
+                    TodayRow(row: row, played: model.videoOpened)
                 }
             }
             .padding(.horizontal, Space.l)
@@ -144,6 +144,8 @@ struct Pill: View {
 
 struct TodayRow: View {
     let row: TodayPlan.Row
+    let played: () -> Void
+    @State var playing = false
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
@@ -153,10 +155,22 @@ struct TodayRow: View {
                 Text([row.dose, row.load].filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
             }
+            .accessibilityElement(children: .combine)
             Spacer(minLength: 0)
+            if row.video != nil {
+                Button("Watch \(row.name) demo", systemImage: "play.circle", action: play).labelStyle(.iconOnly)
+                    .foregroundStyle(Palette.accent).frame(minWidth: Target.standard, minHeight: Target.standard)
+            }
         }
         .padding(.vertical, Space.m)
         .frame(minHeight: Target.standard)
-        .accessibilityElement(children: .combine)
+        .sheet(isPresented: $playing, content: player)
     }
+
+    func play() {
+        playing = true
+        played()
+    }
+
+    func player() -> VideoSheet { VideoSheet(url: row.video) }
 }
