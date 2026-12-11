@@ -105,6 +105,11 @@ struct TodayModelTests {
         let typed = Goal(id: UUID(), text: "surf pop-up", role: .primary)
         let m = await model(setup(goals: [typed]))
         #expect(m.today == nil && m.needsResearch == [typed])
+        var picked: [Goal] = []
+        let view = TodayView(model: m, start: { _ in }, research: { picked.append($0) })
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        view.pick(typed)()
+        #expect(picked == [typed])
     }
 
     @Test func afterThePlanEndsNothingIsScheduled() async {
@@ -158,7 +163,7 @@ struct TodayModelTests {
     }
 
     func render(_ m: TodayModel, start: @escaping (TodaySession) -> Void = { _ in }) -> TodayView {
-        let view = TodayView(model: m, start: start)
+        let view = TodayView(model: m, start: start, research: { _ in })
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         return view
     }
@@ -191,6 +196,8 @@ struct TodayModelTests {
         _ = render(await model(setup(), at: monday.addingTimeInterval(30 * 86_400)))
         #expect(TodayView.name("pull-up-bar") == "a pull up bar")
         #expect(TodayView.empty([]) == "Your plan has no more sessions.")
-        #expect(TodayView.empty([Goal(id: UUID(), text: "surf", role: .primary)]) == "Waiting for research: surf.")
+        #expect(
+            TodayView.empty([Goal(id: UUID(), text: "surf", role: .primary)])
+                == "Research your goal to add it to the plan.")
     }
 }

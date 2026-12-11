@@ -322,7 +322,8 @@ struct ResearchPipelineTests {
             verifier: FakeVerifier(results: ["rct": .resolved, "blog": .resolved]),
             reviewer: reviewer
         )
-        let result = try await pipeline.run(ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult))
+        let result = try await pipeline.research(
+            ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult))
         #expect(result.exercises.map(\.id) == ["wrist-curl"])
         let reviewed = try #require(await reviewer.received.program)
         #expect(reviewed.sources.filter { $0.verification == .unchecked }.map(\.id).allSatisfy { $0 == "ghost" })

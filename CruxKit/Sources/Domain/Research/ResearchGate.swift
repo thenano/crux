@@ -41,23 +41,7 @@ public enum ResearchGate {
             c.grade = min(grade, ceiling)
             return c
         }
-        let injured = Set(request.conditions.filter(\.isActive).map(\.region))
-        let safe = Specification<Exercise>.safe(with: injured) && .spares(injured)
-        let kept = Set(
-            result.exercises
-                .filter { safe.isSatisfied(by: $0) && result.grade(of: $0.id) > .unsupported }
-                .map(\.id)
-        )
-        guard !kept.isEmpty else { throw .noSupportedExercises }
-
-        result.claims = result.claims.filter { $0.grade > .unsupported && !$0.exerciseIDs.isDisjoint(with: kept) }
-        result.exercises = result.exercises.filter { kept.contains($0.id) }
-        result.phases = result.phases.compactMap { phase in
-            var p = phase
-            p.items = phase.items.filter { kept.contains($0.exerciseID) }
-            return p.items.isEmpty ? nil : p
-        }
-        return result
+        return try spare(result, injured: Set(request.conditions.filter(\.isActive).map(\.region)))
     }
 
     /// Highest grade a source of this kind can support.
@@ -87,6 +71,28 @@ public enum ResearchGate {
             (texts.contains { $0.count > l.text }, "text"),
         ].first { $0.0 }
         if let over { throw .tooLarge(over.1) }
+    }
+
+    /// Drops exercises unsafe for these injured regions or left without support, and whatever only they used.
+    /// Also run on device with regions the request never carried, so nothing about them leaves the phone.
+    public static func spare(_ program: Program, injured: Set<Region>) throws(GateError) -> Program {
+        var result = program
+        let safe = Specification<Exercise>.safe(with: injured) && .spares(injured)
+        let kept = Set(
+            result.exercises
+                .filter { safe.isSatisfied(by: $0) && result.grade(of: $0.id) > .unsupported }
+                .map(\.id)
+        )
+        guard !kept.isEmpty else { throw .noSupportedExercises }
+
+        result.claims = result.claims.filter { $0.grade > .unsupported && !$0.exerciseIDs.isDisjoint(with: kept) }
+        result.exercises = result.exercises.filter { kept.contains($0.id) }
+        result.phases = result.phases.compactMap { phase in
+            var p = phase
+            p.items = phase.items.filter { kept.contains($0.exerciseID) }
+            return p.items.isEmpty ? nil : p
+        }
+        return result
     }
 
     public static func validate(_ program: Program) throws(GateError) {

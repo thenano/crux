@@ -98,3 +98,17 @@ public protocol SourceVerifier: Sendable {
 public protocol SourceReviewer: Sendable {
     func review(_ program: Program) async throws -> Review
 }
+
+/// Research through the user's Claude app, one paste at a time (Strategy: Platform does it, tests fake it).
+public protocol ResearchHandoff: Sendable {
+    func prompt(for request: ResearchRequest) throws -> String
+    /// The pasted research reply, decoded, gated and with its sources verified.
+    func paste(_ reply: String) async throws -> any PastedResearch
+}
+
+/// A pasted Program waiting for its independent review.
+public protocol PastedResearch: Sendable {
+    func reviewPrompt() throws -> String
+    /// Applies the pasted review through the gate; the result still needs the user's approval.
+    func finish(review: String, for request: ResearchRequest) throws -> Program
+}

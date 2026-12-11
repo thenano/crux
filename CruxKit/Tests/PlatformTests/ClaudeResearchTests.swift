@@ -66,6 +66,17 @@ struct ClaudeResearchTests {
         #expect(program.claims.count == 1 && program.claims[0].grade == .moderate)
     }
 
+    @Test func appHandoffRunsTheSameSteps() async throws {
+        let handoff = ClaudeAppHandoff(verifier: Verifies(), makeID: { Self.id })
+        #expect(try handoff.prompt(for: request) == Handoff.researchPrompt(request))
+        let pasted = try await handoff.paste(AIFixture.programJSON)
+        #expect(try pasted.reviewPrompt().contains(Schemas.review))
+        let review = AIFixture.reviewJSON.replacingOccurrences(of: #"["moderate","bogus"]"#, with: #"["moderate"]"#)
+        let program = try pasted.finish(review: review, for: request)
+        #expect(program.id == Self.id && program.claims.count == 1)
+        #expect(try await ClaudeAppHandoff(verifier: Verifies()).paste(AIFixture.programJSON).reviewPrompt() != "")
+    }
+
     @Test func oversizedPastesAreRefused() {
         #expect(throws: HandoffError.tooLong) {
             try Handoff.extractJSON(String(repeating: " ", count: Handoff.maxPastedCharacters + 1))

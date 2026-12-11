@@ -1,0 +1,104 @@
+import Domain
+import SwiftUI
+
+/// One stage of research at a time, one primary action each.
+public struct ResearchView: View {
+    let flow: ResearchFlow
+
+    public init(flow: ResearchFlow) {
+        self.flow = flow
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.l) {
+                Text("Research").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
+                Text(flow.goal.text).font(.title.bold()).foregroundStyle(Palette.text)
+                stage
+            }
+            .padding(Space.xl)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+        .background(Palette.bg)
+    }
+
+    @ViewBuilder var stage: some View {
+        switch flow.stage {
+        case .choose:
+            note("No bundled program fits this goal. Crux can research one from cited studies.")
+            note("Claude sees this goal, your experience, age band and equipment. Nothing about injuries.")
+                .font(.footnote)
+            if flow.canResearchDirectly {
+                primary("Research now", run: run(flow.researchDirectly))
+            }
+            secondary("Ask in the Claude app", run: run(flow.useClaudeApp))
+        case .working:
+            ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)
+            note("Reading studies and checking sources. This can take a few minutes.")
+        case .copy(let prompt):
+            note("Send this to the Claude app, then copy its whole reply.")
+            ShareLink(item: prompt) {
+                Label("Send to Claude", systemImage: "square.and.arrow.up")
+                    .font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
+            }
+            .foregroundStyle(Palette.bg)
+            .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
+            secondary("I have the reply", run: flow.copied)
+        case .pasteResearch, .pasteReview:
+            note(flow.stage == .pasteReview ? "Paste the review." : "Paste the research.")
+            PasteButton(payloadType: String.self, onPaste: paste)
+                .frame(maxWidth: .infinity, minHeight: Target.standard)
+        case .approve(let program):
+            summary(program)
+            primary("Use this program", run: run(flow.approve))
+            secondary("Discard", run: run(flow.discard))
+        case .failed(let reason):
+            Text(reason).foregroundStyle(Palette.alert)
+            secondary("Start again", run: run(flow.discard))
+        case .saved:
+            note("Saved. It's in your plan from today.")
+        }
+    }
+
+    func summary(_ program: Program) -> some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            Text(program.goal).font(.headline).foregroundStyle(Palette.text)
+            ForEach(program.exercises) { Text($0.name).foregroundStyle(Palette.text) }
+            Text("Sources").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted).padding(.top, Space.s)
+            ForEach(program.sources) { source in
+                Text("\(source.title) (\(String(source.year)))").font(.footnote).foregroundStyle(Palette.muted)
+            }
+        }
+        .padding(Space.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+
+    func note(_ text: String) -> some View {
+        Text(text).foregroundStyle(Palette.muted)
+    }
+
+    func primary(_ title: String, run: @escaping () -> Void) -> some View {
+        Button(action: run) {
+            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
+        }
+        .foregroundStyle(Palette.bg)
+        .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+
+    func secondary(_ title: String, run: @escaping () -> Void) -> some View {
+        Button(action: run) {
+            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
+        }
+        .foregroundStyle(Palette.text)
+        .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+
+    func run(_ action: @escaping () async -> Void) -> () -> Void {
+        { Task { await action() } }
+    }
+
+    func paste(_ strings: [String]) {
+        Task { await flow.paste(strings) }
+    }
+}

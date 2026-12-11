@@ -6,10 +6,12 @@ import SwiftUI
 public struct TodayView: View {
     let model: TodayModel
     let start: (TodaySession) -> Void
+    let research: (Goal) -> Void
 
-    public init(model: TodayModel, start: @escaping (TodaySession) -> Void) {
+    public init(model: TodayModel, start: @escaping (TodaySession) -> Void, research: @escaping (Goal) -> Void) {
         self.model = model
         self.start = start
+        self.research = research
     }
 
     public var body: some View {
@@ -19,6 +21,7 @@ public struct TodayView: View {
             } else {
                 Text("Nothing planned").font(.title.bold()).foregroundStyle(Palette.text)
                 Text(Self.empty(model.needsResearch)).foregroundStyle(Palette.muted)
+                researchRows
                 Spacer()
             }
         }
@@ -61,12 +64,34 @@ public struct TodayView: View {
             .padding(.horizontal, Space.l)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
         }
+        researchRows
         Button(action: begin(today)) {
             Text("Start").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
         }
         .foregroundStyle(Palette.bg)
         .background(today.canStart ? Palette.accent : Palette.ghost, in: RoundedRectangle(cornerRadius: Radius.m))
         .disabled(!today.canStart)
+    }
+
+    /// Typed goals no seed fits, each one tap from its research.
+    var researchRows: some View {
+        ForEach(model.needsResearch) { goal in
+            Button(action: pick(goal)) {
+                HStack(spacing: Space.m) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(Palette.accent)
+                    Text("Research \(goal.text)").foregroundStyle(Palette.text).multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(Palette.muted)
+                }
+                .padding(.horizontal, Space.l)
+                .frame(minHeight: Target.standard)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+            }
+        }
+    }
+
+    func pick(_ goal: Goal) -> () -> Void {
+        { research(goal) }
     }
 
     func begin(_ today: TodaySession) -> () -> Void {
@@ -89,7 +114,7 @@ public struct TodayView: View {
     static func empty(_ research: [Goal]) -> String {
         research.isEmpty
             ? "Your plan has no more sessions."
-            : "Waiting for research: " + research.map(\.text).joined(separator: ", ") + "."
+            : "Research your goal to add it to the plan."
     }
 }
 

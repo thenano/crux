@@ -47,9 +47,17 @@ public enum Handoff {
 
     /// A pasted Program with its sources verified. Only `finish` turns it into a Program, so the paste path can't
     /// skip verification, review or the gate.
-    public struct Pending: Sendable {
+    public struct Pending: PastedResearch {
         let program: Program
         public var goal: String { program.goal }
+
+        public func reviewPrompt() throws -> String {
+            try Handoff.reviewPrompt(self)
+        }
+
+        public func finish(review: String, for request: ResearchRequest) throws -> Program {
+            try Handoff.finish(self, reviewPasted: review, for: request)
+        }
     }
 
     public static let maxPastedCharacters = 200_000
@@ -90,5 +98,24 @@ public enum Handoff {
         guard text.count <= maxPastedCharacters else { throw .tooLong }
         guard let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start < end else { return text }
         return String(text[start...end])
+    }
+}
+
+/// The handoff as the app uses it: verified with `verifier`, new Programs get fresh ids.
+public struct ClaudeAppHandoff: ResearchHandoff {
+    let verifier: any SourceVerifier
+    let makeID: @Sendable () -> UUID
+
+    public init(verifier: any SourceVerifier, makeID: @escaping @Sendable () -> UUID = UUID.init) {
+        self.verifier = verifier
+        self.makeID = makeID
+    }
+
+    public func prompt(for request: ResearchRequest) throws -> String {
+        try Handoff.researchPrompt(request)
+    }
+
+    public func paste(_ reply: String) async throws -> any PastedResearch {
+        try await Handoff.program(fromPasted: reply, id: makeID(), verifier: verifier)
     }
 }

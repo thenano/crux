@@ -1,0 +1,124 @@
+import Domain
+import Foundation
+import Observation
+
+/// Research for a typed goal no seed fits (design 15): straight through the user's key, or by two pastes through the
+/// Claude app. Either way the result waits for the user's approval before it is saved.
+@MainActor
+@Observable
+public final class ResearchFlow: Identifiable {
+    public enum Stage: Hashable {
+        case choose, working
+        case copy(String)
+        case pasteResearch, pasteReview
+        case approve(Program)
+        case failed(String)
+        case saved
+    }
+
+    public let goal: Goal
+    let request: ResearchRequest
+    /// Never sent: results are checked against it here.
+    let injured: Set<Region>
+    let direct: (any Researcher)?
+    let handoff: any ResearchHandoff
+    let usage: any UsageCounter
+    /// Saves the Program and attaches it to the goal; false if it couldn't.
+    let approved: (Goal, Program) async -> Bool
+    public private(set) var stage = Stage.choose
+    public var pasted = ""
+    var waiting: (any PastedResearch)?
+
+    public init(
+        goal: Goal, request: ResearchRequest, injured: Set<Region>, direct: (any Researcher)?,
+        handoff: any ResearchHandoff, usage: any UsageCounter, approved: @escaping (Goal, Program) async -> Bool
+    ) {
+        self.goal = goal
+        self.request = request
+        self.injured = injured
+        self.direct = direct
+        self.handoff = handoff
+        self.usage = usage
+        self.approved = approved
+    }
+
+    /// One flow per goal, so the app can present it as a sheet.
+    public nonisolated var id: Goal.ID { goal.id }
+
+    public var canResearchDirectly: Bool { direct != nil }
+    public var canSubmit: Bool { !pasted.isEmpty }
+
+    public func researchDirectly() async {
+        guard let direct else { return }
+        await usage.record(.researchDirect)
+        stage = .working
+        do {
+            stage = spared(try await direct.research(request))
+        } catch {
+            stage = .failed("Research didn't finish. Try again, or use the Claude app.")
+        }
+    }
+
+    public func useClaudeApp() async {
+        await usage.record(.researchHandoff)
+        waiting = nil
+        stage = (try? handoff.prompt(for: request)).map(Stage.copy) ?? Self.unusable
+    }
+
+    /// The prompt is on its way to the Claude app; next comes its reply.
+    public func copied() {
+        stage = waiting == nil ? .pasteResearch : .pasteReview
+    }
+
+    public func paste(_ strings: [String]) async {
+        pasted = strings.joined(separator: "\n")
+        await submit()
+    }
+
+    public func submit() async {
+        let reply = pasted
+        pasted = ""
+        guard let waiting else {
+            do {
+                let next = try await handoff.paste(reply)
+                waiting = next
+                stage = .copy(try next.reviewPrompt())
+            } catch {
+                stage = Self.unusable
+            }
+            return
+        }
+        guard let program = try? waiting.finish(review: reply, for: request) else {
+            stage = Self.unusable
+            return
+        }
+        stage = spared(program)
+    }
+
+    public func approve() async {
+        guard case .approve(let program) = stage else { return }
+        guard await approved(goal, program) else {
+            stage = .failed("It couldn't be saved. Try again.")
+            return
+        }
+        await usage.record(.researchApproved)
+        stage = .saved
+    }
+
+    public func discard() async {
+        if case .approve = stage { await usage.record(.researchDiscarded) }
+        waiting = nil
+        pasted = ""
+        stage = .choose
+    }
+
+    /// The result, minus anything unsafe alongside the user's rehab.
+    func spared(_ program: Program) -> Stage {
+        guard let safe = try? ResearchGate.spare(program, injured: injured) else {
+            return .failed("None of it is safe alongside your rehab, so nothing was kept.")
+        }
+        return .approve(safe)
+    }
+
+    static let unusable = Stage.failed("That reply couldn't be used. Copy the whole reply and paste it again.")
+}

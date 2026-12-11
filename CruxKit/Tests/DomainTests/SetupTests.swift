@@ -23,6 +23,37 @@ struct SetupTests {
         #expect(s.location == gym)
     }
 
+    @Test func researchIsAskedWithoutHealthDataAndAdoptedIntoTheGoal() {
+        let goal = Goal(id: UUID(), text: "surf pop-up", role: .primary)
+        var s = setup(home.id)
+        s.goals = [goal]
+        let request = s.researchRequest(for: goal)
+        #expect(request.goal == "surf pop-up" && request.conditions.isEmpty && request.experience == .intermediate)
+        #expect(request.equipment == ["hangboard", "weight-belt", "campus-board"])
+        let rehab = Program(
+            id: UUID(), goal: "Knee", exercises: [], phases: [], claims: [], sources: [])
+        s.adopt(rehab, for: goal.id)
+        s.adopt(rehab, for: UUID())
+        #expect(s.goals.map(\.programID) == [rehab.id] && s.goals[0].role == .primary)
+    }
+
+    @Test func injuredRegionsComeFromRehabGoalsOnly() {
+        let rehab = Exercise(
+            id: "r", name: "Pulley isometric", regions: [.fingers], demand: .rehab, mode: .timed,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        let pull = Exercise(
+            id: "p", name: "Pull-up", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        let a2 = Program(id: UUID(), goal: "A2", exercises: [rehab, pull], phases: [], claims: [], sources: [])
+        let other = Program(id: UUID(), goal: "B", exercises: [rehab], phases: [], claims: [], sources: [])
+        var s = setup(nil)
+        s.goals = [
+            Goal(id: UUID(), text: "A2", role: .rehab, programID: a2.id),
+            Goal(id: UUID(), text: "B", role: .primary, programID: other.id),
+        ]
+        #expect(s.injuredRegions(in: [a2, other]) == [.fingers])
+    }
+
     @Test func answersAreSavedToTheLocation() {
         var s = setup(home.id)
         s.answer("band", has: true)

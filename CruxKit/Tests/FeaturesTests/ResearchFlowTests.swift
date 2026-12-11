@@ -1,0 +1,202 @@
+import Domain
+import Foundation
+import SwiftUI
+import Testing
+
+@testable import Features
+
+struct Failure: Error {}
+
+struct StubResearcher: Researcher {
+    let program: Program?
+    func research(_ request: ResearchRequest) async throws -> Program {
+        guard let program else { throw Failure() }
+        return program
+    }
+}
+
+struct StubPasted: PastedResearch {
+    let program: Program?
+    func reviewPrompt() throws -> String { "review this" }
+    func finish(review: String, for request: ResearchRequest) throws -> Program {
+        guard let program, review == "ok" else { throw Failure() }
+        return program
+    }
+}
+
+/// Holds research open until released, so the working stage can be seen.
+final class Gate: Researcher, @unchecked Sendable {
+    let program: Program
+    let (opened, open) = AsyncStream<Void>.makeStream()
+    init(program: Program) { self.program = program }
+    func research(_ request: ResearchRequest) async throws -> Program {
+        for await _ in opened { break }
+        return program
+    }
+}
+
+struct StubHandoff: ResearchHandoff {
+    let program: Program?
+    func prompt(for request: ResearchRequest) throws -> String {
+        guard !request.goal.isEmpty else { throw Failure() }
+        return "research \(request.goal)"
+    }
+    func paste(_ reply: String) async throws -> any PastedResearch {
+        guard reply == "json" else { throw Failure() }
+        return StubPasted(program: program)
+    }
+}
+
+@MainActor
+struct ResearchFlowTests {
+    let goal = Goal(id: UUID(), text: "surf pop-up", role: .primary)
+    let program = Program(
+        id: UUID(), goal: "Surf pop-up", exercises: [TodayModelTests.hang], phases: [],
+        claims: [
+            Claim(statement: "Hangs build pop-up power", exerciseIDs: ["hang"], sourceIDs: ["s"], grade: .moderate)
+        ],
+        sources: [
+            Source(
+                id: "s", title: "Pop-up power", authors: ["A"], year: 2020, kind: .rct, peerReviewed: true,
+                verification: .resolved)
+        ])
+    let usage = FakeUsage()
+    let request = ResearchRequest(goal: "surf pop-up", experience: .new, ageBand: .adult)
+
+    func flow(
+        direct: (any Researcher)?, request: ResearchRequest? = nil, injured: Set<Region> = [],
+        approved: @escaping (Goal, Program) async -> Bool = { _, _ in true }
+    ) -> ResearchFlow {
+        ResearchFlow(
+            goal: goal, request: request ?? self.request, injured: injured, direct: direct,
+            handoff: StubHandoff(program: program), usage: usage, approved: approved)
+    }
+
+    @Test func withAKeyResearchRunsThenWaitsForApproval() async {
+        var saved: [(Goal, Program)] = []
+        let f = flow(direct: StubResearcher(program: program)) {
+            saved.append(($0, $1))
+            return true
+        }
+        #expect(f.stage == .choose && f.canResearchDirectly && f.id == goal.id)
+        await f.researchDirectly()
+        #expect(f.stage == .approve(program) && saved.isEmpty)
+        await f.approve()
+        #expect(f.stage == .saved && saved.map(\.0) == [goal] && saved.map(\.1) == [program])
+        #expect(await usage.events == [.researchDirect, .researchApproved])
+    }
+
+    @Test func withoutAKeyTheClaudeAppDoesItInTwoPastes() async {
+        let f = flow(direct: nil)
+        #expect(!f.canResearchDirectly)
+        await f.researchDirectly()
+        #expect(f.stage == .choose)
+        await f.useClaudeApp()
+        #expect(f.stage == .copy("research surf pop-up"))
+        f.copied()
+        #expect(f.stage == .pasteResearch && !f.canSubmit)
+        f.pasted = "json"
+        await f.submit()
+        #expect(f.stage == .copy("review this") && f.pasted.isEmpty)
+        f.copied()
+        #expect(f.stage == .pasteReview)
+        f.pasted = "ok"
+        await f.submit()
+        #expect(f.stage == .approve(program))
+        await f.discard()
+        #expect(f.stage == .choose)
+        #expect(await usage.events == [.researchHandoff, .researchDiscarded])
+    }
+
+    @Test func failuresSayWhatWentWrongAndCanRestart() async {
+        let f = flow(direct: StubResearcher(program: nil))
+        await f.researchDirectly()
+        #expect(f.stage == .failed("Research didn't finish. Try again, or use the Claude app."))
+        await f.discard()
+        await f.useClaudeApp()
+        f.copied()
+        f.pasted = "not json"
+        await f.submit()
+        #expect(f.stage == .failed("That reply couldn't be used. Copy the whole reply and paste it again."))
+        let g = flow(direct: nil)
+        await g.useClaudeApp()
+        g.copied()
+        g.pasted = "json"
+        await g.submit()
+        g.copied()
+        g.pasted = "bad"
+        await g.submit()
+        #expect(g.stage == .failed("That reply couldn't be used. Copy the whole reply and paste it again."))
+        await g.submit()
+        g.copied()
+        await g.approve()
+        #expect(g.stage == .pasteReview)
+        await g.paste(["ok"])
+        #expect(g.stage == .approve(program))
+    }
+
+    @Test func unsafeResultsAndFailedSavesAreNotKept() async {
+        let unsafe = flow(direct: StubResearcher(program: program), injured: [.fingers])
+        await unsafe.researchDirectly()
+        #expect(unsafe.stage == .failed("None of it is safe alongside your rehab, so nothing was kept."))
+        let unsaved = flow(direct: StubResearcher(program: program)) { _, _ in false }
+        await unsaved.researchDirectly()
+        await unsaved.approve()
+        #expect(unsaved.stage == .failed("It couldn't be saved. Try again."))
+        #expect(await usage.events == [.researchDirect, .researchDirect])
+        let noPrompt = flow(direct: nil, request: ResearchRequest(goal: "", experience: .new, ageBand: .adult))
+        await noPrompt.useClaudeApp()
+        #expect(noPrompt.stage == ResearchFlow.unusable)
+    }
+
+    @Test func rendersEveryStage() async {
+        let f = flow(direct: StubResearcher(program: program))
+        var stages: [ResearchFlow.Stage] = []
+        func snap() {
+            stages.append(f.stage)
+            #expect(ImageRenderer(content: ResearchView(flow: f).frame(width: 390, height: 844)).cgImage != nil)
+        }
+        snap()
+        await f.useClaudeApp()
+        snap()
+        f.copied()
+        snap()
+        await f.discard()
+        await f.researchDirectly()
+        snap()
+        await f.approve()
+        snap()
+        let g = flow(direct: StubResearcher(program: nil))
+        await g.researchDirectly()
+        #expect(ImageRenderer(content: ResearchView(flow: g).frame(width: 390, height: 844)).cgImage != nil)
+        await g.discard()
+        await g.useClaudeApp()
+        g.copied()
+        g.pasted = "json"
+        await g.submit()
+        g.copied()
+        #expect(ImageRenderer(content: ResearchView(flow: g).frame(width: 390, height: 844)).cgImage != nil)
+        #expect(stages.count == 5)
+    }
+
+    @Test func showsWorkWhileResearching() async {
+        let gate = Gate(program: program)
+        let f = flow(direct: gate)
+        let running = Task { await f.researchDirectly() }
+        while f.stage != .working { await Task.yield() }
+        #expect(ImageRenderer(content: ResearchView(flow: f).frame(width: 390, height: 844)).cgImage != nil)
+        gate.open.yield()
+        await running.value
+        #expect(f.stage == .approve(program))
+    }
+
+    @Test func viewActionsReachTheFlow() async throws {
+        let f = flow(direct: nil)
+        let view = ResearchView(flow: f)
+        var ran = false
+        view.run { ran = true }()
+        view.paste(["json"])
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(ran)
+    }
+}

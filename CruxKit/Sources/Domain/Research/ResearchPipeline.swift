@@ -25,3 +25,10 @@ public struct ResearchPipeline: Sendable {
         return result
     }
 }
+
+/// The whole pipeline is itself a Researcher: what the app runs with a stored key.
+extension ResearchPipeline: Researcher {
+    public func research(_ request: ResearchRequest) async throws -> Program {
+        try await run(request)
+    }
+}

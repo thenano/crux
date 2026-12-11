@@ -13,7 +13,7 @@ struct CruxApp: App {
     let logs: SwiftDataLogStore
     let usage: SwiftDataUsageCounter
     let setups: SwiftDataSetupStore
-    let researched: SwiftDataProgramStore
+    let researchStore: SwiftDataProgramStore
     @State private var onboarding: Onboarding
     @State private var today: TodayModel?
     @State private var loaded = false
@@ -21,6 +21,8 @@ struct CruxApp: App {
     @State private var unreadable = false
     @State private var runner: WorkoutRunner?
     @State private var settings: DataSettings?
+    @State private var researched: [Program] = []
+    @State private var research: ResearchFlow?
 
     init() {
         do {
@@ -30,7 +32,7 @@ struct CruxApp: App {
             logs = SwiftDataLogStore(modelContainer: container)
             usage = SwiftDataUsageCounter(modelContainer: container)
             setups = SwiftDataSetupStore(modelContainer: container)
-            researched = SwiftDataProgramStore(modelContainer: container)
+            researchStore = SwiftDataProgramStore(modelContainer: container)
         } catch {
             fatalError("Store or bundled seeds failed to open: \(error)")
         }
@@ -42,7 +44,7 @@ struct CruxApp: App {
             Group {
                 if let today {
                     TabView {
-                        Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start) }
+                        Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start, research: open) }
                         Tab("Plan", systemImage: "calendar") { PlanView(week: today.week) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
@@ -78,12 +80,14 @@ struct CruxApp: App {
                             .frame(minWidth: Target.standard, minHeight: Target.standard)
                     }
             }
+            .sheet(item: $research) { ResearchView(flow: $0).presentationBackground(Palette.bg) }
             .preferredColorScheme(.dark)
         }
     }
 
     func load() async {
-        settings = DataSettings(setups: setups, logs: logs, programs: researched, usage: usage, erased: erased)
+        settings = DataSettings(setups: setups, logs: logs, programs: researchStore, usage: usage, erased: erased)
+        researched = (try? await researchStore.programs()) ?? []
         do {
             if let saved = try await setups.setup() { show(saved) }
             loaded = true
@@ -102,6 +106,8 @@ struct CruxApp: App {
 
     func erased() {
         today = nil
+        research = nil
+        researched = []
         unreadable = false
         onboarding = Onboarding(programs: programs, usage: usage)
         loaded = true
@@ -109,7 +115,7 @@ struct CruxApp: App {
 
     func show(_ setup: Setup) {
         today = TodayModel(
-            setup: setup, programs: programs, store: setups, logs: logs, usage: usage, now: Date.init,
+            setup: setup, programs: programs + researched, store: setups, logs: logs, usage: usage, now: Date.init,
             calendar: .current)
     }
 
@@ -117,6 +123,36 @@ struct CruxApp: App {
         runner = WorkoutRunner(
             sessionID: session.sessionID, steps: session.steps, names: session.names, logs: logs, usage: usage,
             now: Date.init, cues: ToneCues(), live: LiveActivities(), leadIn: .seconds(5))
+    }
+}
+
+extension CruxApp {
+    /// Research a typed goal: with the stored key when there is one, otherwise through the Claude app. Health data
+    /// is never sent (no opt-in yet); an approved Program is stored on device and joins the plan.
+    func open(_ goal: Goal) {
+        guard let setup = today?.setup else { return }
+        let http = URLSessionHTTPClient()
+        let direct = try? ResearchFactory.pipeline(keys: KeychainKeyStore(account: "anthropic"), http: http)
+        research = ResearchFlow(
+            goal: goal, request: setup.researchRequest(for: goal),
+            injured: setup.injuredRegions(in: programs + researched), direct: direct ?? nil,
+            handoff: ClaudeAppHandoff(verifier: CrossrefVerifier(http: http)), usage: usage, approved: adopt)
+    }
+
+    /// The setup is saved first, so a stored Program is never left without its goal (a goal pointing at a missing
+    /// Program just asks for research again).
+    func adopt(_ goal: Goal, _ program: Program) async -> Bool {
+        guard var setup = today?.setup else { return false }
+        setup.adopt(program, for: goal.id)
+        do {
+            try await setups.save(setup)
+            try await researchStore.save(program)
+        } catch {
+            return false
+        }
+        researched.append(program)
+        show(setup)
+        return true
     }
 }
 

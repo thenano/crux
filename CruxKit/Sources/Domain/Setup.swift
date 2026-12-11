@@ -28,6 +28,28 @@ public struct Setup: Hashable, Codable, Sendable {
         guard let id = location?.id, let k = profile.locations.firstIndex(where: { $0.id == id }) else { return }
         profile.locations[k].answer(item, has: has)
     }
+
+    /// What a researcher is told about a typed goal: no conditions (health sharing isn't opted into), and the
+    /// equipment of every place the user trains.
+    public func researchRequest(for goal: Goal) -> ResearchRequest {
+        .deidentified(
+            goal: goal.text, profile: profile, conditions: [],
+            equipment: Set(profile.locations.flatMap(\.equipment)), shareHealth: false)
+    }
+
+    /// Regions this user's rehab goals treat. Kept on device: research results are filtered against them locally.
+    public func injuredRegions(in programs: [Program]) -> Set<Region> {
+        let rehab = Set(goals.filter { $0.role == .rehab }.compactMap(\.programID))
+        return Set(
+            programs.filter { rehab.contains($0.id) }.flatMap(\.exercises).filter { $0.demand == .rehab }
+                .flatMap(\.regions))
+    }
+
+    /// An approved researched Program now serves its goal.
+    public mutating func adopt(_ program: Program, for goalID: Goal.ID) {
+        guard let k = goals.firstIndex(where: { $0.id == goalID }) else { return }
+        goals[k].programID = program.id
+    }
 }
 
 /// Where the Setup is kept (Repository pattern).
