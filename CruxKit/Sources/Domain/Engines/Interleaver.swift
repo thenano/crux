@@ -7,6 +7,19 @@ public struct Step: Hashable, Sendable {
     public let load: Load
     public let recovery: Duration?
     public let fills: Exercise.ID?
+
+    public init(
+        exerciseID: Exercise.ID, set: Int, side: Side, dose: Dose, load: Load, recovery: Duration?,
+        fills: Exercise.ID?
+    ) {
+        self.exerciseID = exerciseID
+        self.set = set
+        self.side = side
+        self.dose = dose
+        self.load = load
+        self.recovery = recovery
+        self.fills = fills
+    }
 }
 
 public enum InterleaverError: Error, Equatable {

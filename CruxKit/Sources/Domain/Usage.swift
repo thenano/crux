@@ -1,0 +1,11 @@
+/// A counted control, screen or feature. No health data, no ids: the raw value is all that is stored.
+public enum UsageEvent: String, CaseIterable, Codable, Sendable {
+    case workoutStarted, workoutFinished
+    case workoutPause, workoutResume, workoutDone, workoutSkip, workoutBack, setRated
+}
+
+/// On-device counters. They leave only through the user's own share.
+public protocol UsageCounter: Sendable {
+    func record(_ event: UsageEvent) async
+    func counts() async -> [UsageEvent: Int]
+}
