@@ -109,12 +109,31 @@ struct PlannerTests {
         #expect(s.tradeoffs.map(\.programID) == [aerobic.id])
     }
 
-    @Test func accessoryOnlyJoinsExistingSessions() {
+    @Test func accessoriesJoinSessionsThenFillOneFreeDay() {
         let primary = program([phase("Climb", weeks: 1)])
         let abs = program([phase("Abs", weeks: 1, sessions: 2)])
         let s = plan([(primary, .primary), (abs, .accessory)], days: [.monday, .friday])
         #expect(ids(s) == [["Climb", "Abs"]])
         #expect(s.tradeoffs.map(\.reason) == [.time])
+        let full = plan([(primary, .primary), (abs, .accessory)], days: [.monday, .friday], minutes: 1)
+        #expect(ids(full) == [["Climb"], ["Abs"]] && full.tradeoffs.map(\.items) == [[item("Abs")]])
+    }
+
+    @Test func accessoriesTakeTurnsItemByItemIntoTheRoomiestSessions() {
+        let primary = program([phase("Climb", weeks: 1, sessions: 2)])
+        let shoulders = program([phase("S", weeks: 1, items: [item("press"), item("row"), item("curl")])])
+        let legs = program([phase("L", weeks: 1, items: [item("squat"), item("lunge")])])
+        let mobility = program([phase("M", weeks: 1, items: [item("hips")])])
+        let s = plan(
+            [(primary, .primary), (shoulders, .accessory), (legs, .accessory), (mobility, .accessory)],
+            days: [.monday, .wednesday, .friday], minutes: 3)
+        #expect(ids(s) == [["Climb", "press", "hips"], ["Climb", "squat", "row"], ["lunge", "curl"]])
+        #expect(s.tradeoffs.isEmpty)
+        let tight = plan(
+            [(primary, .primary), (shoulders, .accessory), (legs, .accessory)], days: [.monday, .wednesday],
+            minutes: 2)
+        #expect(ids(tight) == [["Climb", "press"], ["Climb", "squat"]])
+        #expect(tight.tradeoffs.map(\.items) == [[item("row"), item("curl")], [item("lunge")]])
     }
 
     @Test func maintenanceRepeatsItsLastPhaseAndDeloadsWithThePlan() {

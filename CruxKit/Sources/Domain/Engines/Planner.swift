@@ -131,7 +131,7 @@ public struct Planner: Sendable {
     }
 
     /// The lead's sessions spread over `days`; the rest, in priority order, join a session with room, else take a free
-    /// day (not accessories), else come back unplaced. Empty days are left out.
+    /// day, else come back unplaced. Accessories go last as add-ons (`addOns`). Empty days are left out.
     func place(
         _ allotted: [ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday], minutes: Int,
         library: [Exercise.ID: Exercise]
@@ -142,26 +142,67 @@ public struct Planner: Sendable {
             sessions[day] = allotted.first { $0.id == lead }!.spec.items
         }
         var unplaced: [(Program.ID, [Prescription])] = []
-        for week in allotted where week.id != lead && !week.spec.items.isEmpty {
+        let others = allotted.filter { $0.id != lead && !$0.spec.items.isEmpty }
+        for week in others where week.role != .accessory {
             let spec = week.spec
             var candidates = Self.spread(spec.sessions, over: days)
             candidates += days.filter { !candidates.contains($0) }
-            if week.role == .accessory { candidates = candidates.filter { sessions[$0] != nil } }
             var placed = 0
             for day in candidates where placed < spec.sessions {
                 let items = sessions[day, default: []] + spec.items
-                let length = items.reduce(Duration.zero) {
-                    $0 + timing.length(of: $1, exercise: library[$1.exerciseID])
-                }
-                guard length <= limit else { continue }
+                guard length(of: items, library) <= limit else { continue }
                 sessions[day] = items
                 placed += 1
             }
             unplaced += Array(repeating: (week.id, spec.items), count: spec.sessions - placed)
         }
+        unplaced += addOns(
+            others.filter { $0.role == .accessory }, into: &sessions, days: days, limit: limit, library: library)
         return (
             sessions.keys.sorted().compactMap { day in sessions[day]!.isEmpty ? nil : (day, sessions[day]!) }, unplaced
         )
+    }
+
+    /// Accessories (base strength, mobility) go in one item at a time, taking turns across Programs so each area gets
+    /// some, into the sessions with the most room, up to their sessions a week. What finds no room then fills one free
+    /// day as its own session. Items placed fewer times than asked come back per Program.
+    func addOns(
+        _ weeks: [ProgramWeek], into sessions: inout [Weekday: [Prescription]], days: [Weekday], limit: Duration,
+        library: [Exercise.ID: Exercise]
+    ) -> [(Program.ID, [Prescription])] {
+        let longest = weeks.map(\.spec.items.count).max() ?? 0
+        let turns = (0..<longest).flatMap { k in weeks.filter { k < $0.spec.items.count }.map { ($0, $0.spec.items[k]) }
+        }
+        let trained = sessions.keys.sorted()
+        let free = days.first { sessions[$0] == nil }
+        var short: [Program.ID: [Prescription]] = [:]
+        var left: [(ProgramWeek, Prescription)] = []
+        for (week, item) in turns {
+            let roomiest = trained.sorted { length(of: sessions[$0]!, library) < length(of: sessions[$1]!, library) }
+            var placed = 0
+            for day in roomiest where placed < week.spec.sessions {
+                guard length(of: sessions[day]! + [item], library) <= limit else { continue }
+                sessions[day]!.append(item)
+                placed += 1
+            }
+            if placed == 0 {
+                left.append((week, item))
+            } else if placed < week.spec.sessions {
+                short[week.id, default: []].append(item)
+            }
+        }
+        for (week, item) in left {
+            if let free, length(of: sessions[free, default: []] + [item], library) <= limit {
+                sessions[free, default: []].append(item)
+                if week.spec.sessions == 1 { continue }
+            }
+            short[week.id, default: []].append(item)
+        }
+        return weeks.compactMap { w in short[w.id].map { (w.id, $0) } }
+    }
+
+    func length(of items: [Prescription], _ library: [Exercise.ID: Exercise]) -> Duration {
+        items.reduce(Duration.zero) { $0 + timing.length(of: $1, exercise: library[$1.exerciseID]) }
     }
 
     /// Consecutive weeks with the same phase name and deload flag form one block.
