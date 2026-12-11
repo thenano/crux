@@ -2,7 +2,7 @@ import Foundation
 
 /// How a goal competes for time and load. Lower raw value wins: rehab first, accessory last.
 public enum GoalRole: Int, CaseIterable, Codable, Comparable, Sendable {
-    /// Pain-guided; placed first and its dose wins over the same movement elsewhere.
+    /// Pain-guided; claims time and load first and its exercise wins over the same movement elsewhere.
     case rehab
     /// Sets the blocks and deloads.
     case primary

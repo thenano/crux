@@ -20,6 +20,8 @@ public enum Credential: Sendable {
 /// Minimal Messages API client (no Swift SDK exists). One structured-output request with web research tools;
 /// resumes `pause_turn` up to `maxPauses`.
 public struct AnthropicClient: Sendable {
+    public static let defaultModel = "claude-opus-5-5"
+
     let http: any HTTPClient
     let credential: Credential
     public var model: String
@@ -30,7 +32,7 @@ public struct AnthropicClient: Sendable {
     let onUsage: @Sendable (AIUsage) -> Void
 
     public init(
-        http: any HTTPClient, credential: Credential, model: String = "claude-opus-5-5", maxPauses: Int = 5,
+        http: any HTTPClient, credential: Credential, model: String = Self.defaultModel, maxPauses: Int = 5,
         maxWebUses: Int = 10, onUsage: @escaping @Sendable (AIUsage) -> Void = { _ in }
     ) {
         self.http = http

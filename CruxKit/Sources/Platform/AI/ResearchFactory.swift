@@ -5,7 +5,7 @@ public struct ResearchModels: Sendable {
     public var research: String
     public var review: String
 
-    public init(research: String = "claude-opus-5-5", review: String = "claude-opus-5-5") {
+    public init(research: String = AnthropicClient.defaultModel, review: String = AnthropicClient.defaultModel) {
         self.research = research
         self.review = review
     }

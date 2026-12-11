@@ -39,10 +39,10 @@ public enum ResearchGate {
             c.grade = min(grade, ceiling)
             return c
         }
-        let injured = Set(request.conditions.filter { $0.phase < .healed }.map(\.region))
+        let safe = Specification<Exercise>.safe(with: Set(request.conditions.filter(\.isActive).map(\.region)))
         let kept = Set(
             result.exercises
-                .filter { $0.contraindications.isDisjoint(with: injured) && result.grade(of: $0.id) > .unsupported }
+                .filter { safe.isSatisfied(by: $0) && result.grade(of: $0.id) > .unsupported }
                 .map(\.id)
         )
         guard !kept.isEmpty else { throw .noSupportedExercises }

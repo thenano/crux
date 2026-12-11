@@ -38,6 +38,8 @@ public struct ConditionSummary: Hashable, Codable, Sendable {
     public var pain: Pain
     public var phase: RehabPhase
 
+    public var isActive: Bool { phase < .healed }
+
     public init(_ condition: Condition) {
         region = condition.region
         side = condition.side

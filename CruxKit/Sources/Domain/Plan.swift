@@ -20,7 +20,7 @@ public struct Week: Hashable, Codable, Sendable {
     }
 }
 
-/// Mesocycle: a primary Program phase, or a deload week.
+/// Mesocycle: a phase of the lead Program (the primary goal, else the highest role), or a deload week.
 public struct Block: Hashable, Codable, Sendable {
     public var name: String
     public var deload: Bool
@@ -33,7 +33,7 @@ public struct Block: Hashable, Codable, Sendable {
     }
 }
 
-/// Macrocycle from start to the primary goal.
+/// Macrocycle from start to the end of the lead Program.
 public struct Plan: Hashable, Codable, Sendable {
     public var start: Date
     public var blocks: [Block]

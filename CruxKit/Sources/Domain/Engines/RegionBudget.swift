@@ -2,16 +2,19 @@
 /// feedback (Progression, pain); lowered on regions with an active condition.
 public struct RegionBudget: Hashable, Sendable {
     public var hardSetsPerWeek: [Region: Int]
+    /// For regions not in `hardSetsPerWeek`.
+    public var otherRegions: Int
     public var conditionFactor: Double
 
-    public init(hardSetsPerWeek: [Region: Int] = [.fingers: 40], conditionFactor: Double = 0.6) {
+    public init(hardSetsPerWeek: [Region: Int] = [.fingers: 40], otherRegions: Int = 60, conditionFactor: Double = 0.6)
+    {
         self.hardSetsPerWeek = hardSetsPerWeek
+        self.otherRegions = otherRegions
         self.conditionFactor = conditionFactor
     }
 
-    /// Regions not listed get 60.
     public func limit(for region: Region, conditions: Set<Region>) -> Double {
-        Double(hardSetsPerWeek[region] ?? 60) * (conditions.contains(region) ? conditionFactor : 1)
+        Double(hardSetsPerWeek[region] ?? otherRegions) * (conditions.contains(region) ? conditionFactor : 1)
     }
 
     /// Hard sets one session of `item` puts on each region: full for intense work, half for endurance and rehab,
