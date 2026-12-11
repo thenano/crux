@@ -59,7 +59,7 @@ struct Dial: View {
                 .stroke(tint, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             VStack(spacing: Space.xs) {
-                Text(screen.big).font(.system(size: 64, weight: .bold, design: .monospaced))
+                Text(screen.big).font(.system(size: 64, weight: .bold).monospacedDigit())
                     .foregroundStyle(Palette.text).contentTransition(.numericText())
                 Text(screen.detail).font(.subheadline).foregroundStyle(Palette.muted)
             }

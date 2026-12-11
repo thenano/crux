@@ -164,7 +164,7 @@ public final class WorkoutRunner {
         }
         if case .resting = workout.state, let length = mainRecovery {
             screen.phase = .rest
-            screen.eyebrow = "Rest"
+            screen.eyebrow = "Up next · " + screen.eyebrow
             screen.title = "Rest"
             screen.big = Self.clock(left)
             screen.detail = ""

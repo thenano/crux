@@ -5,6 +5,8 @@
 	};
 	objectVersion = 77;
 	objects = {
+		A1D0000000000000000000D1 /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = A1D0000000000000000000D2 /* Domain */; };
+		A1D0000000000000000000E1 /* Platform in Frameworks */ = {isa = PBXBuildFile; productRef = A1D0000000000000000000E2 /* Platform */; };
 		C9F9D7DD806CF4122041837A /* Features in Frameworks */ = {isa = PBXBuildFile; productRef = 2254342BECCEAFBD04538E0A /* Features */; };
 		D2A57DC1D883FD21FB995169 /* Crux.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Crux.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06CF9B5775BCF621072FED01 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
@@ -14,6 +16,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				C9F9D7DD806CF4122041837A /* Features in Frameworks */,
+				A1D0000000000000000000E1 /* Platform in Frameworks */,
+				A1D0000000000000000000D1 /* Domain in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -60,6 +64,8 @@
 			name = Crux;
 			packageProductDependencies = (
 				2254342BECCEAFBD04538E0A /* Features */,
+				A1D0000000000000000000E2 /* Platform */,
+				A1D0000000000000000000D2 /* Domain */,
 			);
 			productName = Crux;
 			productReference = D2A57DC1D883FD21FB995169 /* Crux.app */;
@@ -217,6 +223,14 @@
 		2254342BECCEAFBD04538E0A /* Features */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Features;
+		};
+		A1D0000000000000000000E2 /* Platform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Platform;
+		};
+		A1D0000000000000000000D2 /* Domain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Domain;
 		};
 	};
 	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;

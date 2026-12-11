@@ -62,7 +62,7 @@ struct WorkoutRunnerTests {
         let r = runner([step("hang", recovery: 60), step("hang", set: 2)])
         advance(10, r)
         advance(5, r)
-        #expect(r.screen.phase == .rest && r.screen.big == "0:55" && r.screen.eyebrow == "Rest")
+        #expect(r.screen.phase == .rest && r.screen.big == "0:55" && r.screen.eyebrow == "Up next · Set 2 of 2")
         #expect(r.screen.next == "Max hang" && r.screen.primary == .skip)
         r.primary()
         #expect(r.screen.phase == .work && r.screen.progress == 0)
