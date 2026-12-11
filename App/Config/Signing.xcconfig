@@ -1,0 +1,6 @@
+// Personal team only (never the company team). Put your values in Signing.local.xcconfig (gitignored):
+//   DEVELOPMENT_TEAM = <personal team id>
+//   CRUX_BUNDLE_PREFIX = com.<personal>
+DEVELOPMENT_TEAM =
+CRUX_BUNDLE_PREFIX = com.example
+#include? "Signing.local.xcconfig"

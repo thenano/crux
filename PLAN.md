@@ -98,7 +98,7 @@ Modes:
 No fixed library: exercises arrive inside Programs. Bundled seed Programs ship offline. Media links from sources; separate CI link check.
 
 ## Milestones
-- **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. Left: app project (needs Xcode), personal team.*
+- **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. App project (`App/Crux.xcodeproj`, runs in simulator). Left: personal team (`App/Config/Signing.local.xcconfig`).*
 - **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Deferred: outdoor fun days (needs onboarding input, M4).*
 - **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs. *Done: all but seed Programs (needs a live key run). Security review done and fixed.*
 - **M3** Workout runner + logging.
