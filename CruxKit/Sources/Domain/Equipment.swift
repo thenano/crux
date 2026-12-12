@@ -47,8 +47,18 @@ extension Equipment {
     ]
 
     static let labels: [Equipment: String] = [
-        "band": "Bands", "pull-up-bar": "Pull-up bar", "lifting-edge": "Lifting block", "weights": "Weight plates",
+        "band": "Bands", "pull-up-bar": "Pull-up bar", "rope": "Rope + belayer", "lifting-edge": "Lifting block",
+        "weights": "Weight plates",
     ]
+
+    /// What a place could have: a bag or a crag can't hold a board or a wall.
+    public static func checklist(for place: String) -> [Equipment] {
+        switch place {
+        case "Travel kit": ["portable-hangboard", "lifting-edge", "band", "rings"]
+        case "Crag": ["rope", "portable-hangboard", "lifting-edge", "band", "rings"]
+        default: checklist
+        }
+    }
 
     /// A starting checklist for a place the user picked; they adjust it.
     public static func defaults(for place: String) -> Set<Equipment> {

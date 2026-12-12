@@ -33,6 +33,7 @@ struct OnboardingTests {
         #expect(o.broadChoices == [.boulderHarder] && o.conditionChoices == [elbow])
         let seeded = Onboarding(programs: Self.seeds, usage: usage)
         #expect(seeded.broadChoices == BroadGoal.allCases)
+        #expect(seeded.conditionChoices.allSatisfy { !BroadGoal.base.contains($0.goal) })
     }
 
     static let seeds = Set(BroadGoal.allCases.flatMap(\.seeds) + BroadGoal.base).sorted().map {

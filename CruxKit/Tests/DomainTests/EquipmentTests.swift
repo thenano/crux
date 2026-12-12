@@ -25,6 +25,13 @@ struct EquipmentTests {
         #expect(Equipment.defaults(for: "Crag") == ["rope"])
         #expect(Equipment.defaults(for: "Garage").isEmpty)
         #expect(Equipment.label("pull-up-bar") == "Pull-up bar" && Equipment.label("band") == "Bands")
-        #expect(Equipment.label("water-jug") == "Water jug")
+        #expect(Equipment.label("water-jug") == "Water jug" && Equipment.label("rope") == "Rope + belayer")
+    }
+
+    @Test func aPlaceOnlyListsWhatCouldBeThere() {
+        #expect(Equipment.checklist(for: "Travel kit") == ["portable-hangboard", "lifting-edge", "band", "rings"])
+        #expect(!Equipment.checklist(for: "Crag").contains("system-board"))
+        #expect(Equipment.checklist(for: "Gym") == Equipment.checklist)
+        #expect(Equipment.checklist(for: "Garage") == Equipment.checklist)
     }
 }

@@ -111,7 +111,7 @@ public struct OnboardingView: View {
                 ForEach(model.places, id: \.self) { place in
                     Text(place).font(.headline).foregroundStyle(Palette.text)
                     ChoiceRow(
-                        options: Equipment.checklist.map { ($0, Equipment.label($0)) },
+                        options: Equipment.checklist(for: place).map { ($0, Equipment.label($0)) },
                         selected: model.equipment(at: place), columns: 2, select: model.toggler(at: place))
                 }
             }

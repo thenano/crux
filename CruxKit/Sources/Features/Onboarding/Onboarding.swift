@@ -88,7 +88,10 @@ public final class Onboarding {
     }
 
     public var broadChoices: [BroadGoal] { BroadGoal.allCases.filter { $0.isAvailable(in: programs) } }
-    public var conditionChoices: [Program] { programs.filter(\.treatsCondition) }
+    /// Injuries only: base strength seeds carry prehab exercises but treat nothing.
+    public var conditionChoices: [Program] {
+        programs.filter { $0.treatsCondition && !BroadGoal.base.contains($0.goal) }
+    }
 
     /// Seeds that fit the typed goal, best first.
     public var suggestions: [Program] { ProgramMatch(programs).matches(goalText) }
