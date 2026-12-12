@@ -93,9 +93,16 @@ public struct OnboardingView: View {
                 options: Weekday.allCases.map { ($0, Self.label($0)) }, selected: model.days, columns: 4,
                 select: model.toggle)
         case .minutes:
-            ChoiceRow(
-                options: Onboarding.minuteChoices.map { ($0, "\($0) min") }, selected: model.minutes, columns: 2,
-                select: model.choose(minutes:))
+            VStack(alignment: .leading, spacing: Space.m) {
+                ChoiceRow(
+                    options: Onboarding.minuteChoices.map { ($0, Onboarding.label(minutes: $0)) },
+                    selected: model.minutes, columns: 3, select: model.choose(minutes:))
+                Text("Each session: strength (fingers, lifts, mobility) and climbing, one after the other.")
+                    .font(.subheadline).foregroundStyle(Palette.muted)
+                ChoiceRow(
+                    options: [(false, "Strength first"), (true, "Climbing first")], selected: model.climbFirst,
+                    columns: 2, select: model.choose(climbFirst:))
+            }
         case .places:
             VStack(alignment: .leading, spacing: Space.m) {
                 Text("The first is where sessions are built for; change it any time on Today.")

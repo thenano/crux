@@ -11,11 +11,14 @@ public struct Setup: Hashable, Codable, Sendable {
     public var swaps: [Exercise.ID: Exercise.ID]
     /// Slots the user removed from the plan, until restored.
     public var removed: Set<Exercise.ID>
+    /// Which session part runs first; strength by default.
+    public var order: [SessionPart]
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
-        removed: Set<Exercise.ID> = []
+        removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases
     ) {
+        self.order = order
         self.profile = profile
         self.goals = goals
         self.locationID = locationID
@@ -25,7 +28,7 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps, removed
+        case profile, goals, locationID, start, swaps, removed, order
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -37,6 +40,7 @@ public struct Setup: Hashable, Codable, Sendable {
         start = try c.decode(Date.self, forKey: .start)
         swaps = try c.decodeIfPresent([Exercise.ID: Exercise.ID].self, forKey: .swaps) ?? [:]
         removed = try c.decodeIfPresent(Set<Exercise.ID>.self, forKey: .removed) ?? []
+        order = try c.decodeIfPresent([SessionPart].self, forKey: .order) ?? SessionPart.allCases
     }
 
     public var location: Location? {

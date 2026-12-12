@@ -12,7 +12,7 @@ public final class Onboarding {
     }
 
     public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
-    public static let minuteChoices = [30, 45, 60, 90]
+    public static let minuteChoices = [45, 60, 90, 120, 150, 180]
 
     public var page = Page.goal
     public private(set) var broad: BroadGoal?
@@ -32,6 +32,7 @@ public final class Onboarding {
     public var ageBand = AgeBand.adult
     public private(set) var days: Set<Weekday> = []
     public var minutes = 60
+    public var climbFirst = false
     /// In the order picked; the first is where sessions are built for.
     public private(set) var places: [String] = []
     /// What each place has; a newly picked place starts from its type's defaults.
@@ -76,6 +77,7 @@ public final class Onboarding {
         ageBand = setup.profile.ageBand
         days = setup.profile.days
         minutes = setup.profile.minutesPerSession
+        climbFirst = setup.order.first == .climbing
         places = setup.profile.locations.map(\.name)
         equipment = setup.profile.locations.reduce(into: [:]) { $0[$1.name] = $1.equipment }
     }
@@ -140,6 +142,12 @@ public final class Onboarding {
     public func choose(_ experience: Experience) { self.experience = experience }
     public func choose(_ ageBand: AgeBand) { self.ageBand = ageBand }
     public func choose(minutes: Int) { self.minutes = minutes }
+    public func choose(climbFirst: Bool) { self.climbFirst = climbFirst }
+
+    /// "45 min", "1 h", "1 h 30".
+    public static func label(minutes: Int) -> String {
+        minutes < 60 ? "\(minutes) min" : "\(minutes / 60) h" + (minutes % 60 == 0 ? "" : " \(minutes % 60)")
+    }
 
     public func toggle(_ day: Weekday) {
         if days.remove(day) == nil { days.insert(day) }
@@ -199,7 +207,8 @@ public final class Onboarding {
         return Setup(
             profile: profile, goals: goals, locationID: place?.id,
             start: samePlan?.start ?? Plan.monday(of: now, calendar: calendar), swaps: samePlan?.swaps ?? [:],
-            removed: samePlan?.removed ?? [])
+            removed: samePlan?.removed ?? [],
+            order: climbFirst ? [.climbing, .strength] : [.strength, .climbing])
     }
 
     func goal(_ program: Program) -> Goal {

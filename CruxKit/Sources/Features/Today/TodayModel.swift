@@ -195,7 +195,9 @@ public final class TodayModel {
     /// A session as the current location can run it.
     func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
         let location = setup.location ?? Location(id: UUID(), name: "No equipment", equipment: [])
-        guard let built = try? SessionBuilder(library: library, location: location).build(session.items)
+        guard
+            let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(
+                session.items)
         else { return nil }
         let names = library.mapValues(\.name)
         let swaps = session.items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in

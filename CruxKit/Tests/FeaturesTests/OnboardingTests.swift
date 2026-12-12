@@ -316,8 +316,13 @@ struct OnboardingTests {
         let o = Onboarding(programs: [fingers], usage: usage)
         o.choose(.new)
         o.choose(.over55)
-        o.choose(minutes: 30)
-        #expect(o.experience == .new && o.ageBand == .over55 && o.minutes == 30)
+        o.choose(minutes: 150)
+        o.choose(climbFirst: true)
+        #expect(o.experience == .new && o.ageBand == .over55 && o.minutes == 150 && o.climbFirst)
+        #expect(
+            Onboarding.minuteChoices.map(Onboarding.label(minutes:)) == [
+                "45 min", "1 h", "1 h 30", "2 h", "2 h 30", "3 h",
+            ])
         o.back()
         #expect(o.page == .goal)
         var finished: [Setup] = []
@@ -329,5 +334,7 @@ struct OnboardingTests {
         o.page = .equipment
         view.primary(now: .now)
         #expect(finished.count == 1 && finished[0].goals[0].id != finished[0].profile.locations[0].id)
+        #expect(finished[0].order == [.climbing, .strength])
+        #expect(Onboarding(editing: finished[0], programs: [fingers], usage: usage).climbFirst)
     }
 }
