@@ -249,6 +249,11 @@ public final class TodayModel {
 
     /// A session as the current location can run it.
     func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
+        if setup.location(for: session)?.isCrag == true {
+            guard var warm = built(session, items: CragDay.warmUp(session.items, library: library)) else { return nil }
+            warm.plan.climbOutside()
+            return warm
+        }
         guard let whole = built(session, items: session.items) else { return nil }
         let limit = setup.profile.minutesPerSession
         let fit = setup.fits[session.id]

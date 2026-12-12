@@ -13,6 +13,9 @@ public struct PlanWeek: Equatable, Sendable {
         /// The rest in brief: "max hangs, pull-up, mobility".
         public let extra: String
         public let minutes: Int
+        /// Where it trains, and whether that's a crag day with no set length.
+        public let place: String
+        public let outside: Bool
     }
 
     /// One block of the whole plan; tapping it shows its first week.
@@ -57,12 +60,14 @@ public struct PlanWeek: Equatable, Sendable {
         isCurrent = index == now.index
         days = Weekday.allCases.map { day in
             let session = week.sessions.first { $0.day == day }
-            let summary = session.map { Self.summary(built($0)) }
+            let plan = session.flatMap(built)
+            let summary = session.map { _ in Self.summary(plan) }
             return Day(
                 weekday: day, date: calendar.date(byAdding: .day, value: offset + day.rawValue, to: start)!,
                 today: index == now.index && day == today,
                 done: session.map { done.contains($0.id) } ?? false, focus: summary?.focus,
-                extra: summary?.extra ?? "", minutes: summary?.minutes ?? 0)
+                extra: summary?.extra ?? "", minutes: summary?.minutes ?? 0, place: plan?.location ?? "",
+                outside: plan?.outside ?? false)
         }
         // A phase the Planner split around a recovery week reads as one stage that includes it.
         var stages: [Stage] = []
@@ -86,6 +91,7 @@ public struct PlanWeek: Equatable, Sendable {
     }
 
     static func summary(_ plan: TodayPlan?) -> (focus: String, extra: String, minutes: Int) {
+        if let plan, plan.outside { return ("Climb outside", "\(plan.minutes)m warm-up", plan.minutes) }
         guard let plan, let lead = plan.rows.first(where: { $0.kind == .climbing }) ?? plan.rows.first else {
             return ("Nothing fits here", "", 0)
         }

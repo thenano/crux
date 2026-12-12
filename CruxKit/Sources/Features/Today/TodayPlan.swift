@@ -66,6 +66,17 @@ public struct TodayPlan: Equatable, Sendable {
     public var session: Session.ID? = nil
     /// Where it's built for.
     public var place: Location.ID? = nil
+    /// A crag day: these rows are the warm-up, then open-ended climbing outside.
+    public private(set) var outside = false
+
+    /// Turns the plan into a crag day's: the warm-up, then climbing outside with no set length.
+    public mutating func climbOutside() {
+        outside = true
+        parts.append(
+            Part(
+                part: .climbing, minutes: 0,
+                rows: [Row(name: "Climb outside", dose: "open", load: "", inRest: false, kind: .climbing)]))
+    }
     public var limit: Int? = nil
     public var fit: Fit? = nil
 

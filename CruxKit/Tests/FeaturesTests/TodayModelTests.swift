@@ -288,6 +288,16 @@ struct TodayModelTests {
             place: gym.id)
         row.lack("pull-up-bar")()
         #expect(changes == [.lacks("pull-up-bar", at: gym.id)])
+        let crag = Location(id: UUID(), name: "Crag", equipment: ["rope", "hangboard"])
+        var outside = setup()
+        outside.profile.locations.append(crag)
+        outside.places[.monday] = crag.id
+        let c = await model(outside)
+        let today = try #require(c.today)
+        #expect(today.plan.outside && today.plan.rows.map(\.name) == ["Max hang"] && today.plan.over == nil)
+        #expect(today.plan.rows[0].dose.hasPrefix("2 × ") && c.week?.days[0].outside == true)
+        #expect(c.week?.days[0].place == "Crag" && c.week?.days[2].place == "Home")
+        _ = render(c)
     }
 
     @Test func stepsWeeksAndJumpsToBlocks() async {

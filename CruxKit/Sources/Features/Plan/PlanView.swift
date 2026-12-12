@@ -167,7 +167,12 @@ public struct PlanView: View {
                 if day.done {
                     Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
                 }
-                Text("\(day.minutes)m").font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
+                VStack(alignment: .trailing, spacing: Space.xs) {
+                    Text(day.outside ? "open" : "\(day.minutes)m").font(.subheadline.monospacedDigit())
+                        .foregroundStyle(Palette.muted)
+                    Label(day.place, systemImage: Self.icon(day.place)).font(.caption2.weight(.semibold))
+                        .foregroundStyle(day.outside ? Palette.rehab : Palette.muted)
+                }
             } else {
                 Text("Rest").foregroundStyle(Palette.ghost)
                 Spacer(minLength: 0)
@@ -182,6 +187,17 @@ public struct PlanView: View {
     static func split(_ name: String) -> (label: String, theme: String) {
         guard let colon = name.firstIndex(of: ":") else { return (name, name) }
         return (String(name[..<colon]), name[name.index(after: colon)...].trimmingCharacters(in: .whitespaces))
+    }
+
+    /// SF Symbol for a place.
+    static func icon(_ place: String) -> String {
+        switch place {
+        case "Gym": "dumbbell"
+        case "Home board": "house"
+        case "Travel kit": "suitcase"
+        case Location.crag: "mountain.2"
+        default: "mappin"
+        }
     }
 
     static func extra(_ day: PlanWeek.Day) -> String {

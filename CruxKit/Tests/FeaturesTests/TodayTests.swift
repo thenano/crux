@@ -50,6 +50,14 @@ struct TodayTests {
         #expect(plan.rows.map(\.name).last == "limit")
     }
 
+    @Test func aCragDayEndsInOpenClimbingOutside() {
+        var plan = TodayPlan(title: "", location: "Crag", steps: Self.steps, names: Self.names)
+        let warm = plan.minutes
+        plan.climbOutside()
+        #expect(plan.outside && plan.minutes == warm && plan.parts.last?.part == .climbing)
+        #expect(plan.parts.last?.rows.map(\.name) == ["Climb outside"] && plan.parts.last?.minutes == 0)
+    }
+
     @Test func estimatesMinutesFromMainWorkAndRests() {
         // hang 2×(10+120) + rep (57+60) + pull (15+10) + (15) = 260+117+40 = 417s → 7 min
         let plan = TodayPlan(title: "Fingers", location: "Home", steps: Self.steps, names: Self.names)

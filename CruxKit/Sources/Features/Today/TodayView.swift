@@ -81,7 +81,8 @@ public struct TodayView: View {
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
         Button(action: begin(today)) {
-            Text("Start").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
+            Text(today.plan.outside ? "Start warm-up" : "Start").font(.headline)
+                .frame(maxWidth: .infinity, minHeight: Target.workout)
         }
         .foregroundStyle(Palette.bg)
         .background(today.canStart ? Palette.accent : Palette.ghost, in: RoundedRectangle(cornerRadius: Radius.m))

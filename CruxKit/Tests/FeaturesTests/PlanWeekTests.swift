@@ -80,6 +80,22 @@ struct PlanWeekTests {
         #expect(none.focus == "Nothing fits here" && none.minutes == 0)
     }
 
+    @Test func aCragDaySaysClimbOutsideWithItsWarmUp() {
+        let (plan, _, _) = plan()
+        let crag = { (s: Session) -> TodayPlan? in
+            var p = Self.built([:])(s)!
+            p.climbOutside()
+            return p
+        }
+        let day = PlanWeek(plan: plan, at: monday, done: [], built: crag, calendar: Self.calendar)!.days[0]
+        #expect(day.focus == "Climb outside" && day.extra == "20m warm-up" && day.outside && day.minutes == 20)
+        #expect(PlanView.icon("Gym") == "dumbbell" && PlanView.icon("Home board") == "house")
+        #expect(PlanView.icon("Travel kit") == "suitcase" && PlanView.icon("Crag") == "mountain.2")
+        #expect(PlanView.icon("Barn") == "mappin")
+        #expect(
+            ImageRenderer(content: PlanView.row(day).frame(width: 390)).cgImage != nil)
+    }
+
     @Test func stepsToAnyWeekOfThePlan() {
         let (plan, _, _) = plan()
         let last = PlanWeek(
