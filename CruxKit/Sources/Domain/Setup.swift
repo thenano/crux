@@ -13,12 +13,15 @@ public struct Setup: Hashable, Codable, Sendable {
     public var removed: Set<Exercise.ID>
     /// Which session part runs first; strength by default.
     public var order: [SessionPart]
+    /// Sessions that ran over the user's length, kept whole or trimmed to fit.
+    public var fits: [Session.ID: Fit]
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
         removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases
     ) {
         self.order = order
+        fits = [:]
         self.profile = profile
         self.goals = goals
         self.locationID = locationID
@@ -28,7 +31,7 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps, removed, order
+        case profile, goals, locationID, start, swaps, removed, order, fits
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -41,6 +44,7 @@ public struct Setup: Hashable, Codable, Sendable {
         swaps = try c.decodeIfPresent([Exercise.ID: Exercise.ID].self, forKey: .swaps) ?? [:]
         removed = try c.decodeIfPresent(Set<Exercise.ID>.self, forKey: .removed) ?? []
         order = try c.decodeIfPresent([SessionPart].self, forKey: .order) ?? SessionPart.allCases
+        fits = try c.decodeIfPresent([Session.ID: Fit].self, forKey: .fits) ?? [:]
     }
 
     public var location: Location? {

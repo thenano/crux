@@ -77,6 +77,7 @@ public struct TodayView: View {
                 options: model.setup.profile.locations.map { ($0.id, $0.name) }, selected: model.setup.location?.id,
                 columns: 2, select: use)
         }
+        FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
         Button(action: begin(today)) {
@@ -135,6 +136,51 @@ struct Pill: View {
         Text(text).font(.footnote.weight(.semibold)).foregroundStyle(tint)
             .padding(.horizontal, Space.m).padding(.vertical, Space.xs)
             .overlay(Capsule().stroke(tint.opacity(0.5)))
+    }
+}
+
+/// A session over the user's length: what it costs, and trim or keep, kept for that session.
+struct FitNote: View {
+    let plan: TodayPlan
+    let change: (TodayPlan.Change) -> Void
+
+    var body: some View {
+        if let over = plan.over, let limit = plan.limit {
+            VStack(alignment: .leading, spacing: Space.s) {
+                if plan.fit == .trim {
+                    HStack {
+                        Text("Trimmed to your \(Onboarding.label(minutes: limit)).").foregroundStyle(Palette.muted)
+                        Spacer()
+                        Button("Keep it all", action: choose(.keep)).foregroundStyle(Palette.accent)
+                            .frame(minHeight: Target.standard)
+                    }
+                } else {
+                    Text("\(over) min over your \(Onboarding.label(minutes: limit)).").font(.headline)
+                        .foregroundStyle(Palette.alert)
+                    Text("Trimming drops sets, biggest first.").font(.subheadline).foregroundStyle(Palette.muted)
+                    HStack(spacing: Space.s) {
+                        Button(action: choose(.trim)) {
+                            Text("Trim to \(Onboarding.label(minutes: limit))").font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: Target.standard)
+                        }
+                        .foregroundStyle(Palette.bg)
+                        .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.s))
+                        Button(action: choose(.keep)) {
+                            Text("Keep \(Onboarding.label(minutes: limit + over))").font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: Target.standard)
+                        }
+                        .foregroundStyle(Palette.text)
+                        .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+                    }
+                }
+            }
+            .padding(Space.m)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        }
+    }
+
+    func choose(_ fit: Fit) -> () -> Void {
+        { if let id = plan.session { change(.fit(id, fit)) } }
     }
 }
 

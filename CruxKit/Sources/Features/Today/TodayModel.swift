@@ -91,6 +91,9 @@ public final class TodayModel {
         case .lacks(let item):
             setup.lacks(item)
             await usage.record(.equipmentLacking)
+        case .fit(let session, let fit):
+            setup.fits[session] = fit
+            await usage.record(fit == .trim ? .sessionTrimmed : .sessionKeptLong)
         }
         (plan, library, title) = Self.schedule(setup, programs)
         await save()
@@ -203,26 +206,45 @@ public final class TodayModel {
 
     /// A session as the current location can run it.
     func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
+        guard let whole = built(session, items: session.items) else { return nil }
+        let limit = setup.profile.minutesPerSession
+        let fit = setup.fits[session.id]
+        guard whole.plan.minutes > limit, fit != .keep else { return whole }
+        var result = whole
+        if fit == .trim {
+            let items = Trimmer.trim(session.items) { built(session, items: $0)!.plan.minutes <= limit }
+            result = built(session, items: items)!
+        }
+        result.plan.over = whole.plan.minutes - limit
+        return result
+    }
+
+    /// `items` of a session as the current location can run them.
+    func built(_ session: Session, items: [Prescription]) -> (
+        steps: [Step], names: [Exercise.ID: String], plan: TodayPlan
+    )? {
         let location = setup.location ?? Location(id: UUID(), name: "No equipment", equipment: [])
         guard
-            let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(
-                session.items)
+            let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(items)
         else { return nil }
         let names = library.mapValues(\.name)
-        let swaps = session.items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in
+        let swaps = items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in
             // Only to something this place can run, or the row would vanish with no swap back.
             if let next = item.alternatives.first(where: { library[$0]?.variant(with: location.available) != nil }) {
                 swaps[item.exerciseID] = TodayPlan.Swap(slot: item.slot, to: next)
             }
         }
-        let slots = session.items.reduce(into: [Exercise.ID: Exercise.ID]()) { $0[$1.exerciseID] = $1.slot }
+        let slots = items.reduce(into: [Exercise.ID: Exercise.ID]()) { $0[$1.exerciseID] = $1.slot }
         let needs = library.mapValues { exercise in
             (exercise.variant(with: location.available)?.equipment ?? []).subtracting(Equipment.everyday).sorted()
         }
-        let plan = TodayPlan(
+        var plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
             media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
-            slots: slots, needs: needs, order: session.items.map(\.exerciseID), kinds: library.mapValues(Self.kind))
+            slots: slots, needs: needs, order: items.map(\.exerciseID), kinds: library.mapValues(Self.kind))
+        plan.session = session.id
+        plan.limit = setup.profile.minutesPerSession
+        plan.fit = setup.fits[session.id]
         return (built.steps, names, plan)
     }
 

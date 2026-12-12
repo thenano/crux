@@ -16,6 +16,8 @@ public struct TodayPlan: Equatable, Sendable {
         case restore(slot: Exercise.ID)
         /// The current place doesn't have this after all.
         case lacks(Equipment)
+        /// A session over the user's length is kept whole or trimmed.
+        case fit(Session.ID, Fit)
     }
 
     /// What a row trains, for its colour: lifts and fingers, prehab and mobility, or climbing.
@@ -53,6 +55,13 @@ public struct TodayPlan: Equatable, Sendable {
     public var minutes: Int
     public var rows: [Row]
     public var parts: [Part]
+    /// Set by the model: the session, the user's length, and the fit chosen when it runs over.
+    public var session: Session.ID? = nil
+    public var limit: Int? = nil
+    public var fit: Fit? = nil
+
+    /// Minutes over the user's length, before any trim; nil when it fits or was kept whole.
+    public var over: Int? = nil
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],

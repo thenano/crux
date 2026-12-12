@@ -193,6 +193,7 @@ public struct PlanView: View {
                 }
             }
             if let dayPlan, !dayPlan.rows.isEmpty {
+                FitNote(plan: dayPlan, change: change)
                 PartsList(plan: dayPlan, played: played, change: change)
             } else {
                 Text("Nothing here can be done with the equipment ticked for this place.")

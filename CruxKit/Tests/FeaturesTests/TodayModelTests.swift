@@ -220,6 +220,34 @@ struct TodayModelTests {
         #expect(ended.dayPlan == nil && ended.step(1) == nil && ended.show(stage: 0) == nil)
     }
 
+    @Test func aSessionOverTheLengthIsTrimmedOrKeptForThatSession() async throws {
+        var short = setup()
+        short.profile.minutesPerSession = 3
+        let m = await model(short)
+        let whole = try #require(m.today?.plan)
+        #expect(whole.minutes > 3 && whole.over == whole.minutes - 3 && whole.fit == nil && whole.limit == 3)
+        var changes: [TodayPlan.Change] = []
+        let note = FitNote(plan: whole, change: { changes.append($0) })
+        #expect(ImageRenderer(content: note.frame(width: 390)).cgImage != nil)
+        note.choose(.trim)()
+        #expect(changes == [.fit(whole.session!, .trim)])
+        await m.change(changes[0])
+        let trimmed = try #require(m.today?.plan)
+        #expect(trimmed.fit == .trim && trimmed.over == whole.over && trimmed.minutes < whole.minutes)
+        #expect(trimmed.rows[0].dose.hasPrefix("1 × "))
+        #expect(ImageRenderer(content: FitNote(plan: trimmed, change: { _ in }).frame(width: 390)).cgImage != nil)
+        await m.change(.fit(whole.session!, .keep))
+        #expect(m.today?.plan.over == nil && m.today?.plan.minutes == whole.minutes)
+        #expect(await store.stored?.fits[whole.session!] == .keep)
+        #expect(ImageRenderer(content: FitNote(plan: m.today!.plan, change: { _ in }).frame(width: 390)).cgImage == nil)
+        let events = await usage.events
+        #expect(events.contains(.sessionTrimmed) && events.contains(.sessionKeptLong))
+        var orphan = whole
+        orphan.session = nil
+        FitNote(plan: orphan, change: { changes.append($0) }).choose(.keep)()
+        #expect(changes.count == 1)
+    }
+
     @Test func stepsWeeksAndJumpsToBlocks() async {
         let m = await model(setup())
         let total = m.week!.total
