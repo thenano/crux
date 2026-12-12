@@ -1,1017 +1,2172 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "hard-climbing-return",
+        "tabletop-lumbrical-isometric",
         "active-finger-rom",
-        "graded-return-climbing",
-        "tabletop-lumbrical-isometric"
+        "easy-climbing-open-hand"
       ],
-      "grade": 3,
-      "sourceIDs": [
+      "grade" : 3,
+      "sourceIDs" : [
         "lutter-2018"
       ],
-      "statement": "I found no clinical practice guideline specific to finger flexor or lumbrical strains in climbers. In a case series of 60 lumbrical tears (graded I to III), adapted functional therapy got every patient back to climbing, but Grade III tears took significantly longer to heal. That is why this program moves between phases on symptom-based exit criteria rather than fixed dates, from early range of motion and table-press isometrics through to graded climbing. The evidence is low level (level IV)."
+      "statement" : "No clinical practice guideline covers finger flexor or lumbrical strains in climbers. In a case series of 60 lumbrical tears (grades I-III), adapted functional therapy got every patient back to climbing, but grade III tears took significantly longer to heal (level IV evidence). Phases therefore advance on symptom-based exit criteria, from early range of motion and table-press isometrics through to graded climbing."
     },
     {
-      "exerciseIDs": [
-        "graded-return-climbing",
+      "exerciseIDs" : [
+        "hard-climbing-return",
+        "moderate-climbing-half-crimp",
         "edge-hang-progression",
-        "feet-assisted-edge-hang"
+        "submax-edge-holds",
+        "easy-climbing-open-hand"
       ],
-      "grade": 1,
-      "sourceIDs": [
+      "grade" : 1,
+      "sourceIDs" : [
         "guzzini-2026"
       ],
-      "statement": "A recent review of athlete hand injuries reports no standard interval for return to climbing. It recommends basing return on symptom resolution, functional recovery and tolerance of progressively harder sport-specific loading, through activity modification, reduced climbing loads and graded rehab, while noting that comparative evidence for individual interventions is limited. This underpins the staged progression from feet-assisted hangs to loaded edge hangs and climbing."
+      "statement" : "A 2026 review of athlete hand injuries reports no standard interval for return to climbing and recommends basing it on symptom resolution, functional recovery and tolerance of progressively harder sport-specific loading, noting limited comparative evidence for individual interventions. This underpins the staged move from feet-assisted holds to loaded hangs and from easy to hard climbing."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
         "farmer-pocket-hold",
-        "graded-return-climbing"
+        "hard-climbing-return"
       ],
-      "grade": 3,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "schweizer-2003",
         "hoopers-beta-lumbrical-2021"
       ],
-      "statement": "Lumbrical tears are linked to pocket positions where adjacent fingers are bent to very different degrees. For example, holding a one-finger pocket with the ring or little finger shifts the deep flexor tendons apart and shears the lumbrical between them. A practitioner protocol therefore avoids pockets early and reintroduces them last, starting with lightly weighted farmer pocket holds (30 s on, 30 s off, 6\u201310 reps)."
+      "statement" : "Lumbrical tears are linked to pockets where adjacent fingers are bent to very different degrees, which shifts the deep flexor tendons apart and shears the lumbrical between them. A physical therapist's protocol therefore reintroduces pockets last with lightly weighted farmer pocket holds (30 s on, 30 s off, 6-10 reps, progressing to single 10 s holds with 60-90 s rest), keeping the base finger segments parallel."
     },
     {
-      "exerciseIDs": [
-        "lumbrical-stretch",
+      "exerciseIDs" : [
         "active-finger-rom"
       ],
-      "grade": 2,
-      "sourceIDs": [
-        "hoopers-beta-lumbrical-2021"
+      "grade" : 2,
+      "sourceIDs" : [
+        "hoopers-beta-lumbrical-2021",
+        "hooper-lumbrical-shift-2025"
       ],
-      "statement": "For Grade I\u2013II lumbrical strains, a physical therapist's protocol (Hooper's Beta) starts active range of motion right away: 10\u201320 reps several times a day, emphasising the L position, with a smaller, gentler range for more severe strains. A gentle stretch of all four fingers together then builds from 5 s to 20\u201330 s holds once there is little or no pain at rest and no swelling."
+      "statement" : "For grade I-II lumbrical strains, Hooper's protocol starts active range of motion at once: fingertips to three palm rows, emphasising the L position, 10-20 reps several times a day, smaller and gentler for more severe strains."
     },
     {
-      "exerciseIDs": [
-        "tabletop-lumbrical-isometric",
-        "l-pinch-isometric",
-        "farmer-pinch-hold"
+      "exerciseIDs" : [
+        "tendon-glides",
+        "hook-fist-glide"
       ],
-      "grade": 2,
-      "sourceIDs": [
-        "hoopers-beta-lumbrical-2021"
+      "grade" : 1,
+      "sourceIDs" : [
+        "wehbe-1987-tendon-gliding"
       ],
-      "statement": "The same practitioner protocol progresses lumbrical strengthening in stages: table-press isometrics (30 s on, 30 s off, 5\u201310 reps early), then foam or putty L-pinch holds, then farmer pinches with added weight (20 s on, 40 s off early; 10\u201315 s holds later). Each stage starts only when the previous one is comfortable."
+      "statement" : "Wehbe's tendon-gliding program (straight, hook, full and straight fist) lets the flexor tendons glide to their maximum potential and is a standard hand-therapy alternative to arc-style range of motion at the same low dose."
     },
     {
-      "exerciseIDs": [
-        "iron-claw",
-        "reverse-wrist-curl"
-      ],
-      "grade": 2,
-      "sourceIDs": [
-        "hoopers-beta-lumbrical-2021"
-      ],
-      "statement": "To balance the finger flexors and extensors, the practitioner protocol uses the iron claw (2 sets of 10 with a 1\u20132 s hold). Once that is pain-free it adds light reverse curls (2\u20133 sets of 8\u201312, 2\u20133 times a week), which also train the wrist extensors."
-    },
-    {
-      "exerciseIDs": [
-        "feet-assisted-edge-hang",
+      "exerciseIDs" : [
         "edge-hang-progression",
-        "active-finger-rom"
+        "hook-fist-glide",
+        "open-hand-farmer-carry",
+        "submax-edge-holds"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "camp4-fds-fdp-2025"
       ],
-      "statement": "Drawing on a cadaver study, Camp4's practitioner guide says the hook fist, open-hand and half-crimp positions are dominated by the deep flexor (FDP), while tabletop and early full-crimp positions bias the superficial flexor (FDS). It suggests open-hand loading for early FDP rehab. The program therefore starts with open-hand, feet-assisted hangs and saves half and full crimps for later."
+      "statement" : "Drawing on a cadaver study, Camp4's guide says hook fist, open hand and half crimp are dominated by the deep flexor (FDP), while tabletop and early full crimp bias the superficial flexor (FDS). It suggests hook fist and open-hand postures for early FDP rehab, so the hook fist glide suits the early mobility slot, and loaded work starts open-handed before crimps."
     },
     {
-      "exerciseIDs": [
-        "feet-assisted-edge-hang"
+      "exerciseIDs" : [
+        "active-finger-rom",
+        "intrinsic-dowel-stretch"
       ],
-      "grade": 3,
-      "sourceIDs": [
-        "gilmore-2024"
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-lumbrical-shift-2025"
       ],
-      "statement": "In retrospective app data from climbers, a 10-minute low-intensity protocol of feet-on-floor hangs on an 18\u201322 mm edge (10 s on, 20 s off, cued to feel only a small forearm strain) improved finger strength as much as max hangs. This supports feet-assisted hangs as a gentle loading step. The study was observational and did not include injured climbers."
+      "statement" : "Hooper's 2025 protocol adds an intrinsic stretch to the range-of-motion work: fingers curled around a thick dowel, lifted back as far as comfortable, 2 sets of 6-8 reps, pain at 2\/10 or less. It is a reps-based alternative in the mobility slot once early pain settles."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "feather-stretch",
+        "lumbrical-stretch"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hoopers-beta-lumbrical-2021"
+      ],
+      "statement" : "Hooper's lumbrical stretch moves all four fingers together (big knuckles neutral or slightly back, middle and end joints curled), building from 5 s to 20-30 s holds, 2-3 times a day, once there is little pain at rest and no swelling. The more aggressive feather stretch, which recreates the injury position, is added only after the general stretch is pain-free, at the same 20-30 s holds."
+    },
+    {
+      "exerciseIDs" : [
+        "finger-flexor-stretch-bent-elbow"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-fdp-2021"
+      ],
+      "statement" : "For FDP strains, Hooper stretches the fingers and wrist into full extension with the elbow bent, 30 s holds repeated 2-3 times. It fits the same timed stretch slot and suits flexor-tendon rather than lumbrical strains."
+    },
+    {
+      "exerciseIDs" : [
+        "l-pinch-isometric",
+        "farmer-pinch-hold",
+        "tabletop-lumbrical-isometric"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hoopers-beta-lumbrical-2021"
+      ],
+      "statement" : "Hooper's lumbrical strengthening goes in stages: table-press isometrics (30 s on, 30 s off, 5-10 reps; later 5 s on, 1 s off, 10 reps, 2-3 sets), then foam or putty L-pinch holds at the same doses, then farmer pinches with added weight (20 s on, 40 s off; later 10-15 s holds), each stage starting only when the previous one is comfortable."
+    },
+    {
+      "exerciseIDs" : [
+        "reverse-wrist-curl",
+        "plate-pinch-hold",
+        "farmer-pinch-hold"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hoerst-wrist-stabilizers",
+        "hoopers-beta-lumbrical-2021"
+      ],
+      "statement" : "Hörst's wrist-stabiliser program pinches a block or bumper plate with straight fingers and an extended wrist: 3 x 30 s holds per hand for endurance, or 3 x 10 s holds per set for strength. A plate pinch is therefore an alternative to the pinch-block farmer pinch at the same hold times. He also uses reverse wrist curls to build finger and wrist extensor strength."
+    },
+    {
+      "exerciseIDs" : [
+        "reverse-wrist-curl",
+        "iron-claw",
+        "reverse-curl"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hoopers-beta-lumbrical-2021",
+        "hoerst-wrist-stabilizers"
+      ],
+      "statement" : "To balance flexors and extensors, Hooper's protocol uses the iron claw (2 sets of 10, 1-2 s holds) and, once that is pain-free, light overhand reverse curls (2-3 sets of 8-12, 2-3 times a week), which also train the wrist extensors. A reverse wrist curl trains the same extensors directly at the same dose."
+    },
+    {
+      "exerciseIDs" : [
+        "submax-edge-holds",
+        "standing-isometric-edge-pull",
+        "single-arm-assisted-edge-hang"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-lumbrical-shift-2025"
+      ],
+      "statement" : "Hooper's 2025 protocol lets the first edge-loading stage be a hang or a standing pull: 20-35 mm edge, 30 s on, 30 s off, 8-12 reps, pain at 2\/10 or less, no fatigue at the start of each rep, twice daily early and once daily later. A standing isometric pull and a single-arm feet-assisted hang are equally gentle ways to dose the same hold."
+    },
+    {
+      "exerciseIDs" : [
+        "open-hand-farmer-carry",
+        "submax-edge-holds"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-fdp-2021"
+      ],
+      "statement" : "For moderate-to-severe FDP strains, or climbers not ready to hangboard, Hooper substitutes open-hand farmer holds on a rock ring or mobile board at a load held comfortably with pain at 2\/10 or less, alongside 30 s on, 30 s off submax holds."
+    },
+    {
+      "exerciseIDs" : [
+        "eccentric-finger-roll",
+        "edge-band-rows",
+        "crimp-to-open-eccentric"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-lumbrical-shift-2025",
+        "hooper-fdp-2021"
+      ],
+      "statement" : "Hooper's second lumbrical loading stage is band-resisted mobile board rows: typically 6 sets of 10-15 reps, split between the two rehab grips, with bands preferred over cables early. His FDP protocol offers isotonic finger work for the same slot: half crimp to open hand eccentrics on a mobile board (8-10 reps, 5 s lowering) and eccentric finger rolls with a bar or dumbbell."
+    },
+    {
+      "exerciseIDs" : [
+        "recruitment-pulls",
+        "standing-isometric-edge-pull"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-lumbrical-shift-2025"
+      ],
+      "statement" : "Recruitment pulls follow: 5-8 s pulls on a 20-35 mm edge ramping to the maximum tolerable force within the first seconds, 1-2 s between reps, 4-6 sets of 3, about 3 times a week, pain at 2\/10 or less. A standing isometric edge pull is the same overcoming isometric held at a set effort."
+    },
+    {
+      "exerciseIDs" : [
+        "dynamic-finger-flexor-lift",
+        "block-pull-reps"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-lumbrical-shift-2025",
+        "hooper-fdp-2021"
+      ],
+      "statement" : "End-stage block pulls (yielding isometric, lifting with the legs, 1-2 s hold at the top) use 3-4 working sets of 3-5 reps at the most weight that keeps pain at 2\/10 or less, up to 3 times a week. Hooper's FDP protocol uses half crimp to open hand curls under load, which a dynamic finger flexor lift reproduces at a lighter load."
+    },
+    {
+      "exerciseIDs" : [
         "edge-hang-progression"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-fdp-2021",
         "mundry-2021"
       ],
-      "statement": "In an 8-week randomised trial of intermediate to advanced climbers, adding 1.25 kg each week on the hangboard improved grip strength compared with normal climbing, while making edges smaller each week did not. The late-phase edge hangs therefore stay on a 20 mm edge and progress by adding load."
+      "statement" : "In the retraining stage (usually 60+ days after an FDP strain), Hooper returns to hangboarding on a 20-30 mm edge in open hand or three-finger drag, 4-6 rounds of 10 s hangs. In an 8-week RCT of intermediate to advanced climbers, adding 1.25 kg a week improved grip strength versus climbing alone while shrinking edges did not, so these hangs progress by load."
     },
     {
-      "exerciseIDs": [
-        "reverse-wrist-curl",
-        "tabletop-lumbrical-isometric",
-        "iron-claw",
-        "l-pinch-isometric"
+      "exerciseIDs" : [
+        "easy-climbing-open-hand",
+        "hard-climbing-return",
+        "moderate-climbing-half-crimp"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "hoopers-beta-lumbrical-2021",
+        "hooper-lumbrical-shift-2025"
+      ],
+      "statement" : "Hooper allows light climbing with buddy taping for grade I-II lumbrical strains: start a few grades below max, avoid pockets and small holds at first and be careful on slopers. In the 2025 protocol climbing continues at reduced intensity with buddy or figure-eight tape for about 3-6 weeks (grade I) or 5-8 weeks (grade II), pain at 2\/10 or less."
+    },
+    {
+      "exerciseIDs" : [
+        "l-pinch-isometric",
+        "tabletop-lumbrical-isometric",
+        "eccentric-finger-roll",
+        "reverse-curl",
+        "iron-claw"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "clifford-2020"
       ],
-      "statement": "A systematic review and meta-analysis found isometric exercise no better than isotonic exercise for pain in chronic tendinopathy, with variable individual responses, but suitable as part of a progressive loading program. This program therefore pairs isometric holds (table press, L-pinch) with isotonic work (iron claw, reverse curl) rather than relying on isometrics alone. The evidence comes from non-finger tendinopathies."
+      "statement" : "A meta-analysis found isometric exercise no better than isotonic exercise for pain in chronic tendinopathy, with variable individual responses, but suitable within progressive loading. The program therefore pairs isometric holds (table press, L-pinch, pinches) with isotonic work (iron claw, curls, eccentrics) rather than relying on isometrics alone. The evidence comes from non-finger tendinopathies."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [],
-      "cues": [
-        "Open the hand fully, then touch your fingertip pads to three spots on the palm: near the knuckles, mid-palm and the base of the palm.",
-        "Give the L position extra time: fingers straight and bent only at the big knuckles.",
-        "Move only through a range that keeps pain at 3/10 or less. The more it hurts, the smaller and gentler the motion.",
-        "Pain should be settled by the next morning."
+      "contraindications" : [
+
       ],
-      "demand": "mobility",
-      "id": "active-finger-rom",
-      "mode": "reps",
-      "name": "Active finger range of motion (tendon gliding positions)",
-      "regions": [
+      "cues" : [
+        "Open the hand fully, then touch the fingertip pads to three spots on the palm: base, middle and near the knuckles.",
+        "Give the L position extra time: fingers straight, bent only at the big knuckles.",
+        "The more it hurts, the smaller and gentler the motion.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "mobility",
+      "id" : "active-finger-rom",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=72s",
+      "mode" : "reps",
+      "name" : "Active finger range of motion (tendon gliding positions)",
+      "regions" : [
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Stretch all four fingers together, not one finger at a time: straighten the big knuckles while curling the middle and end finger joints.",
-        "Build up from 5 s holds to 10 s, then to 20\u201330 s holds.",
-        "Start only when there is little or no pain at rest and no noticeable swelling.",
-        "Feel a light stretch only, at 3/10 pain or less."
+      "contraindications" : [
+
       ],
-      "demand": "mobility",
-      "id": "lumbrical-stretch",
-      "mode": "timed",
-      "name": "Gentle lumbrical stretch (all four fingers together)",
-      "regions": [
+      "cues" : [
+        "Start with the fingers straight, then move through hook fist, full fist and straight fist, opening fully between each.",
+        "Move slowly and hold each position for a breath.",
+        "Shrink the range if pain rises.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "mobility",
+      "id" : "tendon-glides",
+      "media" : "https:\/\/www.youtube.com\/watch?v=Glj2ozTzVe4",
+      "mode" : "reps",
+      "name" : "Tendon glides (full-arc finger flexion\/extension)",
+      "regions" : [
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Rest your hand in a pyramid shape so only the wrist and fingertips touch the surface.",
-        "Press your fingertips down and try to drag them toward you. Friction stops the fingers moving, so the hold is isometric.",
-        "In early rehab, hold 30 s and rest 30 s. Later, use 5 s holds that ramp up in intensity.",
-        "Keep pain at 3/10 or less."
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "tabletop-lumbrical-isometric",
-      "mode": "timed",
-      "name": "Tabletop lumbrical isometric press",
-      "regions": [
+      "cues" : [
+        "Keep the big knuckles straight and curl only the middle and end finger joints into a hook.",
+        "Open fully between reps.",
+        "This position favours the deep flexor (FDP) tendon.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "mobility",
+      "id" : "hook-fist-glide",
+      "media" : "https:\/\/www.youtube.com\/watch?v=Glj2ozTzVe4",
+      "mode" : "reps",
+      "name" : "Hook fist glide (deep flexor bias)",
+      "regions" : [
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
-            "table"
+          "equipment" : [
+
           ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "floor"
-          ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Squeeze foam or putty between the straight fingers and the thumb in an L shape.",
-        "Hold 30 s and rest 30 s at a comfortable effort.",
-        "Foam is preferred because it moulds to the fingers.",
-        "Keep pain at 3/10 or less, settled by the next morning."
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "l-pinch-isometric",
-      "mode": "timed",
-      "name": "L-position pinch isometric",
-      "regions": [
+      "cues" : [
+        "Hold a thick dowel in the palm with the fingers curled around it.",
+        "Keeping the fingers curled, lift them back as far as you comfortably can, then return.",
+        "A smaller dowel makes the stretch harder.",
+        "Keep pain at 2\/10 or less; do not push through finger-joint pain."
+      ],
+      "demand" : "mobility",
+      "id" : "intrinsic-dowel-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=455s",
+      "mode" : "reps",
+      "name" : "Intrinsic hand stretch around a dowel",
+      "regions" : [
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
-            "foam-block"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "putty"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "rolled-towel"
-          ],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Grip a dowel or thick marker moderately.",
-        "Keep the middle and end finger joints bent while straightening the big knuckles into a claw.",
-        "Hold each rep for 1\u20132 s.",
-        "Work only at a comfortable effort, with pain at 3/10 or less."
-      ],
-      "demand": "rehab",
-      "id": "iron-claw",
-      "mode": "reps",
-      "name": "Iron claw (finger flexion with active extension)",
-      "regions": [
-        "fingers"
-      ],
-      "sided": true,
-      "variants": [
-        {
-          "equipment": [
+          "equipment" : [
             "dowel"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "marker-pen"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
-        "elbows"
+      "contraindications" : [
+
       ],
-      "cues": [
-        "Use an overhand grip and curl a light weight with smooth, controlled reps.",
-        "Start only once the iron claw is pain-free.",
-        "Do this 2\u20133 times per week.",
-        "Stop if you feel elbow pain."
+      "cues" : [
+        "Stretch all four fingers together: big knuckles straight or slightly back, middle and end joints curled.",
+        "Build from 5 s to 10 s, then 20-30 s holds.",
+        "Start only when there is little or no pain at rest and no swelling.",
+        "Feel a light stretch only, at 3\/10 or less."
       ],
-      "demand": "rehab",
-      "id": "reverse-wrist-curl",
-      "mode": "reps",
-      "name": "Light overhand reverse curl",
-      "regions": [
+      "demand" : "mobility",
+      "id" : "lumbrical-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=180s",
+      "mode" : "timed",
+      "name" : "Gentle lumbrical stretch (all four fingers together)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Keep the elbow bent and gently pull the fingers and wrist back into full extension with the other hand.",
+        "Hold about 30 s, 2-3 times.",
+        "Bending the elbow keeps the stretch on the finger flexors.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "mobility",
+      "id" : "finger-flexor-stretch-bent-elbow",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ub_ttbKcGvc&t=575s",
+      "mode" : "timed",
+      "name" : "Finger and wrist flexor stretch (elbow bent)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Only once the all-fingers stretch is pain-free.",
+        "Hold the injured finger straight with the other hand and let the neighbouring fingers curl down until you feel a gentle pull.",
+        "Start with 3-5 s holds and build to 20-30 s.",
+        "An ache lasting more than 30 s afterwards means you went too far."
+      ],
+      "demand" : "mobility",
+      "id" : "feather-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=180s",
+      "mode" : "timed",
+      "name" : "Feather stretch (lumbrical-specific)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest the hand in a pyramid so only the wrist and fingertips touch the surface.",
+        "Press the fingertips down and try to drag them toward you; friction keeps the fingers still.",
+        "Early: 30 s hold, 30 s rest. Later: 5 s holds with 1 s rest.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "tabletop-lumbrical-isometric",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=491s",
+      "mode" : "timed",
+      "name" : "Tabletop lumbrical isometric press",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "table"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "floor"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Squeeze foam or putty between the straight fingers and the thumb in an L shape.",
+        "Foam is preferred because it moulds to the fingers.",
+        "Early: 30 s hold, 30 s rest. Later: 5 s holds with 1 s rest.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "l-pinch-isometric",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=491s",
+      "mode" : "timed",
+      "name" : "L-position pinch isometric",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "foam-block"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "putty"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rolled-towel"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Grip a dowel or thick marker moderately.",
+        "Keep the middle and end finger joints bent while straightening the big knuckles into a claw.",
+        "Hold each rep 1-2 s at a comfortable effort.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "iron-claw",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=352s",
+      "mode" : "reps",
+      "name" : "Iron claw (finger flexion with active extension)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dowel"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "marker-pen"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Use a comfortable 20-35 mm edge with the feet on the floor taking part of your weight.",
+        "30 s hold, 30 s rest; no fatigue at the start of each rep.",
+        "Third lumbrical: split reps between half crimp and two-finger pocket. Fourth lumbrical: half crimp and three-finger drag.",
+        "Keep the free fingers parallel to the loaded ones at first.",
+        "Keep pain at 2\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "submax-edge-holds",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=590s",
+      "mode" : "timed",
+      "name" : "Feet-assisted submaximal edge holds",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "table-edge"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "band",
+            "portable-hangboard"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Stand under a fixed edge and grip it with one hand.",
+        "Pull down without leaving the floor; nothing moves.",
+        "Build force gradually and hold the target effort.",
+        "Keep pain at 2\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "standing-isometric-edge-pull",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=590s",
+      "mode" : "timed",
+      "name" : "Standing isometric edge pull (feet on floor)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "band",
+            "portable-hangboard"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "One hand on a comfortable 20-30 mm edge, feet on the floor or a chair taking off as much weight as needed.",
+        "Load slowly and hold still; never drop onto the edge.",
+        "Use the same grips as the submax holds.",
+        "Keep pain at 2\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "single-arm-assisted-edge-hang",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=590s",
+      "mode" : "timed",
+      "name" : "Single-arm feet-assisted edge hang",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "table-edge"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a rock ring or loaded mobile board in an open-hand grip by your side.",
+        "Use a weight you can hold comfortably for the whole set.",
+        "Good option if hanging is not yet comfortable.",
+        "Keep pain at 2\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "open-hand-farmer-carry",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ub_ttbKcGvc&t=698s",
+      "mode" : "timed",
+      "name" : "Open-hand farmer hold",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "rock-rings",
+            "weights"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "weights",
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "bucket"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Grip a comfortable edge and keep the fingers still while you row with the arm.",
+        "Make it harder with a thicker band, a longer stretch or a faster pull.",
+        "Split sets between your two rehab grips.",
+        "No fatigue at the start of each set; pain at 2\/10 or less."
+      ],
+      "demand" : "rehab",
+      "id" : "edge-band-rows",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=631s",
+      "mode" : "reps",
+      "name" : "Band-resisted rows on an edge (isometric grip, isotonic pull)",
+      "regions" : [
+        "fingers",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band",
+            "portable-hangboard"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "portable-hangboard",
+            "cable-machine"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a loaded mobile board in a half crimp.",
+        "Let the fingers open slowly to an open hand over about 5 s, then curl back up.",
+        "Use a light, controlled load.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "crimp-to-open-eccentric",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ub_ttbKcGvc&t=674s",
+      "mode" : "reps",
+      "name" : "Half crimp to open hand eccentric",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "weights",
+            "portable-hangboard"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "lifting-edge",
+            "weights"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "portable-hangboard",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest the forearm on a bench or thigh, palm up, holding a bar or dumbbell.",
+        "Start with fingers and wrist curled; lower slowly until the weight nearly slips to the fingertips, then curl back up.",
+        "Start light.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "eccentric-finger-roll",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ub_ttbKcGvc&t=645s",
+      "mode" : "reps",
+      "name" : "Eccentric finger roll",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "barbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a pinch block or object by your side with the hand in an L shape.",
+        "Start light enough for 20 s holds; later use heavier 10-15 s holds.",
+        "Add weight only if pain stays at 3\/10 or less and is settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "farmer-pinch-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=491s",
+      "mode" : "timed",
+      "name" : "Farmer pinch hold",
+      "regions" : [
         "elbows",
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
-            "dumbbell"
+          "equipment" : [
+            "pinch-block",
+            "loading-pin"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
-            "resistance-band"
+          "equipment" : [
+            "pinch-block",
+            "kettlebell"
           ],
-          "load": "band"
+          "load" : "weight"
         },
         {
-          "equipment": [
-            "water-bottle"
-          ],
-          "load": "weight"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Use a 20 mm edge with your feet on the floor the whole time.",
-        "You should feel only a small strain in the forearms.",
-        "Start with an open-hand, four-finger grip, which loads the deep flexor (FDP). Add three-finger and half-crimp grips only when pain-free.",
-        "Hang 10 s and rest 20 s.",
-        "Keep pain at 3/10 or less, settled by the next morning."
-      ],
-      "demand": "rehab",
-      "id": "feet-assisted-edge-hang",
-      "mode": "timed",
-      "name": "Feet-assisted low-intensity edge hang (Abrahangs-style)",
-      "regions": [
-        "fingers"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "climbing-wall"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "table-edge"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Hold a light pinch block or object with the hand in an L shape.",
-        "Start light enough to hold for 20 s. Later, use heavier 10\u201315 s holds.",
-        "Add weight gradually, only if pain stays at 3/10 or less and is settled by the next morning."
-      ],
-      "demand": "rehab",
-      "id": "farmer-pinch-hold",
-      "mode": "timed",
-      "name": "Farmer pinch hold",
-      "regions": [
-        "fingers"
-      ],
-      "sided": true,
-      "variants": [
-        {
-          "equipment": [
-            "weight",
-            "pinch-block"
-          ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
+          "equipment" : [
             "book"
           ],
-          "load": "weight"
+          "load" : "weight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Hold a pocket in a ring or block with a light weight hanging from it.",
-        "Start with two-finger pairs (middle\u2013ring, index\u2013middle) before trying single-finger or asymmetric positions.",
-        "Hold 30 s and rest 30 s.",
-        "Keep pain at 3/10 or less."
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "farmer-pocket-hold",
-      "mode": "timed",
-      "name": "Farmer pocket hold (lumbrical retraining)",
-      "regions": [
+      "cues" : [
+        "Pinch the rim of one thick plate, or two smooth plates together, fingers straight on one side, thumb on the other.",
+        "Stand tall with a straight arm and the wrist slightly extended.",
+        "Start light.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "plate-pinch-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=jFTV3DQf3HE",
+      "mode" : "timed",
+      "name" : "Plate pinch hold",
+      "regions" : [
+        "elbows",
         "fingers"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+            "weight-plates"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "bumper-plate"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "books"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows"
+      ],
+      "cues" : [
+        "Overhand grip, curl a light weight with smooth, controlled reps.",
+        "Start only once the iron claw is pain-free.",
+        "2-3 times a week.",
+        "Stop if you feel elbow pain."
+      ],
+      "demand" : "rehab",
+      "id" : "reverse-curl",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=352s",
+      "mode" : "reps",
+      "name" : "Light overhand reverse curl",
+      "regions" : [
+        "fingers",
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows"
+      ],
+      "cues" : [
+        "Forearm supported, palm down, hand past the edge.",
+        "Lift the wrist up, then lower over 3 s.",
+        "Keep the forearm still.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "reverse-wrist-curl",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-extension-with-dumbbell",
+      "mode" : "reps",
+      "name" : "Reverse wrist curl (wrist extension)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a pocket in a rock ring or block with a light weight hanging from it.",
+        "Keep the base segments of the fingers parallel; let the middle and end joints bend as needed.",
+        "Start with two-finger pairs before single or uneven positions.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "farmer-pocket-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=491s",
+      "mode" : "timed",
+      "name" : "Farmer pocket hold (lumbrical retraining)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
             "rock-rings",
-            "weight"
+            "weights"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
-            "weight",
-            "tension-block"
+          "equipment" : [
+            "tension-block",
+            "weights"
           ],
-          "load": "weight"
+          "load" : "weight"
         }
       ]
     },
     {
-      "contraindications": [
-        "shoulders"
+      "contraindications" : [
+
       ],
-      "cues": [
-        "Hang with two arms on a 20 mm edge using open-hand or half-crimp grips.",
-        "Progress by adding small amounts of load (about 1.25 kg per week) rather than moving to smaller edges.",
-        "Only progress if pain is 2/10 or less and there is no next-morning flare."
+      "cues" : [
+        "Use a fixed 20-35 mm edge.",
+        "Ramp to the most force you can tolerate within the first few seconds of a 5-8 s pull; the fingers do not move.",
+        "Rest 1-2 s between reps; split sets between your two rehab grips.",
+        "Keep pain at 2\/10 or less."
       ],
-      "demand": "strength",
-      "id": "edge-hang-progression",
-      "mode": "timed",
-      "name": "Two-arm 20 mm edge hang with load progression",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "recruitment-pulls",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=691s",
+      "mode" : "timed",
+      "name" : "Recruitment pulls (overcoming isometric, half crimp)",
+      "regions" : [
         "fingers"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "hangboard"
           ],
-          "load": "edge"
+          "load" : "edge"
         },
         {
-          "equipment": [
-            "weight-belt",
-            "hangboard"
+          "equipment" : [
+            "table-edge"
           ],
-          "load": "weightedEdge"
+          "load" : "edge"
         },
         {
-          "equipment": [
-            "lifting-edge",
-            "weight"
+          "equipment" : [
+            "portable-hangboard",
+            "sling"
           ],
-          "load": "weight"
+          "load" : "edge"
         },
         {
-          "equipment": [
+          "equipment" : [
             "lifting-edge"
           ],
-          "load": "edgeLift"
+          "load" : "edgeLift"
         }
       ]
     },
     {
-      "contraindications": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lift the weight by straightening the legs, not by pulling with the arm.",
+        "Hold 1-2 s at the top, then lower under control.",
+        "Reduce the load if the fingers open during a rep.",
+        "Use as much weight as keeps pain at 2\/10 or less; cut to twice a week if climbing often."
+      ],
+      "demand" : "strength",
+      "id" : "block-pull-reps",
+      "media" : "https:\/\/www.youtube.com\/watch?v=J2Q8iCcvBa4&t=760s",
+      "mode" : "reps",
+      "name" : "Block pull reps (one hand)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "weights",
+            "lifting-edge",
+            "loading-pin"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "water-jug",
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "cable-machine",
+            "portable-hangboard"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a lifting edge with a light load; arms and back straight.",
+        "Start open-handed, curl into a half crimp, then lower slowly.",
+        "Use a lighter load than for block pulls.",
+        "Keep pain at 2\/10 or less."
+      ],
+      "demand" : "strength",
+      "id" : "dynamic-finger-flexor-lift",
+      "mode" : "reps",
+      "name" : "Dynamic finger flexor lift (open hand to half crimp)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "lifting-edge",
+            "loading-pin",
+            "weights"
+          ],
+          "load" : "edgeLift"
+        },
+        {
+          "equipment" : [
+            "weights",
+            "lifting-edge"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
         "shoulders"
       ],
-      "cues": [
-        "Start on easy terrain with large holds, using open-hand grips.",
-        "Avoid pockets, monos and hard crimps at first. Add them last.",
-        "Increase climbing time first, then difficulty, then hold types.",
-        "Keep pain at 3/10 or less during climbing, settled by the next morning."
+      "cues" : [
+        "Hang with two arms on a 20-30 mm edge in open hand or three-finger drag.",
+        "Progress by adding small loads (about 1.25 kg a week), not by shrinking the edge.",
+        "Only progress if pain is 2\/10 or less with no next-morning flare."
       ],
-      "demand": "rehab",
-      "id": "graded-return-climbing",
-      "mode": "timed",
-      "name": "Graded return-to-climbing session",
-      "regions": [
+      "demand" : "strength",
+      "id" : "edge-hang-progression",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ub_ttbKcGvc&t=743s",
+      "mode" : "timed",
+      "name" : "Two-arm 20 mm edge hang with load progression",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "hangboard",
+            "weight-belt"
+          ],
+          "load" : "weightedEdge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "elbows"
+      ],
+      "cues" : [
+        "Climb a few grades below your max on big holds with open-hand grips.",
+        "Avoid pockets, small holds and hard crimps; be careful on slopers.",
+        "Buddy-tape the fingers either side of the injured lumbrical.",
+        "Keep pain at 3\/10 or less, settled by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "easy-climbing-open-hand",
+      "media" : "https:\/\/www.youtube.com\/watch?v=zyz8y0Ccuqo&t=352s",
+      "mode" : "reps",
+      "name" : "Easy climbing (open hand, big holds)",
+      "regions" : [
         "pull",
         "fingers"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+            "climbing-wall",
+            "finger-tape"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
             "climbing-wall"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Climb about 1 grade below onsight on mildly steep walls.",
+        "Reintroduce half crimps and two-finger pockets with matched fingers; still no monos.",
+        "Climb slowly and in control.",
+        "Stop the session if pain goes above 3\/10."
+      ],
+      "demand" : "rehab",
+      "id" : "moderate-climbing-half-crimp",
+      "media" : "https:\/\/www.youtube.com\/watch?v=SFqAbKRYwgw&t=230s",
+      "mode" : "reps",
+      "name" : "Moderate climbing (reintroduce half crimp)",
+      "regions" : [
+        "fingers",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "finger-tape",
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Build back to your usual grade and volume on all hold types.",
+        "Bring back single-finger and uneven pockets last.",
+        "Back off one stage if there is pain the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "hard-climbing-return",
+      "media" : "https:\/\/www.youtube.com\/watch?v=SFqAbKRYwgw&t=230s",
+      "mode" : "reps",
+      "name" : "Return to hard climbing",
+      "regions" : [
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "finger-tape",
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
         }
       ]
     }
   ],
-  "goal": "Finger flexor tendon or lumbrical strain return to climbing",
-  "id": "7EFE3469-E050-4EDF-A9AC-D4FDE3753F64",
-  "phases": [
+  "goal" : "Finger flexor tendon or lumbrical strain return to climbing",
+  "id" : "7EFE3469-E050-4EDF-A9AC-D4FDE3753F64",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "Pain at rest is 1/10 or less. You can make a full active fist and L position with pain at 2/10 or less. Table-press holds stay at 3/10 or less and are settled by the next morning.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "Pain at rest 1\/10 or less. Full active fist and L position at 2\/10 or less. Table-press holds at 3\/10 or less and settled by the next morning.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 15
-            }
-          },
-          "exerciseID": "active-finger-rom",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
+          "alternatives" : [
+            "tendon-glides",
+            "hook-fist-glide"
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 2
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                1553255926290448384
-              ]
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "lumbrical-stretch",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            1,
-            1553255926290448384
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 2
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                11553255926290448384
-              ]
+          "exerciseID" : "active-finger-rom",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "tabletop-lumbrical-isometric",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             1,
             11553255926290448384
           ],
-          "sets": 6,
-          "targetRPE": {
-            "value": 3
-          }
-        }
-      ],
-      "name": "Phase 1 - Settle and restore motion",
-      "sessionsPerWeek": 7,
-      "weeks": 2
-    },
-    {
-      "deload": false,
-      "exitCriteria": "For 7 days in a row, daily tasks are pain-free. Feet-assisted open-hand hangs and L-pinch holds stay at 2/10 pain or less with no next-morning flare.",
-      "items": [
-        {
-          "dose": {
-            "reps": {
-              "_0": 15
-            }
-          },
-          "exerciseID": "active-finger-rom",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "finger-flexor-stretch-bent-elbow"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "lumbrical-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            10000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
+          }
+        },
+        {
+          "alternatives" : [
+            "l-pinch-isometric"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 1,
                 11553255926290448384
-              ]
-            }
-          },
-          "exerciseID": "l-pinch-isometric",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            1,
-            11553255926290448384
-          ],
-          "sets": 8,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 10
-            }
-          },
-          "exerciseID": "iron-claw",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 3
-          }
-        },
-        {
-          "dose": {
-            "intervals": {
-              "off": [
+              ],
+              "on" : [
                 1,
-                1553255926290448384
+                11553255926290448384
               ],
-              "on": [
-                0,
-                10000000000000000000
-              ],
-              "reps": 6
+              "reps" : 8
             }
           },
-          "exerciseID": "feet-assisted-edge-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "tabletop-lumbrical-isometric",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 3
-          }
-        }
-      ],
-      "name": "Phase 2 - Isometric and light isotonic loading",
-      "sessionsPerWeek": 5,
-      "weeks": 3
-    },
-    {
-      "deload": false,
-      "exitCriteria": "You can do 20 minutes of easy climbing on large holds with pain at 2/10 or less. Feet-assisted half-crimp hangs are pain-free. There is no swelling or next-morning pain.",
-      "items": [
-        {
-          "dose": {
-            "reps": {
-              "_0": 10
-            }
-          },
-          "exerciseID": "reverse-wrist-curl",
-          "load": {
-            "weight": {
-              "_0": 3
-            }
-          },
-          "rest": [
-            4,
-            16213023705161793536
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 5
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                1553255926290448384
-              ]
-            }
-          },
-          "exerciseID": "farmer-pinch-hold",
-          "load": {
-            "weight": {
-              "_0": 5
-            }
-          },
-          "rest": [
-            2,
-            3106511852580896768
-          ],
-          "sets": 8,
-          "targetRPE": {
-            "value": 5
-          }
-        },
-        {
-          "dose": {
-            "intervals": {
-              "off": [
-                1,
-                1553255926290448384
-              ],
-              "on": [
-                0,
-                10000000000000000000
-              ],
-              "reps": 12
-            }
-          },
-          "exerciseID": "feet-assisted-edge-hang",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
-            }
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 5
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                65,
-                961635208879144960
-              ]
-            }
-          },
-          "exerciseID": "graded-return-climbing",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             0,
             0
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 3
           }
         }
       ],
-      "name": "Phase 3 - Progressive strength and first climbing",
-      "sessionsPerWeek": 3,
-      "weeks": 3
+      "name" : "Phase 1 - Settle and restore motion",
+      "sessionsPerWeek" : 7,
+      "weeks" : 2
     },
     {
-      "deload": false,
-      "exitCriteria": "You are back to your usual climbing volume and grade on all hold types, including pockets for lumbrical cases, with pain at 2/10 or less while climbing and none the next morning. A two-arm bodyweight hang on a 20 mm edge is pain-free.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "Daily tasks pain-free for 7 days. Feet-assisted submax holds and 5 s L-pinch holds at 2\/10 or less with no next-morning flare. Iron claw pain-free.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                10000000000000000000
+          "alternatives" : [
+            "tendon-glides",
+            "hook-fist-glide",
+            "intrinsic-dowel-stretch"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "active-finger-rom",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
+          }
+        },
+        {
+          "alternatives" : [
+            "finger-flexor-stretch-bent-elbow",
+            "feather-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                6553255926290448384
               ]
             }
           },
-          "exerciseID": "edge-hang-progression",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "lumbrical-stretch",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "rest": [
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
+          }
+        },
+        {
+          "alternatives" : [
+            "tabletop-lumbrical-isometric"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                0,
+                1000000000000000000
+              ],
+              "on" : [
+                0,
+                5000000000000000000
+              ],
+              "reps" : 10
+            }
+          },
+          "exerciseID" : "l-pinch-isometric",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "iron-claw",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
+          }
+        },
+        {
+          "alternatives" : [
+            "standing-isometric-edge-pull",
+            "single-arm-assisted-edge-hang",
+            "open-hand-farmer-carry"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                1,
+                11553255926290448384
+              ],
+              "on" : [
+                1,
+                11553255926290448384
+              ],
+              "reps" : 8
+            }
+          },
+          "exerciseID" : "submax-edge-holds",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 25
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 5
+          }
+        }
+      ],
+      "name" : "Phase 2 - Isometric and light isotonic loading",
+      "sessionsPerWeek" : 5,
+      "weeks" : 3
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "20 minutes of easy open-hand climbing at 2\/10 or less. Band rows and 12 submax holds pain-free. No swelling or next-morning pain.",
+      "items" : [
+        {
+          "alternatives" : [
+            "standing-isometric-edge-pull",
+            "single-arm-assisted-edge-hang",
+            "open-hand-farmer-carry"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                1,
+                11553255926290448384
+              ],
+              "on" : [
+                1,
+                11553255926290448384
+              ],
+              "reps" : 12
+            }
+          },
+          "exerciseID" : "submax-edge-holds",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "crimp-to-open-eccentric",
+            "eccentric-finger-roll"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "edge-band-rows",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 6,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "plate-pinch-hold"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                2,
+                3106511852580896768
+              ],
+              "on" : [
+                1,
+                1553255926290448384
+              ],
+              "reps" : 8
+            }
+          },
+          "exerciseID" : "farmer-pinch-hold",
+          "load" : {
+            "weight" : {
+              "_0" : 4
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-wrist-curl"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "reverse-curl",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "easy-climbing-open-hand",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
+          }
+        }
+      ],
+      "name" : "Phase 3 - Progressive loading and easy climbing",
+      "sessionsPerWeek" : 3,
+      "weeks" : 3
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Recruitment pulls at RPE 8 and farmer pocket holds at 2\/10 or less. Moderate climbing with half crimps and matched two-finger pockets with no next-morning pain.",
+      "items" : [
+        {
+          "alternatives" : [
+            "standing-isometric-edge-pull"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                0,
+                2000000000000000000
+              ],
+              "on" : [
+                0,
+                6000000000000000000
+              ],
+              "reps" : 3
+            }
+          },
+          "exerciseID" : "recruitment-pulls",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 25
+            }
+          },
+          "rest" : [
             6,
             9319535557742690304
           ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 7
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
-                0,
-                15000000000000000000
-              ]
-            }
-          },
-          "exerciseID": "farmer-pinch-hold",
-          "load": {
-            "weight": {
-              "_0": 8
-            }
-          },
-          "rest": [
-            2,
-            8106511852580896768
+          "alternatives" : [
+
           ],
-          "sets": 8,
-          "targetRPE": {
-            "value": 6
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 1,
                 11553255926290448384
-              ]
+              ],
+              "on" : [
+                1,
+                11553255926290448384
+              ],
+              "reps" : 8
             }
           },
-          "exerciseID": "farmer-pocket-hold",
-          "load": {
-            "weight": {
-              "_0": 5
+          "exerciseID" : "farmer-pocket-hold",
+          "load" : {
+            "weight" : {
+              "_0" : 3
             }
           },
-          "rest": [
-            1,
-            11553255926290448384
-          ],
-          "sets": 8,
-          "targetRPE": {
-            "value": 4
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 10
-            }
-          },
-          "exerciseID": "reverse-wrist-curl",
-          "load": {
-            "weight": {
-              "_0": 4
-            }
-          },
-          "rest": [
-            4,
-            16213023705161793536
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 5
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                146,
-                6775365238405464064
-              ]
-            }
-          },
-          "exerciseID": "graded-return-climbing",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             0,
             0
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "plate-pinch-hold"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
+                2,
+                11106511852580896768
+              ],
+              "on" : [
+                0,
+                12000000000000000000
+              ],
+              "reps" : 8
+            }
+          },
+          "exerciseID" : "farmer-pinch-hold",
+          "load" : {
+            "weight" : {
+              "_0" : 6
+            }
+          },
+          "rest" : [
+            0,
+            0
+          ],
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "reverse-wrist-curl"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "reverse-curl",
+          "load" : {
+            "weight" : {
+              "_0" : 4
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 5
+            }
+          },
+          "exerciseID" : "moderate-climbing-half-crimp",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 6
           }
         }
       ],
-      "name": "Phase 4 - Return to full climbing",
-      "sessionsPerWeek": 3,
-      "weeks": 4
+      "name" : "Phase 4 - Strength, pockets and moderate climbing",
+      "sessionsPerWeek" : 3,
+      "weeks" : 3
+    },
+    {
+      "deload" : false,
+      "exitCriteria" : "Usual climbing volume and grade on all hold types, including single and uneven pockets, at 2\/10 or less while climbing and none the next morning. Two-arm 20 mm hangs pain-free.",
+      "items" : [
+        {
+          "alternatives" : [
+            "dynamic-finger-flexor-lift"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "block-pull-reps",
+          "load" : {
+            "edgeLift" : {
+              "kg" : 15,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            8,
+            2426047410323587072
+          ],
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "edge-hang-progression",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
+            }
+          },
+          "rest" : [
+            6,
+            9319535557742690304
+          ],
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                0,
+                10000000000000000000
+              ]
+            }
+          },
+          "exerciseID" : "farmer-pocket-hold",
+          "load" : {
+            "weight" : {
+              "_0" : 5
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 6,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
+            }
+          },
+          "exerciseID" : "hard-climbing-return",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            9,
+            13979303336614035456
+          ],
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 8
+          }
+        }
+      ],
+      "name" : "Phase 5 - Return to full climbing",
+      "sessionsPerWeek" : 3,
+      "weeks" : 3
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
         "Christoph Lutter",
         "Andreas Schweizer",
-        "Volker Sch\u00f6ffl",
-        "Frank R\u00f6mer",
+        "Volker Schöffl",
+        "Frank Römer",
         "Thomas Bayer"
       ],
-      "doi": "10.1177/1753193418765716",
-      "id": "lutter-2018",
-      "kind": "caseSeries",
-      "peerReviewed": true,
-      "title": "Lumbrical muscle tear: clinical presentation, imaging findings and outcome",
-      "url": "https://journals.sagepub.com/doi/10.1177/1753193418765716",
-      "verification": "resolved",
-      "year": 2018
+      "doi" : "10.1177\/1753193418765716",
+      "id" : "lutter-2018",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Lumbrical muscle tear: clinical presentation, imaging findings and outcome",
+      "url" : "https:\/\/journals.sagepub.com\/doi\/10.1177\/1753193418765716",
+      "verification" : "resolved",
+      "year" : 2018
     },
     {
-      "authors": [
+      "authors" : [
         "A. Schweizer"
       ],
-      "doi": "10.1016/S0266-7681(02)00250-4",
-      "id": "schweizer-2003",
-      "kind": "caseSeries",
-      "peerReviewed": true,
-      "title": "Lumbrical Tears in Rock Climbers",
-      "url": "https://www.researchgate.net/publication/10860218_Lumbrical_Tears_in_Rock_Climbers",
-      "verification": "resolved",
-      "year": 2003
+      "doi" : "10.1016\/S0266-7681(02)00250-4",
+      "id" : "schweizer-2003",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Lumbrical Tears in Rock Climbers",
+      "url" : "https:\/\/www.researchgate.net\/publication\/10860218_Lumbrical_Tears_in_Rock_Climbers",
+      "verification" : "resolved",
+      "year" : 2003
     },
     {
-      "authors": [
+      "authors" : [
         "Matteo Guzzini",
         "Chiara Matticola",
         "Matteo Vacca",
         "Stefano Palermi"
       ],
-      "doi": "10.3390/jcm15239136",
-      "id": "guzzini-2026",
-      "kind": "opinion",
-      "peerReviewed": true,
-      "title": "Hand and Wrist Injuries in Athletes: Diagnosis, Management, and Return to Play",
-      "url": "https://www.mdpi.com/2077-0383/15/23/9136",
-      "verification": "resolved",
-      "year": 2026
+      "doi" : "10.3390\/jcm15239136",
+      "id" : "guzzini-2026",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Hand and Wrist Injuries in Athletes: Diagnosis, Management, and Return to Play",
+      "url" : "https:\/\/www.mdpi.com\/2077-0383\/15\/23\/9136",
+      "verification" : "resolved",
+      "year" : 2026
     },
     {
-      "authors": [
+      "authors" : [
         "Christopher Clifford",
         "Dimitris Challoumas",
         "Lorna Paul",
         "Grant Syme",
         "Neal L Millar"
       ],
-      "doi": "10.1136/bmjsem-2020-000760",
-      "id": "clifford-2020",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406028/",
-      "verification": "resolved",
-      "year": 2020
+      "doi" : "10.1136\/bmjsem-2020-000760",
+      "id" : "clifford-2020",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC7406028\/",
+      "verification" : "resolved",
+      "year" : 2020
     },
     {
-      "authors": [
-        "Natalie K Gilmore",
-        "Peter Klimek",
-        "Emil Abrahamsson",
-        "Keith Baar"
-      ],
-      "doi": "10.1186/s40798-024-00793-7",
-      "id": "gilmore-2024",
-      "kind": "cohort",
-      "peerReviewed": true,
-      "title": "Effects of Different Loading Programs on Finger Strength in Rock Climbers",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11576708/",
-      "verification": "resolved",
-      "year": 2024
-    },
-    {
-      "authors": [
+      "authors" : [
         "Saskia Mundry",
         "Gino Steinmetz",
         "Elizabeth J Atkinson",
         "Arndt F Schilling",
-        "Volker R Sch\u00f6ffl",
+        "Volker R Schöffl",
         "Dominik Saul"
       ],
-      "doi": "10.1038/s41598-021-92898-2",
-      "id": "mundry-2021",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Hangboard training in advanced climbers: A randomized controlled trial",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8241953/",
-      "verification": "resolved",
-      "year": 2021
+      "doi" : "10.1038\/s41598-021-92898-2",
+      "id" : "mundry-2021",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Hangboard training in advanced climbers: A randomized controlled trial",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8241953\/",
+      "verification" : "resolved",
+      "year" : 2021
     },
     {
-      "authors": [
+      "authors" : [
+        "M. A. Wehbé"
+      ],
+      "doi" : "10.5014\/ajot.41.3.164",
+      "id" : "wehbe-1987-tendon-gliding",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Tendon gliding exercises",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/3318478\/",
+      "verification" : "resolved",
+      "year" : 1987
+    },
+    {
+      "authors" : [
         "Jason Hooper"
       ],
-      "id": "hoopers-beta-lumbrical-2021",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "How to Fix Lumbrical Pain (Lumbrical Injury, Pocket Climbing Injury)",
-      "url": "https://www.hoopersbeta.com/library/how-to-heal-from-a-lumbrical-injury-5-simple-stages-to-recover",
-      "verification": "reviewed",
-      "year": 2021
+      "id" : "hoopers-beta-lumbrical-2021",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "How to Fix Lumbrical Pain (Lumbrical Injury, Pocket Climbing Injury)",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/how-to-heal-from-a-lumbrical-injury-5-simple-stages-to-recover",
+      "verification" : "reviewed",
+      "year" : 2021
     },
     {
-      "authors": [
+      "authors" : [
+        "Jason Hooper"
+      ],
+      "id" : "hooper-lumbrical-shift-2025",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "How to Fix Lumbrical Shift Syndrome from Rock Climbing (2025)",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/how-to-fix-lumbrical-shift-syndrome-in-rock-climbers-2025",
+      "verification" : "reviewed",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Jason Hooper",
+        "Emile Modesitt"
+      ],
+      "id" : "hooper-fdp-2021",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Flexor Digitorum Profundus Strain: How to Heal This Common Climbing Injury",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/flexor-digitorum-profundus-strain-how-to-heal-this-common-climbing-injury",
+      "verification" : "reviewed",
+      "year" : 2021
+    },
+    {
+      "authors" : [
         "Tyler Nelson"
       ],
-      "id": "camp4-fds-fdp-2025",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Targeting FDS vs FDP Tendons in Climbing: Rehab & Training Guide",
-      "url": "https://www.camp4humanperformance.com/research/fds-fdp-climbing-rehab-training",
-      "verification": "reviewed",
-      "year": 2025
+      "id" : "camp4-fds-fdp-2025",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Targeting FDS vs FDP Tendons in Climbing: Rehab & Training Guide",
+      "url" : "https:\/\/www.camp4humanperformance.com\/research\/fds-fdp-climbing-rehab-training",
+      "verification" : "reviewed",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "Eric Hörst"
+      ],
+      "id" : "hoerst-wrist-stabilizers",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Training the Wrist Stabilizers",
+      "url" : "https:\/\/trainingforclimbing.com\/training-the-wrist-stabilizers\/",
+      "verification" : "reviewed",
+      "year" : 2016
     }
   ]
 }
