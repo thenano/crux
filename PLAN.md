@@ -62,6 +62,7 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 - **On-device:** Foundation Models guided generation; parses voice/free text, small edits.
 - **Remote (BYO key):** Anthropic (web search for research; Haiku tweaks, Sonnet replans) or OpenAI-compatible incl. local Ollama (edits only unless it can search).
 - **Handoff:** copy prompt → Claude app → paste JSON back.
+- **Cost (every key-path call):** prompt caching on the stable prefix (instructions, schema, plan context first; user words last); cheapest model that does the job; tight `max_tokens`; minimal context; log `usage` (cache hits) on-device. Feedback adoption of the key path must meet this.
 
 ## Input
 Feedback points (each asks once, no overlap):
