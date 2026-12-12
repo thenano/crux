@@ -92,6 +92,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .day .d{width:34px;font-weight:700}.day .s{flex:1}.day .m{font-family:var(--mono);color:var(--muted);font-size:13px}.day.rest{color:var(--muted)}
 .day.today .d{color:var(--accent)}
 .chev{color:var(--muted);font-size:16px;margin-left:6px}
+.day .m{text-align:right;min-width:58px}.m .pl{display:flex;justify-content:flex-end;align-items:center;gap:3px;font:600 10px/1 -apple-system,system-ui,sans-serif;color:var(--muted);margin-top:4px}.m .pl.crag{color:var(--rehab)}.m .pl .ic{width:10px;height:10px}
 .acts .none{background:none}
 .acts{display:flex;gap:6px;margin-left:8px}.acts span{width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:inline-flex;align-items:center;justify-content:center;color:var(--text)}
 .part{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
@@ -146,11 +147,11 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   <div class="row"><span class="eyebrow">Week 6 of 13</span><span class="sm">‹ ›</span></div>
   <div class="card" style="padding:4px 14px">
     <div class="day"><span class="d">Mon</span><span class="s">Rest</span></div>
-    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<br><span class="sm">+ max hangs, pull, shoulders</span></span><span class="m">105m</span><span class="chev">›</span></div>
+    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<br><span class="sm">+ max hangs, pull, shoulders</span></span><span class="m">105m</span></div>
     <div class="day rest"><span class="d">Wed</span><span class="s">Rest</span></div>
-    <div class="day"><span class="d">Thu</span><span class="s">4×4s<br><span class="sm">+ core, legs</span></span><span class="m">80m</span><span class="chev">›</span></div>
+    <div class="day"><span class="d">Thu</span><span class="s">4×4s<br><span class="sm">+ core, legs</span></span><span class="m">80m</span></div>
     <div class="day rest"><span class="d">Fri</span><span class="s">Rest</span></div>
-    <div class="day"><span class="d">Sat</span><span class="s">Routes<br><span class="sm">+ max hangs, mobility</span></span><span class="m">120m</span><span class="chev">›</span></div>
+    <div class="day"><span class="d">Sat</span><span class="s">Routes<br><span class="sm">+ max hangs, mobility</span></span><span class="m">120m</span></div>
     <div class="day rest"><span class="d">Sun</span><span class="s">Rest</span></div>
   </div>
   <div class="card row" style="padding:12px"><span class="sm">Tell Crux what's off…</span><span class="vp" style="width:36px;height:36px"><svg class="ic" width="16" height="16"><use href="#i-mic"/></svg></span></div>
@@ -207,12 +208,15 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   <div class="lift"><div class="ex" style="border:0"><span class="dot"></span><span style="flex:1">Dumbbell press</span><span class="sm">3×8</span></div></div>
   <div class="menu">
     <div>Watch video <svg class="ic" width="16" height="16"><use href="#i-play"/></svg></div>
-    <div>Swap to Arnold press <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></div>
+    <div>Swap <span class="sm">›</span></div>
+    <div style="padding-left:28px;color:var(--muted)">Arnold press</div>
+    <div style="padding-left:28px;color:var(--muted)">Landmine press</div>
+    <div style="padding-left:28px;color:var(--muted)">Push press</div>
     <div>No dumbbells here <span>⊘</span></div>
     <div class="x">Remove from plan <span>✕</span></div>
   </div>
   <div class="spacer"></div>
-</div><p class="cap">Long-press: every row action. Video only when a demo exists; swap only when the slot has alternatives.</p></div>
+</div><p class="cap">Long-press: every row action. Swap opens a submenu of every option here: one long-press, one pick. Video only when a demo exists.</p></div>
 
 <!-- C Tradeoff -->
 <div><div class="phone">
@@ -258,17 +262,14 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 <!-- E Onboarding time -->
 <div><div class="phone">
   <div class="eyebrow">Step 4 of 7</div>
-  <div class="title">Your target</div>
-  <div class="sm">Grade</div>
-  <div class="chips"><span class="chip">7a</span><span class="chip on">7b</span><span class="chip">7c</span><span class="chip">More…</span></div>
+  <div class="title">Peak for a date?</div>
   <div class="sm">Peak by</div>
   <div class="card row"><span>14 March 2027</span><span class="pill">13 wks</span></div>
   <div class="sm">Session length</div>
   <div class="chips"><span class="chip">45m</span><span class="chip">1h</span><span class="chip">1h30</span><span class="chip on">2h</span><span class="chip">2h30</span><span class="chip">3h</span></div>
   <div class="spacer"></div>
   <div class="btn">Next</div>
-</div><p class="cap">Grade + peak date set plan length; session length up to 3 h.</p>
-<div class="q">Grade: used for now only to show the target. Should it also change dosing (e.g. limit grade for boulders)?</div></div>
+</div><p class="cap">Peak date sets plan length; session length up to 3 h.</p></div>
 
 
 <!-- F Plan with places -->
@@ -277,17 +278,17 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   <div class="row"><span class="eyebrow">Week 6 of 13</span><span class="sm">‹ ›</span></div>
   <div class="card" style="padding:4px 14px">
     <div class="day"><span class="d">Mon</span><span class="s">Rest</span></div>
-    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<span class="place"><svg class="ic"><use href="#i-gym"/></svg>Gym</span><br><span class="sm">+ max hangs, pull</span></span><span class="m">105m</span><span class="chev">›</span></div>
+    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<br><span class="sm">+ max hangs, pull</span></span><span class="m">105m<span class="pl"><svg class="ic"><use href="#i-gym"/></svg>Gym</span></span></div>
     <div class="day rest"><span class="d">Wed</span><span class="s">Rest</span></div>
-    <div class="day"><span class="d">Thu</span><span class="s">Max hangs<span class="place"><svg class="ic"><use href="#i-home"/></svg>Home</span><br><span class="sm">+ pull-up, mobility</span></span><span class="m">60m</span><span class="chev">›</span></div>
+    <div class="day"><span class="d">Thu</span><span class="s">Max hangs<br><span class="sm">+ pull-up, mobility</span></span><span class="m">60m<span class="pl"><svg class="ic"><use href="#i-home"/></svg>Home</span></span></div>
     <div class="day rest"><span class="d">Fri</span><span class="s">Rest</span></div>
-    <div class="day"><span class="d">Sat</span><span class="s">Climb outside<span class="place crag"><svg class="ic"><use href="#i-crag"/></svg>Crag</span><br><span class="sm">+ 15m warm-up</span></span><span class="m">—</span><span class="chev">›</span></div>
-    <div class="day"><span class="d">Sun</span><span class="s">Climb outside<span class="place crag"><svg class="ic"><use href="#i-crag"/></svg>Crag</span><br><span class="sm">+ 15m warm-up</span></span><span class="m">—</span><span class="chev">›</span></div>
+    <div class="day"><span class="d">Sat</span><span class="s">Climb outside<br><span class="sm">+ 15m warm-up</span></span><span class="m">open<span class="pl crag"><svg class="ic"><use href="#i-crag"/></svg>Crag</span></span></div>
+    <div class="day"><span class="d">Sun</span><span class="s">Climb outside<br><span class="sm">+ 15m warm-up</span></span><span class="m">open<span class="pl crag"><svg class="ic"><use href="#i-crag"/></svg>Crag</span></span></div>
   </div>
   <div class="spacer"></div>
   <div class="tabbar"><span>Today</span><b>Plan</b><span>Settings</span></div>
-</div><p class="cap">Each day shows its place. Weekends default to Crag: open-ended climbing, strength cut to a warm-up. Hard strength moves to weekdays.</p>
-<div class="q">Crag days have no set length (you climb till done). OK, or ask a rough length to plan the next day around?</div></div>
+</div><p class="cap">Each day's place sits under its minutes. Weekends default to Crag: open-ended climbing, strength cut to a warm-up. Hard strength moves to weekdays.</p>
+<p class="cap">Decided: crag days have no set length.</p></div>
 
 <!-- G Crag day + change place -->
 <div><div class="phone" style="height:auto;min-height:620px">
@@ -302,14 +303,9 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   </div>
   <div class="part"><b class="c">2 · Climbing</b><span>open</span></div>
   <div class="card" style="padding:12px 14px"><span class="sm">Easy routes up to the hard ones; log how it felt after.</span></div>
-  <div class="card" style="padding:4px 14px;margin-top:6px">
-    <div class="eyebrow" style="margin:8px 0 2px">Not at the crag?</div>
-    <div class="ex"><span style="flex:1">This Saturday only</span><span class="sm">Gym · Home · Travel kit</span></div>
-    <div class="ex" style="border:0"><span style="flex:1">Every Saturday</span><span class="sm">›</span></div>
-  </div>
   <div class="spacer"></div>
   <div class="btn">Start warm-up</div>
-</div><p class="cap">Tap the place: change this day only, or every such day. The day rebuilds for that place (gym brings back the full strength part).</p></div>
+</div><p class="cap">Tap the Crag pill: a menu with this Saturday only or every Saturday, then the place. The day rebuilds for that place (gym brings back the full strength part).</p></div>
 
 <!-- H Edit plan: where -->
 <div><div class="phone">
@@ -324,8 +320,8 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   </div>
   <div class="spacer"></div>
   <div class="btn">Save</div>
-</div><p class="cap">Main place fills every day; weekends start on Crag; tap to change any day. Only places you set up are offered.</p>
-<div class="q">Travel kit stays a one-off (per date, from the day sheet), not a weekday default?</div></div>
+</div><p class="cap">Days follow the main place unless set; weekends start on Crag; tap to change any day. Only places you set up are offered.</p>
+<p class="cap">Travelling: switch the main place to Travel kit; every day on the main place follows, crag days stay.</p></div>
 </div>
 </body>
 </html>
