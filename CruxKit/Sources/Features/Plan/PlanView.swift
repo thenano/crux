@@ -14,6 +14,7 @@ public struct PlanView: View {
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
+    let places: [Location]
     let feedback: () -> Void
     let edit: () -> Void
 
@@ -21,8 +22,10 @@ public struct PlanView: View {
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
-        removed: [(slot: Exercise.ID, name: String)] = [], feedback: @escaping () -> Void, edit: @escaping () -> Void
+        removed: [(slot: Exercise.ID, name: String)] = [], places: [Location] = [], feedback: @escaping () -> Void,
+        edit: @escaping () -> Void
     ) {
+        self.places = places
         self.feedback = feedback
         self.week = week
         self.openDay = openDay
@@ -216,7 +219,10 @@ public struct PlanView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(day.focus ?? "").font(.title.bold()).foregroundStyle(Palette.text)
                     Spacer()
-                    Pill(text: "\(day.minutes)m", tint: Palette.accent)
+                    Pill(text: day.outside ? "open" : "\(day.minutes)m", tint: Palette.accent)
+                }
+                if let dayPlan {
+                    PlaceMenu(plan: dayPlan, day: day.weekday, places: places, change: change)
                 }
             }
             if let dayPlan, !dayPlan.rows.isEmpty {
@@ -259,5 +265,9 @@ public struct PlanView: View {
 enum DayMark {
     static func short(_ day: Weekday) -> String {
         ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day.rawValue - 1]
+    }
+
+    static func long(_ day: Weekday) -> String {
+        ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][day.rawValue - 1]
     }
 }

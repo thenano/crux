@@ -5,6 +5,7 @@ import Observation
 /// The next planned session, built for the current location.
 public struct TodaySession: Equatable, Sendable {
     public let sessionID: Session.ID
+    public let day: Weekday
     public let date: Date
     public let isToday: Bool
     public let steps: [Step]
@@ -31,8 +32,6 @@ public final class TodayModel {
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
     public private(set) var openDay: Weekday?
     public private(set) var dayPlan: TodayPlan?
-    /// The location chips are open under the pill.
-    public private(set) var choosingPlace = false
     let programs: [Program]
     /// Session ids come from their place in the plan, so logs survive rebuilds.
     var plan: Plan
@@ -92,6 +91,15 @@ public final class TodayModel {
         case .lacks(let item, let place):
             setup.lacks(item, at: place)
             await usage.record(.equipmentLacking)
+        case .placeOnce(let session, let place):
+            setup.sessionPlaces[session] = place
+            await usage.record(.locationChanged)
+        case .placeEvery(let day, let place):
+            setup.places[day] = place
+            await usage.record(.locationChanged)
+        case .placeMain(let place):
+            setup.use(place)
+            await usage.record(.locationChanged)
         case .fit(let session, let fit):
             setup.fits[session] = fit
             await usage.record(fit == .trim ? .sessionTrimmed : .sessionKeptLong)
@@ -215,17 +223,6 @@ public final class TodayModel {
         Task { [usage] in await usage.record(.videoOpened) }
     }
 
-    public func togglePlaces() {
-        choosingPlace.toggle()
-    }
-
-    public func use(_ location: Location.ID) async {
-        choosingPlace = false
-        setup.use(location)
-        await usage.record(.locationChanged)
-        await save()
-    }
-
     func save() async {
         try? await store.save(setup)
         await refresh()
@@ -243,7 +240,8 @@ public final class TodayModel {
     func build(_ session: Session, on date: Date) -> TodaySession? {
         guard let built = built(session) else { return nil }
         return TodaySession(
-            sessionID: session.id, date: date, isToday: calendar.isDate(date, inSameDayAs: now()), steps: built.steps,
+            sessionID: session.id, day: session.day, date: date, isToday: calendar.isDate(date, inSameDayAs: now()),
+            steps: built.steps,
             names: built.names, plan: built.plan)
     }
 

@@ -24,6 +24,12 @@ public struct TodayPlan: Equatable, Sendable {
         case restore(slot: Exercise.ID)
         /// The current place doesn't have this after all.
         case lacks(Equipment, at: Location.ID?)
+        /// Train this session somewhere else, this time only.
+        case placeOnce(Session.ID, Location.ID)
+        /// Train every such weekday at a place; nil follows the main place.
+        case placeEvery(Weekday, Location.ID?)
+        /// Every day without its own place trains here: travelling, say.
+        case placeMain(Location.ID)
         /// A session over the user's length is kept whole or trimmed.
         case fit(Session.ID, Fit)
     }

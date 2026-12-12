@@ -67,15 +67,7 @@ public struct TodayView: View {
         Text(today.plan.title).font(.title.bold()).foregroundStyle(Palette.text)
         HStack(spacing: Space.s) {
             Pill(text: "\(today.plan.minutes) min", tint: Palette.accent)
-            Button(action: model.togglePlaces) {
-                Pill(text: today.plan.location, tint: model.choosingPlace ? Palette.accent : Palette.muted)
-            }
-            .frame(minHeight: Target.standard)
-        }
-        if model.choosingPlace {
-            ChoiceRow(
-                options: model.setup.profile.locations.map { ($0.id, $0.name) }, selected: model.setup.location?.id,
-                columns: 2, select: use)
+            PlaceMenu(plan: today.plan, day: today.day, places: model.setup.profile.locations, change: change)
         }
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
@@ -116,10 +108,6 @@ public struct TodayView: View {
 
     func change(_ change: TodayPlan.Change) {
         Task { await model.change(change) }
-    }
-
-    func use(_ id: Location.ID) {
-        Task { await model.use(id) }
     }
 
     static func empty(_ research: [Goal]) -> String {

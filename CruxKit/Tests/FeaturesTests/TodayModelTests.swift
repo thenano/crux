@@ -166,7 +166,7 @@ struct TodayModelTests {
         let swaps = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" }?.swaps)
         #expect(swaps.map(\.to) == ["row"] && swaps[0].name == "Inverted row")
         let swap = swaps[0]
-        await m.use(home.id)
+        await m.change(.placeMain(home.id))
         #expect(m.today?.plan.rows.first { $0.name == "Pull-up" }?.swaps.map(\.to) == ["dip", "row"])
         await m.change(.swap(swap))
         await m.change(.remove(slot: "pull"))
@@ -175,7 +175,7 @@ struct TodayModelTests {
 
     @Test func changingLocationIsSticky() async {
         let m = await model(setup())
-        await m.use(gym.id)
+        await m.change(.placeMain(gym.id))
         #expect(m.today?.plan.location == "Gym")
         #expect(await store.stored?.locationID == gym.id)
         #expect(await usage.events.contains(.locationChanged))
@@ -219,7 +219,7 @@ struct TodayModelTests {
             showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: empty.sheet().frame(width: 390, height: 844)).cgImage != nil)
         await m.open(.wednesday)?.value
-        await m.use(gym.id)
+        await m.change(.placeMain(gym.id))
         #expect(m.dayPlan?.location == "Gym" && m.dayPlan?.rows.map(\.name) == ["Max hang", "Pull-up"])
         #expect(m.dayPlan?.rows.map(\.video) == [URL(string: "https://example.com/hang"), nil])
         let ended = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
@@ -420,14 +420,30 @@ struct TodayModelTests {
         #expect(started.isEmpty)
         view.begin(m.today!)()
         #expect(started == [m.today!.sessionID])
-        m.togglePlaces()
-        #expect(m.choosingPlace)
-        _ = render(m)
-        view.use(gym.id)
+        let plan = m.today!.plan
+        var changes: [TodayPlan.Change] = []
+        let menu = PlaceMenu(plan: plan, day: .monday, places: [home, gym], change: { changes.append($0) })
+        #expect(ImageRenderer(content: menu).cgImage != nil)
+        #expect(ImageRenderer(content: VStack(content: menu.items)).cgImage != nil)
+        menu.once(gym.id)()
+        menu.every(gym.id)()
+        menu.every(nil)()
+        menu.main(gym.id)()
+        var orphan = plan
+        orphan.session = nil
+        PlaceMenu(plan: orphan, day: .monday, places: [], change: { changes.append($0) }).once(gym.id)()
+        #expect(
+            changes == [
+                .placeOnce(plan.session!, gym.id), .placeEvery(.monday, gym.id), .placeEvery(.monday, nil),
+                .placeMain(gym.id),
+            ])
+        view.change(.placeEvery(.monday, gym.id))
         for _ in 0..<50 where await usage.events.isEmpty { await Task.yield() }
         #expect(await usage.events == [.locationChanged])
-        for _ in 0..<50 where m.choosingPlace { await Task.yield() }
-        #expect(!m.choosingPlace)
+        for _ in 0..<50 where m.today?.plan.location != "Gym" { await Task.yield() }
+        await m.change(.placeOnce(plan.session!, home.id))
+        #expect(m.today?.plan.location == "Home" && m.today?.day == .monday)
+        #expect(DayMark.long(.sunday) == "Sunday")
         let row = TodayRow(
             row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), played: {}, change: { _ in })
         #expect(ImageRenderer(content: row.frame(width: 390)).cgImage != nil)

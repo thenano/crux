@@ -54,6 +54,7 @@ struct CruxApp: App {
                                 close: today.closeDay, step: { today.step($0) }, showStage: { today.show(stage: $0) },
                                 played: today.videoOpened,
                                 change: { change in Task { await today.change(change) } }, removed: today.removed,
+                                places: today.setup.profile.locations,
                                 feedback: { feedback = FeedbackFlow(
                                     context: { today.adviceContext }, apply: today.apply, usage: usage) },
                                 edit: edit) }
