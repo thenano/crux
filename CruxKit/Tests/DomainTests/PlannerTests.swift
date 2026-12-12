@@ -160,6 +160,17 @@ struct PlannerTests {
         #expect(s.plan.weeks[0].sessions[0].items.map(\.sets) == [2])
     }
 
+    @Test func aReusedIDSharingARegionIsTheSameExercise() {
+        let a = program(
+            [phase("A", weeks: 1, items: [item("pull-up")])],
+            exercises: [exercise("pull-up", "Pull-up", regions: [.pull, .elbows])])
+        let b = program(
+            [phase("B", weeks: 1, items: [item("pull-up")])],
+            exercises: [exercise("pull-up", "Weighted pull-up", regions: [.pull], demand: .endurance)])
+        let s = plan([(a, .primary), (b, .accessory)])
+        #expect(s.library.keys.sorted() == ["pull-up"] && s.library["pull-up"]?.name == "Pull-up")
+    }
+
     @Test func differentExercisesWithTheSameIDAreRenamed() {
         let a = program([phase("A", weeks: 1, items: [item("plank")])], exercises: [exercise("plank", "Plank")])
         let b = program(
