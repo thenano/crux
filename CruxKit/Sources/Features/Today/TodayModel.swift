@@ -213,8 +213,12 @@ public final class TodayModel {
         let plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
             media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
-            slots: slots, needs: needs)
+            slots: slots, needs: needs, order: session.items.map(\.exerciseID), kinds: library.mapValues(Self.kind))
         return (built.steps, names, plan)
+    }
+
+    static func kind(_ exercise: Exercise) -> TodayPlan.Kind {
+        exercise.part == .climbing ? .climbing : [.mobility, .rehab].contains(exercise.demand) ? .care : .strength
     }
 
     static func lead(_ planned: PlannedProgram) -> (Int, Int) {

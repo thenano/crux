@@ -18,6 +18,18 @@ public struct TodayPlan: Equatable, Sendable {
         case lacks(Equipment)
     }
 
+    /// What a row trains, for its colour: lifts and fingers, prehab and mobility, or climbing.
+    public enum Kind: Equatable, Sendable {
+        case strength, care, climbing
+    }
+
+    /// A session part with its own minutes; strength and climbing never mix.
+    public struct Part: Equatable, Sendable {
+        public let part: SessionPart
+        public let minutes: Int
+        public let rows: [Row]
+    }
+
     public struct Row: Equatable, Sendable {
         public var name: String
         public var dose: String
@@ -31,40 +43,55 @@ public struct TodayPlan: Equatable, Sendable {
         public var slot: Exercise.ID? = nil
         /// What this exercise uses here, beyond household items.
         public var needs: [Equipment] = []
+        public var kind: Kind = .strength
     }
 
     public var title: String
     public var location: String
     public var minutes: Int
     public var rows: [Row]
+    public var parts: [Part]
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
         media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: Swap] = [:],
         slots: [Exercise.ID: Exercise.ID] = [:], needs: [Exercise.ID: [Equipment]] = [:],
-        timing: SessionTiming = SessionTiming()
+        order plan: [Exercise.ID] = [], kinds: [Exercise.ID: Kind] = [:], timing: SessionTiming = SessionTiming()
     ) {
         self.title = title
         self.location = location
         var order: [Exercise.ID] = []
         var sets: [Exercise.ID: Set<Int>] = [:]
         var first: [Exercise.ID: Step] = [:]
-        var seconds = Duration.zero
+        var seconds: [SessionPart: Duration] = [:]
+        let part = { (id: Exercise.ID) in kinds[id] == .climbing ? SessionPart.climbing : .strength }
         for step in steps {
             if first[step.exerciseID] == nil {
                 order.append(step.exerciseID)
                 first[step.exerciseID] = step
             }
             sets[step.exerciseID, default: []].insert(step.set)
-            if step.fills == nil { seconds += timing.work(step.dose) + (step.recovery ?? .zero) }
+            if step.fills == nil {
+                seconds[part(step.exerciseID), default: .zero] += timing.work(step.dose) + (step.recovery ?? .zero)
+            }
         }
-        minutes = Int((seconds / .seconds(60)).rounded(.up))
+        let mins = { (d: Duration) in Int((d / .seconds(60)).rounded(.up)) }
+        minutes = mins(seconds.values.reduce(.zero, +))
+        // Parts in the order they run; rows within a part in plan order, so a swap keeps its place.
+        let parts = order.map(part).reduce(into: [SessionPart]()) { if !$0.contains($1) { $0.append($1) } }
+        let rank = { (id: Exercise.ID) in plan.firstIndex(of: id) ?? plan.count + order.firstIndex(of: id)! }
+        order = parts.flatMap { p in order.filter { part($0) == p }.sorted { rank($0) < rank($1) } }
         rows = order.map { id in
             let step = first[id]!
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
                 load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
-                video: media[id], swap: swaps[id], slot: slots[id], needs: needs[id] ?? [])
+                video: media[id], swap: swaps[id], slot: slots[id], needs: needs[id] ?? [], kind: kinds[id] ?? .strength
+            )
+        }
+        let tagged = Array(zip(order.map(part), rows))
+        self.parts = parts.map { p in
+            Part(part: p, minutes: mins(seconds[p, default: .zero]), rows: tagged.filter { $0.0 == p }.map(\.1))
         }
     }
 

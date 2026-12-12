@@ -37,6 +37,19 @@ struct TodayTests {
             ])
     }
 
+    @Test func splitsIntoPartsInPlanOrderWithTheirMinutes() {
+        let climb = Self.step("limit", dose: .time(.seconds(240)), recovery: 180)
+        let plan = TodayPlan(
+            title: "", location: "", steps: Self.steps + [climb], names: Self.names,
+            order: ["pull", "rep", "hang", "hips", "limit"],
+            kinds: ["hang": .strength, "hips": .care, "rep": .strength, "pull": .strength, "limit": .climbing])
+        #expect(plan.parts.map(\.part) == [.strength, .climbing])
+        #expect(plan.parts[0].rows.map(\.name) == ["One-arm row", "rep", "Max hang", "Hip openers"])
+        #expect(plan.parts[0].rows[3].kind == .care && plan.parts[1].rows[0].kind == .climbing)
+        #expect(plan.parts.map(\.minutes) == [7, 7] && plan.minutes == 14)
+        #expect(plan.rows.map(\.name).last == "limit")
+    }
+
     @Test func estimatesMinutesFromMainWorkAndRests() {
         // hang 2×(10+120) + rep (57+60) + pull (15+10) + (15) = 260+117+40 = 417s → 7 min
         let plan = TodayPlan(title: "Fingers", location: "Home", steps: Self.steps, names: Self.names)
