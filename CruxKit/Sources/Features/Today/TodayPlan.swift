@@ -23,7 +23,7 @@ public struct TodayPlan: Equatable, Sendable {
         case remove(slot: Exercise.ID)
         case restore(slot: Exercise.ID)
         /// The current place doesn't have this after all.
-        case lacks(Equipment)
+        case lacks(Equipment, at: Location.ID?)
         /// A session over the user's length is kept whole or trimmed.
         case fit(Session.ID, Fit)
     }
@@ -64,6 +64,8 @@ public struct TodayPlan: Equatable, Sendable {
     public var parts: [Part]
     /// Set by the model: the session, the user's length, and the fit chosen when it runs over.
     public var session: Session.ID? = nil
+    /// Where it's built for.
+    public var place: Location.ID? = nil
     public var limit: Int? = nil
     public var fit: Fit? = nil
 

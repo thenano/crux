@@ -195,7 +195,8 @@ struct PartsList: View {
             ForEach(Array(plan.parts.enumerated()), id: \.offset) { k, part in
                 Section {
                     ForEach(Array(part.rows.enumerated()), id: \.offset) { _, row in
-                        TodayRow(row: row, played: played, change: change).listRowBackground(Palette.surface)
+                        TodayRow(row: row, played: played, change: change, place: plan.place).listRowBackground(
+                            Palette.surface)
                     }
                 } header: {
                     HStack {
@@ -222,6 +223,8 @@ struct TodayRow: View {
     let row: TodayPlan.Row
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
+    /// The place the row is built for, so "No X here" changes that place.
+    var place: Location.ID? = nil
     @State var playing = false
 
     var body: some View {
@@ -277,7 +280,7 @@ struct TodayRow: View {
     }
 
     func lack(_ item: Equipment) -> () -> Void {
-        { change(.lacks(item)) }
+        { change(.lacks(item, at: place)) }
     }
 
     @ViewBuilder func menu() -> some View {

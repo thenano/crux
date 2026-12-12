@@ -214,11 +214,20 @@ public final class Onboarding {
         record(isEditing ? .planEdited : .onboardingFinished)
         // Swaps and removals belong to the plan they were made in: a new plan starts without them.
         let samePlan = saved.flatMap { !restart && $0.goals == goals ? $0 : nil }
-        return Setup(
+        var setup = Setup(
             profile: profile, goals: goals, locationID: place?.id,
             start: samePlan?.start ?? Plan.monday(of: now, calendar: calendar), swaps: samePlan?.swaps ?? [:],
             removed: samePlan?.removed ?? [],
             order: climbFirst ? [.climbing, .strength] : [.strength, .climbing], peak: peak)
+        if let saved {
+            // Places kept, unless the place itself is gone.
+            let ids = Set(locations.map(\.id))
+            setup.places = saved.places.filter { ids.contains($0.value) }
+            setup.sessionPlaces = (samePlan?.sessionPlaces ?? [:]).filter { ids.contains($0.value) }
+        } else {
+            setup.weekendsAtTheCrag(makeID: makeID)
+        }
+        return setup
     }
 
     func goal(_ program: Program) -> Goal {

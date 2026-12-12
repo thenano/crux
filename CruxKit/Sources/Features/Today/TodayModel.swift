@@ -89,8 +89,8 @@ public final class TodayModel {
         case .restore(let slot):
             setup.removed.remove(slot)
             await usage.record(.exerciseRestored)
-        case .lacks(let item):
-            setup.lacks(item)
+        case .lacks(let item, let place):
+            setup.lacks(item, at: place)
             await usage.record(.equipmentLacking)
         case .fit(let session, let fit):
             setup.fits[session] = fit
@@ -266,7 +266,7 @@ public final class TodayModel {
     func built(_ session: Session, items: [Prescription]) -> (
         steps: [Step], names: [Exercise.ID: String], plan: TodayPlan
     )? {
-        let location = setup.location ?? Location(id: UUID(), name: "No equipment", equipment: [])
+        let location = setup.location(for: session) ?? Location(id: UUID(), name: "No equipment", equipment: [])
         guard
             let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(items)
         else { return nil }
@@ -285,6 +285,7 @@ public final class TodayModel {
             media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
             slots: slots, needs: needs, order: items.map(\.exerciseID), kinds: library.mapValues(Self.kind))
         plan.session = session.id
+        plan.place = location.id
         plan.limit = setup.profile.minutesPerSession
         plan.fit = setup.fits[session.id]
         return (built.steps, names, plan)

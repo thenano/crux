@@ -17,12 +17,18 @@ public struct Setup: Hashable, Codable, Sendable {
     public var fits: [Session.ID: Fit]
     /// The date to peak by; the plan's length follows it.
     public var peak: Date?
+    /// Where each weekday trains, when not the main place (`locationID`).
+    public var places: [Weekday: Location.ID]
+    /// One session somewhere else, this time only.
+    public var sessionPlaces: [Session.ID: Location.ID]
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
         removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases, peak: Date? = nil
     ) {
         self.peak = peak
+        places = [:]
+        sessionPlaces = [:]
         self.order = order
         fits = [:]
         self.profile = profile
@@ -34,7 +40,7 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps, removed, order, fits, peak
+        case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -49,6 +55,8 @@ public struct Setup: Hashable, Codable, Sendable {
         order = try c.decodeIfPresent([SessionPart].self, forKey: .order) ?? SessionPart.allCases
         fits = try c.decodeIfPresent([Session.ID: Fit].self, forKey: .fits) ?? [:]
         peak = try c.decodeIfPresent(Date.self, forKey: .peak)
+        places = try c.decodeIfPresent([Weekday: Location.ID].self, forKey: .places) ?? [:]
+        sessionPlaces = try c.decodeIfPresent([Session.ID: Location.ID].self, forKey: .sessionPlaces) ?? [:]
     }
 
     /// Whole weeks from the start to the peak, 4 to 52; nil without a peak.
@@ -60,13 +68,36 @@ public struct Setup: Hashable, Codable, Sendable {
         profile.locations.first { $0.id == locationID } ?? profile.locations.first
     }
 
+    /// Where `session` trains: its one-off place, else its weekday's, else the main place.
+    public func location(for session: Session) -> Location? {
+        let id = sessionPlaces[session.id] ?? places[session.day]
+        return profile.locations.first { $0.id == id } ?? location
+    }
+
+    /// Weekends at the crag: adds a Crag place if there's none and puts Saturday and Sunday there.
+    public mutating func weekendsAtTheCrag(makeID: () -> UUID) {
+        let weekend = profile.days.intersection([.saturday, .sunday])
+        guard !weekend.isEmpty else { return }
+        let crag =
+            profile.locations.first(where: \.isCrag)
+            ?? {
+                let place = Location(
+                    id: makeID(), name: Location.crag, equipment: Equipment.defaults(for: Location.crag))
+                profile.locations.append(place)
+                return place
+            }()
+        for day in weekend { places[day] = crag.id }
+    }
+
     public mutating func use(_ id: Location.ID) {
         locationID = id
     }
 
-    /// The current place turns out not to have `item`.
-    public mutating func lacks(_ item: Equipment) {
-        guard let id = location?.id, let k = profile.locations.firstIndex(where: { $0.id == id }) else { return }
+    /// A place (the main one by default) turns out not to have `item`.
+    public mutating func lacks(_ item: Equipment, at place: Location.ID? = nil) {
+        guard let id = place ?? location?.id, let k = profile.locations.firstIndex(where: { $0.id == id }) else {
+            return
+        }
         profile.locations[k].equipment.remove(item)
     }
 

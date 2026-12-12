@@ -18,4 +18,8 @@ public struct Location: Identifiable, Hashable, Codable, Sendable {
     /// What sessions here can use: the user's equipment plus household items.
     public var available: Set<Equipment> { equipment.union(Equipment.everyday) }
 
+    /// Outdoor rock: its days are open-ended climbing after a short warm-up.
+    public var isCrag: Bool { name == Self.crag }
+    public static let crag = "Crag"
+
 }

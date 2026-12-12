@@ -34,6 +34,32 @@ struct SetupTests {
         #expect(s.location == gym)
     }
 
+    @Test func aSessionTrainsAtItsOwnPlaceThenItsDaysThenTheMain() {
+        var s = setup(gym.id)
+        let tue = Session(id: UUID(), day: .tuesday, items: [])
+        #expect(s.location(for: tue) == gym)
+        s.places[.tuesday] = home.id
+        #expect(s.location(for: tue) == home)
+        s.sessionPlaces[tue.id] = gym.id
+        #expect(s.location(for: tue) == gym)
+        s.places[.tuesday] = UUID()
+        s.sessionPlaces = [:]
+        #expect(s.location(for: tue) == gym)
+    }
+
+    @Test func weekendsGoToTheCrag() {
+        var s = setup(gym.id)
+        s.weekendsAtTheCrag { UUID() }
+        #expect(s.places.isEmpty && s.profile.locations.count == 2)
+        s.profile.days = [.monday, .saturday, .sunday]
+        let id = UUID()
+        s.weekendsAtTheCrag { id }
+        #expect(s.profile.locations.last?.isCrag == true && s.profile.locations.last?.id == id)
+        #expect(s.places == [.saturday: id, .sunday: id] && !gym.isCrag)
+        s.weekendsAtTheCrag { UUID() }
+        #expect(s.profile.locations.count == 3 && s.places[.sunday] == id)
+    }
+
     @Test func swapsRoundTripAndOlderSetupsDecodeWithoutThem() throws {
         var s = setup(home.id)
         s.swaps = ["pull-up": "inverted-row"]
@@ -41,6 +67,8 @@ struct SetupTests {
         s.order = [.climbing, .strength]
         s.fits = [UUID(): .trim]
         s.peak = s.start.addingTimeInterval(12 * 7 * 86_400 + 3_600)
+        s.places = [.saturday: home.id]
+        s.sessionPlaces = [UUID(): gym.id]
         #expect(s.weeks == 13)
         let data = try JSONEncoder().encode(s)
         #expect(try JSONDecoder().decode(Setup.self, from: data) == s)
@@ -50,9 +78,12 @@ struct SetupTests {
         json["order"] = nil
         json["fits"] = nil
         json["peak"] = nil
+        json["places"] = nil
+        json["sessionPlaces"] = nil
         var old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(old.swaps.isEmpty && old.removed.isEmpty && old.locationID == home.id)
         #expect(old.order == [.strength, .climbing] && old.fits.isEmpty && old.peak == nil && old.weeks == nil)
+        #expect(old.places.isEmpty && old.sessionPlaces.isEmpty)
         old.peak = old.start
         #expect(old.weeks == 4)
         old.peak = old.start.addingTimeInterval(400 * 86_400)

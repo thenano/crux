@@ -109,7 +109,7 @@ struct TodayModelTests {
         await m.change(.swap(.init(slot: "pull", to: "pull")))
         let pull = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" })
         #expect(pull.needs == ["pull-up-bar"] && hang.needs == ["hangboard"])
-        await m.change(.lacks("pull-up-bar"))
+        await m.change(.lacks("pull-up-bar", at: nil))
         #expect(m.today?.plan.rows.contains { $0.name == "Pull-up" } == false)
         #expect(await store.stored?.location?.equipment == ["hangboard"])
         let lacking = TodayRow(
@@ -117,7 +117,7 @@ struct TodayModelTests {
             change: { changes.append($0) })
         #expect(ImageRenderer(content: lacking.menu()).cgImage != nil)
         lacking.lack("hangboard")()
-        #expect(changes.last == .lacks("hangboard"))
+        #expect(changes.last == .lacks("hangboard", at: nil))
         let events = await usage.events
         #expect(
             events.contains(.exerciseRemoved) && events.contains(.exerciseRestored)
@@ -269,6 +269,25 @@ struct TodayModelTests {
         bare.goals.append(Goal(id: UUID(), text: "knee", role: .rehab, programID: Self.program.id))
         let none = await model(bare, at: monday.addingTimeInterval(400 * 86_400))
         #expect(none.adviceContext.place.isEmpty && none.adviceContext.slots.isEmpty && none.adviceContext.week.isEmpty)
+    }
+
+    @Test func eachDayIsBuiltForItsOwnPlace() async throws {
+        var s = setup()
+        s.places[.wednesday] = gym.id
+        let m = await model(s)
+        #expect(m.today?.plan.location == "Home" && m.today?.plan.place == home.id)
+        await m.open(.wednesday)?.value
+        let wednesday = try #require(m.dayPlan)
+        #expect(wednesday.location == "Gym" && wednesday.rows.map(\.name) == ["Max hang", "Pull-up"])
+        await m.change(.lacks("pull-up-bar", at: gym.id))
+        #expect(m.setup.profile.locations[1].equipment == ["hangboard"] && m.dayPlan?.rows.count == 1)
+        #expect(m.setup.profile.locations[0].equipment == ["hangboard"])
+        var changes: [TodayPlan.Change] = []
+        let row = TodayRow(
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false), played: {}, change: { changes.append($0) },
+            place: gym.id)
+        row.lack("pull-up-bar")()
+        #expect(changes == [.lacks("pull-up-bar", at: gym.id)])
     }
 
     @Test func stepsWeeksAndJumpsToBlocks() async {

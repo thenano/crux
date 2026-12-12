@@ -57,6 +57,26 @@ struct OnboardingTests {
         #expect(await usage.events.contains(.onboardingGoal))
     }
 
+    @Test func weekendsStartAtTheCragAndEditingKeepsEachDaysPlace() throws {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.endurance)
+        o.toggle(place: "Gym")
+        o.toggle(.tuesday)
+        o.toggle(.saturday)
+        let first = o.finish(now: .now)
+        let crag = try #require(first.profile.locations.first { $0.isCrag })
+        #expect(first.places == [.saturday: crag.id] && first.location?.name == "Gym")
+        var saved = first
+        let session = UUID()
+        saved.sessionPlaces = [session: crag.id]
+        let edit = Onboarding(editing: saved, programs: Self.seeds, usage: usage)
+        let kept = edit.finish(now: .now)
+        #expect(kept.places == first.places && kept.sessionPlaces == [session: crag.id])
+        edit.toggle(place: "Crag")
+        let gone = edit.finish(now: .now)
+        #expect(gone.places.isEmpty && gone.sessionPlaces.isEmpty && !gone.profile.locations.contains(where: \.isCrag))
+    }
+
     @Test func editingABroadGoalKeepsItAndItsIds() {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)
@@ -203,13 +223,13 @@ struct OnboardingTests {
         }
     }
 
-    @Test func aPeakDateIsOptionalAndKept() {
+    @Test func aPeakDateIsOptionalAndKept() throws {
         let o = onboarding()
         o.pick(goal: fingers.id)
         let view = OnboardingView(model: o, done: { _ in }, cancel: {})
         #expect(view.peakDate().timeIntervalSinceNow < 5)
         o.choose(peaking: true)
-        let first = try! #require(o.peak)
+        let first = try #require(o.peak)
         #expect(first > .now.addingTimeInterval(11 * 7 * 86_400))
         o.page = .peak
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
