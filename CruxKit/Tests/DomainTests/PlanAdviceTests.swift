@@ -7,7 +7,8 @@ struct PlanAdviceTests {
     let context = PlanContext(
         slots: [.init(id: "hang", name: "Max hangs", alternatives: [("repeaters", "Repeaters")])],
         minuteChoices: [60, 90], minutes: 60, days: [.tuesday, .thursday], order: [.strength, .climbing],
-        place: "Gym", equipment: ["hangboard", "dumbbell"], week: ["Tue: Max hangs, 60 min"])
+        place: "Gym", equipment: ["hangboard", "dumbbell"], week: ["Tue: Max hangs, 60 min"], places: ["Gym", "Crag"],
+        dayPlaces: [.thursday: "Crag", .tuesday: "Gym"])
 
     @Test func keepsOnlyEditsTheUserCouldMakeByHand() throws {
         let reply = """
@@ -33,6 +34,12 @@ struct PlanAdviceTests {
         let capped = try PlanAdvice.decode(
             "{\"edits\": [{\"op\": \"lacks\", \"equipment\": \"dumbbell\"}]}", context: context)
         #expect(capped.edits == [.lacks("dumbbell")] && capped.unsupported.isEmpty)
+        let places = try PlanAdvice.decode(
+            """
+            {"edits": [{"op": "place", "day": 2, "place": "Crag"}, {"op": "place", "day": 1, "place": "Crag"},
+            {"op": "place", "day": 4, "place": "Barn"}, {"op": "place", "day": 9, "place": "Gym"}, {"op": "place"}]}
+            """, context: context)
+        #expect(places.edits == [.place(.tuesday, "Crag")] && places.rejected == 4)
         let unknown = try PlanAdvice.decode("{\"edits\": [{\"op\": \"delete-all\"}]}", context: context)
         #expect(unknown.edits.isEmpty && unknown.rejected == 1)
     }
@@ -50,6 +57,7 @@ struct PlanAdviceTests {
         #expect(
             prompt.contains("Tuesday is too long") && prompt.contains("hang: Max hangs; swaps: repeaters (Repeaters)"))
         #expect(prompt.contains("training days (ISO, Monday = 1): 2, 4") && prompt.contains("strength then climbing"))
+        #expect(prompt.contains("Places: Gym, Crag; by day: 2: Gym, 4: Crag."))
         let bare = PlanContext(
             slots: [.init(id: "pull", name: "Pull-up", alternatives: [])], minuteChoices: [], minutes: 60, days: [],
             order: [], place: "", equipment: [], week: [])

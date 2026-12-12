@@ -130,7 +130,10 @@ public final class TodayModel {
         return PlanContext(
             slots: slots, minuteChoices: Onboarding.minuteChoices, minutes: setup.profile.minutesPerSession,
             days: setup.profile.days, order: setup.order, place: setup.location?.name ?? "",
-            equipment: setup.location?.equipment ?? [], week: lines)
+            equipment: setup.location?.equipment ?? [], week: lines, places: setup.profile.locations.map(\.name),
+            dayPlaces: setup.profile.days.reduce(into: [:]) { names, day in
+                names[day] = setup.location(for: Session(id: UUID(), day: day, items: []))?.name
+            })
     }
 
     /// What a slot could swap to: its other options, only those this place can run, or the row would vanish with

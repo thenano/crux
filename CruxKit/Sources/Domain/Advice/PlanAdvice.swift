@@ -8,6 +8,8 @@ public enum PlanEdit: Hashable, Sendable {
     case days(Set<Weekday>)
     case order([SessionPart])
     case lacks(Equipment)
+    /// Every such weekday trains at the named place.
+    case place(Weekday, String)
 }
 
 /// What the AI may change: the plan's slots outside rehab, with their alternatives; lengths; the place's equipment.
@@ -33,11 +35,16 @@ public struct PlanContext: Sendable {
     public let equipment: Set<Equipment>
     /// Days and lengths: "Tue: 105 min".
     public let week: [String]
+    /// The user's places by name, and where each training day goes.
+    public let places: [String]
+    public let dayPlaces: [Weekday: String]
 
     public init(
         slots: [Slot], minuteChoices: [Int], minutes: Int, days: Set<Weekday>, order: [SessionPart], place: String,
-        equipment: Set<Equipment>, week: [String]
+        equipment: Set<Equipment>, week: [String], places: [String] = [], dayPlaces: [Weekday: String] = [:]
     ) {
+        self.places = places
+        self.dayPlaces = dayPlaces
         self.slots = slots
         self.minuteChoices = minuteChoices
         self.minutes = minutes
@@ -57,6 +64,7 @@ public struct PlanContext: Sendable {
         case .days(let days): !days.isEmpty
         case .order(let parts): Set(parts) == Set(SessionPart.allCases) && parts.count == SessionPart.allCases.count
         case .lacks(let item): equipment.contains(item)
+        case .place(let day, let name): days.contains(day) && places.contains(name)
         }
     }
 }
@@ -79,6 +87,8 @@ public struct PlanAdvice: Equatable, Sendable {
             let days: [Int]?
             let order: [SessionPart]?
             let equipment: String?
+            let day: Int?
+            let place: String?
         }
         let edits: [Edit]
         let unsupported: [String]?
@@ -109,6 +119,7 @@ public struct PlanAdvice: Equatable, Sendable {
         case "days": e.days.map { Set($0.compactMap(Weekday.init(rawValue:))) }.map(PlanEdit.days)
         case "order": e.order.map(PlanEdit.order)
         case "lacks": e.equipment.map { .lacks(Equipment($0)) }
+        case "place": e.day.flatMap(Weekday.init(rawValue:)).flatMap { day in e.place.map { .place(day, $0) } }
         default: nil
         }
     }
@@ -139,6 +150,9 @@ public struct PlanAdvice: Equatable, Sendable {
             Settings: \(context.minutes) min per session (choices: \(context.minuteChoices.map(String.init).joined(separator: ", "))); \
             training days (ISO, Monday = 1): \(days); parts run \(context.order.map(\.rawValue).joined(separator: " then ")); \
             place: \(context.place), with \(context.equipment.sorted().map(\.id).joined(separator: ", ")).
+            Places: \(context.places.joined(separator: ", ")); by day: \(
+                context.dayPlaces.sorted { $0.key < $1.key }.map { "\($0.key.rawValue): \($0.value)" }
+                    .joined(separator: ", ")). Crag days are a warm-up, then climbing outside.
 
             Exercises by slot (rehab work is not listed and can't be changed):
             \(slots.joined(separator: "\n"))
@@ -147,8 +161,8 @@ public struct PlanAdvice: Equatable, Sendable {
             {"edits": [{"op": "remove", "slot": "<slot>"} | {"op": "swap", "slot": "<slot>", "to": "<one of its swaps>"} \
             | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
-            | {"op": "lacks", "equipment": "<item the place has>"}], "unsupported": ["<anything asked that these edits can't do>"]}
-            Use only the ids above. Keep edits few. Put anything else, such as per-day places, in "unsupported".
+            | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"}],             "unsupported": ["<anything asked that these edits can't do>"]}
+            Use only the ids above. Keep edits few. Put anything else in "unsupported".
             """
     }
 }
@@ -163,6 +177,10 @@ extension Setup {
         case .days(let days): profile.days = days
         case .order(let parts): order = parts
         case .lacks(let item): lacks(item)
+        case .place(let day, let name):
+            if let place = profile.locations.first(where: { $0.name == name }) {
+                places[day] = place.id == locationID ? nil : place.id
+            }
         }
     }
 }

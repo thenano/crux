@@ -70,6 +70,7 @@ public final class FeedbackFlow {
         case .days(let days): return "Train " + days.sorted().map(DayMark.short).joined(separator: ", ")
         case .order(let parts): return parts.first == .climbing ? "Climbing first" : "Strength first"
         case .lacks(let item): return "No \(Equipment.label(item).lowercased()) at \(context.place)"
+        case .place(let day, let name): return "\(DayMark.long(day))s at \(name)"
         }
     }
 }

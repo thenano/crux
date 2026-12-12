@@ -47,6 +47,15 @@ struct SetupTests {
         #expect(s.location(for: tue) == gym)
     }
 
+    @Test func aPlaceEditMovesTheDayOrReturnsItToTheMainPlace() {
+        var s = setup(gym.id)
+        s.apply(.place(.monday, "Home"))
+        #expect(s.places == [.monday: home.id])
+        s.apply(.place(.monday, "Gym"))
+        s.apply(.place(.thursday, "Barn"))
+        #expect(s.places.isEmpty)
+    }
+
     @Test func weekendsGoToTheCrag() {
         var s = setup(gym.id)
         s.weekendsAtTheCrag { UUID() }

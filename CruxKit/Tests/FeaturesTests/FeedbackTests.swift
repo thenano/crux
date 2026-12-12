@@ -70,7 +70,7 @@ struct FeedbackTests {
         #expect(d(.swap(slot: "hang", to: "y")) == "Swap Max hangs for y")
         #expect(d(.minutes(90)) == "Sessions 1 h 30" && d(.days([.saturday, .tuesday])) == "Train Tue, Sat")
         #expect(d(.order([.climbing, .strength])) == "Climbing first" && d(.order([.strength])) == "Strength first")
-        #expect(d(.lacks("dumbbell")) == "No dumbbell at Gym")
+        #expect(d(.lacks("dumbbell")) == "No dumbbell at Gym" && d(.place(.saturday, "Crag")) == "Saturdays at Crag")
     }
 }
 

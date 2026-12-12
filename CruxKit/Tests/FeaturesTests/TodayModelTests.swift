@@ -261,6 +261,7 @@ struct TodayModelTests {
         #expect(context.slots.map(\.id) == ["hang", "pull"] && context.slots[0].name == "Max hang")
         #expect(context.place == "Home" && context.equipment == ["hangboard"] && context.minutes == 60)
         #expect(context.week.first?.hasPrefix("Mon: ") == true && context.week.first?.contains("Max") == false)
+        #expect(context.places == ["Home", "Gym"] && context.dayPlaces[.monday] == "Home")
         await m.apply([.minutes(90), .remove(slot: "pull")])
         #expect(await store.stored?.profile.minutesPerSession == 90 && m.setup.removed == ["pull"])
         #expect(await usage.events.contains(.feedbackApplied))
