@@ -109,6 +109,15 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .blocks .dl{background:color-mix(in srgb,var(--rest) 16%,transparent);color:var(--rest)}
 .day.rest .d,.day.rest .s{color:var(--ghost)}
 .wk{display:flex;gap:3px;margin-top:4px}.wk i{flex:1;height:3px;border-radius:2px;background:var(--surface-2)}.wk i.f{background:var(--accent)}
+
+.swipe{display:flex;margin:0 -14px;overflow:hidden}.swipe .ex{flex:none;width:100%;transform:translateX(-150px);padding-left:14px;background:var(--surface)}
+.swipe .sa{flex:none;width:75px;margin-left:-150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;line-height:1.2;color:#fff}
+.swipe .sa.g{background:var(--ghost)}.swipe .sa.x{background:var(--alert);margin-left:0}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.lift{position:relative;background:var(--surface);border-radius:var(--r-m);padding:2px 14px;z-index:1}
+.menu{position:relative;z-index:1;background:#25282e;border-radius:14px;overflow:hidden;width:220px;font-size:14px}
+.menu div{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid #33373e}.menu div:last-child{border:0}
+.menu .x{color:var(--alert)}
 </style>
 </head>
 <body>
@@ -152,21 +161,53 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   <div class="row"><div class="title">Limit bouldering</div><span class="pill">105m</span></div>
   <div class="part"><b class="s">1 · Strength &amp; mobility</b><span>45m</span></div>
   <div class="card" style="padding:2px 14px">
-    <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs<br><span class="sm">5×10s</span></span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Weighted pull-up<br><span class="sm">4×5</span></span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Push-up<br><span class="sm">3×10</span></span><span class="acts"><span class="none"></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
-    <div class="ex"><span class="dot r"></span><span style="flex:1">Band external rotation<br><span class="sm">3×15</span></span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span class="none"></span></span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs</span><span class="sm">5×10s</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Weighted pull-up</span><span class="sm">4×5</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Push-up</span><span class="sm">3×10</span></div>
+    <div class="ex"><span class="dot r"></span><span style="flex:1">Band external rotation</span><span class="sm">3×15</span></div>
   </div>
   <div class="part"><b class="c">2 · Climbing</b><span>60m</span></div>
   <div class="card" style="padding:2px 14px">
-    <div class="ex"><span class="dot w"></span><span style="flex:1">Warm-up climbing<br><span class="sm">15m</span></span><span class="acts"><span class="none"></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
-    <div class="ex"><span class="dot w"></span><span style="flex:1">Limit boulders<br><span class="sm">5×4 min</span></span><span class="acts"><span class="none"></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
-    <div class="ex"><span class="dot w"></span><span style="flex:1">Board session<br><span class="sm">20m</span></span><span class="acts"><span class="none"></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
+    <div class="ex"><span class="dot w"></span><span style="flex:1">Warm-up climbing</span><span class="sm">15m</span></div>
+    <div class="ex"><span class="dot w"></span><span style="flex:1">Limit boulders</span><span class="sm">5×4 min</span></div>
+    <div class="ex"><span class="dot w"></span><span style="flex:1">Board session</span><span class="sm">20m</span></div>
   </div>
   <div class="spacer"></div>
   <div class="btn ghost">Start</div>
-</div><p class="cap">Two parts, run one after the other; no mixing. Tap a row's play for its video, swap for its next alternative; rows keep their place. Long-press: remove, no X here. Opens as a sheet: swipe down to go back. Play only where a demo exists (none for simple or climbing work); swap only where the slot has alternatives; empty spots keep buttons aligned. Dots: lime strength, teal prehab/mobility, white climbing.</p>
+</div><p class="cap">Two parts, run one after the other; no mixing. Long-press a row: video, swap, no-equipment, remove. Swipe left: no-equipment, remove. Dots: lime strength, teal prehab/mobility, white climbing.</p>
 <p class="cap">Decided: part 1 = fingers (hangboard, lifts) + strength + mobility; part 2 = climbing. Strength first by default (strength work first can raise wall output after, e.g. Tyler Nelson); switchable in Edit plan.</p></div>
+
+
+<!-- B2 Swipe -->
+<div><div class="phone">
+  <div class="grab"></div>
+  <div class="eyebrow">Tue 10 Feb · Strength block</div>
+  <div class="row"><div class="title">Limit bouldering</div><span class="pill">105m</span></div>
+  <div class="part"><b class="s">1 · Strength &amp; mobility</b><span>45m</span></div>
+  <div class="card" style="padding:2px 14px">
+    <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs</span><span class="sm">5×10s</span></div>
+    <div class="swipe"><div class="ex"><span class="dot"></span><span style="flex:1">Dumbbell press</span><span class="sm">3×8</span></div><span class="sa g">No dumbbells here</span><span class="sa x">Remove</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Push-up</span><span class="sm">3×10</span></div>
+  </div>
+  <div class="spacer"></div>
+</div><p class="cap">Swipe left: “No dumbbells here” (drops it from this place's kit; the plan picks what fits) and Remove (undo from the Removed list).</p></div>
+
+<!-- B3 Menu -->
+<div><div class="phone">
+  <div class="grab"></div>
+  <div class="eyebrow">Tue 10 Feb · Strength block</div>
+  <div class="row"><div class="title">Limit bouldering</div><span class="pill">105m</span></div>
+  <div class="dim"></div>
+  <div style="height:70px"></div>
+  <div class="lift"><div class="ex" style="border:0"><span class="dot"></span><span style="flex:1">Dumbbell press</span><span class="sm">3×8</span></div></div>
+  <div class="menu">
+    <div>Watch video <svg class="ic" width="16" height="16"><use href="#i-play"/></svg></div>
+    <div>Swap to Arnold press <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></div>
+    <div>No dumbbells here <span>⊘</span></div>
+    <div class="x">Remove from plan <span>✕</span></div>
+  </div>
+  <div class="spacer"></div>
+</div><p class="cap">Long-press: every row action. Video only when a demo exists; swap only when the slot has alternatives.</p></div>
 
 <!-- C Tradeoff -->
 <div><div class="phone">
