@@ -118,6 +118,7 @@ struct WorkoutRunnerTests {
         let s = r.screen(at: clock.now.addingTimeInterval(2.5))
         #expect(s.label == "Switch" && s.detail == "Right hand" && s.title == "bridge" && s.progress == 0.25)
         #expect(s.rating == nil && s.phase == .rest)
+        #expect(s.recovery?.label == "Max hang ready in")
     }
 
     @Test func longHoldsShowAClockAndUnknownNamesShowTheirID() {

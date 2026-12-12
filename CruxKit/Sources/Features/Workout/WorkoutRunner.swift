@@ -312,6 +312,7 @@ public final class WorkoutRunner {
             screen.primary = .skip
             screen.progress = Self.fraction(1 - left / length)
             screen.resting = true
+            screen.recovery = recoveryBar(for: step, at: t)
             screen.rating = rateable.flatMap { set in
                 workout.log(set: set.set, of: set.exerciseID).map {
                     SetRating(set: set.set, rpe: $0.rpe, pain: $0.pain)
@@ -335,14 +336,18 @@ public final class WorkoutRunner {
                 screen.resting = !interval.on
             }
         }
-        if screen.phase == .filler, let recoveryLeft = workout.recoveryLeft(at: t), let main = mainStep,
-            let mainRecovery = main.recovery
-        {
-            screen.recovery = RecoveryBar(
-                label: "\(name(of: main.exerciseID)) ready in", left: Format.clock(recoveryLeft),
-                fraction: Self.fraction(recoveryLeft / mainRecovery))
-        }
+        screen.recovery = recoveryBar(for: step, at: t)
         return screen
+    }
+
+    /// While a filler (or its side switch) runs, how long until the main exercise is ready again.
+    func recoveryBar(for step: Step, at t: Date) -> RecoveryBar? {
+        guard step.fills != nil, let left = workout.recoveryLeft(at: t), let main = mainStep,
+            let length = main.recovery
+        else { return nil }
+        return RecoveryBar(
+            label: "\(name(of: main.exerciseID)) ready in", left: Format.clock(left),
+            fraction: Self.fraction(left / length))
     }
 
     /// The next different exercise. "In this rest" when it follows this set directly (a filler).

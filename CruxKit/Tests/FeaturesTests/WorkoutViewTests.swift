@@ -83,6 +83,8 @@ struct WorkoutViewTests {
             phase: .work, eyebrow: "", title: "", label: "", big: "", detail: "", side: .both, primary: .pause,
             progress: 0, resting: false)
         #expect(WorkoutView.tint(screen) == Palette.accent)
+        screen.phase = .filler
+        #expect(WorkoutView.tint(screen) == Palette.accent)
         screen.resting = true
         #expect(WorkoutView.tint(screen) == Palette.rest)
     }

@@ -55,7 +55,7 @@ public struct WorkoutView: View {
     }
 
     static func tint(_ screen: WorkoutScreen) -> Color {
-        screen.resting || screen.phase == .filler ? Palette.rest : Palette.accent
+        screen.resting ? Palette.rest : Palette.accent
     }
 }
 
