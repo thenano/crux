@@ -1,735 +1,1549 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
         "eccentric-wrist-flexion"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 3,
+      "sourceIDs" : [
         "see-2026-eccentric-sr"
       ],
-      "statement": "Eccentric wrist flexion is the core of this program because it has the most direct evidence for medial epicondylitis. A 2026 systematic review found 5 studies (143 patients) of eccentric flexor-pronator loading, with less pain and better function. However, certainty was low and only one RCT showed it worked better than a comparison. The trials typically used 3 sets of 10 with at least 1 minute of rest."
+      "statement" : "Eccentric wrist flexion is the core of this program because it has the most direct evidence for medial epicondylitis. A 2026 systematic review found 5 studies (143 patients) of eccentric flexor-pronator loading, with less pain and better function, but certainty was low and only one RCT showed it beat a comparison."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
         "eccentric-wrist-flexion"
       ],
-      "grade": 3,
-      "sourceIDs": [
+      "grade" : 3,
+      "sourceIDs" : [
         "svernlov-2012-eccentric",
         "see-2026-eccentric-sr"
       ],
-      "statement": "Daily eccentric wrist flexion for 12 weeks is based on the Svernl\u00f6v protocol, which started at 0.5-1 kg and progressed about 10% per week. That uncontrolled study reported less pain and better grip strength after 12 weeks, which lasted at long-term follow-up."
+      "statement" : "Daily eccentric wrist flexion for 12 weeks follows the Svernlöv protocol, which started at 0.5-1 kg and progressed about 10% per week. That uncontrolled study reported less pain and better grip strength that lasted at long-term follow-up."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "wrist-curl"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "peterson-2014-eccentric-concentric",
+        "uhdb-2022-golfers-elbow"
+      ],
+      "statement" : "Slow concentric-eccentric wrist curls are a reasonable swap for pure eccentrics. In a 120-person RCT in lateral elbow tendinopathy, daily graded concentric and eccentric programs both helped; eccentric reduced pain a little faster, with no difference in function. A medial epicondylitis NHS physio leaflet uses wrist flexion with a 1 kg weight or bottle, lifting then slowly lowering."
+    },
+    {
+      "exerciseIDs" : [
+        "wrist-flexion-band"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "healthwise-2026-golfers-elbow",
+        "kinney-2023-umbrella"
+      ],
+      "statement" : "Banded wrist flexion (2 counts up, 5 counts down, 8-12 reps) is listed in a clinician-reviewed golfer's elbow exercise sheet as an alternative to a weight. An umbrella review of lateral elbow tendinopathy found exercise reduced pain regardless of dose or type."
+    },
+    {
+      "exerciseIDs" : [
         "eccentric-pronation-hammer"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "horst-2025-climbers-elbow",
         "tahir-2026-review",
         "see-2026-eccentric-sr"
       ],
-      "statement": "Eccentric pronation with a hammer targets the pronator teres and flexor-pronator origin. For rehab, H\u00f6rst recommends lowering only, about 5 s per rep, 2 sets of 15-20, with the free hand returning the hammer to the top. A narrative review lists eccentric flexor-pronator loading as the main strengthening step of conservative care."
+      "statement" : "Eccentric pronation with a hammer targets the pronator teres and flexor-pronator origin. For rehab, Hörst recommends lowering only, about 5 s per rep, 2 sets of 15-20, with the free hand returning the hammer to the top. A narrative review lists eccentric flexor-pronator loading as the main strengthening step of conservative care."
     },
     {
-      "exerciseIDs": [
-        "isometric-pronation-hold",
-        "isometric-wrist-flexion-hold"
+      "exerciseIDs" : [
+        "forearm-pronation"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2025-medial-elbow"
+      ],
+      "statement" : "Lever pronation with a hammer, lifting and slowly lowering, is part of a physiotherapist's medial elbow loading protocol (paired with wrist flexion, at about 2 reps in reserve and pain at 2\/10 or lower), so it can replace the eccentric-only version once lifting is comfortable."
+    },
+    {
+      "exerciseIDs" : [
+        "band-pronation"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "healthwise-2026-golfers-elbow"
+      ],
+      "statement" : "Band-resisted pronation (2 counts in, 5 counts back) is listed in a clinician-reviewed golfer's elbow exercise sheet, as a no-hammer pronator option at the same low load."
+    },
+    {
+      "exerciseIDs" : [
+        "isometric-wrist-flexion-hold",
+        "isometric-pronation-hold"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "clifford-2020-isometric-sr",
         "horst-2025-climbers-elbow"
       ],
-      "statement": "Isometric wrist-flexion and pronation holds are used only as a short low-irritability starting point and as a minor extra later. A systematic review of RCTs found isometric exercise no better than isotonic exercise for chronic tendinopathy, with responses that vary between people. It can still be one step in a progressive loading program. A climbing practitioner (H\u00f6rst) also recommends isometric and slow eccentric loading for medial elbow tendinopathy."
+      "statement" : "Isometric wrist-flexion and pronation holds are used only as a short low-irritability start and a minor extra later. A systematic review of RCTs found isometric exercise no better than isotonic exercise for chronic tendinopathy, with variable responses, though it can be one step of progressive loading. Hörst also recommends isometric and slow eccentric loading for medial elbow tendinopathy."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "isometric-wrist-flexion-hold"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "uhdb-2022-golfers-elbow"
+      ],
+      "statement" : "A medial elbow NHS physio leaflet starts with self-resisted wrist flexion holds (palm up over a table edge, pushing up into the other hand, 5-10 s holds), matching the isometric flexion hold here."
+    },
+    {
+      "exerciseIDs" : [
+        "wrist-flexion-ulnar-deviation-hold"
+      ],
+      "grade" : 1,
+      "sourceIDs" : [
+        "hooper-2025-medial-elbow",
+        "clifford-2020-isometric-sr"
+      ],
+      "statement" : "Isometric wrist flexion with ulnar deviation biases flexor carpi ulnaris, one of the tendons most often involved in medial elbow pain, and is loaded the same low-irritability way as the plain hold."
+    },
+    {
+      "exerciseIDs" : [
         "flexor-pronator-stretch"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "horst-2025-climbers-elbow",
+        "healthwise-2026-golfers-elbow",
         "tahir-2026-review"
       ],
-      "statement": "The flexor and pronator stretch, about 20 s each in palm-down and palm-out positions, follows H\u00f6rst's medial elbow protocol. A narrative review considers stretching a helpful add-on to strengthening, not a replacement for it."
+      "statement" : "The flexor and pronator stretch, about 20 s each in palm-down and palm-out positions, follows Hörst's medial elbow protocol; a clinician-reviewed sheet gives 15-30 s holds, 2-4 times. A narrative review sees stretching as an add-on to strengthening, not a replacement."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "ulnar-nerve-floss",
+        "median-nerve-floss",
+        "flexor-stretch-nerve-glide"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2025-medial-elbow"
+      ],
+      "statement" : "Ulnar and median nerve compression can mimic medial elbow tendon pain, so a physiotherapist advises gentle nerve flossing (1-2 sets of 6, holds under 1 s, daily) for at least a couple of weeks, and a flexor stretch that alternates straight and bent elbow (2-3 sets of 3-5) as an interchangeable mobility option."
+    },
+    {
+      "exerciseIDs" : [
+        "supinating-dumbbell-curl",
+        "forearm-supination",
+        "finger-curls"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2025-medial-elbow",
+        "healthwise-2026-golfers-elbow"
+      ],
+      "statement" : "Finger curls, supinating curls and forearm supination are accessory off-the-wall loading for climbers' medial elbow pain, done in supersets of 2-3 rounds 2-3 times a week at about 2 reps in reserve and pain at 2\/10 or lower. A clinician-reviewed sheet also includes band supination for golfer's elbow."
+    },
+    {
+      "exerciseIDs" : [
+        "lock-off",
         "neutral-grip-lock-off-hang"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "horst-2025-climbers-elbow"
       ],
-      "statement": "Neutral-grip mid-range lock-off holds (2-3 holds of 15-20 s) are a practitioner method from H\u00f6rst for gently loading the medial elbow before returning to climbing. There is no trial evidence for them, so feet-assisted dosing is used."
+      "statement" : "Neutral-grip mid-range lock-off holds (2-3 holds of 15-20 s) are a practitioner method from Hörst for gently loading the medial elbow before returning to climbing. A two-arm lock-off at 90 degrees with feet assisting is a similar isometric pull. There is no trial evidence, so feet-assisted dosing is used."
     },
     {
-      "exerciseIDs": [
-        "easy-vertical-climbing"
+      "exerciseIDs" : [
+        "easy-vertical-climbing",
+        "arc-continuous-climbing"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "horst-2025-climbers-elbow",
         "nelson-2022-golfers-elbow",
-        "tahir-2026-review"
+        "hooper-2025-medial-elbow"
       ],
-      "statement": "Returning to easy vertical climbing over 1-2 months after several weeks of rehab follows H\u00f6rst. Nelson advises changing terrain, speed and volume rather than stopping climbing completely, and making the flexor-pronator muscles strong. A narrative review describes a final phase of gradually bringing back task-specific gripping and lifting."
+      "statement" : "Returning to easy vertical climbing after 3-4 weeks of rehab and once pain-free, then rebuilding over 1-2 months, follows Hörst. Nelson advises changing terrain, speed and volume rather than stopping climbing, and a physiotherapist accepts climbing that keeps pain at 2\/10 or lower during and 24 hours after. Continuous easy traversing on big holds fits the same rule."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "wrist-curl",
         "eccentric-wrist-flexion",
         "eccentric-pronation-hammer"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 3,
+      "sourceIDs" : [
         "nelson-2022-golfers-elbow",
-        "tahir-2026-review"
+        "tahir-2026-review",
+        "hoogvliet-2013-exercise-sr",
+        "kinney-2023-umbrella"
       ],
-      "statement": "Progressive non-operative loading is the foundation of care. Nelson notes most cases resolve over 1-3 years and that injections have not shown long-term benefit. A narrative review keeps surgery for chronic cases that do not respond to treatment. This supports continuing eccentric loading for maintenance after symptoms settle."
+      "statement" : "Progressive non-operative loading is the foundation of care. Nelson notes most cases resolve within 1-3 years and that injections have not shown long-term benefit; a narrative review keeps surgery for chronic cases that fail treatment. Trial evidence is mostly from lateral elbow tendinopathy, where an earlier systematic review found no medial-specific trials and an umbrella review found exercise helps regardless of type."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [],
-      "cues": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
         "Sit with your forearm resting on your thigh or a table, palm up, wrist level",
         "Push your palm up into your other hand, which stops any movement (or hold a light weight still), at about 30-50% effort",
         "Keep your elbow relaxed and breathe steadily",
-        "Pain should stay at 3/10 or lower during the hold and be gone by the next morning"
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
       ],
-      "demand": "rehab",
-      "id": "isometric-wrist-flexion-hold",
-      "mode": "timed",
-      "name": "Isometric wrist flexion hold",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "isometric-wrist-flexion-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ZuTTmToqh14",
+      "mode" : "timed",
+      "name" : "Isometric wrist flexion hold",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest your forearm on a table with your hand over the edge",
+        "Tilt your hand toward the little-finger side and press into flexion against your other hand. Don't let it move",
+        "Build effort smoothly to about 30-50%",
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "wrist-flexion-ulnar-deviation-hold",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/isometric-wrist-flexion",
+      "mode" : "timed",
+      "name" : "Isometric wrist flexion with ulnar deviation (over edge)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
         "Sit with your forearm on your thigh, elbow bent to about 90 degrees, thumb pointing up",
         "Try to turn your palm down while your other hand holds it still (or hold a hammer upright and still)",
         "Use about 30-50% effort and keep the hold smooth",
-        "Pain should stay at 3/10 or lower and be gone by the next morning"
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
       ],
-      "demand": "rehab",
-      "id": "isometric-pronation-hold",
-      "mode": "timed",
-      "name": "Isometric forearm pronation hold",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "isometric-pronation-hold",
+      "media" : "https:\/\/www.youtube.com\/watch?v=U0KDVbvhKQw",
+      "mode" : "timed",
+      "name" : "Isometric forearm pronation hold",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "hammer"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
         "Rest your forearm on your thigh or a table, palm up, with your hand past the edge",
         "Use your other hand to lift the weight up into wrist flexion",
         "Lower it slowly with the sore arm only, taking 3-5 s",
-        "Start at 0.5-1 kg and add about 10% per week, but only while pain stays at 3/10 or lower and settles by morning"
+        "Start at 0.5-1 kg and add about 10% per week, but only while pain stays at 3\/10 or lower and settles by morning"
       ],
-      "demand": "rehab",
-      "id": "eccentric-wrist-flexion",
-      "mode": "reps",
-      "name": "Eccentric wrist flexion (slow lowering)",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "eccentric-wrist-flexion",
+      "media" : "https:\/\/www.youtube.com\/watch?v=fVwKOvN-Uag",
+      "mode" : "reps",
+      "name" : "Eccentric wrist flexion (slow lowering)",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         },
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest your forearm on a bench or thigh, palm up, with your hand past the edge",
+        "Curl the wrist up, pause, then lower over 3 s",
+        "Keep your forearm flat on the support",
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "wrist-curl",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-flexion-with-dumbbell",
+      "mode" : "reps",
+      "name" : "Wrist curl (wrist flexion)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Sit leaning forward with your forearm on your thigh, palm up, band held under your foot",
+        "Bend the wrist up for a count of 2",
+        "Lower for a count of 5",
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "wrist-flexion-band",
+      "media" : "https:\/\/www.youtube.com\/watch?v=qSLGFWWQjfU",
+      "mode" : "reps",
+      "name" : "Resisted wrist flexion with band",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
         "Sit with your forearm on your thigh, palm up, holding a hammer by the handle with the heavy end out to the side",
         "Use your free hand to help turn the hammer upright, palm facing down",
         "Lower it slowly back toward horizontal over about 5 s, using the sore arm only",
         "Hold the handle closer to the head (choke up) to make it easier and farther away to make it harder"
       ],
-      "demand": "rehab",
-      "id": "eccentric-pronation-hammer",
-      "mode": "reps",
-      "name": "Eccentric pronation with hammer",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "eccentric-pronation-hammer",
+      "media" : "https:\/\/www.youtube.com\/watch?v=mwZZoyxAUwY",
+      "mode" : "reps",
+      "name" : "Eccentric pronation with hammer",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "hammer"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         },
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest your forearm on a table or thigh, elbow bent 90 degrees, holding a hammer by the handle",
+        "Rotate from palm up to palm down, then return slowly over 3 s",
+        "Grip farther from the heavy end to make it harder",
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "forearm-pronation",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/forearm-pronation-with-hammer",
+      "mode" : "reps",
+      "name" : "Forearm pronation with lever",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "hammer"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Sit leaning forward with your forearm on your thigh, palm up, holding a band anchored under your foot",
+        "Keep the wrist straight and roll the palm down for a count of 2",
+        "Roll back for a count of 5",
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "band-pronation",
+      "mode" : "reps",
+      "name" : "Resisted forearm pronation with band",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
         "Straighten your arm in front of you, palm facing down",
         "Use your other hand to gently pull your fingers and wrist back until you feel a mild stretch",
         "Repeat with your palm turned outward and thumb pointing to the side",
         "A mild dull pull is fine. Stop if the pain is sharp or you feel tingling"
       ],
-      "demand": "mobility",
-      "id": "flexor-pronator-stretch",
-      "mode": "timed",
-      "name": "Finger, wrist flexor and pronator stretch",
-      "regions": [
+      "demand" : "mobility",
+      "id" : "flexor-pronator-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=cOYA0cTIwzM",
+      "mode" : "timed",
+      "name" : "Finger, wrist flexor and pronator stretch",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
-        "shoulders",
-        "fingers"
+      "contraindications" : [
+
       ],
-      "cues": [
-        "Use a neutral (palms facing each other) or comfortable grip on large jugs or a bar",
-        "Hold a mid-range lock-off with your elbows bent to about 90 degrees",
-        "Keep your feet on a box to take off weight until the hold causes no pain",
-        "Stop if medial elbow pain goes above 3/10"
+      "cues" : [
+        "Hold your arm out to the side, elbow straight, hand relaxed",
+        "Bend the elbow while bending the hand and fingers back toward your head",
+        "Tilt or turn your head the same way, hold under 1 s, then return",
+        "Stop if numbness, burning or tingling lasts more than a few minutes"
       ],
-      "demand": "rehab",
-      "id": "neutral-grip-lock-off-hang",
-      "mode": "timed",
-      "name": "Neutral-grip lock-off hold (density hang)",
-      "regions": [
-        "elbows",
-        "pull"
+      "demand" : "mobility",
+      "id" : "ulnar-nerve-floss",
+      "media" : "https:\/\/www.youtube.com\/watch?v=-Y47_lWfBDQ",
+      "mode" : "reps",
+      "name" : "Ulnar nerve floss",
+      "regions" : [
+        "elbows"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
-            "pull-up-bar"
+          "equipment" : [
+
           ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "jugs"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "rings"
-          ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Stand with a fist near your shoulder",
+        "Straighten the elbow while opening the hand and bending the wrist back, arm reaching slightly behind you",
+        "Turn your head toward the straightening arm, hold under 1 s, then return",
+        "Stop if numbness, burning or tingling lasts more than a few minutes"
+      ],
+      "demand" : "mobility",
+      "id" : "median-nerve-floss",
+      "media" : "https:\/\/www.youtube.com\/watch?v=p211Z7mmbvc",
+      "mode" : "reps",
+      "name" : "Median nerve floss (hands low)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold the sore hand in front, palm down, fingers straight, elbow slightly bent",
+        "Use the other hand to pull fingers and wrist back to a comfortable stretch",
+        "Slowly straighten the elbow and hold 2-5 s, then bend it fully and hold 2-5 s; that is one rep",
+        "Keep discomfort at 2\/10 or lower. Stop if you feel tingling"
+      ],
+      "demand" : "mobility",
+      "id" : "flexor-stretch-nerve-glide",
+      "media" : "https:\/\/www.youtube.com\/watch?v=fuFyPHI4he4",
+      "mode" : "reps",
+      "name" : "Flexor stretch with elbow glide",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Stand with a dumbbell in each hand, arms relaxed by your sides",
+        "Let your fingers open so the weight rolls toward your fingertips without dropping it",
+        "Pause, then curl the fingers back into a fist",
+        "Stop about 2 reps short of failure. Pain should stay at 2\/10 or lower"
+      ],
+      "demand" : "rehab",
+      "id" : "finger-curls",
+      "media" : "https:\/\/www.youtube.com\/watch?v=fuFyPHI4he4",
+      "mode" : "reps",
+      "name" : "Finger curls",
+      "regions" : [
+        "fingers",
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a dumbbell with the thumb side forward",
+        "Curl up while turning the palm up so it finishes near your shoulder",
+        "Lower under control, turning back to thumb-forward",
+        "Avoid arching your back. Pain should stay at 2\/10 or lower"
+      ],
+      "demand" : "rehab",
+      "id" : "supinating-dumbbell-curl",
+      "media" : "https:\/\/www.youtube.com\/watch?v=fuFyPHI4he4",
+      "mode" : "reps",
+      "name" : "Supinating dumbbell curl",
+      "regions" : [
+        "pull",
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest your forearm on a table, elbow bent 90 degrees, holding a hammer or bottle by one end",
+        "Start palm-down and slowly rotate to palm-up, then return over 3 seconds",
+        "Grip closer to the weighted end to make it easier and further away to make it harder",
+        "Pain should stay at 3\/10 or lower and be gone by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "forearm-supination",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/forearm-supination-with-hammer",
+      "mode" : "reps",
+      "name" : "Forearm supination with lever",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "hammer"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
         "fingers",
         "shoulders"
       ],
-      "cues": [
+      "cues" : [
+        "Use a neutral (palms facing each other) or comfortable grip on large jugs or a bar",
+        "Hold a mid-range lock-off with your elbows bent to about 90 degrees",
+        "Keep your feet on a box to take off weight until the hold causes no pain",
+        "Stop if medial elbow pain goes above 3\/10"
+      ],
+      "demand" : "rehab",
+      "id" : "neutral-grip-lock-off-hang",
+      "mode" : "timed",
+      "name" : "Neutral-grip lock-off hold (density hang)",
+      "regions" : [
+        "elbows",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "jugs"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Hold at 90 or 120 degrees of elbow bend",
+        "Avoid deep (top) lock-offs",
+        "Use a box to get into position and keep feet on it to take off weight",
+        "Stop if medial elbow pain goes above 3\/10"
+      ],
+      "demand" : "strength",
+      "id" : "lock-off",
+      "media" : "https:\/\/www.youtube.com\/watch?v=7TLG1mHQHgw",
+      "mode" : "timed",
+      "name" : "Two-arm lock-off hold",
+      "regions" : [
+        "shoulders",
+        "pull",
+        "elbows"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "band",
+            "pull-up-bar"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "shoulders"
+      ],
+      "cues" : [
         "Climb easy vertical routes well below your limit, on big holds",
         "Climb slowly and smoothly. Avoid fast, dynamic moves and hard pulling on fatigued arms",
         "Leave out steep terrain, small crimps, campusing and fingerboarding for now",
         "Over 1-2 months, increase only one thing at a time: volume, steepness or grade"
       ],
-      "demand": "endurance",
-      "id": "easy-vertical-climbing",
-      "mode": "timed",
-      "name": "Graded easy vertical climbing",
-      "regions": [
-        "pull",
+      "demand" : "endurance",
+      "id" : "easy-vertical-climbing",
+      "mode" : "timed",
+      "name" : "Graded easy vertical climbing",
+      "regions" : [
         "elbows",
+        "pull",
         "fingers"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "climbing-wall"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Traverse without stopping on big holds, vertical or slightly overhanging",
+        "Aim for a warm forearm, not a pump",
+        "Grip only as hard as you need; move slowly and smoothly",
+        "Medial elbow pain at 2\/10 or lower during and settled within 24 hours"
+      ],
+      "demand" : "endurance",
+      "id" : "arc-continuous-climbing",
+      "media" : "https:\/\/www.youtube.com\/watch?v=kHChvAA38oA",
+      "mode" : "timed",
+      "name" : "ARC continuous easy traversing",
+      "regions" : [
+        "pull",
+        "fingers",
+        "core",
+        "shoulders",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "bodyweight"
         }
       ]
     }
   ],
-  "goal": "Medial elbow tendinopathy (golfer's elbow)",
-  "id": "3DAE8151-E9FE-461D-8F0E-405EA8DD8514",
-  "phases": [
+  "goal" : "Medial elbow tendinopathy (golfer's elbow)",
+  "id" : "3DAE8151-E9FE-461D-8F0E-405EA8DD8514",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "Two weeks completed. Isometric holds at about 50% effort cause pain of 3/10 or lower, settling by the next morning. Resisted wrist flexion and pronation are only mildly sore in daily life.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "Two weeks completed. Isometric holds at about 50% effort cause pain of 3\/10 or lower, settling by the next morning. Resisted wrist flexion and pronation are only mildly sore in daily life.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "wrist-flexion-ulnar-deviation-hold"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "isometric-wrist-flexion-hold",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "isometric-wrist-flexion-hold",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 3
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "isometric-pronation-hold",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "isometric-pronation-hold",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 3
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 1553255926290448384
               ]
             }
           },
-          "exerciseID": "flexor-pronator-stretch",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "flexor-pronator-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             0,
             15000000000000000000
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
+          }
+        },
+        {
+          "alternatives" : [
+            "median-nerve-floss",
+            "flexor-stretch-nerve-glide"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "ulnar-nerve-floss",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Phase 1 \u2013 Calm and isometric loading",
-      "sessionsPerWeek": 7,
-      "weeks": 2
+      "name" : "Phase 1 – Calm and isometric loading",
+      "sessionsPerWeek" : 7,
+      "weeks" : 2
     },
     {
-      "deload": false,
-      "exitCriteria": "Six weeks completed. Weight increased by about 10% per week without pain going above 3/10 or lingering the next morning. Everyday gripping and carrying cause pain of 2/10 or lower.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "Six weeks completed. Weight increased by about 10% per week without pain going above 3\/10 or lingering the next morning. Everyday gripping and carrying cause pain of 2\/10 or lower.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "wrist-curl",
+            "wrist-flexion-band"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-wrist-flexion",
-          "load": {
-            "weight": {
-              "_0": 1
+          "exerciseID" : "eccentric-wrist-flexion",
+          "load" : {
+            "weight" : {
+              "_0" : 1
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 5
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "forearm-pronation",
+            "band-pronation"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-pronation-hammer",
-          "load": {
-            "weight": {
-              "_0": 0.5
+          "exerciseID" : "eccentric-pronation-hammer",
+          "load" : {
+            "weight" : {
+              "_0" : 0.5
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 5
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "isometric-pronation-hold",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "isometric-pronation-hold",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 1553255926290448384
               ]
             }
           },
-          "exerciseID": "flexor-pronator-stretch",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "flexor-pronator-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             0,
             15000000000000000000
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
+          }
+        },
+        {
+          "alternatives" : [
+            "median-nerve-floss",
+            "flexor-stretch-nerve-glide"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 6
+            }
+          },
+          "exerciseID" : "ulnar-nerve-floss",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Phase 2 \u2013 Daily eccentric flexor-pronator loading",
-      "sessionsPerWeek": 7,
-      "weeks": 6
+      "name" : "Phase 2 – Daily eccentric flexor-pronator loading",
+      "sessionsPerWeek" : 7,
+      "weeks" : 6
     },
     {
-      "deload": false,
-      "exitCriteria": "Back to your usual climbing level over 1-2 months with medial elbow pain of 2/10 or lower that settles by the next morning. Keep 2 sessions a week of eccentric loading for maintenance.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "Back to your usual climbing level over 1-2 months with medial elbow pain of 2\/10 or lower that settles by the next morning. Keep 2 sessions a week of eccentric loading for maintenance.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 12
+          "alternatives" : [
+            "wrist-curl",
+            "wrist-flexion-band"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
             }
           },
-          "exerciseID": "eccentric-wrist-flexion",
-          "load": {
-            "weight": {
-              "_0": 2
+          "exerciseID" : "eccentric-wrist-flexion",
+          "load" : {
+            "weight" : {
+              "_0" : 2
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "forearm-pronation",
+            "band-pronation"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-pronation-hammer",
-          "load": {
-            "weight": {
-              "_0": 1
+          "exerciseID" : "eccentric-pronation-hammer",
+          "load" : {
+            "weight" : {
+              "_0" : 1
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "supinating-dumbbell-curl",
+            "forearm-supination"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "finger-curls",
+          "load" : {
+            "weight" : {
+              "_0" : 4
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "lock-off"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 15000000000000000000
               ]
             }
           },
-          "exerciseID": "neutral-grip-lock-off-hang",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "neutral-grip-lock-off-hang",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             6,
             9319535557742690304
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 5
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-continuous-climbing"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "easy-vertical-climbing",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "easy-vertical-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 1553255926290448384
               ]
             }
           },
-          "exerciseID": "flexor-pronator-stretch",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "flexor-pronator-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             0,
             15000000000000000000
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 2
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Phase 3 \u2013 Graded return to climbing",
-      "sessionsPerWeek": 4,
-      "weeks": 4
+      "name" : "Phase 3 – Graded return to climbing",
+      "sessionsPerWeek" : 4,
+      "weeks" : 4
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
         "Zhi Huang See",
         "Ching Ee Loo",
         "Zulkarnain Jaafar"
       ],
-      "doi": "10.1016/j.ctim.2026.103364",
-      "id": "see-2026-eccentric-sr",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Eccentric Exercise Therapy for Medial Epicondylitis: A Systematic Review of Clinical Outcomes",
-      "url": "https://doi.org/10.1016/j.ctim.2026.103364",
-      "verification": "resolved",
-      "year": 2026
+      "doi" : "10.1016\/j.ctim.2026.103364",
+      "id" : "see-2026-eccentric-sr",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Eccentric Exercise Therapy for Medial Epicondylitis: A Systematic Review of Clinical Outcomes",
+      "url" : "https:\/\/doi.org\/10.1016\/j.ctim.2026.103364",
+      "verification" : "resolved",
+      "year" : 2026
     },
     {
-      "authors": [
-        "Birgitta Svernl\u00f6v",
+      "authors" : [
+        "Birgitta Svernlöv",
         "Eva Hultgren",
         "Lars Adolfsson"
       ],
-      "doi": "10.1111/j.1758-5740.2011.00152.x",
-      "id": "svernlov-2012-eccentric",
-      "kind": "caseSeries",
-      "peerReviewed": true,
-      "title": "Medial epicondylalgia (golfer's elbow) treated by eccentric exercise",
-      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1758-5740.2011.00152.x",
-      "verification": "resolved",
-      "year": 2012
+      "doi" : "10.1111\/j.1758-5740.2011.00152.x",
+      "id" : "svernlov-2012-eccentric",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Medial epicondylalgia (golfer's elbow) treated by eccentric exercise",
+      "url" : "https:\/\/onlinelibrary.wiley.com\/doi\/10.1111\/j.1758-5740.2011.00152.x",
+      "verification" : "resolved",
+      "year" : 2012
     },
     {
-      "authors": [
+      "authors" : [
         "Abdullah Tahir",
         "Nihal Chanian",
         "Simrat Tiwana",
         "Muhammad Arham Sahu",
         "John Blackwell"
       ],
-      "doi": "10.7759/cureus.102264",
-      "id": "tahir-2026-review",
-      "kind": "opinion",
-      "peerReviewed": true,
-      "title": "Medial Epicondylitis: A Review of Clinical Presentation, Diagnosis, and Management in the United Kingdom",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931734/",
-      "verification": "resolved",
-      "year": 2026
+      "doi" : "10.7759\/cureus.102264",
+      "id" : "tahir-2026-review",
+      "kind" : "opinion",
+      "peerReviewed" : true,
+      "title" : "Medial Epicondylitis: A Review of Clinical Presentation, Diagnosis, and Management in the United Kingdom",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC12931734\/",
+      "verification" : "resolved",
+      "year" : 2026
     },
     {
-      "authors": [
+      "authors" : [
         "Christopher Clifford",
         "Dimitris Challoumas",
         "Lorna Paul",
         "Grant Syme",
         "Neal L Millar"
       ],
-      "doi": "10.1136/bmjsem-2020-000760",
-      "id": "clifford-2020-isometric-sr",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7406028/",
-      "verification": "resolved",
-      "year": 2020
+      "doi" : "10.1136\/bmjsem-2020-000760",
+      "id" : "clifford-2020-isometric-sr",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url" : "https:\/\/www.ncbi.nlm.nih.gov\/pmc\/articles\/PMC7406028\/",
+      "verification" : "resolved",
+      "year" : 2020
     },
     {
-      "authors": [
-        "Eric H\u00f6rst"
+      "authors" : [
+        "T F Tyler",
+        "S J Nicholas",
+        "B M Schmitt",
+        "M Mullaney",
+        "D E Hogan"
       ],
-      "id": "horst-2025-climbers-elbow",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Treating \"Climber's Elbow\" \u2013 Rehab and Prehab Protocol",
-      "url": "https://trainingforclimbing.com/treating-climbers-elbow-medial-epicondylitis/",
-      "verification": "reviewed",
-      "year": 2025
+      "id" : "tyler-2014-reverse-tyler-twist",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Clinical outcomes of the addition of eccentrics for rehabilitation of previously failed treatments of golfers elbow",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/24944855\/",
+      "verification" : "unchecked",
+      "year" : 2014
     },
     {
-      "authors": [
+      "authors" : [
+        "M Peterson",
+        "S Butler",
+        "M Eriksson",
+        "K Svärdsudd"
+      ],
+      "doi" : "10.1177\/0269215514527595",
+      "id" : "peterson-2014-eccentric-concentric",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "A randomized controlled trial of eccentric vs. concentric graded exercise in chronic tennis elbow (lateral elbow tendinopathy)",
+      "url" : "https:\/\/doi.org\/10.1177\/0269215514527595",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "P Hoogvliet",
+        "M S Randsdorp",
+        "R Dingemanse",
+        "B W Koes",
+        "B M Huisstede"
+      ],
+      "doi" : "10.1136\/bjsports-2012-091990",
+      "id" : "hoogvliet-2013-exercise-sr",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does effectiveness of exercise therapy and mobilisation techniques offer guidance for the treatment of lateral and medial epicondylitis? A systematic review",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2012-091990",
+      "verification" : "resolved",
+      "year" : 2013
+    },
+    {
+      "authors" : [
+        "W R Kinney",
+        "B R Anderson"
+      ],
+      "doi" : "10.1016\/j.jcm.2023.04.004",
+      "id" : "kinney-2023-umbrella",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Nonoperative Management of Lateral Epicondyle Tendinopathy: An Umbrella Review",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jcm.2023.04.004",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Eric Hörst"
+      ],
+      "id" : "horst-2025-climbers-elbow",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Treating \"Climber's Elbow\" – Rehab and Prehab Protocol",
+      "url" : "https:\/\/trainingforclimbing.com\/treating-climbers-elbow-medial-epicondylitis\/",
+      "verification" : "reviewed",
+      "year" : 2025
+    },
+    {
+      "authors" : [
         "Tyler Nelson"
       ],
-      "id": "nelson-2022-golfers-elbow",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Understanding Golfer's Elbow",
-      "url": "https://www.camp4humanperformance.com/blog/golfers-elbow",
-      "verification": "reviewed",
-      "year": 2022
+      "id" : "nelson-2022-golfers-elbow",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Understanding Golfer's Elbow",
+      "url" : "https:\/\/www.camp4humanperformance.com\/blog\/golfers-elbow",
+      "verification" : "reviewed",
+      "year" : 2022
+    },
+    {
+      "authors" : [
+        "Jason Hooper"
+      ],
+      "id" : "hooper-2025-medial-elbow",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "How I Fix Stubborn Medial Elbow Pain \/ \"Tendinitis\" (PT's Full Comprehensive Protocol)",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/fix-stubborn-medial-elbow-pain",
+      "verification" : "reviewed",
+      "year" : 2025
+    },
+    {
+      "authors" : [
+        "WebMD Ignite Staff"
+      ],
+      "id" : "healthwise-2026-golfers-elbow",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Golfer's Elbow: Exercises",
+      "url" : "https:\/\/healthy.kaiserpermanente.org\/health-wellness\/health-encyclopedia\/he.golfer%27s-elbow-exercises.av2582",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Katie Walstow"
+      ],
+      "id" : "uhdb-2022-golfers-elbow",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Golfers Elbow - Early stage and later stage exercises",
+      "url" : "https:\/\/www.uhdb.nhs.uk\/golfers-elbow",
+      "verification" : "reviewed",
+      "year" : 2022
     }
   ]
 }
