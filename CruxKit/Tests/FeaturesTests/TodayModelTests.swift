@@ -80,7 +80,7 @@ struct TodayModelTests {
             setup: s, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
             calendar: Self.calendar)
         await m.refresh()
-        let first = try #require(m.today?.plan.rows.compactMap(\.swap).first)
+        let first = try #require(m.today?.plan.rows.flatMap(\.swaps).first)
         #expect(first.slot == "pull")
         let other = first.to == "row" ? "Inverted row" : "Pull-up"
         await m.change(.swap(first))
@@ -124,16 +124,16 @@ struct TodayModelTests {
                 && events.contains(.equipmentLacking))
         var swapped: [TodayPlan.Change] = []
         let view = TodayRow(
-            row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swap: first, swapName: "Row", slot: "pull"),
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swaps: [first], slot: "pull"),
             played: {}, change: { swapped.append($0) })
         #expect(ImageRenderer(content: view.frame(width: 390)).cgImage != nil)
         #expect(ImageRenderer(content: view.menu()).cgImage != nil)
         #expect(ImageRenderer(content: view.swipe()).cgImage != nil)
-        view.exchange()
+        view.exchange(first)()
+        #expect(ImageRenderer(content: VStack(content: view.options)).cgImage != nil)
         view.remove()
         let bare = TodayRow(
             row: .init(name: "Pull-up", dose: "", load: "", inRest: false), played: {}, change: { swapped.append($0) })
-        bare.exchange()
         bare.remove()
         #expect(ImageRenderer(content: bare.menu()).cgImage == nil)
         #expect(ImageRenderer(content: bare.swipe()).cgImage == nil)
@@ -163,8 +163,11 @@ struct TodayModelTests {
             setup: s, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
             calendar: Self.calendar)
         await m.refresh()
-        let swap = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" }?.swap)
-        #expect(swap.to == "row")
+        let swaps = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" }?.swaps)
+        #expect(swaps.map(\.to) == ["row"] && swaps[0].name == "Inverted row")
+        let swap = swaps[0]
+        await m.use(home.id)
+        #expect(m.today?.plan.rows.first { $0.name == "Pull-up" }?.swaps.map(\.to) == ["dip", "row"])
         await m.change(.swap(swap))
         await m.change(.remove(slot: "pull"))
         #expect(m.removed.map(\.name) == ["Max hang", "Inverted row"])

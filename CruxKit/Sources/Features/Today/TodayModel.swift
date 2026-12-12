@@ -113,11 +113,7 @@ public final class TodayModel {
         let slots = items.map { item in
             PlanContext.Slot(
                 id: item.slot, name: Self.name(item.exerciseID, in: programs),
-                alternatives: Set([item.slot] + item.alternatives).sorted().filter {
-                    $0 != item.exerciseID && library[$0]?.variant(with: available) != nil
-                }.map {
-                    ($0, Self.name($0, in: programs))
-                })
+                alternatives: options(for: item, at: available).map { ($0, Self.name($0, in: programs)) })
         }
         let lines = (week?.days ?? []).compactMap { day in
             // Day and length only: a day's summary can name rehab work, which never leaves.
@@ -127,6 +123,15 @@ public final class TodayModel {
             slots: slots, minuteChoices: Onboarding.minuteChoices, minutes: setup.profile.minutesPerSession,
             days: setup.profile.days, order: setup.order, place: setup.location?.name ?? "",
             equipment: setup.location?.equipment ?? [], week: lines)
+    }
+
+    /// What a slot could swap to: its other options, only those this place can run, or the row would vanish with
+    /// no swap back.
+    func options(for item: Prescription, at available: Set<Equipment>) -> [Exercise.ID] {
+        var seen: Set<Exercise.ID> = [item.exerciseID]
+        return ([item.slot] + item.alternatives).filter {
+            seen.insert($0).inserted && library[$0]?.variant(with: available) != nil
+        }
     }
 
     /// Applies edits the user approved from plan feedback, as one save.
@@ -266,10 +271,9 @@ public final class TodayModel {
             let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(items)
         else { return nil }
         let names = library.mapValues(\.name)
-        let swaps = items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in
-            // Only to something this place can run, or the row would vanish with no swap back.
-            if let next = item.alternatives.first(where: { library[$0]?.variant(with: location.available) != nil }) {
-                swaps[item.exerciseID] = TodayPlan.Swap(slot: item.slot, to: next)
+        let swaps = items.reduce(into: [Exercise.ID: [TodayPlan.Swap]]()) { swaps, item in
+            swaps[item.exerciseID] = options(for: item, at: location.available).map {
+                TodayPlan.Swap(slot: item.slot, to: $0, name: names[$0]!)
             }
         }
         let slots = items.reduce(into: [Exercise.ID: Exercise.ID]()) { $0[$1.exerciseID] = $1.slot }

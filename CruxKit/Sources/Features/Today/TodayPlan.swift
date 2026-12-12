@@ -7,6 +7,14 @@ public struct TodayPlan: Equatable, Sendable {
     public struct Swap: Equatable, Sendable {
         public let slot: Exercise.ID
         public let to: Exercise.ID
+        /// What the swap brings in, for the menu.
+        public var name = ""
+
+        public init(slot: Exercise.ID, to: Exercise.ID, name: String = "") {
+            self.slot = slot
+            self.to = to
+            self.name = name
+        }
     }
 
     /// A plan adjustment from a row, kept for the rest of the plan; removing is undone by restoring.
@@ -40,9 +48,8 @@ public struct TodayPlan: Equatable, Sendable {
         public var inRest: Bool
         /// A researched demo video.
         public var video: URL? = nil
-        public var swap: Swap? = nil
-        /// What a swap would bring in.
-        public var swapName: String? = nil
+        /// Every exercise this slot could swap to here.
+        public var swaps: [Swap] = []
         /// The plan slot this row fills, to remove it.
         public var slot: Exercise.ID? = nil
         /// What this exercise uses here, beyond household items.
@@ -65,7 +72,7 @@ public struct TodayPlan: Equatable, Sendable {
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
-        media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: Swap] = [:],
+        media: [Exercise.ID: URL] = [:], swaps: [Exercise.ID: [Swap]] = [:],
         slots: [Exercise.ID: Exercise.ID] = [:], needs: [Exercise.ID: [Equipment]] = [:],
         order plan: [Exercise.ID] = [], kinds: [Exercise.ID: Kind] = [:], timing: SessionTiming = SessionTiming()
     ) {
@@ -98,7 +105,7 @@ public struct TodayPlan: Equatable, Sendable {
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
                 load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
-                video: media[id], swap: swaps[id], swapName: swaps[id].flatMap { names[$0.to] }, slot: slots[id],
+                video: media[id], swaps: swaps[id] ?? [], slot: slots[id],
                 needs: needs[id] ?? [], kind: kinds[id] ?? .strength
             )
         }

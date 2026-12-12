@@ -262,9 +262,13 @@ struct TodayRow: View {
         played()
     }
 
-    /// Swaps to the slot's next alternative, for the rest of the plan.
-    func exchange() {
-        if let s = row.swap { change(.swap(s)) }
+    func options() -> some View {
+        ForEach(row.swaps, id: \.to) { Button($0.name, action: exchange($0)) }
+    }
+
+    /// Swaps the slot for the rest of the plan.
+    func exchange(_ swap: TodayPlan.Swap) -> () -> Void {
+        { change(.swap(swap)) }
     }
 
     /// Takes the slot out of the plan; the Plan tab can restore it.
@@ -280,8 +284,8 @@ struct TodayRow: View {
         if row.video != nil {
             Button("Watch video", systemImage: "play.circle", action: play)
         }
-        if let to = row.swapName {
-            Button("Swap to \(to)", systemImage: "arrow.triangle.2.circlepath", action: exchange)
+        if !row.swaps.isEmpty {
+            Menu("Swap", systemImage: "arrow.triangle.2.circlepath", content: options)
         }
         ForEach(row.needs, id: \.self) { item in
             Button("No \(Equipment.label(item).lowercased()) here", systemImage: "xmark.circle", action: lack(item))
