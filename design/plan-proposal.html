@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux — designs</title>
+<style>
+/* ===== Tokens (source of truth for the app) ===== */
+:root{
+  --bg:#0B0C0E; --surface:#16181C; --surface-2:#1F2227; --line:#2A2E35;
+  --text:#F4F3EE; --muted:#8B9099;
+  --accent:#C8FF3D;   /* send / primary */
+  --ghost:#4A4F57;   /* logo, upcoming */
+  --rest:#5AC8FA;     /* rest intervals */
+  --rehab:#3DD6C6;    /* rehab / healing */
+  --alert:#FF6B4A;    /* pain / warning */
+  --cycle:#C58BFF;    /* cycle features */
+  --r-s:10px; --r-m:16px; --r-l:28px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --font:-apple-system,"SF Pro Display",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050506;color:var(--text);font-family:var(--font);padding:40px;}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:6px 0 32px}
+.grid{display:flex;flex-wrap:wrap;gap:36px}
+.cap{color:var(--muted);font-size:13px;margin-top:10px;text-align:center;width:300px}
+.phone{width:300px;height:620px;background:var(--bg);border-radius:44px;border:2px solid #222;padding:44px 18px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:var(--s3)}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:26px;background:#000;border-radius:14px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:600}
+.title{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
+.card{background:var(--surface);border-radius:var(--r-m);padding:var(--s4)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.pill.a{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.pill.r{background:color-mix(in srgb,var(--rehab) 18%,transparent);color:var(--rehab)}
+.pill.x{background:color-mix(in srgb,var(--alert) 18%,transparent);color:var(--alert)}
+.pill.c{background:color-mix(in srgb,var(--cycle) 18%,transparent);color:var(--cycle)}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+.ibtn{width:56px;height:56px;border-radius:50%;background:var(--surface-2);color:var(--text);display:flex;align-items:center;justify-content:center;flex:none}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:99px;padding:3px;font-size:12px;font-weight:700}.seg span{padding:4px 10px;border-radius:99px;color:var(--muted)}.seg .on{background:var(--rest);color:#000}
+.thumb{position:relative;width:76px;height:50px;border-radius:10px;flex:none;background:linear-gradient(135deg,#3a3f47,#16181c);display:flex;align-items:center;justify-content:center;color:var(--text)}.thumb i{position:absolute;right:5px;bottom:3px;font-style:normal;font-size:10px;font-weight:600;color:var(--text);opacity:.85}
+.qbtn{flex:1;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;background:var(--surface);border:1px solid var(--line);color:var(--muted)}.qbtn.x{background:color-mix(in srgb,var(--alert) 14%,transparent);border-color:color-mix(in srgb,var(--alert) 40%,transparent);color:var(--alert)}
+.bank{background:var(--surface);border-radius:12px;padding:10px 12px;font-size:13px}.bank .bar{margin-top:8px}.bank .bar i{background:var(--rest)}
+.vp{width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:8px}
+.btn{white-space:nowrap;background:var(--accent);color:#0B0C0E;font-weight:800;font-size:17px;border-radius:var(--r-l);padding:18px;text-align:center}
+.btn.ghost{background:var(--surface-2);color:var(--text)}
+.sm{font-size:13px;color:var(--muted)}
+.ex{display:flex;align-items:center;gap:var(--s3);padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ex:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.spacer{flex:1}
+.tabbar{display:flex;justify-content:space-around;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.tabbar b{color:var(--accent);font-weight:600}
+.ring{width:210px;height:210px;margin:6px auto;position:relative}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-family:var(--mono);font-size:56px;font-weight:700;letter-spacing:-2px}
+.ctrls{display:flex;justify-content:center;gap:18px;align-items:center}
+.cbtn{width:64px;height:64px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:22px}
+.cbtn.main{width:84px;height:84px;background:var(--accent);color:#000;font-size:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:99px;background:var(--surface);font-size:14px;border:1px solid var(--line)}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.rpe{display:flex;gap:4px}
+.rpe span{flex:1;text-align:center;padding:12px 0;border-radius:8px;background:var(--surface-2);font-weight:700;font-size:14px}
+.rpe span.on{background:var(--accent);color:#000}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border-radius:var(--r-s);padding:14px}
+.step b{font-size:28px;font-family:var(--mono)}
+.bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px}
+.week div{padding:10px 0;border-radius:8px;background:var(--surface)}
+.week .on{background:var(--accent);color:#000;font-weight:700}
+.week .out{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent)}
+.week .reh{background:color-mix(in srgb,var(--rehab) 22%,transparent);color:var(--rehab)}
+.diff{font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.diff s{color:var(--muted)} .diff em{color:var(--accent);font-style:normal}
+.body{display:flex;justify-content:center}
+.icons{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+.icn{display:flex;flex-direction:column;gap:4px;width:130px;font-size:12px}.icn b{font-size:13px}.icn span{color:var(--muted)}
+.tok{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.sw{width:110px;font-size:11px;color:var(--muted)}
+.sw div{height:54px;border-radius:12px;margin-bottom:6px;border:1px solid #222}
+.tg{width:44px;height:26px;border-radius:13px;background:var(--surface-2);position:relative;flex:none}.tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--muted)}
+.icons2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px;margin-bottom:44px}.icn2 b{display:block;font-size:14px}.icn2 span{font-size:12px;color:var(--muted)}
+
+.blocks{display:flex;gap:4px}.blocks div{flex:1;border-radius:8px;padding:6px 4px;background:var(--surface);font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.blocks .now{outline:1px solid var(--accent);color:var(--text)}.blocks .sel{background:var(--surface-2);color:var(--text)}
+.blocks .done{opacity:.55}.blocks b{display:block;font-size:11px;color:inherit}
+.day{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.day:last-child{border:0}
+.day .d{width:34px;font-weight:700}.day .s{flex:1}.day .m{font-family:var(--mono);color:var(--muted);font-size:13px}.day.rest{color:var(--muted)}
+.day.today .d{color:var(--accent)}
+.part{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.part b{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.part span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.trade{border:1px solid color-mix(in srgb,var(--alert) 45%,transparent);background:color-mix(in srgb,var(--alert) 10%,transparent);border-radius:var(--r-m);padding:12px;font-size:13px}
+.trade .opts{display:flex;gap:8px;margin-top:10px}.trade .opts span{flex:1;text-align:center;padding:9px 0;border-radius:99px;background:var(--surface-2);font-weight:700;font-size:13px}
+.trade .opts .on{background:var(--accent);color:#000}
+.field{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;font-size:14px;color:var(--muted);min-height:70px}
+.q{background:#16181c;border-left:3px solid var(--cycle);padding:10px 12px;border-radius:8px;font-size:12px;color:var(--text);max-width:300px;margin-top:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6z" fill="currentColor"/><path d="M6 6v12"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6z" fill="currentColor"/><path d="M18 6v12"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5v-2L13 9V4.5a1.5 1.5 0 0 0-3 0V9l-8 4.5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="currentColor" stroke="none"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.8 9.4l4.4 5.2" transform="rotate(0)"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></symbol><symbol id="i-gym" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-crag" viewBox="0 0 24 24"><path d="M3 19l6-11 4 6 2.5-3.5L21 19z"/></symbol></svg>
+<h1>Plan — proposal</h1>
+<p class="sub">For review before building. Purple notes are open questions.</p>
+<div class="grid">
+
+<!-- A Plan tab -->
+<div><div class="phone">
+  <div class="eyebrow">Climb harder routes · peak 14 Mar</div>
+  <div class="row"><div class="title">Plan</div><span class="pill">13 wks</span></div>
+  <div class="blocks">
+    <div class="done"><b>Base</b>wk 1–4</div>
+    <div class="now sel"><b>Strength</b>wk 5–8</div>
+    <div><b>Power</b>wk 9–11</div>
+    <div><b>Peak</b>wk 12–13</div>
+  </div>
+  <div class="row"><span class="eyebrow">Week 6 of 13</span><span class="sm">‹ ›</span></div>
+  <div class="card" style="padding:4px 14px">
+    <div class="day"><span class="d">Mon</span><span class="s">Rest</span></div>
+    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<br><span class="sm">+ pull, shoulders</span></span><span class="m">95m</span></div>
+    <div class="day rest"><span class="d">Wed</span><span class="s">Rest</span></div>
+    <div class="day"><span class="d">Thu</span><span class="s">4×4s<br><span class="sm">+ core, legs</span></span><span class="m">80m</span></div>
+    <div class="day rest"><span class="d">Fri</span><span class="s">Rest</span></div>
+    <div class="day"><span class="d">Sat</span><span class="s">Max hangs, routes<br><span class="sm">+ mobility</span></span><span class="m">120m</span></div>
+    <div class="day rest"><span class="d">Sun</span><span class="s">Rest</span></div>
+  </div>
+  <div class="card row" style="padding:12px"><span class="sm">Tell Crux what's off…</span><span class="vp" style="width:36px;height:36px"><svg class="ic" width="16" height="16"><use href="#i-mic"/></svg></span></div>
+  <div class="spacer"></div>
+  <div class="tabbar"><span>Today</span><b>Plan</b><span>Settings</span></div>
+</div><p class="cap">Every block tappable; ‹ › steps weeks across the whole plan. Day = main climbing focus + strength focus + total minutes.</p>
+<div class="q">Peak date from onboarding sets plan length; blocks scale to fit.</div></div>
+
+<!-- B Day -->
+<div><div class="phone">
+  <div class="eyebrow">Tue 10 Feb · Strength block</div>
+  <div class="row"><div class="title">Limit bouldering</div><span class="pill">95m</span></div>
+  <div class="part"><b>1 · Strength &amp; mobility</b><span>35m</span></div>
+  <div class="card" style="padding:2px 14px">
+    <div class="ex"><span class="dot"></span><span style="flex:1">Weighted pull-up</span><span class="sm">4×5</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Push-up</span><span class="sm">3×10</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Band external rotation</span><span class="sm">3×15</span></div>
+  </div>
+  <div class="part"><b>2 · Climbing</b><span>60m</span></div>
+  <div class="card" style="padding:2px 14px">
+    <div class="ex"><span class="dot"></span><span style="flex:1">Warm-up climbing</span><span class="sm">15m</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Limit boulders</span><span class="sm">5×4 min</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Board session</span><span class="sm">20m</span></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="btn ghost">Start</div>
+</div><p class="cap">Two parts, run one after the other; no mixing. Rows keep their place when swapped (long-press: swap, remove, no X here).</p>
+<p class="cap">Decided: strength &amp; mobility first by default; order switchable in Edit plan.</p></div>
+
+<!-- C Tradeoff -->
+<div><div class="phone">
+  <div class="eyebrow">Sat 14 Feb</div>
+  <div class="row"><div class="title">Max hangs, routes</div><span class="pill x">135m</span></div>
+  <div class="trade">
+    <b>15 min over your 2 h.</b>
+    <p class="sm" style="margin-top:4px;color:var(--text)">The route volume the research gives for this block doesn't fit.</p>
+    <div class="opts"><span>Trim to 2 h</span><span class="on">Keep 2 h 15</span></div>
+    <p class="sm" style="margin-top:8px">Trimming drops 1 set of 4×4s and shortens mobility.</p>
+  </div>
+  <div class="part"><b>1 · Strength &amp; mobility</b><span>25m</span></div>
+  <div class="card sm">Mobility, core…</div>
+  <div class="part"><b>2 · Climbing</b><span>110m</span></div>
+  <div class="card sm">Max hangs, routes, 4×4s…</div>
+  <div class="spacer"></div>
+</div><p class="cap">Overrun shown with what each choice costs; choice kept for that day.</p></div>
+
+<!-- D Feedback -->
+<div><div class="phone">
+  <div class="eyebrow">Adjust plan</div>
+  <div class="title">What's off?</div>
+  <div class="field" style="color:var(--text)">Tuesday is too long. Weekends I'll be at the crag. No limit bouldering while I travel.</div>
+  <div class="row" style="justify-content:flex-end;gap:10px"><span class="ibtn" style="width:44px;height:44px"><svg class="ic" width="20" height="20"><use href="#i-mic"/></svg></span><div class="btn" style="padding:12px 18px;font-size:15px">Suggest changes</div></div>
+  <div class="eyebrow">4 changes · checked</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="diff"><s>Tue 95m</s> → <em>Tue 70m</em></div>
+    <div class="diff"><s>Sat, Sun gym</s> → <em>Crag days</em></div>
+    <div class="diff"><s>Limit bouldering on travel</s> → <em>Max hangs</em></div>
+    <div class="diff" style="border:0">Thu <em>+ 10m</em> to keep weekly volume</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="row" style="gap:10px"><div class="btn ghost" style="flex:1">Discard</div><div class="btn" style="flex:1">Apply</div></div>
+</div><p class="cap">Free text or voice → AI proposes a diff → safety check → you apply. Undoable.</p>
+<div class="q">Needs the AI key step (not built yet). Until then: the same screen hands off to the Claude app, like research does.</div></div>
+
+<!-- E Onboarding time -->
+<div><div class="phone">
+  <div class="eyebrow">Step 4 of 7</div>
+  <div class="title">Your target</div>
+  <div class="sm">Grade</div>
+  <div class="chips"><span class="chip">7a</span><span class="chip on">7b</span><span class="chip">7c</span><span class="chip">More…</span></div>
+  <div class="sm">Peak by</div>
+  <div class="card row"><span>14 March 2027</span><span class="pill">13 wks</span></div>
+  <div class="sm">Session length</div>
+  <div class="chips"><span class="chip">45m</span><span class="chip">1h</span><span class="chip">1h30</span><span class="chip on">2h</span><span class="chip">2h30</span><span class="chip">3h</span></div>
+  <div class="spacer"></div>
+  <div class="btn">Next</div>
+</div><p class="cap">Grade + peak date set plan length; session length up to 3 h.</p>
+<div class="q">Grade: used for now only to show the target. Should it also change dosing (e.g. limit grade for boulders)?</div></div>
+
+</div>
+</body>
+</html>

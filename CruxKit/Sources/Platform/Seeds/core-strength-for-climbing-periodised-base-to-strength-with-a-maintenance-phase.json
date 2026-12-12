@@ -261,7 +261,6 @@
       ],
       "demand" : "strength",
       "id" : "ab-wheel-rollout",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/ab-wheel-roll-out\/",
       "mode" : "reps",
       "name" : "Ab wheel rollout",
       "regions" : [
@@ -361,7 +360,6 @@
       ],
       "demand" : "endurance",
       "id" : "front-plank",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/plank\/",
       "mode" : "timed",
       "name" : "Front plank",
       "regions" : [
@@ -511,7 +509,6 @@
       ],
       "demand" : "strength",
       "id" : "reverse-crunch-incline",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/reverse-crunch\/",
       "mode" : "reps",
       "name" : "Incline reverse crunch",
       "regions" : [
@@ -700,7 +697,6 @@
       ],
       "demand" : "endurance",
       "id" : "side-plank",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/side-plank\/",
       "mode" : "timed",
       "name" : "Side plank",
       "regions" : [
@@ -800,7 +796,6 @@
       ],
       "demand" : "strength",
       "id" : "side-plank-thread-the-needle",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/side-plank-thread-the-needle\/",
       "mode" : "reps",
       "name" : "Side plank thread the needle",
       "regions" : [
@@ -834,7 +829,6 @@
       ],
       "demand" : "strength",
       "id" : "pallof-press",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/pallof-press\/",
       "mode" : "reps",
       "name" : "Half-kneeling Pallof press",
       "regions" : [
@@ -867,7 +861,6 @@
       ],
       "demand" : "strength",
       "id" : "split-stance-pallof-press",
-      "media" : "https:\/\/theprehabguys.com\/vimeo-video\/split-stance-pallof-press\/",
       "mode" : "reps",
       "name" : "Split-stance Pallof press",
       "regions" : [
