@@ -63,7 +63,7 @@ struct TodayModelTests {
         let m = await model(setup())
         #expect(m.today?.plan.title == "Finger strength" && m.today?.plan.location == "Home")
         #expect(m.today?.canStart == true)
-        #expect(m.week?.week == 1 && m.week?.days.first?.today == true)
+        #expect(m.week?.index == 0 && m.week?.days.first?.today == true)
         #expect(m.today?.plan.rows.map(\.name) == ["Max hang"] && m.today?.isToday == true)
     }
 
@@ -95,8 +95,8 @@ struct TodayModelTests {
         #expect(await store.stored?.removed == ["hang"] && TodayModel.name("gone", in: []) == "gone")
         var changes: [TodayPlan.Change] = []
         let plan = PlanView(
-            week: m.week, open: { _ in }, openStage: { _ in }, played: {}, change: { changes.append($0) },
-            removed: m.removed, edit: {})
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            change: { changes.append($0) }, removed: m.removed, edit: {})
         #expect(ImageRenderer(content: plan.frame(width: 390, height: 1400)).cgImage != nil)
         plan.restore("hang")()
         #expect(changes == [.restore(slot: "hang")])
@@ -120,10 +120,11 @@ struct TodayModelTests {
                 && events.contains(.equipmentLacking))
         var swapped: [TodayPlan.Change] = []
         let view = TodayRow(
-            row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swap: first, slot: "pull"), played: {},
-            change: { swapped.append($0) })
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swap: first, swapName: "Row", slot: "pull"),
+            played: {}, change: { swapped.append($0) })
         #expect(ImageRenderer(content: view.frame(width: 390)).cgImage != nil)
         #expect(ImageRenderer(content: view.menu()).cgImage != nil)
+        #expect(ImageRenderer(content: view.swipe()).cgImage != nil)
         view.exchange()
         view.remove()
         let bare = TodayRow(
@@ -131,6 +132,8 @@ struct TodayModelTests {
         bare.exchange()
         bare.remove()
         #expect(ImageRenderer(content: bare.menu()).cgImage == nil)
+        #expect(ImageRenderer(content: bare.swipe()).cgImage == nil)
+        #expect(TodayRow.tint(.care) == Palette.rehab && TodayRow.tint(.climbing) == Palette.text)
         #expect(swapped == [.swap(first), .remove(slot: "pull")])
         TodayView(model: m, start: { _ in }, research: { _ in }).change(.swap(first))
         for _ in 0..<50 where await usage.events.filter({ $0 == .exerciseSwapped }).count < 3 { await Task.yield() }
@@ -183,42 +186,64 @@ struct TodayModelTests {
         _ = render(m)
     }
 
-    @Test func aDayOfThisWeekOpensWithItsExercises() async {
+    @Test func aDayOpensAsASheetWithItsExercises() async {
         let m = await model(setup())
         await m.open(.wednesday)?.value
         #expect(m.openDay == .wednesday && m.dayPlan?.rows.map(\.name) == ["Max hang"])
         #expect(await usage.events == [.planDayOpened])
         var opened: [Weekday] = []
+        var closed = 0
         let view = PlanView(
-            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, openStage: { _ in },
-            played: {}, change: { _ in }, edit: {})
+            week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, close: { closed += 1 },
+            step: { _ in }, showStage: { _ in }, played: {}, change: { _ in }, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        #expect(ImageRenderer(content: view.sheet().frame(width: 390, height: 844)).cgImage != nil)
+        #expect(view.isOpen())
         view.select(.monday)()
-        #expect(opened == [.monday])
-        #expect(m.open(.wednesday) == nil && m.openDay == nil && m.dayPlan == nil)
+        view.dismiss(true)
+        view.dismiss(false)
+        #expect(opened == [.monday] && closed == 1)
+        m.closeDay()
+        #expect(m.openDay == nil && m.dayPlan == nil)
         await m.open(.tuesday)?.value
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
         let empty = PlanView(
-            week: m.week, openDay: .monday, dayPlan: nil, open: { _ in }, openStage: { _ in }, played: {},
-            change: { _ in }, edit: {})
-        #expect(ImageRenderer(content: empty.frame(width: 390, height: 844)).cgImage != nil)
+            week: m.week, openDay: .tuesday, dayPlan: nil, open: { _ in }, close: {}, step: { _ in },
+            showStage: { _ in }, played: {}, change: { _ in }, edit: {})
+        #expect(ImageRenderer(content: empty.sheet().frame(width: 390, height: 844)).cgImage != nil)
         await m.open(.wednesday)?.value
         await m.use(gym.id)
         #expect(m.dayPlan?.location == "Gym" && m.dayPlan?.rows.map(\.name) == ["Max hang", "Pull-up"])
         #expect(m.dayPlan?.rows.map(\.video) == [URL(string: "https://example.com/hang"), nil])
-        await m.open(block: 0)?.value
-        #expect(m.openBlock == 0 && m.open(block: 0) == nil && m.openBlock == nil)
-        #expect(await usage.events.contains(.planBlockOpened))
-        var stages: [Int] = []
-        let blocks = PlanView(
-            week: m.week, open: { _ in }, openBlock: 0, openStage: { stages.append($0) }, played: {}, change: { _ in },
-            edit: {})
-        #expect(ImageRenderer(content: blocks.frame(width: 390, height: 1200)).cgImage != nil)
-        blocks.select(block: 0)()
-        #expect(stages == [0])
         let ended = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
         ended.open(.monday)
-        #expect(ended.dayPlan == nil)
+        #expect(ended.dayPlan == nil && ended.step(1) == nil && ended.show(stage: 0) == nil)
+    }
+
+    @Test func stepsWeeksAndJumpsToBlocks() async {
+        let m = await model(setup())
+        let total = m.week!.total
+        #expect(m.step(-1) == nil && m.week?.index == 0)
+        await m.step(1)?.value
+        #expect(m.week?.index == 1 && !m.week!.isCurrent)
+        await m.show(stage: m.week!.stages.count - 1)?.value
+        #expect(m.week?.index == m.week!.stages.last!.first)
+        await m.refresh()
+        #expect(m.week?.index == m.week!.stages.last!.first)
+        while m.week!.index + 1 < total { m.step(1) }
+        #expect(m.step(1) == nil)
+        let events = await usage.events
+        #expect(events.contains(.planWeekStepped) && events.contains(.planBlockOpened))
+        var steps: [Int] = []
+        var stages: [Int] = []
+        let view = PlanView(
+            week: m.week, open: { _ in }, close: {}, step: { steps.append($0) }, showStage: { stages.append($0) },
+            played: {}, change: { _ in }, edit: {})
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
+        view.back()
+        view.on()
+        view.select(stage: 0)()
+        #expect(steps == [-1, 1] && stages == [0] && !view.isOpen())
     }
 
     @Test func aDayWithNothingPlannedIsARestDayThatCanStillTrain() async {
@@ -332,6 +357,7 @@ struct TodayModelTests {
             row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: false, video: video), played: { plays += 1 },
             change: { _ in })
         #expect(ImageRenderer(content: demo.frame(width: 390)).cgImage != nil)
+        #expect(ImageRenderer(content: demo.menu()).cgImage != nil)
         demo.play()
         #expect(plays == 1 && demo.player().url == video)
         demo.player().load()

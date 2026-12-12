@@ -50,7 +50,8 @@ struct CruxApp: App {
                         Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start, research: open) }
                         Tab("Plan", systemImage: "calendar") { PlanView(
                                 week: today.week, openDay: today.openDay, dayPlan: today.dayPlan, open: { today.open($0) },
-                                openBlock: today.openBlock, openStage: { today.open(block: $0) }, played: today.videoOpened,
+                                close: today.closeDay, step: { today.step($0) }, showStage: { today.show(stage: $0) },
+                                played: today.videoOpened,
                                 change: { change in Task { await today.change(change) } }, removed: today.removed,
                                 edit: edit) }
                         if let settings {

@@ -1,87 +1,97 @@
 import Domain
 import Foundation
 
-/// The Plan tab (design 7): the current block and week, a Mon–Sun strip, and this week's sessions.
+/// The Plan tab: every block, and any week of the plan as Mon–Sun rows of a short focus and minutes.
 public struct PlanWeek: Equatable, Sendable {
     public struct Day: Equatable, Sendable {
         public let weekday: Weekday
-        public let planned: Bool
-        public let done: Bool
+        public let date: Date
         public let today: Bool
-    }
-
-    public struct Item: Equatable, Sendable {
-        public let day: Weekday
-        public let names: String
         public let done: Bool
+        /// The day's lead: its first climbing exercise, else its first; nil on a rest day.
+        public let focus: String?
+        /// The rest in brief: "max hangs, pull-up, mobility".
+        public let extra: String
+        public let minutes: Int
     }
 
-    /// One block of the whole plan, to inspect before reaching it.
+    /// One block of the whole plan; tapping it shows its first week.
     public struct Stage: Equatable, Sendable {
         public let name: String
         public internal(set) var weeks: Int
         public let deload: Bool
+        /// Holds today's week.
         public internal(set) var current: Bool
-        /// Every exercise the block's first week uses, in session order.
-        public let names: [String]
+        /// Holds the week on screen.
+        public internal(set) var shown: Bool
+        /// Its first week, counted over the whole plan.
+        public let first: Int
     }
 
     public let block: String
     public let deload: Bool
-    /// 1-based week within the block, of `weeks`.
-    public let week: Int
-    public let weeks: Int
+    /// The week on screen, from 0 over the whole plan, of `total`.
+    public let index: Int
+    public let total: Int
+    /// The week on screen is this week.
+    public let isCurrent: Bool
     public let days: [Day]
-    public let sessions: [Item]
-    /// Per week of the block: past weeks full, this week by sessions done, later weeks empty.
-    public let progress: [Double]
     public let stages: [Stage]
 
+    /// Shows week `showing` (this week when nil); nil once the plan is over.
     public init?(
-        plan: Plan, at date: Date, done: Set<Session.ID>, names: [Exercise.ID: String], calendar: Calendar
+        plan: Plan, showing: Int? = nil, at date: Date, done: Set<Session.ID>, built: (Session) -> TodayPlan?,
+        calendar: Calendar
     ) {
-        guard let at = plan.position(at: date, calendar: calendar) else { return nil }
-        let block = plan.blocks[at.block]
-        let sessions = block.weeks[at.week].sessions.sorted { $0.day < $1.day }
+        guard let now = plan.position(at: date, calendar: calendar) else { return nil }
+        let weeks = plan.blocks.flatMap { b in b.weeks.map { (b, $0) } }
+        let index = min(showing ?? now.index, weeks.count - 1)
+        let (block, week) = weeks[index]
         let today = Plan.weekday(date, calendar)
+        let start = calendar.startOfDay(for: plan.start)
+        let offset = index * 7 - Plan.weekday(start, calendar).rawValue
         self.block = block.name
         deload = block.deload
-        week = at.week + 1
-        weeks = block.weeks.count
+        self.index = index
+        total = weeks.count
+        isCurrent = index == now.index
         days = Weekday.allCases.map { day in
-            let mine = sessions.filter { $0.day == day }
+            let session = week.sessions.first { $0.day == day }
+            let summary = session.map { Self.summary(built($0)) }
             return Day(
-                weekday: day, planned: !mine.isEmpty, done: mine.contains { done.contains($0.id) }, today: day == today)
-        }
-        func unique(_ items: [Prescription]) -> [String] {
-            var seen: [String] = []
-            for name in items.map({ names[$0.exerciseID] ?? $0.exerciseID }) where !seen.contains(name) {
-                seen.append(name)
-            }
-            return seen
-        }
-        self.sessions = sessions.map { session in
-            Item(
-                day: session.day, names: unique(session.items).joined(separator: ", "), done: done.contains(session.id))
+                weekday: day, date: calendar.date(byAdding: .day, value: offset + day.rawValue, to: start)!,
+                today: index == now.index && day == today,
+                done: session.map { done.contains($0.id) } ?? false, focus: summary?.focus,
+                extra: summary?.extra ?? "", minutes: summary?.minutes ?? 0)
         }
         // A phase the Planner split around a recovery week reads as one stage that includes it.
         var stages: [Stage] = []
+        var first = 0
         for (k, b) in plan.blocks.enumerated() {
             let next = plan.blocks.dropFirst(k + 1).first?.name
+            let range = first..<(first + b.weeks.count)
+            defer { first = range.upperBound }
             if let last = stages.last, !last.deload, b.name == last.name || (b.deload && next == last.name) {
                 stages[stages.count - 1].weeks += b.weeks.count
-                stages[stages.count - 1].current = last.current || k == at.block
+                stages[stages.count - 1].current = last.current || k == now.block
+                stages[stages.count - 1].shown = last.shown || range.contains(index)
                 continue
             }
-            let first = b.weeks.prefix(1).flatMap(\.sessions).sorted { $0.day < $1.day }
             stages.append(
                 Stage(
-                    name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == at.block,
-                    names: unique(first.flatMap(\.items))))
+                    name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == now.block,
+                    shown: range.contains(index), first: first))
         }
         self.stages = stages
-        let share =
-            sessions.isEmpty ? 0 : Double(sessions.filter { done.contains($0.id) }.count) / Double(sessions.count)
-        progress = block.weeks.indices.map { $0 < at.week ? 1 : $0 == at.week ? share : 0 }
+    }
+
+    static func summary(_ plan: TodayPlan?) -> (focus: String, extra: String, minutes: Int) {
+        guard let plan, let lead = plan.rows.first(where: { $0.kind == .climbing }) ?? plan.rows.first else {
+            return ("Nothing fits here", "", 0)
+        }
+        let others = plan.rows.filter { $0 != lead }
+        let main = others.filter { $0.kind != .care }.prefix(2).map { $0.name.lowercased() }
+        let extra = main + (others.contains { $0.kind == .care } ? ["mobility"] : [])
+        return (lead.name, extra.joined(separator: ", "), plan.minutes)
     }
 }

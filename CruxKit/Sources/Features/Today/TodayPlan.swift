@@ -39,6 +39,8 @@ public struct TodayPlan: Equatable, Sendable {
         /// A researched demo video.
         public var video: URL? = nil
         public var swap: Swap? = nil
+        /// What a swap would bring in.
+        public var swapName: String? = nil
         /// The plan slot this row fills, to remove it.
         public var slot: Exercise.ID? = nil
         /// What this exercise uses here, beyond household items.
@@ -87,7 +89,8 @@ public struct TodayPlan: Equatable, Sendable {
             return Row(
                 name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
                 load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
-                video: media[id], swap: swaps[id], slot: slots[id], needs: needs[id] ?? [], kind: kinds[id] ?? .strength
+                video: media[id], swap: swaps[id], swapName: swaps[id].flatMap { names[$0.to] }, slot: slots[id],
+                needs: needs[id] ?? [], kind: kinds[id] ?? .strength
             )
         }
         let tagged = Array(zip(order.map(part), rows))

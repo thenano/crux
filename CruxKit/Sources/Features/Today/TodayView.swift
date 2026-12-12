@@ -77,15 +77,7 @@ public struct TodayView: View {
                 options: model.setup.profile.locations.map { ($0.id, $0.name) }, selected: model.setup.location?.id,
                 columns: 2, select: use)
         }
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(today.plan.rows.enumerated()), id: \.offset) { _, row in
-                    TodayRow(row: row, played: model.videoOpened, change: change)
-                }
-            }
-            .padding(.horizontal, Space.l)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
-        }
+        PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
         Button(action: begin(today)) {
             Text("Start").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
@@ -146,6 +138,40 @@ struct Pill: View {
     }
 }
 
+/// A session's parts, one after the other, each with its minutes. Swipe a row to remove it; long-press for the rest.
+struct PartsList: View {
+    let plan: TodayPlan
+    let played: () -> Void
+    let change: (TodayPlan.Change) -> Void
+
+    var body: some View {
+        List {
+            ForEach(Array(plan.parts.enumerated()), id: \.offset) { k, part in
+                Section {
+                    ForEach(Array(part.rows.enumerated()), id: \.offset) { _, row in
+                        TodayRow(row: row, played: played, change: change).listRowBackground(Palette.surface)
+                    }
+                } header: {
+                    HStack {
+                        Text("\(k + 1) · " + Self.title(part.part)).tracking(1)
+                        Spacer()
+                        Text("\(part.minutes)m").monospacedDigit()
+                    }
+                    .font(.caption.weight(.semibold)).textCase(.uppercase)
+                    .foregroundStyle(part.part == .strength ? Palette.accent : Palette.text)
+                }
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+    }
+
+    static func title(_ part: SessionPart) -> String {
+        part == .strength ? "Strength & mobility" : "Climbing"
+    }
+}
+
+/// One exercise: a dot for what it trains, its name, its dose. Every action is in the long-press menu; swipe removes.
 struct TodayRow: View {
     let row: TodayPlan.Row
     let played: () -> Void
@@ -154,28 +180,35 @@ struct TodayRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-            Circle().fill(row.inRest ? Palette.rest : Palette.accent).frame(width: 8, height: 8)
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
-                Text([row.dose, row.load].filter { !$0.isEmpty }.joined(separator: " · "))
-                    .font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
-            }
-            .accessibilityElement(children: .combine)
-            Spacer(minLength: 0)
-            if row.swap != nil {
-                Button("Swap \(row.name)", systemImage: "arrow.triangle.2.circlepath", action: exchange)
-                    .labelStyle(.iconOnly).foregroundStyle(Palette.muted)
-                    .frame(minWidth: Target.standard, minHeight: Target.standard)
-            }
-            if row.video != nil {
-                Button("Watch \(row.name) demo", systemImage: "play.circle", action: play).labelStyle(.iconOnly)
-                    .foregroundStyle(Palette.accent).frame(minWidth: Target.standard, minHeight: Target.standard)
-            }
+            Circle().fill(Self.tint(row.kind)).frame(width: 8, height: 8)
+            Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
+            Spacer(minLength: Space.s)
+            Text([row.dose, row.load].filter { !$0.isEmpty }.joined(separator: " · "))
+                .font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
+                .multilineTextAlignment(.trailing)
         }
-        .padding(.vertical, Space.m)
+        .accessibilityElement(children: .combine)
+        .accessibilityActions(menu)
+        .padding(.vertical, Space.s)
         .frame(minHeight: Target.standard)
         .sheet(isPresented: $playing, content: player)
         .contextMenu(menuItems: menu)
+        .swipeActions(edge: .trailing, allowsFullSwipe: true, content: swipe)
+    }
+
+    /// Lime for lifts and fingers, teal for prehab and mobility, white for climbing.
+    static func tint(_ kind: TodayPlan.Kind) -> Color {
+        switch kind {
+        case .strength: Palette.accent
+        case .care: Palette.rehab
+        case .climbing: Palette.text
+        }
+    }
+
+    @ViewBuilder func swipe() -> some View {
+        if row.slot != nil {
+            Button("Remove", role: .destructive, action: remove).tint(Palette.alert)
+        }
     }
 
     func play() {
@@ -198,6 +231,12 @@ struct TodayRow: View {
     }
 
     @ViewBuilder func menu() -> some View {
+        if row.video != nil {
+            Button("Watch video", systemImage: "play.circle", action: play)
+        }
+        if let to = row.swapName {
+            Button("Swap to \(to)", systemImage: "arrow.triangle.2.circlepath", action: exchange)
+        }
         ForEach(row.needs, id: \.self) { item in
             Button("No \(Equipment.label(item).lowercased()) here", systemImage: "xmark.circle", action: lack(item))
         }

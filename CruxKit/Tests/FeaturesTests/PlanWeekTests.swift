@@ -31,27 +31,64 @@ struct PlanWeekTests {
         return (plan, a, b)
     }
 
+    /// Fake build: a session's rows straight from its items, 10 min each.
+    static func built(_ kinds: [Exercise.ID: TodayPlan.Kind]) -> (Session) -> TodayPlan? {
+        { session in
+            let steps = session.items.map {
+                Step(
+                    exerciseID: $0.exerciseID, set: 1, side: .both, dose: .time(.seconds(600)), load: .bodyweight,
+                    recovery: nil, fills: nil)
+            }
+            return TodayPlan(
+                title: "", location: "", steps: steps,
+                names: ["hang": "Max hangs", "pull": "Pull-up", "limit": "Limit bouldering", "hips": "Hip flow"],
+                slots: Dictionary(uniqueKeysWithValues: session.items.map { ($0.exerciseID, $0.exerciseID) }),
+                kinds: kinds)
+        }
+    }
+
     @Test func summarisesTheCurrentWeek() {
         let (plan, a, b) = plan()
         let wednesday = monday.addingTimeInterval(9 * 86_400)
         let week = PlanWeek(
-            plan: plan, at: wednesday, done: [a.id], names: ["hang": "Max hang"], calendar: Self.calendar)!
-        #expect(week.block == "Strength" && !week.deload && week.week == 2 && week.weeks == 3)
-        #expect(week.days.map(\.planned) == [true, false, false, true, false, false, false])
+            plan: plan, at: wednesday, done: [a.id], built: Self.built([:]), calendar: Self.calendar)!
+        #expect(week.block == "Strength" && !week.deload && week.index == 1 && week.total == 4 && week.isCurrent)
+        #expect(week.days.map(\.focus) == ["Max hangs", nil, nil, "Pull-up", nil, nil, nil])
+        #expect(week.days[0].extra == "pull-up" && week.days[0].minutes == 20 && week.days[3].extra.isEmpty)
+        #expect(week.days[0].date == Self.calendar.startOfDay(for: monday).addingTimeInterval(7 * 86_400))
         #expect(week.days.map(\.done) == [true, false, false, false, false, false, false])
         #expect(week.days.map(\.today) == [false, false, true, false, false, false, false])
         #expect(
-            week.sessions == [
-                .init(day: .monday, names: "Max hang, pull", done: true),
-                .init(day: .thursday, names: "pull", done: false),
-            ])
-        #expect(week.progress == [1, 0.5, 0])
-        #expect(
             week.stages == [
-                .init(name: "Strength", weeks: 3, deload: false, current: true, names: ["Max hang", "pull"]),
-                .init(name: "Deload", weeks: 1, deload: true, current: false, names: ["Max hang", "pull"]),
+                .init(name: "Strength", weeks: 3, deload: false, current: true, shown: true, first: 0),
+                .init(name: "Deload", weeks: 1, deload: true, current: false, shown: false, first: 3),
             ])
         #expect(b.day == .thursday)
+    }
+
+    @Test func climbingLeadsTheDayAndMobilityIsOneWord() {
+        let limit = Prescription(
+            exerciseID: "limit", sets: 1, dose: .reps(1), load: .bodyweight, rest: .zero, targetRPE: RPE(8))
+        let hips = Prescription(
+            exerciseID: "hips", sets: 1, dose: .reps(1), load: .bodyweight, rest: .zero, targetRPE: RPE(8))
+        let s = Session(id: UUID(), day: .tuesday, items: [hang, hips, pull, limit])
+        let plan = Plan(start: monday, blocks: [Block(name: "Power", weeks: [Week(sessions: [s])])])
+        let built = Self.built(["limit": .climbing, "hips": .care])
+        let day = PlanWeek(plan: plan, at: monday, done: [], built: built, calendar: Self.calendar)!.days[1]
+        #expect(day.focus == "Limit bouldering" && day.extra == "max hangs, pull-up, mobility" && day.minutes == 40)
+        let none = PlanWeek(plan: plan, at: monday, done: [], built: { _ in nil }, calendar: Self.calendar)!.days[1]
+        #expect(none.focus == "Nothing fits here" && none.minutes == 0)
+    }
+
+    @Test func stepsToAnyWeekOfThePlan() {
+        let (plan, _, _) = plan()
+        let last = PlanWeek(
+            plan: plan, showing: 3, at: monday, done: [], built: Self.built([:]), calendar: Self.calendar)!
+        #expect(last.block == "Deload" && last.deload && last.index == 3 && !last.isCurrent)
+        #expect(last.days.allSatisfy { !$0.today } && last.stages.map(\.shown) == [false, true])
+        let clamped = PlanWeek(
+            plan: plan, showing: 9, at: monday, done: [], built: Self.built([:]), calendar: Self.calendar)!
+        #expect(clamped.index == 3)
     }
 
     @Test func aPhaseSplitAroundARecoveryWeekIsOneStage() {
@@ -65,26 +102,34 @@ struct PlanWeekTests {
                 Block(name: "Peak", weeks: [week, week]), Block(name: "Deload", deload: true, weeks: [week]),
             ])
         let fifth = monday.addingTimeInterval(4 * 7 * 86_400)
-        let stages = PlanWeek(plan: split, at: fifth, done: [], names: [:], calendar: Self.calendar)!.stages
+        let stages = PlanWeek(plan: split, at: fifth, done: [], built: { _ in nil }, calendar: Self.calendar)!.stages
         #expect(stages.map(\.name) == ["Base", "Deload 1", "Peak", "Deload"])
         #expect(stages.map(\.weeks) == [5, 1, 2, 1] && stages.map(\.current) == [true, false, false, false])
+        #expect(stages.map(\.first) == [0, 5, 6, 8])
     }
 
     @Test func nothingAfterThePlan() {
         let (plan, _, _) = plan()
         #expect(
             PlanWeek(
-                plan: plan, at: monday.addingTimeInterval(40 * 86_400), done: [], names: [:], calendar: Self.calendar)
+                plan: plan, at: monday.addingTimeInterval(40 * 86_400), done: [], built: { _ in nil },
+                calendar: Self.calendar)
                 == nil)
+    }
+
+    @Test func longBlockNamesSplitIntoTileAndTheme() {
+        #expect(PlanView.split("Block 1: Max hangs") == ("Block 1", "Max hangs"))
+        #expect(PlanView.split("Deload") == ("Deload", "Deload"))
     }
 
     @Test func renders() {
         let (plan, a, _) = plan()
-        let week = PlanWeek(plan: plan, at: monday, done: [a.id], names: [:], calendar: Self.calendar)
+        let week = PlanWeek(plan: plan, at: monday, done: [a.id], built: Self.built([:]), calendar: Self.calendar)
         #expect(
             ImageRenderer(
                 content: PlanView(
-                    week: week, open: { _ in }, openStage: { _ in }, played: {}, change: { _ in }, edit: {}
+                    week: week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+                    change: { _ in }, edit: {}
                 )
                 .frame(
                     width: 390, height: 844)
@@ -93,7 +138,8 @@ struct PlanWeekTests {
         #expect(
             ImageRenderer(
                 content: PlanView(
-                    week: nil, open: { _ in }, openStage: { _ in }, played: {}, change: { _ in }, edit: {}
+                    week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+                    change: { _ in }, edit: {}
                 )
                 .frame(
                     width: 390, height: 844)

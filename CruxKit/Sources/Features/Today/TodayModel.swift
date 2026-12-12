@@ -21,15 +21,16 @@ public struct TodaySession: Equatable, Sendable {
 public final class TodayModel {
     public private(set) var setup: Setup
     public private(set) var today: TodaySession?
-    /// The Plan tab's view of the current week.
+    /// The Plan tab's week on screen.
     public private(set) var week: PlanWeek?
+    /// The Plan tab's week on screen, over the whole plan; nil follows this week.
+    var shownWeek: Int?
+    var done: Set<Session.ID> = []
     /// Today's planned session is logged, so today reads as done rather than rest.
     public private(set) var trainedToday = false
-    /// The Plan tab's opened day this week, and its session as built for the current location.
+    /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
     public private(set) var openDay: Weekday?
     public private(set) var dayPlan: TodayPlan?
-    /// The Plan tab's opened block, by index.
-    public private(set) var openBlock: Int?
     /// The location chips are open under the pill.
     public private(set) var choosingPlace = false
     let programs: [Program]
@@ -110,24 +111,34 @@ public final class TodayModel {
     }
 
     public func refresh() async {
-        let done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
+        done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
         today = build(skipping: done)
+        showWeek()
         dayPlan = openDay.flatMap(dayPlan(for:))
         trainedToday =
             plan.next(from: now(), calendar: calendar).map {
                 calendar.isDate($0.date, inSameDayAs: now()) && done.contains($0.session.id)
             } ?? false
-        week = PlanWeek(
-            plan: plan, at: now(), done: done, names: library.mapValues(\.name), calendar: calendar)
     }
 
-    /// Opens a block of the plan on the Plan tab, or closes it when it's already open.
-    @discardableResult public func open(block: Int) -> Task<Void, Never>? {
-        guard openBlock != block else {
-            openBlock = nil
-            return nil
-        }
-        openBlock = block
+    func showWeek() {
+        week = PlanWeek(
+            plan: plan, showing: shownWeek, at: now(), done: done, built: { built($0)?.plan }, calendar: calendar)
+    }
+
+    /// Steps the Plan tab a week back or on, within the plan.
+    @discardableResult public func step(_ by: Int) -> Task<Void, Never>? {
+        guard let week, (0..<week.total).contains(week.index + by) else { return nil }
+        shownWeek = week.index + by
+        showWeek()
+        return Task { [usage] in await usage.record(.planWeekStepped) }
+    }
+
+    /// Shows a block's first week on the Plan tab.
+    @discardableResult public func show(stage: Int) -> Task<Void, Never>? {
+        guard let first = week?.stages[stage].first else { return nil }
+        shownWeek = first
+        showWeek()
         return Task { [usage] in await usage.record(.planBlockOpened) }
     }
 
@@ -137,23 +148,21 @@ public final class TodayModel {
         trainedToday ? nil : Task { [usage] in await usage.record(.trainedOnRestDay) }
     }
 
-    /// This week's session on `day`, as the current location can run it.
+    /// The shown week's session on `day`, as the current location can run it.
     func dayPlan(for day: Weekday) -> TodayPlan? {
-        plan.position(at: now(), calendar: calendar).flatMap { at in
-            plan.blocks[at.block].weeks[at.week].sessions.first { $0.day == day }
-        }.flatMap { built($0)?.plan }
+        week.flatMap { plan.weeks[$0.index].sessions.first { $0.day == day } }.flatMap { built($0)?.plan }
     }
 
-    /// Opens a day of this week on the Plan tab, or closes it when it's already open.
+    /// Opens a day of the shown week as a sheet.
     @discardableResult public func open(_ day: Weekday) -> Task<Void, Never>? {
-        guard openDay != day else {
-            openDay = nil
-            dayPlan = nil
-            return nil
-        }
         openDay = day
         dayPlan = dayPlan(for: day)
         return Task { [usage] in await usage.record(.planDayOpened) }
+    }
+
+    public func closeDay() {
+        openDay = nil
+        dayPlan = nil
     }
 
     public func videoOpened() {

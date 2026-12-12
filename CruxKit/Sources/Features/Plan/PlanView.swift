@@ -1,15 +1,16 @@
 import Domain
 import SwiftUI
 
-/// Plan tab (design 7): where you are in the block and what this week holds. Tapping a session opens its
-/// exercises as built for the current place. Edit plan reopens the setup.
+/// Plan tab: every block as a tile, any week stepped with ‹ ›, each day a short focus and its minutes. A day opens
+/// as a sheet with its two parts. Edit plan reopens the setup.
 public struct PlanView: View {
     let week: PlanWeek?
     let openDay: Weekday?
     let dayPlan: TodayPlan?
     let open: (Weekday) -> Void
-    let openBlock: Int?
-    let openStage: (Int) -> Void
+    let close: () -> Void
+    let step: (Int) -> Void
+    let showStage: (Int) -> Void
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
@@ -17,16 +18,17 @@ public struct PlanView: View {
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
-        openBlock: Int? = nil, openStage: @escaping (Int) -> Void, played: @escaping () -> Void,
-        change: @escaping (TodayPlan.Change) -> Void, removed: [(slot: Exercise.ID, name: String)] = [],
-        edit: @escaping () -> Void
+        close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
+        played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
+        removed: [(slot: Exercise.ID, name: String)] = [], edit: @escaping () -> Void
     ) {
         self.week = week
         self.openDay = openDay
         self.dayPlan = dayPlan
         self.open = open
-        self.openBlock = openBlock
-        self.openStage = openStage
+        self.close = close
+        self.step = step
+        self.showStage = showStage
         self.played = played
         self.change = change
         self.removed = removed
@@ -48,144 +50,185 @@ public struct PlanView: View {
             .background(Palette.bg)
         }
         .background(Palette.bg)
+        .sheet(isPresented: Binding(get: isOpen, set: dismiss), content: sheet)
     }
 
-    var content: some View {
-        VStack(alignment: .leading, spacing: Space.l) {
-            if let week {
-                Text("\(week.block) · week \(week.week) of \(week.weeks)")
-                    .font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
-                    .foregroundStyle(week.deload ? Palette.rest : Palette.accent)
-                Text("This week").font(.title.bold()).foregroundStyle(Palette.text)
-                HStack(spacing: Space.xs) {
-                    ForEach(week.days, id: \.weekday) { DayMark(day: $0) }
+    @ViewBuilder var content: some View {
+        if let week {
+            VStack(alignment: .leading, spacing: Space.l) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Plan").font(.largeTitle.bold()).foregroundStyle(Palette.text)
+                    Spacer()
+                    Pill(text: "\(week.total) wks", tint: Palette.muted)
                 }
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(week.sessions, id: \.day) { item in
-                        Button(action: select(item.day)) { row(item) }
-                        if item.day == openDay { detail }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: Space.s) {
+                        ForEach(Array(week.stages.enumerated()), id: \.offset) { k, stage in
+                            Button(action: select(stage: k)) { Self.tile(stage) }
+                        }
                     }
                 }
-                .padding(.horizontal, Space.l)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
-                Text("Block").font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
-                    .foregroundStyle(Palette.muted)
-                HStack(spacing: Space.xs) {
-                    ForEach(Array(week.progress.enumerated()), id: \.offset) { _, share in
-                        Track(shape: Bar(width: 6), progress: share, tint: Palette.accent, lineWidth: 6)
-                            .frame(height: 6)
-                    }
-                }
-                .accessibilityLabel("Week \(week.week) of \(week.weeks)")
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(week.stages.enumerated()), id: \.offset) { k, stage in
-                        Button(action: select(block: k)) { stageRow(stage, open: k == openBlock) }
-                        if k == openBlock {
-                            Text(stage.names.joined(separator: ", ")).font(.subheadline)
-                                .foregroundStyle(Palette.muted).padding(.bottom, Space.m)
+                header(week)
+                VStack(spacing: 0) {
+                    ForEach(week.days, id: \.weekday) { day in
+                        if day.focus != nil {
+                            Button(action: select(day.weekday)) { Self.row(day) }
+                        } else {
+                            Self.row(day)
                         }
                     }
                 }
                 .padding(.horizontal, Space.l)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
-                if !removed.isEmpty {
-                    Text("Removed").font(.caption.weight(.semibold)).tracking(1).textCase(.uppercase)
-                        .foregroundStyle(Palette.muted)
-                    ForEach(removed, id: \.slot) { item in
-                        HStack {
-                            Text(item.name).foregroundStyle(Palette.muted)
-                            Spacer(minLength: 0)
-                            Button(
-                                "Restore \(item.name)", systemImage: "arrow.uturn.backward", action: restore(item.slot)
-                            )
-                            .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
-                            .frame(minWidth: Target.standard, minHeight: Target.standard)
-                        }
-                    }
-                }
-            } else {
+                removedRows
+            }
+        } else {
+            VStack(alignment: .leading, spacing: Space.l) {
                 Text("No plan").font(.title.bold()).foregroundStyle(Palette.text)
                 Text("Nothing is planned. Edit the plan to add a goal or research one.").foregroundStyle(Palette.muted)
             }
         }
     }
 
+    func header(_ week: PlanWeek) -> some View {
+        HStack(spacing: Space.s) {
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(Self.split(week.block).theme).font(.subheadline.weight(.semibold))
+                    .foregroundStyle(week.deload ? Palette.rest : Palette.accent)
+                Text("Week \(week.index + 1) of \(week.total)").font(.title3.bold()).foregroundStyle(Palette.text)
+            }
+            Spacer()
+            Button("Previous week", systemImage: "chevron.left", action: back).disabled(week.index == 0)
+                .frame(minWidth: Target.standard, minHeight: Target.standard)
+            Button("Next week", systemImage: "chevron.right", action: on).disabled(week.index + 1 == week.total)
+                .frame(minWidth: Target.standard, minHeight: Target.standard)
+        }
+        .labelStyle(.iconOnly).foregroundStyle(Palette.text)
+    }
+
+    @ViewBuilder var removedRows: some View {
+        if !removed.isEmpty {
+            Text("Removed").font(.caption.weight(.semibold)).tracking(1).textCase(.uppercase)
+                .foregroundStyle(Palette.muted)
+            ForEach(removed, id: \.slot) { item in
+                HStack {
+                    Text(item.name).foregroundStyle(Palette.muted)
+                    Spacer(minLength: 0)
+                    Button("Restore \(item.name)", systemImage: "arrow.uturn.backward", action: restore(item.slot))
+                        .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
+                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                }
+            }
+        }
+    }
+
+    /// A block: the current one outlined in lime, recovery in blue, the one on screen filled.
+    static func tile(_ stage: PlanWeek.Stage) -> some View {
+        let last = stage.first + stage.weeks
+        return VStack(alignment: .leading, spacing: Space.xs) {
+            Text(split(stage.name).label).font(.subheadline.weight(.semibold)).lineLimit(1)
+                .foregroundStyle(stage.deload ? Palette.rest : stage.current ? Palette.accent : Palette.text)
+            Text(stage.weeks == 1 ? "wk \(last)" : "wk \(stage.first + 1)–\(last)")
+                .font(.caption.monospacedDigit()).foregroundStyle(Palette.muted)
+        }
+        .padding(.horizontal, Space.m).padding(.vertical, Space.s)
+        .frame(minWidth: 72, minHeight: Target.standard, alignment: .leading)
+        .background(stage.shown ? Palette.surface2 : Palette.surface, in: RoundedRectangle(cornerRadius: Radius.s))
+        .overlay(
+            RoundedRectangle(cornerRadius: Radius.s).stroke(stage.current ? Palette.accent : .clear, lineWidth: 1.5)
+        )
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(stage.current ? "Current" : "")
+    }
+
+    /// "Tue  Limit bouldering + max hangs, mobility  105m ›"; rest days ghosted.
+    static func row(_ day: PlanWeek.Day) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
+            Text(DayMark.short(day.weekday)).font(.subheadline.weight(.semibold))
+                .foregroundStyle(day.today ? Palette.accent : Palette.muted).frame(width: 40, alignment: .leading)
+            if let focus = day.focus {
+                Text(
+                    "\(Text(focus).foregroundStyle(day.done ? Palette.muted : Palette.text))\(Text(Self.extra(day)).foregroundStyle(Palette.muted))"
+                )
+                .lineLimit(2).multilineTextAlignment(.leading)
+                Spacer(minLength: Space.s)
+                if day.done {
+                    Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
+                }
+                Text("\(day.minutes)m").font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.ghost)
+            } else {
+                Text("Rest").foregroundStyle(Palette.ghost)
+                Spacer(minLength: 0)
+            }
+        }
+        .padding(.vertical, Space.m)
+        .frame(minHeight: Target.standard)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// "Block 1: Max finger strength" → tile "Block 1", header "Max finger strength"; other names are both.
+    static func split(_ name: String) -> (label: String, theme: String) {
+        guard let colon = name.firstIndex(of: ":") else { return (name, name) }
+        return (String(name[..<colon]), name[name.index(after: colon)...].trimmingCharacters(in: .whitespaces))
+    }
+
+    static func extra(_ day: PlanWeek.Day) -> String {
+        day.extra.isEmpty ? "" : " + " + day.extra
+    }
+
+    /// The opened day: date and block, its focus and minutes, then its parts. Swipe down to close.
+    func sheet() -> some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            if let week, let day = week.days.first(where: { $0.weekday == openDay }) {
+                Text(
+                    day.date.formatted(.dateTime.weekday(.abbreviated).day().month()) + " · "
+                        + Self.split(week.block).label
+                )
+                .font(.caption.weight(.semibold)).tracking(1).textCase(.uppercase).foregroundStyle(Palette.muted)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(day.focus ?? "").font(.title.bold()).foregroundStyle(Palette.text)
+                    Spacer()
+                    Pill(text: "\(day.minutes)m", tint: Palette.accent)
+                }
+            }
+            if let dayPlan, !dayPlan.rows.isEmpty {
+                PartsList(plan: dayPlan, played: played, change: change)
+            } else {
+                Text("Nothing here can be done with the equipment ticked for this place.")
+                    .foregroundStyle(Palette.muted)
+                Spacer()
+            }
+        }
+        .padding(.horizontal, Space.l).padding(.top, Space.xl)
+        .background(Palette.bg)
+        .presentationDragIndicator(.visible)
+    }
+
+    func isOpen() -> Bool { openDay != nil }
+
+    func dismiss(_ shown: Bool) {
+        if !shown { close() }
+    }
+
+    func back() { step(-1) }
+
+    func on() { step(1) }
+
     func select(_ day: Weekday) -> () -> Void {
         { open(day) }
     }
 
-    func select(block: Int) -> () -> Void {
-        { openStage(block) }
+    func select(stage: Int) -> () -> Void {
+        { showStage(stage) }
     }
 
     func restore(_ slot: Exercise.ID) -> () -> Void {
         { change(.restore(slot: slot)) }
     }
-
-    func stageRow(_ stage: PlanWeek.Stage, open: Bool) -> some View {
-        HStack(spacing: Space.m) {
-            Circle().fill(stage.current ? Palette.accent : stage.deload ? Palette.rest : Palette.ghost)
-                .frame(width: 8, height: 8)
-            Text(stage.name).foregroundStyle(Palette.text).multilineTextAlignment(.leading)
-            Spacer(minLength: 0)
-            Text(stage.weeks == 1 ? "1 week" : "\(stage.weeks) weeks").font(.subheadline.monospacedDigit())
-                .foregroundStyle(Palette.muted)
-            Image(systemName: open ? "chevron.up" : "chevron.down").foregroundStyle(Palette.muted)
-        }
-        .padding(.vertical, Space.m)
-        .frame(minHeight: Target.standard)
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(stage.current ? "Current" : "")
-    }
-
-    func row(_ item: PlanWeek.Item) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-            Text(DayMark.short(item.day)).font(.headline).foregroundStyle(Palette.muted)
-                .frame(width: 44, alignment: .leading)
-            Text(item.names).foregroundStyle(item.done ? Palette.muted : Palette.text)
-                .multilineTextAlignment(.leading)
-            Spacer(minLength: 0)
-            if item.done {
-                Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
-            }
-            Image(systemName: item.day == openDay ? "chevron.up" : "chevron.down").foregroundStyle(Palette.muted)
-        }
-        .padding(.vertical, Space.m)
-        .frame(minHeight: Target.standard)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// The opened day's exercises, or why there are none.
-    @ViewBuilder var detail: some View {
-        if let dayPlan, !dayPlan.rows.isEmpty {
-            Text("\(dayPlan.minutes) min at \(dayPlan.location)").font(.subheadline).foregroundStyle(Palette.muted)
-            ForEach(Array(dayPlan.rows.enumerated()), id: \.offset) { _, row in
-                TodayRow(row: row, played: played, change: change)
-            }
-        } else {
-            Text("Nothing here can be done with the equipment ticked for this place.").font(.subheadline)
-                .foregroundStyle(Palette.muted).padding(.vertical, Space.m)
-        }
-    }
 }
 
-/// One day in the week strip: filled when planned, ticked when done, outlined today.
-struct DayMark: View {
-    let day: PlanWeek.Day
-
-    var body: some View {
-        Text(Self.short(day.weekday).prefix(1))
-            .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: Target.standard)
-            .foregroundStyle(day.planned ? Palette.bg : Palette.muted)
-            .background(
-                day.done ? Palette.muted : day.planned ? Palette.accent : Palette.surface2,
-                in: RoundedRectangle(cornerRadius: Radius.s)
-            )
-            .overlay(RoundedRectangle(cornerRadius: Radius.s).stroke(day.today ? Palette.text : .clear, lineWidth: 2))
-            .accessibilityLabel(Self.short(day.weekday) + (day.planned ? (day.done ? ", done" : ", planned") : ""))
-    }
-
+enum DayMark {
     static func short(_ day: Weekday) -> String {
         ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day.rawValue - 1]
     }
