@@ -316,7 +316,7 @@
       ],
       "demand" : "rehab",
       "id" : "putty-grip-squeeze",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/putty-squeeze",
+      "media" : "https:\/\/www.youtube.com\/watch?v=3O5o5oRf_dY",
       "mode" : "timed",
       "name" : "Gentle putty grip squeeze hold",
       "regions" : [
@@ -463,7 +463,7 @@
       ],
       "demand" : "rehab",
       "id" : "reverse-wrist-curl",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-extension-with-dumbbell",
+      "media" : "https:\/\/www.youtube.com\/watch?v=eiOp3hxJVkw",
       "mode" : "reps",
       "name" : "Reverse wrist curl (wrist extension)",
       "regions" : [
@@ -702,7 +702,7 @@
       ],
       "demand" : "rehab",
       "id" : "reverse-curl",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/reverse-curl",
+      "media" : "https:\/\/www.youtube.com\/watch?v=SQuJTsbqz6M",
       "mode" : "reps",
       "name" : "Reverse curl (palm-down curl)",
       "regions" : [
@@ -876,7 +876,7 @@
       ],
       "demand" : "strength",
       "id" : "prone-ytw",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "media" : "https:\/\/www.youtube.com\/watch?v=doC3f_Kq8oc",
       "mode" : "reps",
       "name" : "Prone Y-T-W raises",
       "regions" : [
@@ -972,7 +972,7 @@
       ],
       "demand" : "strength",
       "id" : "supine-scapular-punch",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/supine-serratus-punch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=ZBmGiYtWMCY",
       "mode" : "reps",
       "name" : "Supine scapular punch",
       "regions" : [

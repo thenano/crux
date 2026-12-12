@@ -850,7 +850,7 @@
       ],
       "demand" : "rehab",
       "id" : "sidelying-external-rotation",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-external-rotation",
+      "media" : "https:\/\/www.youtube.com\/watch?v=TvyzOuzAg9E",
       "mode" : "reps",
       "name" : "Side-lying external rotation",
       "regions" : [
@@ -974,7 +974,7 @@
       ],
       "demand" : "strength",
       "id" : "prone-ytw",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "media" : "https:\/\/www.youtube.com\/watch?v=doC3f_Kq8oc",
       "mode" : "reps",
       "name" : "Prone Y-T-W raises",
       "regions" : [
@@ -1234,7 +1234,7 @@
       ],
       "demand" : "mobility",
       "id" : "doorway-pec-stretch",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/pec-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=069o76BafTk",
       "mode" : "timed",
       "name" : "Doorway pec stretch",
       "regions" : [
@@ -1301,7 +1301,7 @@
       ],
       "demand" : "mobility",
       "id" : "cross-body-stretch",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/cross-body-shoulder-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=KrBCD8Hv-fk",
       "mode" : "timed",
       "name" : "Cross-body shoulder stretch",
       "regions" : [

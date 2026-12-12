@@ -309,7 +309,7 @@
       ],
       "demand" : "strength",
       "id" : "dips",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/tricep-dips",
+      "media" : "https:\/\/www.youtube.com\/watch?v=wU2dsjUiTBo",
       "mode" : "reps",
       "name" : "Dips",
       "regions" : [
@@ -449,7 +449,7 @@
       ],
       "demand" : "rehab",
       "id" : "sidelying-external-rotation",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-external-rotation",
+      "media" : "https:\/\/www.youtube.com\/watch?v=TvyzOuzAg9E",
       "mode" : "reps",
       "name" : "Side-lying external rotation",
       "regions" : [
@@ -700,7 +700,7 @@
       ],
       "demand" : "rehab",
       "id" : "prone-ytw",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "media" : "https:\/\/www.youtube.com\/watch?v=doC3f_Kq8oc",
       "mode" : "reps",
       "name" : "Prone Y-T-W raises",
       "regions" : [
@@ -932,7 +932,7 @@
       ],
       "demand" : "strength",
       "id" : "reverse-wrist-curl",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-extension-with-dumbbell",
+      "media" : "https:\/\/www.youtube.com\/watch?v=eiOp3hxJVkw",
       "mode" : "reps",
       "name" : "Reverse wrist curl (wrist extension)",
       "regions" : [

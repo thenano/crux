@@ -329,7 +329,7 @@
       ],
       "demand" : "rehab",
       "id" : "sidelying-external-rotation",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-external-rotation",
+      "media" : "https:\/\/www.youtube.com\/watch?v=TvyzOuzAg9E",
       "mode" : "reps",
       "name" : "Side-lying external rotation",
       "regions" : [
@@ -550,7 +550,7 @@
       ],
       "demand" : "rehab",
       "id" : "eccentric-scaption",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/eccentric-scaption",
+      "media" : "https:\/\/www.youtube.com\/watch?v=DMWlSS3AlQI",
       "mode" : "reps",
       "name" : "Eccentric scaption raise",
       "regions" : [
@@ -642,7 +642,7 @@
       ],
       "demand" : "strength",
       "id" : "prone-ytw",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "media" : "https:\/\/www.youtube.com\/watch?v=doC3f_Kq8oc",
       "mode" : "reps",
       "name" : "Prone Y-T-W raises",
       "regions" : [
@@ -1195,7 +1195,7 @@
       ],
       "demand" : "rehab",
       "id" : "straight-arm-pulldown",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/straight-arm-pulldown",
+      "media" : "https:\/\/www.youtube.com\/watch?v=MnzsE9ifxLw",
       "mode" : "reps",
       "name" : "Straight-arm pulldown",
       "regions" : [
@@ -1291,7 +1291,7 @@
       ],
       "demand" : "mobility",
       "id" : "cross-body-stretch",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/cross-body-shoulder-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=KrBCD8Hv-fk",
       "mode" : "timed",
       "name" : "Cross-body shoulder stretch",
       "regions" : [

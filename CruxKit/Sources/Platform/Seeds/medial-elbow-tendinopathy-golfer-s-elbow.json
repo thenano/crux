@@ -376,7 +376,7 @@
       ],
       "demand" : "rehab",
       "id" : "wrist-curl",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-flexion-with-dumbbell",
+      "media" : "https:\/\/www.youtube.com\/watch?v=2WV7C6ckmiU",
       "mode" : "reps",
       "name" : "Wrist curl (wrist flexion)",
       "regions" : [
@@ -490,7 +490,7 @@
       ],
       "demand" : "rehab",
       "id" : "forearm-pronation",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/forearm-pronation-with-hammer",
+      "media" : "https:\/\/www.youtube.com\/watch?v=eWJKm0LzPQo",
       "mode" : "reps",
       "name" : "Forearm pronation with lever",
       "regions" : [
