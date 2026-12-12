@@ -515,7 +515,7 @@
       ],
       "demand" : "strength",
       "id" : "face-pull",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/face-pull",
+      "media" : "https:\/\/www.youtube.com\/watch?v=UMGpxwhsy_k",
       "mode" : "reps",
       "name" : "Face pull",
       "regions" : [
@@ -724,7 +724,7 @@
       ],
       "demand" : "strength",
       "id" : "sidelying-forward-flexion",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-flexion",
+      "media" : "https:\/\/www.youtube.com\/watch?v=Yc0Z2ISU3RE",
       "mode" : "reps",
       "name" : "Side-lying forward flexion",
       "regions" : [
@@ -1029,7 +1029,7 @@
       ],
       "demand" : "strength",
       "id" : "band-row",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/resisted-shoulder-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=1mBGjLftGv4",
       "mode" : "reps",
       "name" : "Band row",
       "regions" : [
@@ -1319,7 +1319,7 @@
       ],
       "demand" : "mobility",
       "id" : "sleeper-stretch",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sleeper-stretch",
+      "media" : "https:\/\/www.youtube.com\/watch?v=fCVIDYlRnDw",
       "mode" : "timed",
       "name" : "Modified sleeper stretch",
       "regions" : [

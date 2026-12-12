@@ -422,7 +422,7 @@
       ],
       "demand" : "strength",
       "id" : "barbell-overhead-press",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/military-press",
+      "media" : "https:\/\/www.youtube.com\/watch?v=_RlRDWO2jfg",
       "mode" : "reps",
       "name" : "Barbell overhead press",
       "regions" : [
@@ -662,7 +662,7 @@
       ],
       "demand" : "rehab",
       "id" : "scaption-raise",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/scaption",
+      "media" : "https:\/\/www.youtube.com\/watch?v=VklejzEWeBQ",
       "mode" : "reps",
       "name" : "Scaption raise above 120 degrees",
       "regions" : [
@@ -805,7 +805,7 @@
       ],
       "demand" : "strength",
       "id" : "turkish-get-up",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/turkish-get-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=0bWRPC49-KI",
       "mode" : "reps",
       "name" : "Turkish get-up",
       "regions" : [
