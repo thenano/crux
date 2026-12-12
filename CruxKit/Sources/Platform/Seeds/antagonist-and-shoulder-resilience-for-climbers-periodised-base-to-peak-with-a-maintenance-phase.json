@@ -349,7 +349,6 @@
       ],
       "demand" : "strength",
       "id" : "standing-dumbbell-press",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/standing-dumbbell-shoulder-press",
       "mode" : "reps",
       "name" : "Standing dumbbell overhead press",
       "regions" : [
@@ -388,7 +387,6 @@
       ],
       "demand" : "strength",
       "id" : "seated-dumbbell-press",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/seated-dumbbell-shoulder-press",
       "mode" : "reps",
       "name" : "Seated dumbbell overhead press",
       "regions" : [
@@ -766,7 +764,6 @@
       ],
       "demand" : "rehab",
       "id" : "bent-over-reverse-fly",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/bent-over-reverse-fly",
       "mode" : "reps",
       "name" : "Bent-over reverse fly",
       "regions" : [

@@ -805,7 +805,6 @@
       ],
       "demand" : "strength",
       "id" : "bent-over-reverse-fly",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/bent-over-reverse-fly",
       "mode" : "reps",
       "name" : "Bent-over reverse fly",
       "regions" : [
@@ -1231,7 +1230,6 @@
       ],
       "demand" : "strength",
       "id" : "plank-shoulder-taps",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/plank-shoulder-taps",
       "mode" : "reps",
       "name" : "Plank shoulder taps",
       "regions" : [

@@ -721,7 +721,6 @@
       ],
       "demand" : "strength",
       "id" : "slow-biceps-curl",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/biceps-curl",
       "mode" : "reps",
       "name" : "Slow biceps curl (heavy-slow)",
       "regions" : [
@@ -815,7 +814,6 @@
       ],
       "demand" : "strength",
       "id" : "suspension-biceps-curl",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/bicep-curl",
       "mode" : "reps",
       "name" : "Suspension-trainer biceps curl",
       "regions" : [
@@ -1054,7 +1052,6 @@
       ],
       "demand" : "rehab",
       "id" : "bent-over-reverse-fly",
-      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/bent-over-reverse-fly",
       "mode" : "reps",
       "name" : "Bent-over reverse fly",
       "regions" : [
