@@ -37,11 +37,6 @@ struct SeedPlanTests {
             session.items.contains { Self.base.contains($0.exerciseID) }
         }
         #expect(withBase.allSatisfy { $0.1 <= .seconds(60 * 60) })
-        // Open (PLAN.md): the harder-grade lead alone fills 60-minute sessions, so base work is traded off.
-        withKnownIssue(isIntermittent: true) {
-            #expect(first.contains { $0.items.contains { Self.base.contains($0.exerciseID) } })
-        } when: {
-            broad == .routeHarder
-        }
+        #expect(first.contains { $0.items.contains { Self.base.contains($0.exerciseID) } })
     }
 }
