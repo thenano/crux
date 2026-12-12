@@ -63,7 +63,6 @@ public struct TodayPlan: Equatable, Sendable {
         var order: [Exercise.ID] = []
         var sets: [Exercise.ID: Set<Int>] = [:]
         var first: [Exercise.ID: Step] = [:]
-        var seconds: [SessionPart: Duration] = [:]
         let part = { (id: Exercise.ID) in kinds[id] == .climbing ? SessionPart.climbing : .strength }
         for step in steps {
             if first[step.exerciseID] == nil {
@@ -71,12 +70,14 @@ public struct TodayPlan: Equatable, Sendable {
                 first[step.exerciseID] = step
             }
             sets[step.exerciseID, default: []].insert(step.set)
-            if step.fills == nil {
-                seconds[part(step.exerciseID), default: .zero] += timing.work(step.dose) + (step.recovery ?? .zero)
-            }
+        }
+        // Fillers run inside a rest, so only main sets and their rests take time.
+        let seconds = { (p: SessionPart?) in
+            steps.filter { $0.fills == nil && (p == nil || part($0.exerciseID) == p) }
+                .reduce(Duration.zero) { $0 + timing.work($1.dose) + ($1.recovery ?? .zero) }
         }
         let mins = { (d: Duration) in Int((d / .seconds(60)).rounded(.up)) }
-        minutes = mins(seconds.values.reduce(.zero, +))
+        minutes = mins(seconds(nil))
         // Parts in the order they run; rows within a part in plan order, so a swap keeps its place.
         let parts = order.map(part).reduce(into: [SessionPart]()) { if !$0.contains($1) { $0.append($1) } }
         let rank = { (id: Exercise.ID) in plan.firstIndex(of: id) ?? plan.count + order.firstIndex(of: id)! }
@@ -91,7 +92,7 @@ public struct TodayPlan: Equatable, Sendable {
         }
         let tagged = Array(zip(order.map(part), rows))
         self.parts = parts.map { p in
-            Part(part: p, minutes: mins(seconds[p, default: .zero]), rows: tagged.filter { $0.0 == p }.map(\.1))
+            Part(part: p, minutes: mins(seconds(p)), rows: tagged.filter { $0.0 == p }.map(\.1))
         }
     }
 
