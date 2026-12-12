@@ -1,982 +1,2045 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
-        "eccentric-scaption",
-        "scapular-pull-up",
-        "plank-shoulder-taps",
-        "push-up-plus",
-        "scapular-row",
-        "isometric-external-rotation",
+      "exerciseIDs" : [
+        "full-can-raise",
+        "one-arm-dumbbell-row",
+        "sleeper-stretch",
+        "prone-external-rotation-90",
+        "prone-horizontal-abduction-er",
+        "sidelying-forward-flexion",
+        "sidelying-external-rotation",
+        "knee-push-up-plus",
+        "plank-bird-dog",
+        "band-external-rotation",
         "prone-ytw",
-        "posterior-shoulder-stretch",
-        "external-rotation-90-90",
-        "sidelying-external-rotation"
+        "scapular-ring-row",
+        "scapular-pull-up",
+        "prone-extension",
+        "eccentric-scaption",
+        "push-up-plus",
+        "plank-shoulder-taps",
+        "serratus-wall-slide",
+        "face-pull",
+        "cross-body-stretch",
+        "bent-over-reverse-fly",
+        "band-external-rotation-90-90",
+        "isometric-external-rotation",
+        "wall-push-up-plus",
+        "band-row",
+        "straight-arm-pulldown",
+        "inverted-row",
+        "isometric-external-rotation-supine",
+        "band-external-rotation-scapular-plane"
       ],
-      "grade": 5,
-      "sourceIDs": [
+      "grade" : 5,
+      "sourceIDs" : [
+        "desmeules-2025-rc-cpg",
         "pieters-2020",
         "page-cochrane-2016"
       ],
-      "statement": "Exercise therapy is the first-line treatment for subacromial shoulder pain, which is why the whole program is built from active shoulder exercises. An umbrella review gave a strong recommendation for exercise as the first-line treatment for pain, mobility and function. It also found exercise about as effective as a corticosteroid injection in the short term and as decompression surgery in the long term. Adding manual therapy to exercise may give some extra benefit. The Cochrane review urges caution: in one high-quality trial, manual therapy plus exercise was not clearly better than placebo, and one exercise type was rarely better than another. Expectations should therefore stay modest."
+      "statement" : "The 2025 JOSPT rotator cuff tendinopathy guideline makes exercise therapy the core treatment, with progressive resistance and motor control exercises adjusted to pain tolerance. An umbrella review strongly recommends exercise as first-line care for subacromial pain, about as effective as an injection short term and decompression surgery long term. The Cochrane review adds that one exercise type is rarely better than another, so the slots below offer interchangeable cuff, scapular and serratus exercises and expectations stay modest."
     },
     {
-      "exerciseIDs": [
-        "posterior-shoulder-stretch",
+      "exerciseIDs" : [
+        "eccentric-scaption",
         "push-up-plus",
         "prone-ytw",
-        "scapular-row",
-        "eccentric-scaption",
+        "inverted-row",
+        "cross-body-stretch",
         "sidelying-external-rotation"
       ],
-      "grade": 4,
-      "sourceIDs": [
-        "holmgren-2012"
-      ],
-      "statement": "A specific exercise strategy beat unspecific shoulder and neck exercises for function and pain in people with persistent subacromial impingement, and it reduced how many chose decompression surgery at 3 months. It combined eccentric rotator cuff strengthening, concentric/eccentric exercises for the scapular stabilisers and a posterior shoulder stretch. Phase 2 copies this structure: slow-lowering side-lying external rotation and scaption for the cuff, plus Y-T-W raises, rows and push-up plus for the scapular stabilisers, alongside the cross-body stretch."
-    },
-    {
-      "exerciseIDs": [
-        "scapular-pull-up",
-        "push-up-plus",
-        "prone-ytw",
-        "scapular-row"
-      ],
-      "grade": 4,
-      "sourceIDs": [
-        "diercks-saps-guideline-2014",
-        "pieters-2020",
-        "holmgren-2012"
-      ],
-      "statement": "Scapular stabilisation training is recommended as part of the exercise program for subacromial pain syndrome. In the umbrella review, a scapula-focused approach gave better short-term pain and function than general approaches for up to about 6 weeks. This supports the Y-T-W raises, push-up plus, rows and (in Phase 3) scapular pull-ups. Scapular pull-ups are a climbing-specific progression that load scapular depression while hanging; no trial has tested them directly."
-    },
-    {
-      "exerciseIDs": [
-        "posterior-shoulder-stretch"
-      ],
-      "grade": 3,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
         "holmgren-2012",
-        "diercks-saps-guideline-2014"
+        "petersson-2025"
       ],
-      "statement": "The Holmgren trial's specific program included a posterior shoulder stretch, and the Dutch guideline says muscle stretching may be considered as a supporting treatment. The cross-body stretch is therefore kept as a low-intensity extra, not a main treatment."
+      "statement" : "In a randomised trial of people waiting for decompression surgery, a specific programme of eccentric rotator cuff exercises plus concentric\/eccentric scapular stabiliser exercises improved function and pain more than unspecific exercises and cut surgery from 63% to 20% at 3 months. At 10 years, 35% of the specific-exercise group had chosen surgery versus 65% of controls. Side-lying external rotation, eccentric scaption, Y-T-W raises, rows and the push-up plus follow that cuff-plus-scapula structure, with a posterior shoulder stretch."
     },
     {
-      "exerciseIDs": [
-        "external-rotation-90-90",
-        "plank-shoulder-taps",
+      "exerciseIDs" : [
+        "eccentric-scaption",
+        "serratus-wall-slide",
         "scapular-pull-up",
-        "eccentric-scaption"
+        "prone-external-rotation-90",
+        "plank-bird-dog",
+        "straight-arm-pulldown",
+        "band-external-rotation-90-90",
+        "face-pull",
+        "plank-shoulder-taps"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
         "dutch-saps-guideline-2026"
       ],
-      "statement": "The 2026 Dutch guideline update recommends gradual exercise within sport to raise the load-bearing capacity of the rotator cuff. While symptomatic, it advises limiting long, heavy or frequent overhead and end-range rotation work. This is why overhead and 90/90 positions (90/90 external rotation, scapular pull-ups, shoulder taps) only come in Phase 3, scaption stays at or below shoulder height early on, and load increases step by step. The update also found exercise alone gave similar pain and function to exercise plus a corticosteroid injection, with possibly fewer recurrences. It reserves injection for when pain stops someone from exercising."
+      "statement" : "The 2026 Dutch guideline update recommends gradually loading the rotator cuff within sport and, while symptoms last, limiting long, heavy or frequent overhead and end-range rotation work. So 90\/90 rotation, prone rotation at 90 degrees, overhead wall slides, scapular pull-ups and plank work start only in Phase 3, after overhead lifting is comfortable."
     },
     {
-      "exerciseIDs": [
-        "external-rotation-90-90",
-        "prone-ytw",
-        "scapular-row",
-        "plank-shoulder-taps",
-        "sidelying-external-rotation"
+      "exerciseIDs" : [
+        "isometric-external-rotation",
+        "isometric-external-rotation-supine"
       ],
-      "grade": 2,
-      "sourceIDs": [
-        "hoopers-beta-sis",
+      "grade" : 4,
+      "sourceIDs" : [
+        "clifford-2020-isometric-sr",
+        "dupuis-2018"
+      ],
+      "statement" : "In a systematic review, isometric exercise was not better than ice for pain or function in acute rotator cuff tendinopathy (two small trials), though both groups improved; in one of those trials a 2-week gradual reloading programme and cryotherapy improved equally. Wall and lying isometric external rotation are therefore only a gentle Phase 1 start, interchangeable with each other, and moving cuff exercises take over."
+    },
+    {
+      "exerciseIDs" : [
+        "band-external-rotation",
+        "band-external-rotation-90-90",
+        "prone-external-rotation-90",
+        "prone-horizontal-abduction-er",
+        "sidelying-external-rotation",
+        "band-external-rotation-scapular-plane"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "reinold-2004"
+      ],
+      "statement" : "Of seven external rotation exercises measured with fine-wire EMG, side-lying external rotation gave the highest infraspinatus (62% MVIC) and teres minor (67% MVIC) activity. Standing rotation at 0 degrees with a towel roll, in the scapular plane, at 90 degrees abduction and prone at 90 degrees were the other options tested, which is why they serve as alternatives in the external rotation slots; prone horizontal abduction with external rotation gave the highest supraspinatus activity."
+    },
+    {
+      "exerciseIDs" : [
+        "band-external-rotation-scapular-plane",
+        "band-external-rotation-90-90",
+        "sidelying-external-rotation",
+        "band-external-rotation"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "andersen-2010"
+      ],
+      "statement" : "Elastic tubing and dumbbells produced comparable muscle activation in shoulder external rotation and lateral raise in workers with neck and shoulder pain, so band versions of external rotation are valid swaps for the side-lying dumbbell version."
+    },
+    {
+      "exerciseIDs" : [
+        "prone-horizontal-abduction-er",
+        "prone-ytw",
+        "bent-over-reverse-fly"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "ekstrom-2003"
+      ],
+      "statement" : "The prone overhead raise (Y) maximally activated the lower trapezius, and horizontal extension with external rotation (prone T) maximally activated the middle trapezius; the bent-over reverse fly reproduces that horizontal extension movement."
+    },
+    {
+      "exerciseIDs" : [
+        "knee-push-up-plus",
+        "wall-push-up-plus",
+        "push-up-plus"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "ludewig-2004"
+      ],
+      "statement" : "In healthy people and those with mild shoulder dysfunction, the standard push-up plus gave the highest serratus anterior activation with the lowest upper trapezius to serratus ratio; knee and wall versions activate serratus with less load and serve as a progression."
+    },
+    {
+      "exerciseIDs" : [
+        "wall-push-up-plus",
+        "serratus-wall-slide"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "hardwick-2006"
+      ],
+      "statement" : "Serratus anterior activity was similar in the wall slide, the wall push-up plus and scapular-plane elevation at 90 degrees, and wall slide activity rose above 90 degrees, so the wall slide is an interchangeable serratus option once overhead range is comfortable."
+    },
+    {
+      "exerciseIDs" : [
+        "cross-body-stretch",
+        "sleeper-stretch"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "mcclure-2007",
+        "sudhan-2023"
+      ],
+      "statement" : "In a randomised trial in people with posterior shoulder tightness, the cross-body stretch (5 x 30 s daily for 4 weeks) increased internal rotation more than control, while the sleeper stretch gain was not significant; in tennis players the modified sleeper and cross-body stretches improved range and function equally. The cross-body stretch is the default and the modified sleeper stretch its alternative."
+    },
+    {
+      "exerciseIDs" : [
+        "scapular-ring-row",
+        "inverted-row"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "youdas-2016"
+      ],
+      "statement" : "Bodyweight inverted rows recruit the middle and lower trapezius and posterior deltoid, with grip and leg variants changing demand, so the inverted row is the main horizontal pull and the straight-arm scapular row an easier variant."
+    },
+    {
+      "exerciseIDs" : [
+        "scapular-pull-up",
+        "scapular-ring-row",
+        "straight-arm-pulldown"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "youdas-2010"
+      ],
+      "statement" : "Pull-ups recruit the lower trapezius (45-56% MVIC) and infraspinatus (71-79% MVIC) substantially, so straight-arm scapular work (scapular pull-ups, straight-arm pulldowns, scapular rows) is used as low-load preparation for the scapular muscles climbing relies on. This is an inference from EMG, not an outcome trial."
+    },
+    {
+      "exerciseIDs" : [
+        "push-up-plus",
+        "scapular-pull-up",
+        "plank-shoulder-taps",
+        "plank-bird-dog"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "kozin-2021"
+      ],
+      "statement" : "In a randomised trial in 84 student climbers, a programme of closed-chain, eccentric and strength exercises cut the shoulder injury rate from 3.2 to 0.5 per 1000 exposures. Plank shoulder taps, plank bird dogs, push-up plus and scapular pull-ups are closed-chain options in that spirit (the exact protocol exercises are not reported in the abstract)."
+    },
+    {
+      "exerciseIDs" : [
+        "plank-bird-dog",
+        "one-arm-dumbbell-row",
+        "band-row",
+        "band-external-rotation-90-90",
+        "face-pull",
+        "band-external-rotation",
+        "plank-shoulder-taps"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
         "hoopers-beta-shoulder-circuit"
       ],
-      "statement": "A climbing physiotherapist (practitioner source) notes that external rotator strength is often lacking in overhead athletes, and that scapular dyskinesis and repeated overhead loading are risk factors for impingement in climbers. His band and bodyweight shoulder circuit for climbers includes external rotation at 90 degrees of abduction, W raises, rows and plank shoulder taps. These were used as the no-equipment, climbing-specific progressions in Phases 3-4."
+      "statement" : "A climbing physiotherapist's band-and-bodyweight shoulder circuit (practitioner source) includes band external rotation with scapular retraction, single-arm low rows, external rotation at 90 degrees, face pulls, plank shoulder taps and plank bird dogs, at 8-12 reps (20 taps), which supports these as climbing-specific options; the one-arm dumbbell row and band row are loaded versions of the single-arm row."
     },
     {
-      "exerciseIDs": [
-        "sidelying-external-rotation",
-        "eccentric-scaption",
-        "isometric-external-rotation"
+      "exerciseIDs" : [
+        "face-pull",
+        "band-external-rotation-90-90",
+        "prone-external-rotation-90"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "hooper-2020-er"
+      ],
+      "statement" : "A climbing physiotherapist (practitioner source) presents face pulls and 90\/90 external rotation among external rotator exercises for climbers, with strength-biased cuff work at 3-4 sets of about 8 reps and endurance-biased work at 3-4 sets of about 20."
+    },
+    {
+      "exerciseIDs" : [
+        "eccentric-scaption",
+        "sidelying-external-rotation",
+        "isometric-external-rotation",
+        "prone-ytw"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
         "hoopers-beta-sis",
         "dutch-saps-guideline-2026"
       ],
-      "statement": "Practitioner and guideline sources both stress ruling out other problems before following a self-guided impingement program. Real weakness, especially in external rotation, a drop-arm sign, or pain that started with trauma may point to a rotator cuff tear, and multiple clinical tests are needed to exclude tears and labral or biceps problems. If any of these appear during the early cuff exercises, stop and get a professional assessment rather than progressing the load."
+      "statement" : "A climbing physiotherapist (practitioner source) notes that external rotator strength is often lacking in overhead athletes and that scapular dyskinesis is a risk factor for impingement in climbers. Real weakness, especially in external rotation, a drop-arm sign, or pain that began with trauma may point to a rotator cuff tear and needs a clinician before following this self-guided program."
+    },
+    {
+      "exerciseIDs" : [
+        "plank-shoulder-taps",
+        "sidelying-external-rotation",
+        "scapular-pull-up",
+        "prone-ytw",
+        "inverted-row",
+        "push-up-plus"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "kassiano-2022"
+      ],
+      "statement" : "Systematic exercise variation can help strength while excessive random rotation can hurt it, so cuff, scaption, row, serratus and stretch basics hold for the whole plan and the scapular accessories (Y-T-W family, scapular pull-up family, plank family) rotate between blocks."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [],
-      "cues": [
-        "Stand side-on to a wall with your elbow bent to 90 degrees and a folded towel between your elbow and side",
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Stand side-on to a wall, elbow bent to 90 degrees, folded towel between elbow and side",
         "Press the back of your wrist into the wall at about 30-50% effort and hold",
-        "Keep your shoulder blade gently back and down and do not shrug",
-        "Pain should stay at or below 3/10 during the hold and settle by the next morning"
+        "Keep your shoulder blade gently back and down; do not shrug",
+        "Keep pain at or below 3\/10 and settled by the next morning"
       ],
-      "demand": "rehab",
-      "id": "isometric-external-rotation",
-      "mode": "timed",
-      "name": "Isometric external rotation against a wall",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "isometric-external-rotation",
+      "mode" : "timed",
+      "name" : "Isometric external rotation against a wall",
+      "regions" : [
         "shoulders"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Lie on your good side with a rolled towel under the working elbow and the elbow bent to 90 degrees",
-        "Rotate your forearm up toward the ceiling in about 2 s, then lower it slowly over 3-4 s",
-        "Keep the elbow pinned to the towel and do not roll your trunk backward",
-        "Use no weight first, then a water bottle or light dumbbell"
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "sidelying-external-rotation",
-      "mode": "reps",
-      "name": "Side-lying external rotation (slow lowering)",
-      "regions": [
+      "cues" : [
+        "Lie on your back, elbow at your side and bent to 90 degrees",
+        "Push the back of your wrist into your other hand or a wall at about 30-50% effort",
+        "Hold steadily without shrugging or lifting the elbow",
+        "Keep pain at or below 3\/10 and settled by the next morning"
+      ],
+      "demand" : "rehab",
+      "id" : "isometric-external-rotation-supine",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/isometric-shoulder-external-rotation",
+      "mode" : "timed",
+      "name" : "Isometric external rotation lying on your back",
+      "regions" : [
         "shoulders"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie on your good side, rolled towel under the working elbow, elbow bent to 90 degrees",
+        "Rotate the forearm up in about 2 s, lower over 3-4 s",
+        "Keep the elbow pinned and do not roll your trunk back",
+        "Start with no weight, then a water bottle or light dumbbell"
+      ],
+      "demand" : "rehab",
+      "id" : "sidelying-external-rotation",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-external-rotation",
+      "mode" : "reps",
+      "name" : "Side-lying external rotation",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "dumbbell"
+          "equipment" : [
+
           ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
-            "band"
-          ],
-          "load": "band"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Raise your arm with the thumb up, about 30 degrees forward of straight out to the side",
-        "Lift only to shoulder height, or lower if that range is painful",
-        "Lower slowly over 3-4 s",
-        "Keep your shoulder blade set and avoid shrugging"
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "eccentric-scaption",
-      "mode": "reps",
-      "name": "Eccentric scaption raise",
-      "regions": [
+      "cues" : [
+        "Stand with elbows at your sides bent to 90 degrees, band in both hands",
+        "Rotate the forearms out while drawing the shoulder blades gently back",
+        "Keep the elbows touching your sides; a towel roll helps",
+        "Return slowly over 3 s"
+      ],
+      "demand" : "rehab",
+      "id" : "band-external-rotation",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/resisted-shoulder-external-rotation",
+      "mode" : "reps",
+      "name" : "Band external rotation with scapular retraction",
+      "regions" : [
         "shoulders"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Raise the elbow about 45 degrees out to the side and slightly forward, elbow bent to 90 degrees",
+        "Rotate the forearm up and back against the band",
+        "Keep the elbow height steady and do not shrug",
+        "Lower slowly over 3 s"
+      ],
+      "demand" : "rehab",
+      "id" : "band-external-rotation-scapular-plane",
+      "mode" : "reps",
+      "name" : "Band external rotation in the scapular plane",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Arm out to the side at 90 degrees, elbow bent to 90 degrees, band anchored in front",
+        "Rotate the forearm up and back without letting the elbow drop or the shoulder hike",
+        "Lower over 3 s",
+        "Only use this position once overhead work is comfortable"
+      ],
+      "demand" : "strength",
+      "id" : "band-external-rotation-90-90",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/resisted-shoulder-external-rotation-at-90-degrees-abduction",
+      "mode" : "reps",
+      "name" : "Band external rotation at 90\/90",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down on a bench, upper arm out at 90 degrees, elbow bent so the forearm hangs down",
+        "Rotate the forearm up toward the ceiling without lifting the elbow",
+        "Lower over 3 s",
+        "Start with no weight"
+      ],
+      "demand" : "strength",
+      "id" : "prone-external-rotation-90",
+      "mode" : "reps",
+      "name" : "Prone external rotation at 90 degrees",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
-        },
-        {
-          "equipment": [],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "dumbbell"
-          ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
-            "band"
-          ],
-          "load": "band"
+          "load" : "weight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Lie face down on the floor or a bench with your forehead supported",
-        "Draw your shoulder blades back and down, then lift your arms into a Y, then a T, then a W shape",
-        "Thumbs point up, the movement is small and controlled, and hold each position for 1 s",
-        "Keep your lower back relaxed and do not arch to gain height"
+      "contraindications" : [
+
       ],
-      "demand": "strength",
-      "id": "prone-ytw",
-      "mode": "reps",
-      "name": "Prone Y-T-W raises",
-      "regions": [
-        "shoulders",
-        "pull"
+      "cues" : [
+        "Band or cable at face height, hands thumb-back",
+        "Pull toward your face, elbows high, finishing with hands beside your ears",
+        "Squeeze shoulder blades back without arching your back",
+        "Return slowly"
       ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "water-bottle"
-          ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
-            "dumbbell"
-          ],
-          "load": "weight"
-        },
-        {
-          "equipment": [
-            "band"
-          ],
-          "load": "band"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "At the top of the push-up, push the floor or wall away so your shoulder blades spread around your ribs",
-        "Keep your elbows at about 45 degrees and your body in a straight line",
-        "Progress from wall to incline to knees to full push-up",
-        "Do not let your shoulder blades wing or sag between reps"
-      ],
-      "demand": "strength",
-      "id": "push-up-plus",
-      "mode": "reps",
-      "name": "Push-up plus (serratus push-up)",
-      "regions": [
-        "push",
-        "shoulders",
-        "core"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "rings"
-          ],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Start each rep by drawing your shoulder blades back and down, then bend your elbows",
-        "Keep your elbows at about 45 degrees from your body and pause 1 s at the end",
-        "No equipment: do an inverted row under a sturdy table",
-        "Lower slowly and do not let your shoulders roll forward"
-      ],
-      "demand": "strength",
-      "id": "scapular-row",
-      "mode": "reps",
-      "name": "Scapular row (inverted row or band row)",
-      "regions": [
-        "shoulders",
-        "pull"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "sturdy-table"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "band"
-          ],
-          "load": "band"
-        },
-        {
-          "equipment": [
-            "rings"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "dumbbell"
-          ],
-          "load": "weight"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Bring your arm across your chest at shoulder height or just below",
-        "Hold your shoulder blade against your ribs so the stretch is felt in the back of the shoulder",
-        "Aim for a gentle stretch only, with no pinching at the front of the shoulder",
-        "Breathe slowly and hold"
-      ],
-      "demand": "mobility",
-      "id": "posterior-shoulder-stretch",
-      "mode": "timed",
-      "name": "Posterior shoulder stretch (cross-body)",
-      "regions": [
-        "shoulders"
-      ],
-      "sided": true,
-      "variants": [
-        {
-          "equipment": [],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [],
-      "cues": [
-        "Lift your arm out to the side to 90 degrees with the elbow bent to 90 degrees",
-        "Rotate your forearm up and back without letting the elbow drop or the shoulder hike",
-        "No equipment: lie face down and lift your forearm toward the ceiling",
-        "Use a slow 3 s lowering and stay below 3/10 pain"
-      ],
-      "demand": "strength",
-      "id": "external-rotation-90-90",
-      "media": "https://www.hoopersbeta.com/library/home-shoulder-circuit-short-version",
-      "mode": "reps",
-      "name": "External rotation at 90/90 (prone or band)",
-      "regions": [
-        "shoulders"
-      ],
-      "sided": true,
-      "variants": [
-        {
-          "equipment": [],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "band"
-          ],
-          "load": "band"
-        },
-        {
-          "equipment": [
-            "dumbbell"
-          ],
-          "load": "weight"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "elbows",
-        "fingers"
-      ],
-      "cues": [
-        "Hang from a bar or jugs with your arms straight",
-        "Pull your shoulder blades down and slightly back to lift your body a few centimetres, keeping your elbows straight",
-        "Pause 1-2 s, then lower with control into an active hang, not a passive dead hang",
-        "Use your feet on a box or the ground to take off some load if needed"
-      ],
-      "demand": "strength",
-      "id": "scapular-pull-up",
-      "mode": "reps",
-      "name": "Scapular pull-up (hang shrug)",
-      "regions": [
+      "demand" : "strength",
+      "id" : "face-pull",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/face-pull",
+      "mode" : "reps",
+      "name" : "Face pull",
+      "regions" : [
         "pull",
         "shoulders"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
-            "pull-up-bar"
+          "equipment" : [
+            "band"
           ],
-          "load": "bodyweight"
+          "load" : "band"
         },
         {
-          "equipment": [
-            "hangboard"
+          "equipment" : [
+            "cable-machine"
           ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "rings"
-          ],
-          "load": "bodyweight"
+          "load" : "weight"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Start in a high plank with your hands under your shoulders and your feet wide",
-        "Tap the opposite shoulder while keeping your hips still",
-        "Push the floor away with the support arm",
-        "Progress by bringing your feet closer together"
+      "contraindications" : [
+
       ],
-      "demand": "strength",
-      "id": "plank-shoulder-taps",
-      "media": "https://www.hoopersbeta.com/library/home-shoulder-circuit-short-version",
-      "mode": "reps",
-      "name": "Plank shoulder taps",
-      "regions": [
+      "cues" : [
+        "Thumb up, arm about 30 degrees forward of straight out to the side",
+        "Lift only to shoulder height, or lower if that range is painful",
+        "Lower slowly over 3-4 s",
+        "Keep the shoulder blade set; no shrug"
+      ],
+      "demand" : "rehab",
+      "id" : "eccentric-scaption",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/eccentric-scaption",
+      "mode" : "reps",
+      "name" : "Eccentric scaption raise",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Thumb up, raise the arm in the scapular plane, about 30 degrees forward of the side",
+        "Stop at shoulder height",
+        "Lower over 2-3 s",
+        "Do not shrug or lean back"
+      ],
+      "demand" : "rehab",
+      "id" : "full-can-raise",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/full-can",
+      "mode" : "reps",
+      "name" : "Full can raise",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down, forehead supported",
+        "Draw shoulder blades back and down, then lift arms into Y, T, then W",
+        "Thumbs up, small controlled lifts, 1 s hold each",
+        "Do not arch your lower back"
+      ],
+      "demand" : "strength",
+      "id" : "prone-ytw",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "mode" : "reps",
+      "name" : "Prone Y-T-W raises",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down on a bench, arm hanging",
+        "Lift the arm out to the side with the thumb pointing up",
+        "Squeeze the shoulder blade toward the spine at the top",
+        "Lower over 2-3 s"
+      ],
+      "demand" : "strength",
+      "id" : "prone-horizontal-abduction-er",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-horizontal-abduction",
+      "mode" : "reps",
+      "name" : "Prone horizontal abduction with external rotation (prone T, thumbs up)",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie on your side, top arm straight along your body",
+        "Lift the straight arm forward and up toward overhead in a pain-free range",
+        "Keep the shoulder blade drawn back and down",
+        "Lower slowly"
+      ],
+      "demand" : "strength",
+      "id" : "sidelying-forward-flexion",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sidelying-shoulder-flexion",
+      "mode" : "reps",
+      "name" : "Side-lying forward flexion",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down on a bench, arm hanging straight",
+        "Lift the straight arm back toward your hip, thumb out",
+        "Squeeze the shoulder blade back and down",
+        "Lower slowly"
+      ],
+      "demand" : "strength",
+      "id" : "prone-extension",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-extension",
+      "mode" : "reps",
+      "name" : "Prone shoulder extension",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hinge at the hips, back flat, arms hanging",
+        "Lift the arms out to the side, thumbs slightly up",
+        "Squeeze shoulder blades together at the top",
+        "Lower over 2-3 s"
+      ],
+      "demand" : "strength",
+      "id" : "bent-over-reverse-fly",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/bent-over-reverse-fly",
+      "mode" : "reps",
+      "name" : "Bent-over reverse fly",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "At the top, push the floor away so the shoulder blades spread around the ribs",
+        "Elbows about 45 degrees, body straight",
+        "Do not let the shoulder blades wing or sag",
+        "Regress to knees or wall if needed"
+      ],
+      "demand" : "strength",
+      "id" : "push-up-plus",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/push-up-plus",
+      "mode" : "reps",
+      "name" : "Push-up plus",
+      "regions" : [
         "shoulders",
         "push",
         "core"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Push-up position on your knees, hands under shoulders",
+        "Do the push-up, then push further so the shoulder blades spread",
+        "Keep a straight line from knees to head",
+        "Do not shrug"
+      ],
+      "demand" : "strength",
+      "id" : "knee-push-up-plus",
+      "mode" : "reps",
+      "name" : "Knee push-up plus",
+      "regions" : [
+        "push",
+        "shoulders",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hands on a wall at shoulder height",
+        "Do a wall push-up, then push further so the shoulder blades spread",
+        "Keep the neck long and shoulders away from your ears",
+        "Move your feet back to make it harder"
+      ],
+      "demand" : "rehab",
+      "id" : "wall-push-up-plus",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wall-push-up-plus",
+      "mode" : "reps",
+      "name" : "Wall push-up plus",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Forearms on a wall, a foam roller or towel under them",
+        "Lean in slightly and slide the forearms up the wall",
+        "Let the shoulder blades rotate up and around the ribs",
+        "Stop before any pinch; slide back down slowly"
+      ],
+      "demand" : "strength",
+      "id" : "serratus-wall-slide",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wall-slide-with-foam-roller",
+      "mode" : "reps",
+      "name" : "Serratus wall slide",
+      "regions" : [
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "foam-roller"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "towel"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Body straight, glutes tight",
+        "Start each rep by drawing the shoulder blades back and down, then pull your chest up",
+        "Pause 1 s at the top, lower slowly",
+        "More upright is easier; a sturdy table works"
+      ],
+      "demand" : "strength",
+      "id" : "inverted-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=TNmIC0slenQ",
+      "mode" : "reps",
+      "name" : "Inverted row",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "table"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "barbell",
+            "rack"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Band anchored at chest height or around your feet while seated",
+        "Draw the shoulder blades back first, then pull the elbows to your sides",
+        "Pause 1 s, return slowly",
+        "Do not shrug or lean back"
+      ],
+      "demand" : "strength",
+      "id" : "band-row",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/resisted-shoulder-row",
+      "mode" : "reps",
+      "name" : "Band row",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Knee and hand on a bench, back flat",
+        "Shoulder blade back and down, then elbow toward the hip",
+        "No torso twist",
+        "Lower slowly"
+      ],
+      "demand" : "strength",
+      "id" : "one-arm-dumbbell-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=PlxHFuOgtSc",
+      "mode" : "reps",
+      "name" : "One-arm dumbbell row",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell",
+            "bench"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "kettlebell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Inverted row position, arms straight",
+        "Squeeze shoulder blades together and down",
+        "Slow return"
+      ],
+      "demand" : "rehab",
+      "id" : "scapular-ring-row",
+      "mode" : "reps",
+      "name" : "Scapular row",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "suspension-trainer"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "barbell",
+            "rack"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Hang from a bar or jugs with straight arms",
+        "Pull the shoulder blades down and slightly back to lift a few centimetres, elbows straight",
+        "Pause 1-2 s, lower into an active hang",
+        "Keep feet on a box to unload if needed"
+      ],
+      "demand" : "rehab",
+      "id" : "scapular-pull-up",
+      "media" : "https:\/\/www.youtube.com\/watch?v=d0DVd2V0n7A",
+      "mode" : "reps",
+      "name" : "Scapular pull-up",
+      "regions" : [
+        "pull",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "pull-up-bar"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "pull-up-bar",
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Arms straight, slight hip hinge",
+        "Start by setting the shoulder blades down, then sweep hands to thighs",
+        "No shrugging",
+        "Return slowly to about shoulder height"
+      ],
+      "demand" : "rehab",
+      "id" : "straight-arm-pulldown",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/straight-arm-pulldown",
+      "mode" : "reps",
+      "name" : "Straight-arm pulldown",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "band",
+            "anchor"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "High plank, hands under shoulders, feet wide",
+        "Tap the opposite shoulder keeping hips still",
+        "Push the floor away with the support arm",
+        "Bring feet closer to progress"
+      ],
+      "demand" : "strength",
+      "id" : "plank-shoulder-taps",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/plank-shoulder-taps",
+      "mode" : "reps",
+      "name" : "Plank shoulder taps",
+      "regions" : [
+        "shoulders",
+        "push",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "High plank, hands under shoulders",
+        "Reach one arm forward and the opposite leg back",
+        "Keep hips level and push the floor away with the support arm",
+        "Regress to a single-arm or single-leg plank"
+      ],
+      "demand" : "strength",
+      "id" : "plank-bird-dog",
+      "media" : "https:\/\/www.hoopersbeta.com\/library\/home-shoulder-circuit-short-version",
+      "mode" : "reps",
+      "name" : "Plank bird dog",
+      "regions" : [
+        "shoulders",
+        "push",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Bring the arm across your chest at or just below shoulder height",
+        "Keep the shoulder blade against the ribs so the stretch is in the back of the shoulder",
+        "Gentle stretch only; no pinch at the front",
+        "Breathe slowly and hold"
+      ],
+      "demand" : "mobility",
+      "id" : "cross-body-stretch",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/cross-body-shoulder-stretch",
+      "mode" : "timed",
+      "name" : "Cross-body shoulder stretch",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie on the stiff side rolled slightly back, elbow bent to 90 degrees in front of you",
+        "Gently press the forearm toward the floor with the other hand",
+        "Stop at a mild stretch; no pinching pain",
+        "Hold and breathe"
+      ],
+      "demand" : "mobility",
+      "id" : "sleeper-stretch",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/sleeper-stretch",
+      "mode" : "timed",
+      "name" : "Modified sleeper stretch",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         }
       ]
     }
   ],
-  "goal": "Shoulder impingement and rotator cuff resilience for climbers",
-  "id": "8379285F-DF3C-4D59-8862-06CAFBCEA505",
-  "phases": [
+  "goal" : "Shoulder impingement and rotator cuff resilience for climbers",
+  "id" : "8379285F-DF3C-4D59-8862-06CAFBCEA505",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "For 7 days in a row, pain stays at or below 3/10 during every exercise and has settled by the next morning. You can lift your arm to shoulder height in the scapular plane without pain. If you notice weakness, your arm drops when lowering it, or the pain started with a fall or other trauma, stop and see a clinician.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "For 7 days in a row, pain stays at or below 3\/10 during every exercise and has settled by the next morning, and you can lift the arm to shoulder height in the scapular plane without pain. If you notice real weakness, the arm drops when lowering, or the pain started with a fall or other trauma, stop and see a clinician.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "isometric-external-rotation-supine"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "isometric-external-rotation",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 4
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "exerciseID" : "isometric-external-rotation",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "sidelying-external-rotation",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "band-external-rotation",
+            "band-external-rotation-scapular-plane"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-scaption",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 4
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 10
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "prone-ytw",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 12
+          "alternatives" : [
+            "full-can-raise"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "push-up-plus",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "eccentric-scaption",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "prone-horizontal-abduction-er",
+            "sidelying-forward-flexion",
+            "prone-extension",
+            "bent-over-reverse-fly"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "wall-push-up-plus",
+            "knee-push-up-plus"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
+          }
+        },
+        {
+          "alternatives" : [
+            "sleeper-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "posterior-shoulder-stretch",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "cross-body-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            1,
-            1553255926290448384
+          "rest" : [
+            0,
+            15000000000000000000
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 3
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 3
           }
         }
       ],
-      "name": "Phase 1 - Settle and build a base (low load, high frequency)",
-      "sessionsPerWeek": 7,
-      "weeks": 2
+      "name" : "Phase 1 - Settle and build a base (low load, high frequency)",
+      "sessionsPerWeek" : 7,
+      "weeks" : 2
     },
     {
-      "deload": false,
-      "exitCriteria": "You can do 3x15 slow side-lying external rotations and scaption raises with about 1-2 kg, keeping pain at or below 3/10 and settled by the next morning. Normal climbing does not cause a flare-up.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "You can do 3 x 15 slow side-lying external rotations and scaption raises with about 1-2 kg, pain at or below 3\/10 and settled by the next morning, and normal climbing does not cause a flare-up.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "band-external-rotation",
+            "band-external-rotation-scapular-plane"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "sidelying-external-rotation",
-          "load": {
-            "weight": {
-              "_0": 1
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 1
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "full-can-raise",
+            "prone-horizontal-abduction-er"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-scaption",
-          "load": {
-            "weight": {
-              "_0": 1
+          "exerciseID" : "eccentric-scaption",
+          "load" : {
+            "weight" : {
+              "_0" : 1
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 12
+          "alternatives" : [
+            "sidelying-forward-flexion",
+            "prone-extension",
+            "bent-over-reverse-fly"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
             }
           },
-          "exerciseID": "prone-ytw",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
-            }
-          },
-          "exerciseID": "scapular-row",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            4,
-            1213023705161793536
+          "alternatives" : [
+            "band-row",
+            "one-arm-dumbbell-row"
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 12
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "push-up-plus",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
-          }
-        },
-        {
-          "dose": {
-            "time": {
-              "_0": [
-                1,
-                11553255926290448384
-              ]
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "posterior-shoulder-stretch",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            1,
-            1553255926290448384
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 3
-          }
-        }
-      ],
-      "name": "Phase 2 - Specific eccentric cuff and scapular strengthening",
-      "sessionsPerWeek": 5,
-      "weeks": 6
-    },
-    {
-      "deload": false,
-      "exitCriteria": "You can do all items at the target effort, including overhead and 90/90 positions, with pain at or below 3/10 that has settled by the next morning. Steep and gaston-heavy climbing feels normal.",
-      "items": [
-        {
-          "dose": {
-            "reps": {
-              "_0": 12
-            }
-          },
-          "exerciseID": "external-rotation-90-90",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            3,
-            4659767778871345152
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 12
-            }
-          },
-          "exerciseID": "eccentric-scaption",
-          "load": {
-            "weight": {
-              "_0": 2
-            }
-          },
-          "rest": [
-            4,
-            1213023705161793536
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 8
-            }
-          },
-          "exerciseID": "scapular-pull-up",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             4,
             16213023705161793536
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 10
-            }
-          },
-          "exerciseID": "scapular-row",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            4,
-            16213023705161793536
+          "alternatives" : [
+            "wall-push-up-plus",
+            "knee-push-up-plus",
+            "serratus-wall-slide"
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "dose" : {
+            "reps" : {
+              "_0" : 12
             }
           },
-          "exerciseID": "push-up-plus",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
-            4,
-            1213023705161793536
-          ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 20
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
             }
           },
-          "exerciseID": "plank-shoulder-taps",
-          "load": {
-            "bodyweight": {}
-          },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "sleeper-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 1,
                 11553255926290448384
               ]
             }
           },
-          "exerciseID": "posterior-shoulder-stretch",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "cross-body-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            1,
-            1553255926290448384
+          "rest" : [
+            0,
+            15000000000000000000
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 3
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 3
           }
         }
       ],
-      "name": "Phase 3 - Climbing-specific shoulder resilience",
-      "sessionsPerWeek": 3,
-      "weeks": 4
+      "name" : "Phase 2 - Specific eccentric cuff and scapular strengthening",
+      "sessionsPerWeek" : 5,
+      "weeks" : 6
     },
     {
-      "deload": false,
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "You can do every item at the target effort, including overhead and 90\/90 positions, with pain at or below 3\/10 that has settled by the next morning, and steep and gaston-heavy climbing feels normal.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 12
+          "alternatives" : [
+            "prone-external-rotation-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
             }
           },
-          "exerciseID": "external-rotation-90-90",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "band-external-rotation-90-90",
+          "load" : {
+            "band" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 12
-            }
-          },
-          "exerciseID": "sidelying-external-rotation",
-          "load": {
-            "weight": {
-              "_0": 2
-            }
-          },
-          "rest": [
-            3,
-            4659767778871345152
+          "alternatives" : [
+            "full-can-raise",
+            "prone-horizontal-abduction-er"
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
-          }
-        },
-        {
-          "dose": {
-            "reps": {
-              "_0": 8
+          "dose" : {
+            "reps" : {
+              "_0" : 12
             }
           },
-          "exerciseID": "scapular-pull-up",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "eccentric-scaption",
+          "load" : {
+            "weight" : {
+              "_0" : 2
+            }
           },
-          "rest": [
+          "rest" : [
             4,
             16213023705161793536
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 12
+          "alternatives" : [
+            "straight-arm-pulldown",
+            "scapular-ring-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
             }
           },
-          "exerciseID": "prone-ytw",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
-            3,
-            4659767778871345152
+          "rest" : [
+            4,
+            16213023705161793536
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "band-row",
+            "one-arm-dumbbell-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
             }
           },
-          "exerciseID": "push-up-plus",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "knee-push-up-plus"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
+          }
+        },
+        {
+          "alternatives" : [
+            "plank-bird-dog"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 20
+            }
+          },
+          "exerciseID" : "plank-shoulder-taps",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "sleeper-stretch"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "cross-body-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            0,
+            15000000000000000000
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 3
           }
         }
       ],
-      "name": "Phase 4 - Maintenance alongside normal climbing",
-      "sessionsPerWeek": 2,
-      "weeks": 8
+      "name" : "Phase 3 - Climbing-specific shoulder resilience",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
+    },
+    {
+      "deload" : false,
+      "items" : [
+        {
+          "alternatives" : [
+            "prone-external-rotation-90",
+            "face-pull"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "band-external-rotation-90-90",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "band-external-rotation",
+            "band-external-rotation-scapular-plane"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "sidelying-external-rotation",
+          "load" : {
+            "weight" : {
+              "_0" : 2
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "straight-arm-pulldown",
+            "scapular-ring-row"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 8
+            }
+          },
+          "exerciseID" : "scapular-pull-up",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            4,
+            16213023705161793536
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "prone-horizontal-abduction-er",
+            "sidelying-forward-flexion",
+            "prone-extension",
+            "bent-over-reverse-fly"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "prone-ytw",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "serratus-wall-slide",
+            "knee-push-up-plus"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        }
+      ],
+      "name" : "Phase 4 - Maintenance alongside normal climbing",
+      "sessionsPerWeek" : 2,
+      "weeks" : 8
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
+        "Desmeules F",
+        "Roy JS",
+        "Lafrance S",
+        "Charron M",
+        "Dubé MO",
+        "Dupuis F",
+        "Beneciuk JM",
+        "Grimes J",
+        "Kim HM",
+        "Lamontagne M",
+        "McCreesh K",
+        "Shanley E",
+        "Vukobrat T",
+        "Michener LA"
+      ],
+      "doi" : "10.2519\/jospt.2025.13182",
+      "id" : "desmeules-2025-rc-cpg",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline",
+      "url" : "https:\/\/www.jospt.org\/doi\/10.2519\/jospt.2025.13182",
+      "verification" : "resolved",
+      "year" : 2025
+    },
+    {
+      "authors" : [
         "Frederik O Lambers Heerspink",
         "Egbert J D Veen",
         "Oscar Dorrestijn",
@@ -989,38 +2052,38 @@
         "Tjerk J W de Ruiter",
         "Henk A Martens"
       ],
-      "doi": "10.2340/17453674.2026.45365",
-      "id": "dutch-saps-guideline-2026",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Update of guideline for diagnosis and treatment of subacromial pain syndrome: a multidisciplinary review by the Dutch Orthopedic Association. Part 1: preventive measures, diagnostics, and non-surgical treatment of subacromial pain syndrome",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12908218/",
-      "verification": "resolved",
-      "year": 2026
+      "doi" : "10.2340\/17453674.2026.45365",
+      "id" : "dutch-saps-guideline-2026",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Update of guideline for diagnosis and treatment of subacromial pain syndrome: a multidisciplinary review by the Dutch Orthopedic Association. Part 1: preventive measures, diagnostics, and non-surgical treatment of subacromial pain syndrome",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC12908218\/",
+      "verification" : "resolved",
+      "year" : 2026
     },
     {
-      "authors": [
+      "authors" : [
         "Ron Diercks",
         "Carel Bron",
         "Oscar Dorrestijn",
         "Carel Meskers",
-        "Ren\u00e9 Naber",
+        "René Naber",
         "Tjerk de Ruiter",
         "Jaap Willems",
         "Jan Winters",
         "Henk Jan van der Woude"
       ],
-      "doi": "10.3109/17453674.2014.920991",
-      "id": "diercks-saps-guideline-2014",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Guideline for diagnosis and treatment of subacromial pain syndrome: a multidisciplinary review by the Dutch Orthopaedic Association",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4062801/",
-      "verification": "mismatch",
-      "year": 2014
+      "doi" : "10.3109\/17453674.2014.920991",
+      "id" : "diercks-saps-guideline-2014",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Guideline for diagnosis and treatment of subacromial pain syndrome: a multidisciplinary review by the Dutch Orthopaedic Association",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC4062801\/",
+      "verification" : "mismatch",
+      "year" : 2014
     },
     {
-      "authors": [
+      "authors" : [
         "L Pieters",
         "J Lewis",
         "K Kuppens",
@@ -1029,17 +2092,17 @@
         "L Joossens",
         "F Struyf"
       ],
-      "doi": "10.2519/jospt.2020.8498",
-      "id": "pieters-2020",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "An Update of Systematic Reviews Examining the Effectiveness of Conservative Physical Therapy Interventions for Subacromial Shoulder Pain",
-      "url": "https://www.jospt.org/doi/10.2519/jospt.2020.8498",
-      "verification": "resolved",
-      "year": 2020
+      "doi" : "10.2519\/jospt.2020.8498",
+      "id" : "pieters-2020",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "An Update of Systematic Reviews Examining the Effectiveness of Conservative Physical Therapy Interventions for Subacromial Shoulder Pain",
+      "url" : "https:\/\/www.jospt.org\/doi\/10.2519\/jospt.2020.8498",
+      "verification" : "resolved",
+      "year" : 2020
     },
     {
-      "authors": [
+      "authors" : [
         "Matthew J Page",
         "Sally Green",
         "Brodwen McBain",
@@ -1049,55 +2112,354 @@
         "Marshall A Mrocki",
         "Rachelle Buchbinder"
       ],
-      "doi": "10.1002/14651858.CD012224",
-      "id": "page-cochrane-2016",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Manual therapy and exercise for rotator cuff disease",
-      "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD012224/full",
-      "verification": "resolved",
-      "year": 2016
+      "doi" : "10.1002\/14651858.CD012224",
+      "id" : "page-cochrane-2016",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Manual therapy and exercise for rotator cuff disease",
+      "url" : "https:\/\/www.cochranelibrary.com\/cdsr\/doi\/10.1002\/14651858.CD012224\/full",
+      "verification" : "resolved",
+      "year" : 2016
     },
     {
-      "authors": [
+      "authors" : [
         "Theresa Holmgren",
-        "Hanna Bj\u00f6rnsson Hallgren",
-        "Birgitta \u00d6berg",
+        "Hanna Björnsson Hallgren",
+        "Birgitta Öberg",
         "Lars Adolfsson",
         "Kajsa Johansson"
       ],
-      "doi": "10.1136/bmj.e787",
-      "id": "holmgren-2012",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Effect of specific exercise strategy on need for surgery in patients with subacromial impingement syndrome: randomised controlled study",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22349588/",
-      "verification": "resolved",
-      "year": 2012
+      "doi" : "10.1136\/bmj.e787",
+      "id" : "holmgren-2012",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effect of specific exercise strategy on need for surgery in patients with subacromial impingement syndrome: randomised controlled study",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/22349588\/",
+      "verification" : "resolved",
+      "year" : 2012
     },
     {
-      "authors": [
-        "Jason Hooper"
+      "authors" : [
+        "Petersson AH",
+        "Björnsson Hallgren HC",
+        "Adolfsson LE",
+        "Holmgren TM"
       ],
-      "id": "hoopers-beta-sis",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Shoulder Impingement Syndrome in Rock Climbers (SIS, Pinching in Shoulder) \u2014 Hooper's Beta Ep. 20",
-      "url": "https://www.hoopersbeta.com/library/shoulder-impingement-syndrome-in-rock-climbers",
-      "verification": "reviewed",
-      "year": 2020
+      "doi" : "10.1016\/j.jse.2024.10.027",
+      "id" : "petersson-2025",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "No need for subacromial decompression in responders to specific exercise treatment: a 10-year follow-up of a randomized controlled trial",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jse.2024.10.027",
+      "verification" : "resolved",
+      "year" : 2025
     },
     {
-      "authors": [
+      "authors" : [
+        "Clifford C",
+        "Challoumas D",
+        "Paul L",
+        "Syme G",
+        "Millar NL"
+      ],
+      "doi" : "10.1136\/bmjsem-2020-000760",
+      "id" : "clifford-2020-isometric-sr",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC7406028\/",
+      "verification" : "resolved",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Dupuis F",
+        "Barrett E",
+        "Dubé MO",
+        "McCreesh KM",
+        "Lewis JS",
+        "Roy JS"
+      ],
+      "doi" : "10.1136\/bmjsem-2018-000477",
+      "id" : "dupuis-2018",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Cryotherapy or gradual reloading exercises in acute presentations of rotator cuff tendinopathy: a randomised controlled trial",
+      "url" : "https:\/\/doi.org\/10.1136\/bmjsem-2018-000477",
+      "verification" : "resolved",
+      "year" : 2018
+    },
+    {
+      "authors" : [
+        "Reinold MM",
+        "Wilk KE",
+        "Fleisig GS",
+        "Zheng N",
+        "Barrentine SW",
+        "Chmielewski T",
+        "Cody RC",
+        "Jameson GG",
+        "Andrews JR"
+      ],
+      "doi" : "10.2519\/jospt.2004.34.7.385",
+      "id" : "reinold-2004",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2004.34.7.385",
+      "verification" : "resolved",
+      "year" : 2004
+    },
+    {
+      "authors" : [
+        "Reinold MM",
+        "Macrina LC",
+        "Wilk KE",
+        "Fleisig GS",
+        "Dun S",
+        "Barrentine SW",
+        "Ellerbusch MT",
+        "Andrews JR"
+      ],
+      "id" : "reinold-2007",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC2140071\/",
+      "verification" : "unchecked",
+      "year" : 2007
+    },
+    {
+      "authors" : [
+        "Cools AM",
+        "Dewitte V",
+        "Lanszweert F",
+        "Notebaert D",
+        "Roets A",
+        "Soetens B",
+        "Cagnie B",
+        "Witvrouw EE"
+      ],
+      "doi" : "10.1177\/0363546507303560",
+      "id" : "cools-2007",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Rehabilitation of scapular muscle balance: which exercises to prescribe?",
+      "url" : "https:\/\/doi.org\/10.1177\/0363546507303560",
+      "verification" : "mismatch",
+      "year" : 2007
+    },
+    {
+      "authors" : [
+        "Ekstrom RA",
+        "Donatelli RA",
+        "Soderberg GL"
+      ],
+      "doi" : "10.2519\/jospt.2003.33.5.247",
+      "id" : "ekstrom-2003",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2003.33.5.247",
+      "verification" : "resolved",
+      "year" : 2003
+    },
+    {
+      "authors" : [
+        "Ludewig PM",
+        "Hoff MS",
+        "Osowski EE",
+        "Meschke SA",
+        "Rundquist PJ"
+      ],
+      "doi" : "10.1177\/0363546503258911",
+      "id" : "ludewig-2004",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises",
+      "url" : "https:\/\/doi.org\/10.1177\/0363546503258911",
+      "verification" : "resolved",
+      "year" : 2004
+    },
+    {
+      "authors" : [
+        "Hardwick DH",
+        "Beebe JA",
+        "McDonnell MK",
+        "Lang CE"
+      ],
+      "doi" : "10.2519\/jospt.2006.2306",
+      "id" : "hardwick-2006",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "A comparison of serratus anterior muscle activation during a wall slide exercise and other traditional exercises",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2006.2306",
+      "verification" : "resolved",
+      "year" : 2006
+    },
+    {
+      "authors" : [
+        "Andersen LL",
+        "Andersen CH",
+        "Mortensen OS",
+        "Poulsen OM",
+        "Bjørnlund IB",
+        "Zebis MK"
+      ],
+      "doi" : "10.2522\/ptj.20090167",
+      "id" : "andersen-2010",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance",
+      "url" : "https:\/\/doi.org\/10.2522\/ptj.20090167",
+      "verification" : "resolved",
+      "year" : 2010
+    },
+    {
+      "authors" : [
+        "McClure P",
+        "Balaicuis J",
+        "Heiland D",
+        "Broersma ME",
+        "Thorndike CK",
+        "Wood A"
+      ],
+      "doi" : "10.2519\/jospt.2007.2337",
+      "id" : "mcclure-2007",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "A randomized controlled comparison of stretching procedures for posterior shoulder tightness",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2007.2337",
+      "verification" : "resolved",
+      "year" : 2007
+    },
+    {
+      "authors" : [
+        "D A",
+        "Sudhan M A",
+        "Chandran S",
+        "Nuhmani S",
+        "Ahsan M",
+        "Alghadir AH",
+        "Khan M"
+      ],
+      "doi" : "10.1038\/s41598-023-35977-w",
+      "id" : "sudhan-2023",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of modified sleeper stretch and modified cross-body stretch on upper limb functions and shoulder ROM in tennis players: a randomized trial",
+      "url" : "https:\/\/doi.org\/10.1038\/s41598-023-35977-w",
+      "verification" : "resolved",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Youdas JW",
+        "Keith JM",
+        "Nonn DE",
+        "Squires AC",
+        "Hollman JH"
+      ],
+      "doi" : "10.1519\/JSC.0000000000001210",
+      "id" : "youdas-2016",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Activation of Spinal Stabilizers and Shoulder Complex Muscles During an Inverted Row Using a Portable Pull-up Device and Body Weight Resistance",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000001210",
+      "verification" : "resolved",
+      "year" : 2016
+    },
+    {
+      "authors" : [
+        "Youdas JW",
+        "Amundson CL",
+        "Cicero KS",
+        "Hahn JJ",
+        "Harezlak DT",
+        "Hollman JH"
+      ],
+      "doi" : "10.1519\/JSC.0b013e3181f1598c",
+      "id" : "youdas-2010",
+      "kind" : "caseSeries",
+      "peerReviewed" : true,
+      "title" : "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0b013e3181f1598c",
+      "verification" : "resolved",
+      "year" : 2010
+    },
+    {
+      "authors" : [
+        "Kozin S",
+        "Cretu M",
+        "Kozina Z",
+        "Chernozub A",
+        "Ryepko O",
+        "Shepelenko T",
+        "Sobko I",
+        "Oleksiuk M"
+      ],
+      "doi" : "10.37190\/abb-01828-2021-01",
+      "id" : "kozin-2021",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Application of closed kinematic chain exercises with eccentric and strength exercises for the shoulder injuries prevention in student rock climbers: a randomized controlled trial",
+      "url" : "https:\/\/doi.org\/10.37190\/abb-01828-2021-01",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Kassiano W",
+        "Nunes JP",
+        "Costa B",
+        "Ribeiro AS",
+        "Schoenfeld BJ",
+        "Cyrino ES"
+      ],
+      "doi" : "10.1519\/JSC.0000000000004258",
+      "id" : "kassiano-2022",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+      "url" : "https:\/\/doi.org\/10.1519\/JSC.0000000000004258",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
         "Jason Hooper"
       ],
-      "id": "hoopers-beta-shoulder-circuit",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "12 Killer Shoulder Exercises for Rock Climbers (Short Version) \u2014 Hooper's Beta Ep. 39.5",
-      "url": "https://www.hoopersbeta.com/library/home-shoulder-circuit-short-version",
-      "verification": "reviewed",
-      "year": 2020
+      "id" : "hoopers-beta-sis",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Shoulder Impingement Syndrome in Rock Climbers (SIS, Pinching in Shoulder) - Hooper's Beta Ep. 20",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/shoulder-impingement-syndrome-in-rock-climbers",
+      "verification" : "reviewed",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Jason Hooper"
+      ],
+      "id" : "hoopers-beta-shoulder-circuit",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "12 Killer Shoulder Exercises for Rock Climbers (Short Version) - Hooper's Beta Ep. 39.5",
+      "url" : "https:\/\/www.hoopersbeta.com\/library\/home-shoulder-circuit-short-version",
+      "verification" : "reviewed",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Jason Hooper"
+      ],
+      "id" : "hooper-2020-er",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "25 External Rotator Exercises for Climbers (Hooper's Beta Ep. 68)",
+      "url" : "https:\/\/www.youtube.com\/watch?v=beC-XvBpImY",
+      "verification" : "reviewed",
+      "year" : 2020
     }
   ]
 }
