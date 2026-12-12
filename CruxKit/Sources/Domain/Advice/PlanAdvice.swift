@@ -1,0 +1,168 @@
+import Foundation
+
+/// A change the AI proposes. Untrusted: `PlanAdvice.decode` keeps only what `PlanContext` allows, and the user applies.
+public enum PlanEdit: Hashable, Sendable {
+    case remove(slot: Exercise.ID)
+    case swap(slot: Exercise.ID, to: Exercise.ID)
+    case minutes(Int)
+    case days(Set<Weekday>)
+    case order([SessionPart])
+    case lacks(Equipment)
+}
+
+/// What the AI may change: the plan's slots outside rehab, with their alternatives; lengths; the place's equipment.
+public struct PlanContext: Sendable {
+    public struct Slot: Sendable {
+        public let id: Exercise.ID
+        public let name: String
+        public let alternatives: [(id: Exercise.ID, name: String)]
+
+        public init(id: Exercise.ID, name: String, alternatives: [(id: Exercise.ID, name: String)]) {
+            self.id = id
+            self.name = name
+            self.alternatives = alternatives
+        }
+    }
+
+    public let slots: [Slot]
+    public let minuteChoices: [Int]
+    public let minutes: Int
+    public let days: Set<Weekday>
+    public let order: [SessionPart]
+    public let place: String
+    public let equipment: Set<Equipment>
+    /// Days and lengths: "Tue: 105 min".
+    public let week: [String]
+
+    public init(
+        slots: [Slot], minuteChoices: [Int], minutes: Int, days: Set<Weekday>, order: [SessionPart], place: String,
+        equipment: Set<Equipment>, week: [String]
+    ) {
+        self.slots = slots
+        self.minuteChoices = minuteChoices
+        self.minutes = minutes
+        self.days = days
+        self.order = order
+        self.place = place
+        self.equipment = equipment
+        self.week = week
+    }
+
+    /// The safety gate: an edit survives only if it names what the user could pick by hand.
+    public func allows(_ edit: PlanEdit) -> Bool {
+        switch edit {
+        case .remove(let slot): slots.contains { $0.id == slot }
+        case .swap(let slot, let to): slots.first { $0.id == slot }?.alternatives.contains { $0.id == to } == true
+        case .minutes(let n): minuteChoices.contains(n)
+        case .days(let days): !days.isEmpty
+        case .order(let parts): Set(parts) == Set(SessionPart.allCases) && parts.count == SessionPart.allCases.count
+        case .lacks(let item): equipment.contains(item)
+        }
+    }
+}
+
+/// The AI's reply: edits that passed the gate, how many didn't, and asks the app can't do yet.
+public struct PlanAdvice: Equatable, Sendable {
+    public static let maxEdits = 10
+    public static let maxCharacters = 20_000
+
+    public let edits: [PlanEdit]
+    public let rejected: Int
+    public let unsupported: [String]
+
+    struct Raw: Decodable {
+        struct Edit: Decodable {
+            let op: String
+            let slot: String?
+            let to: String?
+            let minutes: Int?
+            let days: [Int]?
+            let order: [SessionPart]?
+            let equipment: String?
+        }
+        let edits: [Edit]
+        let unsupported: [String]?
+    }
+
+    public enum Failure: Error, Equatable {
+        case tooLong, unreadable
+    }
+
+    /// Decodes a pasted reply (code fences and chatter ignored) and keeps what `context` allows.
+    public static func decode(_ text: String, context: PlanContext) throws(Failure) -> PlanAdvice {
+        guard text.count <= maxCharacters else { throw .tooLong }
+        guard let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start < end,
+            let raw = try? JSONDecoder().decode(Raw.self, from: Data(text[start...end].utf8))
+        else { throw .unreadable }
+        let parsed = raw.edits.prefix(maxEdits).map(edit)
+        var kept: [PlanEdit] = []
+        for case let edit? in parsed where context.allows(edit) && !kept.contains(edit) { kept.append(edit) }
+        let notes = (raw.unsupported ?? []).prefix(5).map { String($0.prefix(200)) }
+        return PlanAdvice(edits: kept, rejected: raw.edits.count - kept.count, unsupported: notes)
+    }
+
+    static func edit(_ e: Raw.Edit) -> PlanEdit? {
+        switch e.op {
+        case "remove": e.slot.map { .remove(slot: $0) }
+        case "swap": e.slot.flatMap { slot in e.to.map { .swap(slot: slot, to: $0) } }
+        case "minutes": e.minutes.map(PlanEdit.minutes)
+        case "days": e.days.map { Set($0.compactMap(Weekday.init(rawValue:))) }.map(PlanEdit.days)
+        case "order": e.order.map(PlanEdit.order)
+        case "lacks": e.equipment.map { .lacks(Equipment($0)) }
+        default: nil
+        }
+    }
+
+    init(edits: [PlanEdit], rejected: Int, unsupported: [String]) {
+        self.edits = edits
+        self.rejected = rejected
+        self.unsupported = unsupported
+    }
+
+    /// For the Claude app: the plan in brief, the user's words, and the only edits the app accepts.
+    public static func prompt(feedback: String, context: PlanContext) -> String {
+        let slots = context.slots.map { slot in
+            "- \(slot.id): \(slot.name)"
+                + (slot.alternatives.isEmpty
+                    ? "" : "; swaps: " + slot.alternatives.map { "\($0.id) (\($0.name))" }.joined(separator: ", "))
+        }
+        let days = context.days.sorted().map { String($0.rawValue) }.joined(separator: ", ")
+        return """
+            You adjust a climbing training plan. The athlete says what's off; reply with edits the app can apply.
+
+            Athlete's feedback:
+            \(feedback)
+
+            This week:
+            \(context.week.joined(separator: "\n"))
+
+            Settings: \(context.minutes) min per session (choices: \(context.minuteChoices.map(String.init).joined(separator: ", "))); \
+            training days (ISO, Monday = 1): \(days); parts run \(context.order.map(\.rawValue).joined(separator: " then ")); \
+            place: \(context.place), with \(context.equipment.sorted().map(\.id).joined(separator: ", ")).
+
+            Exercises by slot (rehab work is not listed and can't be changed):
+            \(slots.joined(separator: "\n"))
+
+            Reply with only a JSON object:
+            {"edits": [{"op": "remove", "slot": "<slot>"} | {"op": "swap", "slot": "<slot>", "to": "<one of its swaps>"} \
+            | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
+            | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
+            | {"op": "lacks", "equipment": "<item the place has>"}], "unsupported": ["<anything asked that these edits can't do>"]}
+            Use only the ids above. Keep edits few. Put anything else, such as per-day places, in "unsupported".
+            """
+    }
+}
+
+extension Setup {
+    /// Applies an edit that passed the gate.
+    public mutating func apply(_ edit: PlanEdit) {
+        switch edit {
+        case .remove(let slot): removed.insert(slot)
+        case .swap(let slot, let to): swaps[slot] = to
+        case .minutes(let n): profile.minutesPerSession = n
+        case .days(let days): profile.days = days
+        case .order(let parts): order = parts
+        case .lacks(let item): lacks(item)
+        }
+    }
+}

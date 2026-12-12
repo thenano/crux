@@ -89,6 +89,10 @@ struct TodayModelTests {
         #expect(await usage.events.contains(.exerciseSwapped))
         let hang = try #require(m.today?.plan.rows.first { $0.name == "Max hang" })
         #expect(hang.slot == "hang" && m.removed.isEmpty)
+        let pullSlot = try #require(m.adviceContext.slots.first { $0.id == "pull" })
+        #expect(pullSlot.alternatives.map(\.id) == [first.to == "row" ? "pull" : "row"])
+        let mobility = Exercise(id: "m", name: "m", regions: [.hips], demand: .mobility, mode: .timed)
+        #expect(TodayModel.kind(mobility) == .care && TodayModel.kind(row) == .strength)
         await m.change(.remove(slot: "hang"))
         #expect(m.today?.plan.rows.contains { $0.name == "Max hang" } == false)
         #expect(m.removed.map(\.name) == ["Max hang"] && m.removed.map(\.slot) == ["hang"])
@@ -96,7 +100,7 @@ struct TodayModelTests {
         var changes: [TodayPlan.Change] = []
         let plan = PlanView(
             week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
-            change: { changes.append($0) }, removed: m.removed, edit: {})
+            change: { changes.append($0) }, removed: m.removed, feedback: {}, edit: {})
         #expect(ImageRenderer(content: plan.frame(width: 390, height: 1400)).cgImage != nil)
         plan.restore("hang")()
         #expect(changes == [.restore(slot: "hang")])
@@ -195,7 +199,7 @@ struct TodayModelTests {
         var closed = 0
         let view = PlanView(
             week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, close: { closed += 1 },
-            step: { _ in }, showStage: { _ in }, played: {}, change: { _ in }, edit: {})
+            step: { _ in }, showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         #expect(ImageRenderer(content: view.sheet().frame(width: 390, height: 844)).cgImage != nil)
         #expect(view.isOpen())
@@ -209,7 +213,7 @@ struct TodayModelTests {
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
         let empty = PlanView(
             week: m.week, openDay: .tuesday, dayPlan: nil, open: { _ in }, close: {}, step: { _ in },
-            showStage: { _ in }, played: {}, change: { _ in }, edit: {})
+            showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: empty.sheet().frame(width: 390, height: 844)).cgImage != nil)
         await m.open(.wednesday)?.value
         await m.use(gym.id)
@@ -248,6 +252,22 @@ struct TodayModelTests {
         #expect(changes.count == 1)
     }
 
+    @Test func feedbackSeesTheEditableSlotsAndAppliesEditsInOneSave() async {
+        let m = await model(setup())
+        let context = m.adviceContext
+        #expect(context.slots.map(\.id) == ["hang", "pull"] && context.slots[0].name == "Max hang")
+        #expect(context.place == "Home" && context.equipment == ["hangboard"] && context.minutes == 60)
+        #expect(context.week.first?.hasPrefix("Mon: ") == true && context.week.first?.contains("Max") == false)
+        await m.apply([.minutes(90), .remove(slot: "pull")])
+        #expect(await store.stored?.profile.minutesPerSession == 90 && m.setup.removed == ["pull"])
+        #expect(await usage.events.contains(.feedbackApplied))
+        var bare = setup()
+        bare.profile.locations = []
+        bare.goals.append(Goal(id: UUID(), text: "knee", role: .rehab, programID: Self.program.id))
+        let none = await model(bare, at: monday.addingTimeInterval(400 * 86_400))
+        #expect(none.adviceContext.place.isEmpty && none.adviceContext.slots.isEmpty && none.adviceContext.week.isEmpty)
+    }
+
     @Test func stepsWeeksAndJumpsToBlocks() async {
         let m = await model(setup())
         let total = m.week!.total
@@ -266,7 +286,7 @@ struct TodayModelTests {
         var stages: [Int] = []
         let view = PlanView(
             week: m.week, open: { _ in }, close: {}, step: { steps.append($0) }, showStage: { stages.append($0) },
-            played: {}, change: { _ in }, edit: {})
+            played: {}, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         view.back()
         view.on()

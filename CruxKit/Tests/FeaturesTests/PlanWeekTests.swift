@@ -129,7 +129,7 @@ struct PlanWeekTests {
             ImageRenderer(
                 content: PlanView(
                     week: week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
-                    change: { _ in }, edit: {}
+                    change: { _ in }, feedback: {}, edit: {}
                 )
                 .frame(
                     width: 390, height: 844)
@@ -139,7 +139,7 @@ struct PlanWeekTests {
             ImageRenderer(
                 content: PlanView(
                     week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
-                    change: { _ in }, edit: {}
+                    change: { _ in }, feedback: {}, edit: {}
                 )
                 .frame(
                     width: 390, height: 844)

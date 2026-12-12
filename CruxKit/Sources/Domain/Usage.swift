@@ -10,6 +10,7 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case dataExported
     case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater
     case planEdited
+    case feedbackAsked, feedbackApplied, feedbackDiscarded
 }
 
 /// On-device counters. They leave only through the user's own share.

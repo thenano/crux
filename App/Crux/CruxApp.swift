@@ -24,6 +24,7 @@ struct CruxApp: App {
     @State private var researched: [Program] = []
     @State private var research: ResearchFlow?
     @State private var editing: Onboarding?
+    @State private var feedback: FeedbackFlow?
     /// Set on save; research opens once the edit pages have closed (two covers can't change in one update).
     @State private var pendingResearch = false
 
@@ -53,6 +54,8 @@ struct CruxApp: App {
                                 close: today.closeDay, step: { today.step($0) }, showStage: { today.show(stage: $0) },
                                 played: today.videoOpened,
                                 change: { change in Task { await today.change(change) } }, removed: today.removed,
+                                feedback: { feedback = FeedbackFlow(
+                                    context: { today.adviceContext }, apply: today.apply, usage: usage) },
                                 edit: edit) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
@@ -91,6 +94,7 @@ struct CruxApp: App {
             .fullScreenCover(item: $editing, onDismiss: researchNext) { model in
                 OnboardingView(model: model, done: finish) { editing = nil }
             }
+            .sheet(item: $feedback) { FeedbackView(flow: $0) { feedback = nil } }
             .fullScreenCover(item: $research) { ResearchView(flow: $0) { research = nil } }
             .preferredColorScheme(.dark)
         }
@@ -187,3 +191,4 @@ extension CruxApp {
 
 extension WorkoutRunner: @retroactive Identifiable {}
 extension Onboarding: @retroactive Identifiable {}
+extension FeedbackFlow: @retroactive Identifiable {}

@@ -1,0 +1,75 @@
+import Foundation
+import Testing
+
+@testable import Domain
+
+struct PlanAdviceTests {
+    let context = PlanContext(
+        slots: [.init(id: "hang", name: "Max hangs", alternatives: [("repeaters", "Repeaters")])],
+        minuteChoices: [60, 90], minutes: 60, days: [.tuesday, .thursday], order: [.strength, .climbing],
+        place: "Gym", equipment: ["hangboard", "dumbbell"], week: ["Tue: Max hangs, 60 min"])
+
+    @Test func keepsOnlyEditsTheUserCouldMakeByHand() throws {
+        let reply = """
+            Sure! ```json
+            {"edits": [
+              {"op": "swap", "slot": "hang", "to": "repeaters"}, {"op": "swap", "slot": "hang", "to": "campus"},
+              {"op": "remove", "slot": "hang"}, {"op": "remove", "slot": "rehab-slot"}, {"op": "remove"},
+              {"op": "minutes", "minutes": 90}, {"op": "minutes", "minutes": 75},
+              {"op": "days", "days": [6, 7, 9]}, {"op": "days", "days": [9]},
+              {"op": "order", "order": ["climbing", "strength"]}, {"op": "order", "order": ["climbing"]},
+              {"op": "lacks", "equipment": "dumbbell"}, {"op": "lacks", "equipment": "rope"},
+              {"op": "delete-all"}, {"op": "minutes", "minutes": 90}
+            ], "unsupported": ["weekends at the crag"]}
+            ```
+            """
+        let advice = try PlanAdvice.decode(reply, context: context)
+        #expect(
+            advice.edits == [
+                .swap(slot: "hang", to: "repeaters"), .remove(slot: "hang"), .minutes(90), .days([.saturday, .sunday]),
+                .order([.climbing, .strength]),
+            ])
+        #expect(advice.rejected == 10 && advice.unsupported == ["weekends at the crag"])
+        let capped = try PlanAdvice.decode(
+            "{\"edits\": [{\"op\": \"lacks\", \"equipment\": \"dumbbell\"}]}", context: context)
+        #expect(capped.edits == [.lacks("dumbbell")] && capped.unsupported.isEmpty)
+        let unknown = try PlanAdvice.decode("{\"edits\": [{\"op\": \"delete-all\"}]}", context: context)
+        #expect(unknown.edits.isEmpty && unknown.rejected == 1)
+    }
+
+    @Test func refusesWhatItCannotRead() {
+        #expect(throws: PlanAdvice.Failure.unreadable) { try PlanAdvice.decode("no json", context: context) }
+        #expect(throws: PlanAdvice.Failure.unreadable) { try PlanAdvice.decode("{\"x\": 1}", context: context) }
+        #expect(throws: PlanAdvice.Failure.tooLong) {
+            try PlanAdvice.decode(String(repeating: "a", count: 20_001), context: context)
+        }
+    }
+
+    @Test func thePromptCarriesThePlanAndTheWordsButNoRehab() {
+        let prompt = PlanAdvice.prompt(feedback: "Tuesday is too long", context: context)
+        #expect(
+            prompt.contains("Tuesday is too long") && prompt.contains("hang: Max hangs; swaps: repeaters (Repeaters)"))
+        #expect(prompt.contains("training days (ISO, Monday = 1): 2, 4") && prompt.contains("strength then climbing"))
+        let bare = PlanContext(
+            slots: [.init(id: "pull", name: "Pull-up", alternatives: [])], minuteChoices: [], minutes: 60, days: [],
+            order: [], place: "", equipment: [], week: [])
+        #expect(PlanAdvice.prompt(feedback: "", context: bare).contains("- pull: Pull-up\n"))
+    }
+
+    @Test func appliesEachEditToTheSetup() {
+        let home = Location(id: UUID(), name: "Home", equipment: ["dumbbell"])
+        var s = Setup(
+            profile: Profile(
+                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday], minutesPerSession: 60,
+                locations: [home]),
+            goals: [], locationID: home.id, start: .now)
+        for edit in [
+            PlanEdit.remove(slot: "a"), .swap(slot: "b", to: "c"), .minutes(90), .days([.friday]),
+            .order([.climbing, .strength]), .lacks("dumbbell"),
+        ] {
+            s.apply(edit)
+        }
+        #expect(s.removed == ["a"] && s.swaps == ["b": "c"] && s.profile.minutesPerSession == 90)
+        #expect(s.profile.days == [.friday] && s.order == [.climbing, .strength] && s.location?.equipment == [])
+    }
+}

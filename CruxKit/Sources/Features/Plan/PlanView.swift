@@ -14,14 +14,16 @@ public struct PlanView: View {
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
+    let feedback: () -> Void
     let edit: () -> Void
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
-        removed: [(slot: Exercise.ID, name: String)] = [], edit: @escaping () -> Void
+        removed: [(slot: Exercise.ID, name: String)] = [], feedback: @escaping () -> Void, edit: @escaping () -> Void
     ) {
+        self.feedback = feedback
         self.week = week
         self.openDay = openDay
         self.dayPlan = dayPlan
@@ -80,6 +82,16 @@ public struct PlanView: View {
                 }
                 .padding(.horizontal, Space.l)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+                Button(action: feedback) {
+                    HStack(spacing: Space.m) {
+                        Image(systemName: "text.bubble").foregroundStyle(Palette.cycle)
+                        Text("Tell Crux what's off…").foregroundStyle(Palette.muted)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, Space.l)
+                    .frame(minHeight: Target.standard)
+                    .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.line))
+                }
                 removedRows
             }
         } else {

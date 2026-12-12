@@ -100,6 +100,43 @@ public final class TodayModel {
         await save()
     }
 
+    /// What the AI may change, for plan feedback: every slot outside rehab, with the swaps the user could pick.
+    public var adviceContext: PlanContext {
+        let rehab = Set(setup.goals.filter { $0.role == .rehab }.compactMap(\.programID))
+        let locked = Set(
+            programs.filter { rehab.contains($0.id) }.flatMap(\.phases).flatMap(\.items).map(\.slot))
+        let available = setup.location?.available ?? Equipment.everyday
+        var seen: Set<Exercise.ID> = []
+        let items = plan.weeks.flatMap(\.sessions).flatMap(\.items).filter {
+            !locked.contains($0.slot) && seen.insert($0.slot).inserted
+        }
+        let slots = items.map { item in
+            PlanContext.Slot(
+                id: item.slot, name: Self.name(item.exerciseID, in: programs),
+                alternatives: Set([item.slot] + item.alternatives).sorted().filter {
+                    $0 != item.exerciseID && library[$0]?.variant(with: available) != nil
+                }.map {
+                    ($0, Self.name($0, in: programs))
+                })
+        }
+        let lines = (week?.days ?? []).compactMap { day in
+            // Day and length only: a day's summary can name rehab work, which never leaves.
+            day.focus.map { _ in "\(DayMark.short(day.weekday)): \(day.minutes) min" }
+        }
+        return PlanContext(
+            slots: slots, minuteChoices: Onboarding.minuteChoices, minutes: setup.profile.minutesPerSession,
+            days: setup.profile.days, order: setup.order, place: setup.location?.name ?? "",
+            equipment: setup.location?.equipment ?? [], week: lines)
+    }
+
+    /// Applies edits the user approved from plan feedback, as one save.
+    public func apply(_ edits: [PlanEdit]) async {
+        for edit in edits { setup.apply(edit) }
+        (plan, library, title) = Self.schedule(setup, programs)
+        await usage.record(.feedbackApplied)
+        await save()
+    }
+
     /// Removed slots by name, to restore from the Plan tab.
     public var removed: [(slot: Exercise.ID, name: String)] {
         setup.removed.sorted().map { ($0, Self.name(setup.swaps[$0] ?? $0, in: programs)) }
