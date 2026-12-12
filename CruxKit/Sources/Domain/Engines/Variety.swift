@@ -35,9 +35,11 @@ public struct Variety: Sendable {
                     }
                 }
                 let pool = fitting.isEmpty ? [item.exerciseID] : fitting
-                let fresh = pool.filter { $0 != previous[Set(options)] }
-                let from = fresh.isEmpty ? pool : fresh
-                let drawn = from[Int(rng.next() % UInt64(from.count))]
+                // Draw over every option, then walk to one that fits: losing equipment for one slot leaves the
+                // other slots' draws as they were.
+                let start = Int(rng.next() % UInt64(options.count))
+                let order = (options[start...] + options[..<start]).filter(pool.contains)
+                let drawn = order.first { $0 != previous[Set(options)] } ?? order[0]
                 let held = item.rotates ? nil : previous[Set(options)]
                 let picked = swaps[item.exerciseID].flatMap { pool.contains($0) ? $0 : nil } ?? held ?? drawn
                 previous[Set(options)] = held ?? drawn

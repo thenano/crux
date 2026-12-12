@@ -70,7 +70,9 @@ struct OnboardingTests {
             edit.finish(now: .now).goals == before.goals && edit.finish(now: .now).swaps == before.swaps
                 && edit.finish(now: .now).removed == before.removed)
         edit.pick(.routeHarder)
-        let after = edit.finish(now: .now).goals
+        let changed = edit.finish(now: .now)
+        #expect(changed.swaps.isEmpty && changed.removed.isEmpty)
+        let after = changed.goals
         let shared = BroadGoal.endurance.seeds[1]
         #expect(after.first { $0.text == shared }?.id == before.goals.first { $0.text == shared }?.id)
         #expect(after.first { $0.text == shared }?.role == .secondary)

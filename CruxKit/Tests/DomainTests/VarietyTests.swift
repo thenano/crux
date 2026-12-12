@@ -77,6 +77,26 @@ struct VarietyTests {
         #expect(others.count > 1)
     }
 
+    @Test func losingEquipmentForOneSlotLeavesTheOthersAlone() {
+        let pull = [Self.exercise("pull-up", needs: ["pull-up-bar"]), Self.exercise("ring-row", needs: ["rings"])]
+        let p = Program(
+            id: UUID(), goal: "x", exercises: press + pull,
+            phases: (0..<4).map {
+                ProgramPhase(
+                    name: "B\($0)", weeks: 2, sessionsPerWeek: 2,
+                    items: [
+                        Self.item("pull-up", or: ["ring-row"]),
+                        Self.item("dumbbell-press", or: ["arnold-press", "pike-push-up", "landmine-press"]),
+                    ])
+            }, claims: [], sources: [])
+        let all: Set<Equipment> = ["dumbbells", "barbell", "pull-up-bar", "rings"]
+        for seed in UInt64(0)..<20 {
+            let full = Variety(seed: seed).apply(to: p, available: all)
+            let less = Variety(seed: seed).apply(to: p, available: all.subtracting(["rings"]))
+            #expect(full.phases.map { $0.items[1].exerciseID } == less.phases.map { $0.items[1].exerciseID })
+        }
+    }
+
     @Test func prefersWhatTheEquipmentAllows() {
         let chosen = picks(Variety(seed: 3).apply(to: program(blocks: 3), available: ["dumbbells"]))
         #expect(!chosen.contains("landmine-press"))

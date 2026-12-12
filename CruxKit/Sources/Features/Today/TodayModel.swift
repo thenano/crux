@@ -97,7 +97,7 @@ public final class TodayModel {
 
     /// Removed slots by name, to restore from the Plan tab.
     public var removed: [(slot: Exercise.ID, name: String)] {
-        setup.removed.sorted().map { ($0, Self.name($0, in: programs)) }
+        setup.removed.sorted().map { ($0, Self.name(setup.swaps[$0] ?? $0, in: programs)) }
     }
 
     static func name(_ id: Exercise.ID, in programs: [Program]) -> String {
@@ -199,7 +199,8 @@ public final class TodayModel {
         else { return nil }
         let names = library.mapValues(\.name)
         let swaps = session.items.reduce(into: [Exercise.ID: TodayPlan.Swap]()) { swaps, item in
-            if let next = item.alternatives.first {
+            // Only to something this place can run, or the row would vanish with no swap back.
+            if let next = item.alternatives.first(where: { library[$0]?.variant(with: location.available) != nil }) {
                 swaps[item.exerciseID] = TodayPlan.Swap(slot: item.slot, to: next)
             }
         }

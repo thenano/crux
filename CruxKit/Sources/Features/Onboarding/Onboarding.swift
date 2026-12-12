@@ -191,10 +191,12 @@ public final class Onboarding {
         profile.locations = locations
         let place = saved?.locationID.flatMap { id in locations.first { $0.id == id } } ?? locations.first
         record(isEditing ? .planEdited : .onboardingFinished)
+        // Swaps and removals belong to the plan they were made in: a new plan starts without them.
+        let samePlan = saved.flatMap { !restart && $0.goals == goals ? $0 : nil }
         return Setup(
             profile: profile, goals: goals, locationID: place?.id,
-            start: saved.flatMap { !restart && $0.goals == goals ? $0.start : nil }
-                ?? Plan.monday(of: now, calendar: calendar), swaps: saved?.swaps ?? [:], removed: saved?.removed ?? [])
+            start: samePlan?.start ?? Plan.monday(of: now, calendar: calendar), swaps: samePlan?.swaps ?? [:],
+            removed: samePlan?.removed ?? [])
     }
 
     func goal(_ program: Program) -> Goal {

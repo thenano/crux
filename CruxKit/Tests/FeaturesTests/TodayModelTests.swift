@@ -137,6 +137,32 @@ struct TodayModelTests {
         #expect(await usage.events.filter { $0 == .exerciseSwapped }.count == 3)
     }
 
+    @Test func aSwapOnlyOffersWhatThisPlaceCanRun() async throws {
+        let dip = Exercise(
+            id: "dip", name: "Ring dip", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: ["rings"], load: .bodyweight)])
+        let row = Exercise(
+            id: "row", name: "Inverted row", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        var program = Self.program
+        program.exercises += [dip, row]
+        program.phases[0].items[1].alternatives = ["dip", "row"]
+        var s = setup()
+        s.profile.locations[0].equipment.insert("rings")
+        s.locationID = gym.id
+        s.swaps = ["pull": "pull"]
+        s.removed = ["hang"]
+        let m = TodayModel(
+            setup: s, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        await m.refresh()
+        let swap = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" }?.swap)
+        #expect(swap.to == "row")
+        await m.change(.swap(swap))
+        await m.change(.remove(slot: "pull"))
+        #expect(m.removed.map(\.name) == ["Max hang", "Inverted row"])
+    }
+
     @Test func changingLocationIsSticky() async {
         let m = await model(setup())
         await m.use(gym.id)
