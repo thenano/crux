@@ -193,6 +193,27 @@ struct TodayModelTests {
         _ = render(m)
     }
 
+    @Test func doneDaysShowWhatWasLoggedWhateverThePlanSaysNow() async throws {
+        let first = await model(setup())
+        let id = first.today!.sessionID
+        await logs.save(
+            SessionLog(
+                id: UUID(), sessionID: id, date: monday,
+                sets: [SetLog(exerciseID: "hang", load: .bodyweight, dose: .time(.seconds(10)))], place: "Home",
+                minutes: 42))
+        let m = await model(setup())
+        await m.change(.placeMain(gym.id))
+        let day = try #require(m.week?.days[0])
+        #expect(day.done && day.place == "Home" && day.minutes == 42 && day.focus == "Max hang")
+        #expect(m.week?.days[2].place == "Gym")
+        await m.open(.monday)?.value
+        #expect(m.dayPlan?.done == true && m.dayPlan?.rows.map(\.dose) == ["1 × 10s"])
+        let view = PlanView(
+            week: m.week, openDay: .monday, dayPlan: m.dayPlan, open: { _ in }, close: {}, step: { _ in },
+            showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
+        #expect(ImageRenderer(content: view.sheet().frame(width: 390, height: 844)).cgImage != nil)
+    }
+
     @Test func aDayOpensAsASheetWithItsExercises() async {
         let m = await model(setup())
         await m.open(.wednesday)?.value

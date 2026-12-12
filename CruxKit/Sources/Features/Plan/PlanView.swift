@@ -221,7 +221,7 @@ public struct PlanView: View {
                     Spacer()
                     Pill(text: day.outside ? "open" : "\(day.minutes)m", tint: Palette.accent)
                 }
-                if let dayPlan {
+                if let dayPlan, !dayPlan.done {
                     PlaceMenu(plan: dayPlan, day: day.weekday, places: places, change: change)
                 }
             }

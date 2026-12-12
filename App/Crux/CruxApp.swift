@@ -156,7 +156,8 @@ struct CruxApp: App {
     func start(_ session: TodaySession) {
         runner = WorkoutRunner(
             sessionID: session.sessionID, steps: session.steps, names: session.names, logs: logs, usage: usage,
-            now: Date.init, cues: ToneCues(), live: LiveActivities(), leadIn: .seconds(5))
+            now: Date.init, cues: ToneCues(), live: LiveActivities(), leadIn: .seconds(5),
+            place: session.plan.location)
     }
 }
 

@@ -50,6 +50,25 @@ struct TodayTests {
         #expect(plan.rows.map(\.name).last == "limit")
     }
 
+    @Test func aDoneSessionShowsWhatWasLogged() {
+        let log = SessionLog(
+            id: UUID(), sessionID: UUID(), date: .now,
+            sets: [
+                SetLog(exerciseID: "row", side: .left, load: .addedKg(10), dose: .reps(8)),
+                SetLog(exerciseID: "row", side: .right, load: .addedKg(10), dose: .reps(8)),
+                SetLog(exerciseID: "boulder", load: .bodyweight, dose: .time(.seconds(600))),
+                SetLog(exerciseID: "row", side: .left, load: .addedKg(10), dose: .reps(8)),
+                SetLog(exerciseID: "hips", load: .bodyweight, dose: .reps(5), skipped: true),
+            ], place: "Gym", minutes: 42)
+        let plan = TodayPlan(logged: log, names: ["row": "One-arm row"], kinds: ["boulder": .climbing])
+        #expect(plan.location == "Gym" && plan.minutes == 42 && plan.session == log.sessionID && plan.done)
+        #expect(plan.rows.map(\.name) == ["One-arm row", "boulder"] && plan.rows.map(\.dose) == ["2 × 8", "1 × 600s"])
+        #expect(plan.rows[0].load == "+10 kg" && plan.rows[1].load.isEmpty && plan.rows.allSatisfy { $0.slot == nil })
+        #expect(plan.parts.map(\.part) == [.strength, .climbing] && plan.parts.allSatisfy { $0.minutes == 0 })
+        let old = TodayPlan(logged: SessionLog(id: UUID(), sessionID: UUID(), date: .now), names: [:], kinds: [:])
+        #expect(old.location.isEmpty && old.minutes == 0 && old.rows.isEmpty)
+    }
+
     @Test func aCragDayEndsInOpenClimbingOutside() {
         var plan = TodayPlan(title: "", location: "Crag", steps: Self.steps, names: Self.names)
         let warm = plan.minutes

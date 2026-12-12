@@ -38,11 +38,16 @@ public struct SessionLog: Identifiable, Hashable, Codable, Sendable {
     public var enjoyment: Int?
     public var volume: VolumeFeel?
     public var note: String?
+    /// Where it was done and how long it took, so later plan changes don't rewrite history.
+    public var place: String?
+    public var minutes: Int?
 
     public init(
         id: UUID, sessionID: Session.ID, date: Date, sets: [SetLog] = [], rpe: RPE? = nil, enjoyment: Int? = nil,
-        volume: VolumeFeel? = nil, note: String? = nil
+        volume: VolumeFeel? = nil, note: String? = nil, place: String? = nil, minutes: Int? = nil
     ) {
+        self.place = place
+        self.minutes = minutes
         self.id = id
         self.sessionID = sessionID
         self.date = date

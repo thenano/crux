@@ -158,7 +158,7 @@ struct WorkoutRunnerTests {
         await r.pending?.value
         let saved = await logs.saved
         #expect(saved.count == 1 && saved[0].sessionID == id && saved[0].sets.map(\.dose) == [.reps(5)])
-        #expect(saved[0].date == clock.now)
+        #expect(saved[0].date == clock.now && saved[0].place == nil && saved[0].minutes == 0)
     }
 
     @Test func postSessionAnswersUpdateTheSavedSession() async {

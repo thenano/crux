@@ -26,7 +26,9 @@ public final class TodayModel {
     public private(set) var week: PlanWeek?
     /// The Plan tab's week on screen, over the whole plan; nil follows this week.
     var shownWeek: Int?
-    var done: Set<Session.ID> = []
+    var done: Set<Session.ID> { Set(logged.keys) }
+    /// Done sessions by plan session, shown as logged.
+    var logged: [Session.ID: SessionLog] = [:]
     /// Today's planned session is logged, so today reads as done rather than rest.
     public private(set) var trainedToday = false
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
@@ -168,7 +170,7 @@ public final class TodayModel {
     }
 
     public func refresh() async {
-        done = Set(((try? await logs.logs()) ?? []).map(\.sessionID))
+        logged = ((try? await logs.logs()) ?? []).reduce(into: [:]) { $0[$1.sessionID] = $1 }
         today = build(skipping: done)
         showWeek()
         dayPlan = openDay.flatMap(dayPlan(for:))
@@ -180,7 +182,7 @@ public final class TodayModel {
 
     func showWeek() {
         week = PlanWeek(
-            plan: plan, showing: shownWeek, at: now(), done: done, built: { built($0)?.plan }, calendar: calendar)
+            plan: plan, showing: shownWeek, at: now(), done: done, built: shown, calendar: calendar)
     }
 
     /// Steps the Plan tab a week back or on, within the plan.
@@ -207,7 +209,13 @@ public final class TodayModel {
 
     /// The shown week's session on `day`, as the current location can run it.
     func dayPlan(for day: Weekday) -> TodayPlan? {
-        week.flatMap { plan.weeks[$0.index].sessions.first { $0.day == day } }.flatMap { built($0)?.plan }
+        week.flatMap { plan.weeks[$0.index].sessions.first { $0.day == day } }.flatMap(shown)
+    }
+
+    /// A done session as logged; any other as it would be built now.
+    func shown(_ session: Session) -> TodayPlan? {
+        guard let log = logged[session.id] else { return built(session)?.plan }
+        return TodayPlan(logged: log, names: library.mapValues(\.name), kinds: library.mapValues(Self.kind))
     }
 
     /// Opens a day of the shown week as a sheet.

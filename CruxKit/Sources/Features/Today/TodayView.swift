@@ -191,7 +191,7 @@ struct PartsList: View {
                     HStack {
                         Text("\(k + 1) · " + Self.title(part.part)).tracking(1)
                         Spacer()
-                        Text("\(part.minutes)m").monospacedDigit()
+                        Text(part.minutes > 0 ? "\(part.minutes)m" : plan.outside ? "open" : "").monospacedDigit()
                     }
                     .font(.caption.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(part.part == .strength ? Palette.accent : Palette.text)
