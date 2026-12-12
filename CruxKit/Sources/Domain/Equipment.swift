@@ -39,6 +39,12 @@ extension Equipment {
         "towel", "rolled-towel", "book", "backpack", "chair",
     ]
 
+    /// Walls, boards and rock: an exercise that only runs on these is climbing.
+    public static let climbing: Set<Equipment> = [
+        "climbing-wall", "bouldering-wall", "system-board", "spray-wall", "board", "treadwall", "rope-wall",
+        "auto-belay", "rope", "crag", "climbing-wall-holds",
+    ]
+
     /// What onboarding and the plan ask about, in this order.
     public static let checklist: [Equipment] = [
         "climbing-wall", "bouldering-wall", "system-board", "campus-board", "hangboard", "portable-hangboard",

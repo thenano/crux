@@ -22,6 +22,27 @@ struct SessionBuilderTests {
         Location(id: Fixture.id, name: "Home", equipment: equipment, edgesMM: edges)
     }
 
+    static let limit = Exercise(
+        id: "limit", name: "Limit boulders", regions: [.fingers, .pull], demand: .power, mode: .timed,
+        variants: [Variant(equipment: ["bouldering-wall"], load: .bodyweight)])
+    static let mobility = Exercise(
+        id: "hips", name: "Hip flow", regions: [.hips], demand: .mobility, mode: .timed,
+        variants: [Variant(equipment: [], load: .bodyweight)])
+
+    @Test func strengthRunsWholeBeforeClimbingAndNeverMixes() throws {
+        let library = Self.library.merging([Self.limit.id: Self.limit, Self.mobility.id: Self.mobility]) { a, _ in a }
+        let items = [
+            rx("limit", .bodyweight, dose: .time(.seconds(240))), rx("hang", .edge(mm: 20, kg: 0)),
+            rx("hips", .bodyweight, dose: .time(.seconds(30))),
+        ]
+        let at = location(["hangboard", "bouldering-wall"])
+        let built = try SessionBuilder(library: library, location: at).build(items)
+        #expect(built.steps.map(\.exerciseID) == ["hang", "hips", "limit"])
+        #expect(built.steps.last?.fills == nil)
+        let climbFirst = try SessionBuilder(library: library, location: at, order: [.climbing, .strength]).build(items)
+        #expect(climbFirst.steps.map(\.exerciseID) == ["limit", "hang", "hips"])
+    }
+
     @Test func usesTheFirstVariantTheLocationHas() throws {
         let built = try SessionBuilder(library: Self.library, location: location(["hangboard", "dumbbells"]))
             .build([rx("press", .weight(10))])

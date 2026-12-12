@@ -10,6 +10,19 @@ struct ExerciseTests {
         #expect(e.media == nil)
     }
 
+    @Test func climbingIsWhatOnlyRunsOnAWallOrRock() {
+        func e(_ variants: [Set<Equipment>]) -> Exercise {
+            Exercise(
+                id: "x", name: "x", regions: [.fingers], demand: .power, mode: .timed,
+                variants: variants.map { Variant(equipment: $0, load: .bodyweight) })
+        }
+        #expect(e([["bouldering-wall"], ["system-board"]]).part == .climbing)
+        #expect(e([["rope", "harness"], ["auto-belay"]]).part == .climbing)
+        #expect(e([["hangboard"], ["bouldering-wall"]]).part == .strength)
+        #expect(e([["campus-board"]]).part == .strength)
+        #expect(Fixture.pushUp.part == .strength)
+    }
+
     @Test func roundTripsThroughJSON() throws {
         #expect(try Fixture.roundTrip(Fixture.maxHang) == Fixture.maxHang)
     }

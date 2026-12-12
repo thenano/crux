@@ -9,6 +9,7 @@ struct VideoSheet: View {
 
     var body: some View {
         WebView(page).ignoresSafeArea(edges: .bottom).onAppear(perform: load)
+            .presentationDragIndicator(.visible)
     }
 
     func load() {

@@ -11,12 +11,15 @@ public struct SessionBuilder: Sendable {
     public let location: Location
     /// Starting kg for edge lifts, from the user's max test.
     public let liftKg: Double?
+    /// Which part runs first.
+    public let order: [SessionPart]
     let interleaver: Interleaver
 
     public init(
         library: [Exercise.ID: Exercise], location: Location, liftKg: Double? = nil,
-        interleaver: Interleaver = Interleaver()
+        order: [SessionPart] = SessionPart.allCases, interleaver: Interleaver = Interleaver()
     ) {
+        self.order = order
         self.library = library
         self.location = location
         self.liftKg = liftKg
@@ -37,7 +40,11 @@ public struct SessionBuilder: Sendable {
             item.load = Self.adapt(item.load, to: variant.load, edges: location.edgesMM, liftKg: liftKg)
             ready.append(item)
         }
-        return Built(steps: try interleaver.steps(for: ready, library: library), missing: missing)
+        // Each part is interleaved on its own, so a part runs whole before the next.
+        let steps = try order.flatMap { part in
+            try interleaver.steps(for: ready.filter { library[$0.exerciseID]!.part == part }, library: library)
+        }
+        return Built(steps: steps, missing: missing)
     }
 
     /// The prescribed load expressed for `kind`. Keeps edge size and added kg where they carry over; an edge snaps to

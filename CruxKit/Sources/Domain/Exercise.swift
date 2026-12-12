@@ -31,6 +31,11 @@ public struct Variant: Hashable, Codable, Sendable {
 }
 
 /// Exercise from a researched Program.
+/// A session runs its strength part (fingers, lifts, mobility) and its climbing part one after the other, never mixed.
+public enum SessionPart: String, CaseIterable, Codable, Sendable {
+    case strength, climbing
+}
+
 public struct Exercise: Identifiable, Hashable, Codable, Sendable {
     public var id: String
     public var name: String
@@ -60,6 +65,12 @@ public struct Exercise: Identifiable, Hashable, Codable, Sendable {
         self.sided = sided
         self.cues = cues
         self.media = media
+    }
+
+    /// Climbing when every way to do it needs a wall, board or rock; fingerboards and lifts are strength.
+    public var part: SessionPart {
+        variants.allSatisfy { !$0.equipment.isDisjoint(with: Equipment.climbing) } && !variants.isEmpty
+            ? .climbing : .strength
     }
 
     /// Most preferred variant doable with `equipment`.
