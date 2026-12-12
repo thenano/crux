@@ -116,6 +116,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
   - **Videos:** research adds a demo-video link per exercise from a credible source; opened in-app.
   - **Done (redesign):** broad goals + base add-ons in onboarding, equipment page, rest day, plan day and block inspection, videos (https only, nothing kept), swap to the slot's next alternative and remove/restore, both kept for the plan (`Setup.swaps`, `Setup.removed`). Left: grade/target date, move a session, "I don't have X" from a row, M5 loop.
   - Seeds reuse one id per exercise across Programs, so a session never lists it twice.
+  - **Session parts (agreed):** two parts, never mixed. Part 1 strength: fingers (hangboard, lifts), base strength, mobility. Part 2 climbing. Strength first by default, switchable. Overrun shows the tradeoff; target date sets plan length and peak. Design: [design/plan-proposal.html](design/plan-proposal.html).
   - Edit plan (Plan tab) reopens the onboarding pages prefilled. Saving rebuilds the plan and keeps logs; changed goals restart the plan from this Monday, changed days/minutes/places keep the start.
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
 - **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
