@@ -418,6 +418,7 @@
       ],
       "demand" : "strength",
       "id" : "lat-pulldown",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/lat-pulldown-machine",
       "mode" : "reps",
       "name" : "Lat pulldown",
       "regions" : [
@@ -1123,6 +1124,7 @@
       ],
       "demand" : "rehab",
       "id" : "straight-arm-pulldown",
+      "media" : "https:\/\/www.physitrack.com\/exercise-library\/how-to-perform-the-straight-arm-pull-down-exercise",
       "mode" : "reps",
       "name" : "Straight-arm pulldown",
       "regions" : [

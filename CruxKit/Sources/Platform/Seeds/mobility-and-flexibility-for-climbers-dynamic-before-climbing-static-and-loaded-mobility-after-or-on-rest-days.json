@@ -631,6 +631,7 @@
       ],
       "demand" : "mobility",
       "id" : "half-kneeling-hip-flexor-stretch",
+      "media" : "https:\/\/au.physitrack.com\/home-exercise-video\/half-kneeling-hip-flexor-stretch",
       "mode" : "timed",
       "name" : "Half-kneeling hip flexor stretch",
       "regions" : [
@@ -725,6 +726,7 @@
       ],
       "demand" : "strength",
       "id" : "nordic-hamstring-curl",
+      "media" : "https:\/\/www.youtube.com\/watch?v=_e9vFU9-tkc",
       "mode" : "reps",
       "name" : "Nordic hamstring curl",
       "regions" : [
@@ -757,6 +759,7 @@
       ],
       "demand" : "mobility",
       "id" : "sleeper-stretch",
+      "media" : "https:\/\/au.physitrack.com\/home-exercise-video\/head-supported-sleeper-stretch",
       "mode" : "timed",
       "name" : "Modified sleeper stretch",
       "regions" : [
@@ -783,6 +786,7 @@
       ],
       "demand" : "mobility",
       "id" : "cross-body-stretch",
+      "media" : "https:\/\/au.physitrack.com\/home-exercise-video\/cross-body-stretch",
       "mode" : "timed",
       "name" : "Cross-body shoulder stretch",
       "regions" : [
@@ -809,6 +813,7 @@
       ],
       "demand" : "mobility",
       "id" : "doorway-pec-stretch",
+      "media" : "https:\/\/library.theprehabguys.com\/vimeo-video\/pec-minor-stretch-doorway\/",
       "mode" : "timed",
       "name" : "Doorway pec stretch",
       "regions" : [

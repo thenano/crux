@@ -491,6 +491,7 @@
       ],
       "demand" : "endurance",
       "id" : "hangboard-repeaters-7-3",
+      "media" : "https:\/\/www.youtube.com\/watch?v=vyhdpNGtF78",
       "mode" : "timed",
       "name" : "Hangboard repeaters 7:3",
       "regions" : [
@@ -619,6 +620,7 @@
       ],
       "demand" : "strength",
       "id" : "limit-bouldering",
+      "media" : "https:\/\/powercompanyclimbing.squarespace.com\/blog\/2016\/9\/5\/video-a-more-in-depth-look-at-limit-bouldering",
       "mode" : "reps",
       "name" : "Limit bouldering",
       "regions" : [
@@ -696,6 +698,7 @@
       ],
       "demand" : "power",
       "id" : "campus-ladders",
+      "media" : "https:\/\/www.trainingbeta.com\/mercedes-pollmeier-campus-board-basics-video\/",
       "mode" : "reps",
       "name" : "Campus board ladders",
       "regions" : [
@@ -1076,6 +1079,7 @@
       ],
       "demand" : "strength",
       "id" : "lat-pulldown",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/lat-pulldown-machine",
       "mode" : "reps",
       "name" : "Lat pulldown",
       "regions" : [
