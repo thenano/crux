@@ -91,7 +91,9 @@ public struct PlanWeek: Equatable, Sendable {
     }
 
     static func summary(_ plan: TodayPlan?) -> (focus: String, extra: String, minutes: Int) {
-        if let plan, plan.outside { return ("Climb outside", "\(plan.minutes)m warm-up", plan.minutes) }
+        if let plan, plan.outside, let climb = plan.parts.last?.rows.first {
+            return (climb.name, "\(plan.minutes)m warm-up", plan.minutes)
+        }
         guard let plan, let lead = plan.rows.first(where: { $0.kind == .climbing }) ?? plan.rows.first else {
             return ("Nothing fits here", "", 0)
         }

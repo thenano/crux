@@ -219,7 +219,12 @@ struct TodayRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
             Circle().fill(Self.tint(row.kind)).frame(width: 8, height: 8)
-            Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
+                if !row.detail.isEmpty {
+                    Text(row.detail).font(.footnote).foregroundStyle(Palette.muted)
+                }
+            }
             Spacer(minLength: Space.s)
             Text([row.dose, row.load].filter { !$0.isEmpty }.joined(separator: " · "))
                 .font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)

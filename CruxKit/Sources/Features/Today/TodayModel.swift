@@ -212,6 +212,16 @@ public final class TodayModel {
         week.flatMap { plan.weeks[$0.index].sessions.first { $0.day == day } }.flatMap(shown)
     }
 
+    /// What a crag day's climbing is for, from the block the session sits in.
+    func cragFocus(for session: Session) -> (title: String, detail: String) {
+        let block = plan.blocks.first { $0.weeks.contains { $0.sessions.contains { $0.id == session.id } } }
+        let focus = CragFocus(
+            block: block?.name ?? "", deload: block?.deload ?? false,
+            rehab: setup.goals.contains { $0.role == .rehab })
+        let lead = setup.goals.first { $0.role == .primary }?.text.lowercased() ?? ""
+        return focus.describe(bouldering: lead.contains("boulder"))
+    }
+
     /// A done session as logged; any other as it would be built now.
     func shown(_ session: Session) -> TodayPlan? {
         guard let log = logged[session.id] else { return built(session)?.plan }
@@ -260,7 +270,7 @@ public final class TodayModel {
     func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
         if setup.location(for: session)?.isCrag == true {
             guard var warm = built(session, items: CragDay.warmUp(session.items, library: library)) else { return nil }
-            warm.plan.climbOutside()
+            warm.plan.climbOutside(cragFocus(for: session))
             return warm
         }
         guard let whole = built(session, items: session.items) else { return nil }

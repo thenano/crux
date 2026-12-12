@@ -61,6 +61,8 @@ public struct TodayPlan: Equatable, Sendable {
         /// What this exercise uses here, beyond household items.
         public var needs: [Equipment] = []
         public var kind: Kind = .strength
+        /// How to do it, when the name and dose don't say: a crag day's focus.
+        public var detail = ""
     }
 
     public var title: String
@@ -77,13 +79,17 @@ public struct TodayPlan: Equatable, Sendable {
     /// Logged: shown as it was done, not open to plan changes.
     public private(set) var done = false
 
-    /// Turns the plan into a crag day's: the warm-up, then climbing outside with no set length.
-    public mutating func climbOutside() {
+    /// Turns the plan into a crag day's: the warm-up, then climbing outside with no set length, for the block's focus.
+    public mutating func climbOutside(_ focus: (title: String, detail: String) = ("Climb outside", "")) {
         outside = true
         parts.append(
             Part(
                 part: .climbing, minutes: 0,
-                rows: [Row(name: "Climb outside", dose: "open", load: "", inRest: false, kind: .climbing)]))
+                rows: [
+                    Row(
+                        name: focus.title, dose: "open", load: "", inRest: false, kind: .climbing,
+                        detail: focus.detail)
+                ]))
     }
     public var limit: Int? = nil
     public var fit: Fit? = nil

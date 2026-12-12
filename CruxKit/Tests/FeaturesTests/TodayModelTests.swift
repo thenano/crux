@@ -319,7 +319,28 @@ struct TodayModelTests {
         #expect(today.plan.outside && today.plan.rows.map(\.name) == ["Max hang"] && today.plan.over == nil)
         #expect(today.plan.rows[0].dose.hasPrefix("2 × ") && c.week?.days[0].outside == true)
         #expect(c.week?.days[0].place == "Crag" && c.week?.days[2].place == "Home")
+        #expect(today.plan.parts.last?.rows.first?.name == "Mileage" && c.week?.days[0].focus == "Mileage")
+        #expect(today.plan.parts.last?.rows.first?.detail.contains("routes") == true)
         _ = render(c)
+        outside.goals = [Goal(id: UUID(), text: "Boulder harder", role: .primary, programID: Self.program.id)]
+        let boulder = await model(outside)
+        #expect(boulder.today?.plan.parts.last?.rows.first?.detail.contains("problems") == true)
+        var program = Self.program
+        program.phases[0].name = "Max strength"
+        var hard = outside
+        hard.goals = [Goal(id: UUID(), text: "Send", role: .primary, programID: program.id)]
+        let limit = TodayModel(
+            setup: hard, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        let session = try #require(limit.plan.weeks.first?.sessions.first)
+        #expect(limit.cragFocus(for: session).title == "Crux work")
+        hard.goals = [Goal(id: UUID(), text: "knee", role: .rehab, programID: program.id)]
+        let rehab = TodayModel(
+            setup: hard, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        let first = try #require(rehab.plan.weeks.first?.sessions.first)
+        #expect(rehab.cragFocus(for: first).title == "Mileage")
+        #expect(rehab.cragFocus(for: Session(id: UUID(), day: .monday, items: [])).title == "Mileage")
     }
 
     @Test func stepsWeeksAndJumpsToBlocks() async {
