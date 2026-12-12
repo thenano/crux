@@ -51,13 +51,13 @@ public struct Planner: Sendable {
 
     public func schedule(
         _ goals: [PlannedProgram], days: Set<Weekday>, minutesPerSession: Int, start: Date,
-        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = []
+        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = [], weeks: Int? = nil
     ) -> Schedule {
         let byRole = goals.enumerated().sorted { ($0.element.role, $0.offset) < ($1.element.role, $1.offset) }
         let (library, programs) = Self.merge(byRole.map(\.element))
         guard let lead = programs.first(where: { $0.role == .primary }) ?? programs.min(by: { $0.role < $1.role })
         else { return Schedule(plan: Plan(start: start, blocks: []), tradeoffs: [], library: [:]) }
-        let leadWeeks = primaryWeeks(lead.program)
+        let leadWeeks = primaryWeeks(weeks.map { fitted(lead.program, to: $0) } ?? lead.program)
 
         var tradeoffs: [Tradeoff] = []
         var built: [Week] = []
@@ -230,6 +230,30 @@ public struct Planner: Sendable {
         let weeks = Self.weeks(of: planned.program)
         if index < weeks.count { return weeks[index] }
         return planned.role == .maintenance ? weeks.last : nil
+    }
+
+    /// Stretches or squeezes the hard phases in proportion, then nudges the longest so the plan, recovery weeks
+    /// included, ends as near `weeks` as it can; every phase keeps at least a week.
+    func fitted(_ program: Program, to weeks: Int) -> Program {
+        var p = program
+        let hard = p.phases.indices.filter { !p.phases[$0].deload }
+        let total = max(1, hard.map { p.phases[$0].weeks }.reduce(0, +))
+        let share = Double(weeks) * Double(total) / Double(max(1, Self.weeks(of: p).count))
+        for i in hard {
+            p.phases[i].weeks = max(1, Int((Double(p.phases[i].weeks) * share / Double(total)).rounded()))
+        }
+        var best = p
+        for _ in 0..<(2 * weeks) {
+            let diff = weeks - primaryWeeks(p).count
+            if abs(diff) < abs(weeks - primaryWeeks(best).count) { best = p }
+            guard diff != 0,
+                let k = hard.filter({ diff > 0 || p.phases[$0].weeks > 1 }).max(by: {
+                    p.phases[$0].weeks < p.phases[$1].weeks
+                })
+            else { break }
+            p.phases[k].weeks += diff > 0 ? 1 : -1
+        }
+        return best
     }
 
     func primaryWeeks(_ program: Program) -> [WeekSpec] {

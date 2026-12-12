@@ -55,6 +55,23 @@ struct PlannerTests {
         #expect(s.plan.blocks[1].deload && !s.plan.blocks[0].deload)
     }
 
+    @Test func aPeakDateStretchesOrSqueezesThePhasesToFit() {
+        let p = program([phase("Base", weeks: 4), phase("Strength", weeks: 3)])
+        let weeks = { (n: Int) in
+            planner.schedule(
+                [PlannedProgram(program: p, role: .primary)], days: [.monday], minutesPerSession: 60,
+                start: .distantPast, weeks: n
+            ).plan.weeks.count
+        }
+        #expect(weeks(13) == 13 && weeks(5) == 5 && weeks(9) == 9 && weeks(2) == 2)
+        #expect(weeks(1) == 2)
+        let long = planner.fitted(p, to: 13).phases.map(\.weeks)
+        #expect(long[0] >= long[1] && long[1] > 3)
+        let rest = program([phase("A", weeks: 2), phase("R", weeks: 1, deload: true)])
+        // A recovery week lands with the fourth hard week, so 5 can't be hit; the nearer 4 wins.
+        #expect(planner.fitted(rest, to: 5).phases.map(\.weeks) == [3, 1])
+    }
+
     @Test func programDeloadResetsTheCount() {
         let p = program([phase("A", weeks: 3), phase("Rest", weeks: 1, deload: true), phase("B", weeks: 3)])
         #expect(blocks(plan([(p, .primary)])) == ["A×3", "Rest×1", "B×3"])

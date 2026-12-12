@@ -99,6 +99,8 @@ struct OnboardingTests {
         o.next()
         #expect(o.page == .minutes && o.canAdvance)
         o.next()
+        #expect(o.page == .peak && o.canAdvance && o.peak == nil)
+        o.next()
         #expect(o.page == .places && !o.canAdvance)
         o.toggle(place: "Home board")
         #expect(o.canAdvance)
@@ -108,9 +110,9 @@ struct OnboardingTests {
         #expect(o.page == .equipment)
         o.back()
         o.back()
-        #expect(o.page == .minutes)
+        #expect(o.page == .peak)
         await o.pending?.value
-        #expect(await usage.events.filter { $0 == .onboardingNext }.count == 6)
+        #expect(await usage.events.filter { $0 == .onboardingNext }.count == 7)
         #expect(await usage.events.contains(.onboardingBack))
     }
 
@@ -199,6 +201,27 @@ struct OnboardingTests {
             let view = OnboardingView(model: o, done: { _ in }, cancel: {})
             #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         }
+    }
+
+    @Test func aPeakDateIsOptionalAndKept() {
+        let o = onboarding()
+        o.pick(goal: fingers.id)
+        let view = OnboardingView(model: o, done: { _ in }, cancel: {})
+        #expect(view.peakDate().timeIntervalSinceNow < 5)
+        o.choose(peaking: true)
+        let first = try! #require(o.peak)
+        #expect(first > .now.addingTimeInterval(11 * 7 * 86_400))
+        o.page = .peak
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        let later = first.addingTimeInterval(7 * 86_400)
+        o.choose(peak: later)
+        o.choose(peaking: true)
+        #expect(o.peak == later && view.peakDate() == later)
+        o.toggle(place: "Gym")
+        let setup = o.finish(now: .now)
+        #expect(setup.peak == later && Onboarding(editing: setup, programs: [fingers], usage: usage).peak == later)
+        o.choose(peaking: false)
+        #expect(o.peak == nil && o.finish(now: .now).peak == nil)
     }
 
     @Test func savingKeepsWhatDidNotChange() async {

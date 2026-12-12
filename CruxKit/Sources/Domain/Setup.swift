@@ -15,11 +15,14 @@ public struct Setup: Hashable, Codable, Sendable {
     public var order: [SessionPart]
     /// Sessions that ran over the user's length, kept whole or trimmed to fit.
     public var fits: [Session.ID: Fit]
+    /// The date to peak by; the plan's length follows it.
+    public var peak: Date?
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
-        removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases
+        removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases, peak: Date? = nil
     ) {
+        self.peak = peak
         self.order = order
         fits = [:]
         self.profile = profile
@@ -31,7 +34,7 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps, removed, order, fits
+        case profile, goals, locationID, start, swaps, removed, order, fits, peak
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -45,6 +48,12 @@ public struct Setup: Hashable, Codable, Sendable {
         removed = try c.decodeIfPresent(Set<Exercise.ID>.self, forKey: .removed) ?? []
         order = try c.decodeIfPresent([SessionPart].self, forKey: .order) ?? SessionPart.allCases
         fits = try c.decodeIfPresent([Session.ID: Fit].self, forKey: .fits) ?? [:]
+        peak = try c.decodeIfPresent(Date.self, forKey: .peak)
+    }
+
+    /// Whole weeks from the start to the peak, 4 to 52; nil without a peak.
+    public var weeks: Int? {
+        peak.map { min(52, max(4, Int((($0.timeIntervalSince(start)) / (7 * 86_400)).rounded(.up)))) }
     }
 
     public var location: Location? {

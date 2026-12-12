@@ -8,7 +8,7 @@ import Observation
 @MainActor @Observable
 public final class Onboarding {
     public enum Page: Int, CaseIterable, Sendable {
-        case goal, conditions, you, days, minutes, places, equipment
+        case goal, conditions, you, days, minutes, peak, places, equipment
     }
 
     public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
@@ -33,6 +33,8 @@ public final class Onboarding {
     public private(set) var days: Set<Weekday> = []
     public var minutes = 60
     public var climbFirst = false
+    /// The date to peak by, if any; it sets the plan's length.
+    public private(set) var peak: Date?
     /// In the order picked; the first is where sessions are built for.
     public private(set) var places: [String] = []
     /// What each place has; a newly picked place starts from its type's defaults.
@@ -78,6 +80,7 @@ public final class Onboarding {
         days = setup.profile.days
         minutes = setup.profile.minutesPerSession
         climbFirst = setup.order.first == .climbing
+        peak = setup.peak
         places = setup.profile.locations.map(\.name)
         equipment = setup.profile.locations.reduce(into: [:]) { $0[$1.name] = $1.equipment }
     }
@@ -101,7 +104,7 @@ public final class Onboarding {
     public var canAdvance: Bool {
         switch page {
         case .goal: broad != nil || goalID != nil || !goalText.trimmingCharacters(in: .whitespaces).isEmpty
-        case .conditions, .you, .minutes, .equipment: true
+        case .conditions, .you, .minutes, .peak, .equipment: true
         case .days: !days.isEmpty
         case .places: !places.isEmpty
         }
@@ -143,6 +146,13 @@ public final class Onboarding {
     public func choose(_ ageBand: AgeBand) { self.ageBand = ageBand }
     public func choose(minutes: Int) { self.minutes = minutes }
     public func choose(climbFirst: Bool) { self.climbFirst = climbFirst }
+
+    /// A peak date starts 12 weeks out.
+    public func choose(peaking: Bool) {
+        peak = peaking ? peak ?? Date.now.addingTimeInterval(12 * 7 * 86_400) : nil
+    }
+
+    public func choose(peak: Date) { self.peak = peak }
 
     /// "45 min", "1 h", "1 h 30".
     public static func label(minutes: Int) -> String {
@@ -208,7 +218,7 @@ public final class Onboarding {
             profile: profile, goals: goals, locationID: place?.id,
             start: samePlan?.start ?? Plan.monday(of: now, calendar: calendar), swaps: samePlan?.swaps ?? [:],
             removed: samePlan?.removed ?? [],
-            order: climbFirst ? [.climbing, .strength] : [.strength, .climbing])
+            order: climbFirst ? [.climbing, .strength] : [.strength, .climbing], peak: peak)
     }
 
     func goal(_ program: Program) -> Goal {

@@ -103,6 +103,21 @@ public struct OnboardingView: View {
                     options: [(false, "Strength first"), (true, "Climbing first")], selected: model.climbFirst,
                     columns: 2, select: model.choose(climbFirst:))
             }
+        case .peak:
+            VStack(alignment: .leading, spacing: Space.m) {
+                ChoiceRow(
+                    options: [(false, "Open-ended"), (true, "By a date")], selected: model.peak != nil, columns: 2,
+                    select: model.choose(peaking:))
+                if model.peak != nil {
+                    DatePicker(
+                        "Peak", selection: Binding(get: peakDate, set: model.choose(peak:)),
+                        in: Date.now.addingTimeInterval(28 * 86_400)..., displayedComponents: .date
+                    )
+                    .datePickerStyle(.graphical).tint(Palette.accent)
+                    Text("The plan's blocks stretch or shrink to peak then.").font(.subheadline)
+                        .foregroundStyle(Palette.muted)
+                }
+            }
         case .places:
             VStack(alignment: .leading, spacing: Space.m) {
                 Text("The first is where sessions are built for; change it any time on Today.")
@@ -125,6 +140,8 @@ public struct OnboardingView: View {
         }
     }
 
+    func peakDate() -> Date { model.peak ?? .now }
+
     static func title(_ page: Onboarding.Page) -> String {
         switch page {
         case .goal: "What's the goal?"
@@ -132,6 +149,7 @@ public struct OnboardingView: View {
         case .you: "About you"
         case .days: "Which days?"
         case .minutes: "How long per session?"
+        case .peak: "Peak for a date?"
         case .places: "Where do you train?"
         case .equipment: "What's there?"
         }

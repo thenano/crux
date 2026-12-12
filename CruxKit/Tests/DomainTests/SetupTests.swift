@@ -40,6 +40,8 @@ struct SetupTests {
         s.removed = ["dead-bug"]
         s.order = [.climbing, .strength]
         s.fits = [UUID(): .trim]
+        s.peak = s.start.addingTimeInterval(12 * 7 * 86_400 + 3_600)
+        #expect(s.weeks == 13)
         let data = try JSONEncoder().encode(s)
         #expect(try JSONDecoder().decode(Setup.self, from: data) == s)
         var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -47,9 +49,14 @@ struct SetupTests {
         json["removed"] = nil
         json["order"] = nil
         json["fits"] = nil
-        let old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
+        json["peak"] = nil
+        var old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(old.swaps.isEmpty && old.removed.isEmpty && old.locationID == home.id)
-        #expect(old.order == [.strength, .climbing] && old.fits.isEmpty)
+        #expect(old.order == [.strength, .climbing] && old.fits.isEmpty && old.peak == nil && old.weeks == nil)
+        old.peak = old.start
+        #expect(old.weeks == 4)
+        old.peak = old.start.addingTimeInterval(400 * 86_400)
+        #expect(old.weeks == 52)
     }
 
     @Test func researchIsAskedWithoutHealthDataAndAdoptedIntoTheGoal() {

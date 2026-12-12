@@ -72,7 +72,8 @@ public final class TodayModel {
         }
         let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
         let schedule = Planner(makeID: UUID.init).schedule(
-            planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start)
+            planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
+            weeks: setup.weeks)
         return (schedule.plan.keyed(), schedule.library, title)
     }
 
