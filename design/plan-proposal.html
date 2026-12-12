@@ -91,6 +91,8 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .day{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.day:last-child{border:0}
 .day .d{width:34px;font-weight:700}.day .s{flex:1}.day .m{font-family:var(--mono);color:var(--muted);font-size:13px}.day.rest{color:var(--muted)}
 .day.today .d{color:var(--accent)}
+.chev{color:var(--muted);font-size:16px;margin-left:6px}
+.acts{display:flex;gap:6px;margin-left:8px}.acts span{width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:inline-flex;align-items:center;justify-content:center;color:var(--text)}
 .part{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
 .part b{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 .part span{font-family:var(--mono);font-size:13px;color:var(--muted)}
@@ -108,7 +110,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 <div class="grid">
 
 <!-- A Plan tab -->
-<div><div class="phone">
+<div><div class="phone" style="height:auto;min-height:620px">
   <div class="eyebrow">Climb harder routes · peak 14 Mar</div>
   <div class="row"><div class="title">Plan</div><span class="pill">13 wks</span></div>
   <div class="blocks">
@@ -120,11 +122,11 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   <div class="row"><span class="eyebrow">Week 6 of 13</span><span class="sm">‹ ›</span></div>
   <div class="card" style="padding:4px 14px">
     <div class="day"><span class="d">Mon</span><span class="s">Rest</span></div>
-    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<br><span class="sm">+ pull, shoulders</span></span><span class="m">95m</span></div>
+    <div class="day today"><span class="d">Tue</span><span class="s">Limit bouldering<br><span class="sm">+ max hangs, pull, shoulders</span></span><span class="m">105m</span><span class="chev">›</span></div>
     <div class="day rest"><span class="d">Wed</span><span class="s">Rest</span></div>
-    <div class="day"><span class="d">Thu</span><span class="s">4×4s<br><span class="sm">+ core, legs</span></span><span class="m">80m</span></div>
+    <div class="day"><span class="d">Thu</span><span class="s">4×4s<br><span class="sm">+ core, legs</span></span><span class="m">80m</span><span class="chev">›</span></div>
     <div class="day rest"><span class="d">Fri</span><span class="s">Rest</span></div>
-    <div class="day"><span class="d">Sat</span><span class="s">Routes<br><span class="sm">+ max hangs, mobility</span></span><span class="m">120m</span></div>
+    <div class="day"><span class="d">Sat</span><span class="s">Routes<br><span class="sm">+ max hangs, mobility</span></span><span class="m">120m</span><span class="chev">›</span></div>
     <div class="day rest"><span class="d">Sun</span><span class="s">Rest</span></div>
   </div>
   <div class="card row" style="padding:12px"><span class="sm">Tell Crux what's off…</span><span class="vp" style="width:36px;height:36px"><svg class="ic" width="16" height="16"><use href="#i-mic"/></svg></span></div>
@@ -134,25 +136,25 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 <div class="q">Peak date from onboarding sets plan length; blocks scale to fit.</div></div>
 
 <!-- B Day -->
-<div><div class="phone">
+<div><div class="phone" style="height:auto;min-height:620px">
   <div class="eyebrow">Tue 10 Feb · Strength block</div>
   <div class="row"><div class="title">Limit bouldering</div><span class="pill">105m</span></div>
   <div class="part"><b>1 · Strength &amp; mobility</b><span>45m</span></div>
   <div class="card" style="padding:2px 14px">
-    <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs</span><span class="sm">5×10s</span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Weighted pull-up</span><span class="sm">4×5</span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Push-up</span><span class="sm">3×10</span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Band external rotation</span><span class="sm">3×15</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs</span><span class="sm">5×10s</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Weighted pull-up</span><span class="sm">4×5</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Push-up</span><span class="sm">3×10</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Band external rotation</span><span class="sm">3×15</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
   </div>
   <div class="part"><b>2 · Climbing</b><span>60m</span></div>
   <div class="card" style="padding:2px 14px">
-    <div class="ex"><span class="dot"></span><span style="flex:1">Warm-up climbing</span><span class="sm">15m</span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Limit boulders</span><span class="sm">5×4 min</span></div>
-    <div class="ex"><span class="dot"></span><span style="flex:1">Board session</span><span class="sm">20m</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Warm-up climbing</span><span class="sm">15m</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Limit boulders</span><span class="sm">5×4 min</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Board session</span><span class="sm">20m</span><span class="acts"><span aria-label="Video"><svg class="ic" width="14" height="14"><use href="#i-play"/></svg></span><span aria-label="Swap"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></span></div>
   </div>
   <div class="spacer"></div>
   <div class="btn ghost">Start</div>
-</div><p class="cap">Two parts, run one after the other; no mixing. Rows keep their place when swapped (long-press: swap, remove, no X here).</p>
+</div><p class="cap">Two parts, run one after the other; no mixing. Tap a row's play for its video, swap for its next alternative; rows keep their place. Long-press: remove, no X here.</p>
 <p class="cap">Decided: part 1 = fingers (hangboard, lifts) + strength + mobility; part 2 = climbing. Strength first by default (strength work first can raise wall output after, e.g. Tyler Nelson); switchable in Edit plan.</p></div>
 
 <!-- C Tradeoff -->
@@ -166,9 +168,15 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
     <p class="sm" style="margin-top:8px">Trimming drops 1 set of 4×4s and shortens mobility.</p>
   </div>
   <div class="part"><b>1 · Strength &amp; mobility</b><span>25m</span></div>
-  <div class="card sm">Max hangs, mobility, core…</div>
+  <div class="card" style="padding:2px 14px">
+    <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs</span><span class="sm">5×10s</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">Hip mobility flow</span><span class="sm">10m</span></div>
+  </div>
   <div class="part"><b>2 · Climbing</b><span>110m</span></div>
-  <div class="card sm">Routes, 4×4s…</div>
+  <div class="card" style="padding:2px 14px">
+    <div class="ex"><span class="dot"></span><span style="flex:1">Routes</span><span class="sm">6 × lap</span></div>
+    <div class="ex"><span class="dot"></span><span style="flex:1">4×4s</span><span class="sm">4 sets</span></div>
+  </div>
   <div class="spacer"></div>
 </div><p class="cap">Overrun shown with what each choice costs; choice kept for that day.</p></div>
 
