@@ -168,7 +168,6 @@ public struct PlanView: View {
                     Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
                 }
                 Text("\(day.minutes)m").font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.ghost)
             } else {
                 Text("Rest").foregroundStyle(Palette.ghost)
                 Spacer(minLength: 0)
