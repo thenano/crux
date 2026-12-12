@@ -1,909 +1,1584 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
-        "intermittent-dead-hangs"
-      ],
-      "grade": 4,
-      "sourceIDs": [
-        "lopez-rivera-2019-hangboard"
-      ],
-      "statement": "An RCT in advanced sport climbers compared three 8-week programs (2 sessions per week). Intermittent dead hangs (10 s hang / 5 s rest, 4\u20135 reps per set, 3\u20135 sets, 1 min between sets) gave the largest grip-endurance gain: 45%, effect size about 1.0. Max hangs gave 34%, and a combined program only 7%. Gains in the intermittent group were already significant after 4 weeks."
-    },
-    {
-      "exerciseIDs": [
-        "intermittent-dead-hangs"
-      ],
-      "grade": 4,
-      "sourceIDs": [
-        "devise-2022-hangboard-intensity"
-      ],
-      "statement": "In a 4-week RCT (2 sessions per week, 12 mm edge), intermittent hangboard reps at 80% and 60% of max finger strength improved finger stamina and endurance. Hangs at 100% did not. The 80% group also gained max strength. This supports choosing an edge that brings you near failure only on the last rep."
-    },
-    {
-      "exerciseIDs": [
-        "intermittent-dead-hangs"
-      ],
-      "grade": 4,
-      "sourceIDs": [
-        "hermans-2022-hangboard-10wk"
-      ],
-      "statement": "A different approach: 10 weeks of 7 s on / 3 s off repeaters (2 sessions per week) on top of normal climbing improved max finger strength and force more than climbing alone. However, sustained dead-hang time did not differ between groups. This is why the 10:5 intermittent-hang protocol, which has stronger endurance data, is used here instead."
-    },
-    {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "intermittent-dead-hangs",
         "max-hangs"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
+        "lopez-rivera-2019-hangboard"
+      ],
+      "statement" : "An 8-week RCT in advanced sport climbers (2 sessions a week) compared three hangboard programs. Intermittent dead hangs (10 s on \/ 5 s off, 4-5 hangs per set, 3-5 sets, about 1 min between sets, edge chosen so each set lasts about 30 s) raised grip endurance by 45% (effect size about 1.0) and were the only program significant after 4 weeks (+25%). Max hangs gave 34% and the combined program 7%; between-group differences were not significant in this small sample."
+    },
+    {
+      "exerciseIDs" : [
+        "intermittent-dead-hangs",
+        "submax-intermittent-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "devise-2022-hangboard-intensity"
+      ],
+      "statement" : "In a 4-week RCT in 54 experienced climbers on a 12 mm edge, intermittent hangs of 10 s on \/ 6 s off at 80% of max finger strength (up to 12 hangs, 3 sets, 8 min rest) or 60% (24 hangs, 2 sets, 6 min rest) improved finger stamina and endurance; hangs at 100% did not. The 80% group also gained max strength. Load was set by unloading with the feet or adding weight."
+    },
+    {
+      "exerciseIDs" : [
+        "hangboard-repeaters-7-3"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "hermans-2022-hangboard-10wk"
+      ],
+      "statement" : "In a 10-week RCT in intermediate to advanced climbers, 7 s on \/ 3 s off repeaters (7 hangs per series, 2.5 min between series, twice a week) added to normal climbing raised peak finger force more than climbing alone, but sustained dead-hang time did not differ between groups. Repeaters are therefore a strength-leaning alternative to intermittent dead hangs."
+    },
+    {
+      "exerciseIDs" : [
+        "intermittent-dead-hangs",
+        "hangboard-repeaters-7-3",
+        "max-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "stien-2023-meta-analysis"
+      ],
+      "statement" : "A meta-analysis of RCTs found that finger-flexor resistance training (hangboard or isolated finger work) improved dead-hang and forearm endurance more than climbing alone (SDM 1.23) and finger strength (SDM 0.41), although study quality was limited."
+    },
+    {
+      "exerciseIDs" : [
+        "max-hangs"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "lopez-rivera-2019-hangboard",
         "mundry-2021-hangboard-rct"
       ],
-      "statement": "Max hangs (10 s with about a 3 s margin before failure, 3 min rest, on an 18 mm edge) improved grip endurance by 34% over 8 weeks. The authors suggest alternating max hangs and intermittent hangs over longer cycles. In a separate RCT, adding 1.25 kg per week to hangs improved grip strength more than normal climbing, while making the edge smaller each week did not."
+      "statement" : "Max hangs (10 s with about a 3 s margin, 3 min rest, 18 mm edge) improved grip endurance by 34% over 8 weeks. In a separate RCT, adding about 1.25 kg per week to hangs improved grip strength more than normal climbing, while making the edge smaller each week did not; so load is progressed with weight rather than edge depth."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "min-edge-hangs"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "stien-2023-meta-analysis",
+        "lopez-rivera-2019-hangboard",
+        "mundry-2021-hangboard-rct"
+      ],
+      "statement" : "Minimum-edge hangs (bodyweight on the smallest edge that allows a 10 s hang with a margin) are the same 10 s maximal dose as weighted max hangs. In López-Rivera's earlier trial reported in the review, neither method changed dead-hang endurance and the strength gain was smaller with the minimum edge than with added weight on a deep edge; the 2019 trial used minimum-edge hangs in weeks 5-8 of its max-hang arm. Use them as a swap, not as the main progression."
+    },
+    {
+      "exerciseIDs" : [
         "four-by-four-bouldering"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2024-pe-protocols",
+        "lattice-4x4-workout"
+      ],
+      "statement" : "Practitioner method for 4x4s: four problems 2-3 grades below your max, each climb no more than about 30 s, minimal rest, about 5 minutes between sets, close to but not at failure. Lattice describes 4x4s as building aerobic power, with problems that feel manageable once but near-maximal by the fourth go."
+    },
+    {
+      "exerciseIDs" : [
+        "interval-bouldering",
+        "four-by-four-bouldering"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "stien-2023-meta-analysis"
       ],
-      "statement": "A systematic review reported a 4-week trial in which interval-style bouldering increased climbing time to exhaustion far more than conventional bouldering (about 36 s versus 6 s). The review concluded that interval bouldering may improve climbing performance."
+      "statement" : "The meta-analysis reports a 4-week trial (Medernach and colleagues) in which interval bouldering raised intermittent finger-hang time by about 27 s and climbing time to exhaustion by about 36 s, versus about 5 s and 6 s for conventional bouldering. This is the strongest controlled evidence for bouldering-interval power endurance work."
     },
     {
-      "exerciseIDs": [
-        "four-by-four-bouldering"
+      "exerciseIDs" : [
+        "boulder-doubles"
       ],
-      "grade": 2,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-boulder-doubles-workout"
+      ],
+      "statement" : "Lattice's Boulder Doubles: a hard, steep problem climbed twice in quick succession, heavily pumped by the end of the second go, for multiple sets. Lattice places it between strength and anaerobic capacity training, so it swaps for 4x4s when the goal has short, hard cruxes."
+    },
+    {
+      "exerciseIDs" : [
+        "emom-bouldering"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
         "horst-2024-pe-protocols"
       ],
-      "statement": "Practitioner method: for 4x4s, choose four boulder problems 2\u20133 grades below your max that you can send reliably. Climb them back to back and rest about 5 minutes between sets."
+      "statement" : "Hörst's EMOM protocol: 8-10 boulders 2-4 grades below max, one started every minute, resting for the remainder of the minute and dropping to easier problems as needed. He limits power-endurance training to 2-3 sessions a week, one or two protocols per session."
     },
     {
-      "exerciseIDs": [
-        "route-section-intervals"
-      ],
-      "grade": 2,
-      "sourceIDs": [
-        "trainingbeta-lattice-pe-2017",
-        "anderson-2014-rctm"
-      ],
-      "statement": "Lattice Training's power-endurance method: break a circuit at or slightly above your redpoint level into 4 sections and rest half the climbing time after each. Do 2\u20134 sets on terrain like your goal route. In the 4 weeks before a project, cut the rest by 5 s per week. They also advise against training power endurance all year. Linked bouldering circuits and route intervals from the Andersons' manual are an alternative method."
-    },
-    {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "route-section-intervals",
         "arc-continuous-climbing"
       ],
-      "grade": 2,
-      "sourceIDs": [
-        "trainingbeta-lattice-pe-2017",
-        "anderson-2014-rctm"
+      "grade" : 2,
+      "sourceIDs" : [
+        "trainingbeta-lattice-pe-2017"
       ],
-      "statement": "Lattice Training argues that power endurance depends mainly on the forearms' aerobic energy production, which delays the pump. The Andersons' periodised plan uses low-intensity continuous climbing (ARC) as base fitness before power and power-endurance phases."
+      "statement" : "Lattice's power-endurance method: break a circuit at or slightly above redpoint level into 4 sections, resting half the climbing time after each; do 2-4 sets on terrain like your goal route. In the 4 weeks before a project, cut the rest by 5 s per week. Power endurance depends mainly on forearm aerobic energy production and should not be trained year-round."
     },
     {
-      "exerciseIDs": [
-        "ring-rows"
+      "exerciseIDs" : [
+        "route-section-intervals",
+        "route-doubles"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-route-doubles-workout",
+        "lattice-5-tips-pe-2023"
+      ],
+      "statement" : "Lattice's Route Doubles: climb a hard route, lower off or rest briefly, then repeat it at once, for 5 doubles with full rest between. Their coaches advise double laps when the project is longer than the training wall, training close to failure, and keeping aerobic-power blocks to about 6-8 weeks, which this plan's 7 power-endurance weeks follow."
+    },
+    {
+      "exerciseIDs" : [
+        "thirty-thirty-intervals"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "horst-2024-pe-protocols"
+      ],
+      "statement" : "Hörst's 30\/30 intervals: 30 s of all-out climbing on small holds and 30 s rest, 6 intervals per set, up to 4 sets with 5-10 minutes between, on a spray wall, system board or treadwall. He programs 2-4 weeks of power-endurance work followed by a taper before performance climbing."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-continuous-climbing"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "lattice-torr-arc-2026"
+      ],
+      "statement" : "ARC (Aerobic Restoration and Capillarity) is continuous low-intensity climbing for 5-60 minutes with a warm forearm rather than a pump, on good holds and moderate angles, finishing as if you could keep going. Lattice uses it to improve forearm blood flow, the aerobic base that power endurance builds on."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-route-laps"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "house-2017-arc"
+      ],
+      "statement" : "ARC can be done as continuous laps on routes well below your limit, downclimbing or down-leading to stay on the wall, with a partner or auto-belay, at a light pump sustained throughout (progressing from 2 x 30 min to 3 x 30 min)."
+    },
+    {
+      "exerciseIDs" : [
+        "arc-treadwall"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "house-2017-arc"
+      ],
+      "statement" : "A treadwall is a stated alternative for the same continuous ARC dose when routes or a partner are not available."
+    },
+    {
+      "exerciseIDs" : [
+        "inverted-row"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "langer-2024-on-off-wall"
       ],
-      "statement": "In a 5-week RCT in female climbers, an off-the-wall program showed trends towards better climbing-specific strength and high training enjoyment. It combined ring rows (6 x 25 reps, 1 min rest, foot position set so 20\u201325 reps were possible) with fingerboard hangs. On-the-wall training trended towards better technique."
+      "statement" : "In a 5-week RCT in female climbers, an off-the-wall program of ring rows (6 x 25 reps, 1 min rest, foot position set so 20-25 reps were possible) plus fingerboard hangs improved bouldering performance versus controls, with no clear difference from on-the-wall training; on-the-wall training was more enjoyable. The authors suggest choosing by preference."
+    },
+    {
+      "exerciseIDs" : [
+        "lat-pulldown"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "hermans-2017-resistance",
+        "stien-2023-meta-analysis"
+      ],
+      "statement" : "In a 10-week RCT in lower-grade and intermediate climbers, low-resistance\/high-repetition resistance training (including pull-downs) improved 12RM pull-down strength and dead-hang and bent-arm hang times, as much as heavy low-rep training; climbing performance rose about 12% (not significant). High-rep lat pulldowns therefore swap for high-rep inverted rows."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [
-        "elbows",
-        "shoulders",
-        "fingers"
-      ],
-      "cues": [
-        "Pick 4 problems 2\u20133 grades below your max that you can send every time.",
-        "Climb the 4 problems back to back with little or no rest. That is 1 lap; the dose is 4 laps.",
-        "Rest about 5 minutes between sets.",
-        "If you fail on the 2nd lap, the problems are too hard. The 4th lap should be very hard.",
-        "Stop if finger pain goes above 3/10."
-      ],
-      "demand": "power",
-      "id": "four-by-four-bouldering",
-      "mode": "reps",
-      "name": "Bouldering 4x4s",
-      "regions": [
-        "fingers",
-        "pull",
-        "shoulders"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "bouldering-wall"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "system-board"
-          ],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "shoulders",
-        "fingers",
-        "elbows"
-      ],
-      "cues": [
-        "Choose a route or circuit at or just above your redpoint level that matches your goal route's angle and style.",
-        "Split it into 4 sections. After each section, rest for half the time it took to climb it. 4 sections make 1 set.",
-        "In the peak phase, cut the rest between sections by 5 s each week.",
-        "Keep the pump under control until the last set.",
-        "Alternative: Anderson-style linked bouldering circuits."
-      ],
-      "demand": "endurance",
-      "id": "route-section-intervals",
-      "mode": "reps",
-      "name": "Route section intervals (broken circuit)",
-      "regions": [
-        "pull",
-        "fingers",
-        "shoulders"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "belay-partner",
-            "rope-wall"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "auto-belay"
-          ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "bouldering-wall"
-          ],
-          "load": "bodyweight"
-        }
-      ]
-    },
-    {
-      "contraindications": [
-        "fingers",
-        "shoulders",
-        "elbows"
-      ],
-      "cues": [
-        "Each rep is a 10 s hang followed by 5 s of rest. Do 4\u20135 reps per set, with 1 minute between sets.",
-        "Choose an edge that lets you finish every rep, with only the last rep of the last set near failure. Change the edge depth if needed.",
-        "Use a half-crimp or open hand, keep your shoulders engaged and your arms straight.",
-        "Keep finger pain at 3/10 or below, and make sure it has settled by the next morning."
-      ],
-      "demand": "endurance",
-      "id": "intermittent-dead-hangs",
-      "mode": "reps",
-      "name": "Intermittent dead hangs (10 s on / 5 s off)",
-      "regions": [
-        "fingers",
-        "elbows"
-      ],
-      "sided": false,
-      "variants": [
-        {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "pulley",
-            "hangboard"
-          ],
-          "load": "weightedEdge"
-        },
-        {
-          "equipment": [
-            "bouldering-wall"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
-            "lifting-edge"
-          ],
-          "load": "edgeLift"
-        }
-      ]
-    },
-    {
-      "contraindications": [
+      "contraindications" : [
         "shoulders",
         "elbows",
         "fingers"
       ],
-      "cues": [
-        "Hang for 10 s with a load you could hold for about 13 s, keeping a 3 s margin before failure.",
-        "Use an 18\u201320 mm edge and add weight in small steps over the weeks. If needed, remove weight with a pulley.",
-        "Rest 3 minutes between sets.",
-        "Load the edge smoothly, without dropping onto it."
+      "cues" : [
+        "Hang 10 s with a load you could hold for about 13 s (3 s in reserve).",
+        "Use an 18-20 mm edge; add weight in small steps over the weeks, or remove weight with a pulley.",
+        "Rest 3 minutes between hangs.",
+        "Load the edge smoothly; don't drop onto it.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
       ],
-      "demand": "strength",
-      "id": "max-hangs",
-      "mode": "timed",
-      "name": "Max hangs (10 s)",
-      "regions": [
+      "demand" : "strength",
+      "id" : "max-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=1XVmaFtaBkc",
+      "mode" : "timed",
+      "name" : "Max hangs (10 s)",
+      "regions" : [
         "fingers"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "hangboard",
             "weight-belt"
           ],
-          "load": "weightedEdge"
+          "load" : "weightedEdge"
         },
         {
-          "equipment": [
-            "pulley",
+          "equipment" : [
+            "hangboard",
+            "pulley"
+          ],
+          "load" : "weightedEdge"
+        },
+        {
+          "equipment" : [
             "hangboard"
           ],
-          "load": "weightedEdge"
+          "load" : "edge"
         },
         {
-          "equipment": [
-            "hangboard"
-          ],
-          "load": "edge"
-        },
-        {
-          "equipment": [
+          "equipment" : [
             "lifting-edge"
           ],
-          "load": "edgeLift"
+          "load" : "edgeLift"
         }
       ]
     },
     {
-      "contraindications": [
+      "contraindications" : [
+        "elbows",
+        "shoulders",
         "fingers"
       ],
-      "cues": [
-        "Climb without stopping on easy terrain, well below your limit.",
-        "Aim for a light, steady forearm pump that never builds to failure.",
-        "Focus on smooth, relaxed movement and good footwork.",
-        "Downclimb or traverse so you don't have to step off."
+      "cues" : [
+        "Bodyweight only: pick the smallest edge you can hang 10 s with about 3 s in reserve.",
+        "Re-check the edge each session; small daily changes matter.",
+        "Rest 3 minutes between hangs.",
+        "Half crimp or open hand, shoulders engaged.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
       ],
-      "demand": "endurance",
-      "id": "arc-continuous-climbing",
-      "mode": "timed",
-      "name": "ARC continuous easy climbing",
-      "regions": [
+      "demand" : "strength",
+      "id" : "min-edge-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=rUUPw9o1OJ4",
+      "mode" : "timed",
+      "name" : "Minimum-edge hangs (10 s)",
+      "regions" : [
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Hang 10 s, rest 5 s; 4-5 hangs make one set. Rest 1 minute between sets.",
+        "Choose an edge so only the last hang of the last set is near failure; change the edge between sets if needed.",
+        "Half crimp or open hand, shoulders engaged, arms straight.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "endurance",
+      "id" : "intermittent-dead-hangs",
+      "media" : "https:\/\/www.youtube.com\/watch?v=D3LDc9PI_wE",
+      "mode" : "timed",
+      "name" : "Intermittent dead hangs (10 s on \/ 5 s off)",
+      "regions" : [
+        "elbows",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "hangboard",
+            "pulley"
+          ],
+          "load" : "weightedEdge"
+        },
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "fingers"
+      ],
+      "cues" : [
+        "Hang 7 s, rest 3 s; 6-7 hangs make one set.",
+        "Start easy (big edge) and never hang to failure in the first 2 weeks.",
+        "Make it harder only when a full set is done without failing a hang.",
+        "Half crimp or open hand; shoulders engaged.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "strength",
+      "id" : "hangboard-repeaters-7-3",
+      "media" : "https:\/\/www.youtube.com\/watch?v=vyhdpNGtF78",
+      "mode" : "timed",
+      "name" : "Hangboard repeaters 7:3",
+      "regions" : [
+        "fingers",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "hangboard",
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "hangboard",
+            "pulley",
+            "weights"
+          ],
+          "load" : "addedKg"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Load at about 60-80% of your max hang, keeping your feet on the floor or using a pulley to unload.",
+        "Hang 10 s, rest 6 s.",
+        "End the set when you can no longer hold the target load.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "endurance",
+      "id" : "submax-intermittent-hangs",
+      "mode" : "timed",
+      "name" : "Submaximal intermittent hangs (10 s on \/ 6 s off)",
+      "regions" : [
+        "pull",
+        "fingers",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "hangboard"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "climbing-wall"
+          ],
+          "load" : "edge"
+        },
+        {
+          "equipment" : [
+            "lifting-edge"
+          ],
+          "load" : "edgeLift"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Pick 4 problems 2-3 grades below your max that you send every time.",
+        "Climb the 4 back to back with little or no rest: that is 1 lap; the dose is 4 laps.",
+        "Rest about 5 minutes between sets.",
+        "Failing on lap 2 means the problems are too hard; lap 4 should be very hard.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "power",
+      "id" : "four-by-four-bouldering",
+      "media" : "https:\/\/www.youtube.com\/watch?v=w0m0Ky21wwY",
+      "mode" : "reps",
+      "name" : "Bouldering 4x4s",
+      "regions" : [
+        "shoulders",
         "fingers",
         "pull"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "bouldering-wall"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
-            "auto-belay"
+          "equipment" : [
+            "system-board"
           ],
-          "load": "bodyweight"
-        },
-        {
-          "equipment": [
-            "belay-partner",
-            "rope-wall"
-          ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         }
       ]
     },
     {
-      "contraindications": [
+      "contraindications" : [
+        "shoulders",
+        "fingers"
+      ],
+      "cues" : [
+        "One set is 4 moderate problems climbed back to back with as little rest as possible.",
+        "Pick problems about 3-4 grades below your maximum.",
+        "Rest about 4-5 minutes between sets.",
+        "Get pumped, but keep your footwork precise.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "endurance",
+      "id" : "interval-bouldering",
+      "mode" : "reps",
+      "name" : "Interval bouldering (4x4 style)",
+      "regions" : [
+        "pull",
+        "fingers",
+        "core"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Pick a steep, hard problem you can still send.",
+        "Climb it, rest briefly, then climb it again at once: that is one double.",
+        "You should be fighting through the last moves of the second go.",
+        "Rest fully between doubles.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "power",
+      "id" : "boulder-doubles",
+      "mode" : "reps",
+      "name" : "Boulder doubles",
+      "regions" : [
+        "shoulders",
+        "fingers",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Start a boulder at the top of every minute; rest for what is left of that minute.",
+        "Pick problems 2-4 grades below your max.",
+        "Do 8-10 problems in a row; move to easier problems if you can't finish the minute.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "power",
+      "id" : "emom-bouldering",
+      "mode" : "reps",
+      "name" : "EMOM bouldering (every minute on the minute)",
+      "regions" : [
+        "shoulders",
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
         "shoulders",
         "elbows"
       ],
-      "cues": [
-        "Set the rings at chest height and keep your body straight from heels to head.",
-        "Move your feet forward or back so you can do 20\u201325 reps, but no more than 25 easily.",
-        "Rest 1 minute between sets.",
-        "Pull your chest to your hands with your elbows pointing slightly outwards."
+      "cues" : [
+        "Choose a route or circuit at or just above your redpoint level that matches your goal route's angle and style.",
+        "Split it into 4 sections. After each section, rest half the time it took to climb. 4 sections make 1 set.",
+        "In the peak phase, cut the rest between sections by 5 s each week.",
+        "Keep the pump under control until the last set.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
       ],
-      "demand": "endurance",
-      "id": "ring-rows",
-      "mode": "reps",
-      "name": "Ring rows (inverted rows)",
-      "regions": [
+      "demand" : "endurance",
+      "id" : "route-section-intervals",
+      "media" : "https:\/\/www.youtube.com\/watch?v=lewxsD8wy7I",
+      "mode" : "reps",
+      "name" : "Route section intervals (broken circuit)",
+      "regions" : [
+        "pull",
+        "fingers",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "belay-partner",
+            "rope-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "auto-belay"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers",
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Pick a route near your onsight level that matches your project's style.",
+        "Climb it, lower off or rest briefly, then climb it again at once.",
+        "The first lap feels comfortable; the second should take you close to failure.",
+        "Rest fully (about 10 minutes) between doubles.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "endurance",
+      "id" : "route-doubles",
+      "mode" : "reps",
+      "name" : "Route doubles (double laps)",
+      "regions" : [
+        "shoulders",
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "belay-partner",
+            "rope-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "auto-belay"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders",
+        "fingers",
+        "elbows"
+      ],
+      "cues" : [
+        "Climb all-out for 30 s, then rest 30 s; 6 intervals make 1 set.",
+        "Use the smallest holds you can keep moving on.",
+        "Rest 5-10 minutes between sets.",
+        "Stop if finger pain goes above 3\/10; it must have settled by the next morning."
+      ],
+      "demand" : "power",
+      "id" : "thirty-thirty-intervals",
+      "mode" : "reps",
+      "name" : "30\/30 climbing intervals",
+      "regions" : [
+        "fingers",
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "system-board"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "treadwall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Climb without stopping on easy terrain, well below your limit.",
+        "Aim for a warm forearm, not a pump that builds to failure.",
+        "Move slowly and smoothly; grip only as hard as you need.",
+        "Finish feeling you could keep going."
+      ],
+      "demand" : "endurance",
+      "id" : "arc-continuous-climbing",
+      "media" : "https:\/\/www.youtube.com\/watch?v=kHChvAA38oA",
+      "mode" : "timed",
+      "name" : "ARC continuous easy climbing",
+      "regions" : [
+        "pull",
+        "fingers"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "bouldering-wall"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "auto-belay"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "belay-partner",
+            "rope-wall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Pick routes well below your limit that you can climb without falling.",
+        "Climb up, downclimb, repeat without letting go.",
+        "Keep a light pump you could hold all session.",
+        "Use midroute rests and a relaxed grip."
+      ],
+      "demand" : "endurance",
+      "id" : "arc-route-laps",
+      "media" : "https:\/\/www.youtube.com\/watch?v=B75GDWOS0Fw",
+      "mode" : "timed",
+      "name" : "ARC route laps with downclimbing",
+      "regions" : [
+        "fingers",
+        "core",
         "pull",
         "shoulders",
+        "legs"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "climbing-wall",
+            "auto-belay"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "climbing-wall",
+            "rope"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "fingers"
+      ],
+      "cues" : [
+        "Set the angle and speed so climbing feels easy.",
+        "Climb continuously with a light, steady forearm feel.",
+        "Slow the wall if the pump builds."
+      ],
+      "demand" : "endurance",
+      "id" : "arc-treadwall",
+      "mode" : "timed",
+      "name" : "ARC on a treadwall",
+      "regions" : [
+        "pull",
+        "shoulders",
+        "legs",
+        "fingers",
         "core"
       ],
-      "sided": false,
-      "variants": [
+      "sided" : false,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+            "treadwall"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "shoulders"
+      ],
+      "cues" : [
+        "Rings at chest height, body straight from heels to head.",
+        "Move your feet so 20-25 reps are possible, but not easy.",
+        "Pull your chest to your hands, elbows slightly out.",
+        "Rest 1 minute between sets."
+      ],
+      "demand" : "endurance",
+      "id" : "inverted-row",
+      "media" : "https:\/\/www.youtube.com\/watch?v=B90sF7dbP04",
+      "mode" : "reps",
+      "name" : "Inverted row",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
             "rings"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
-            "bar"
+          "equipment" : [
+            "rack",
+            "barbell"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
-            "sturdy-table"
+          "equipment" : [
+            "suspension-trainer"
           ],
-          "load": "bodyweight"
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
+            "table"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+        "elbows",
+        "shoulders"
+      ],
+      "cues" : [
+        "Use a light load you can pull 20 times with 2-3 reps in reserve.",
+        "Pull the bar to your upper chest, in front of the head.",
+        "Keep your torso still with a slight lean back; lower slowly.",
+        "Rest 1 minute between sets."
+      ],
+      "demand" : "endurance",
+      "id" : "lat-pulldown",
+      "media" : "https:\/\/www.youtube.com\/watch?v=yX9cHweLmls",
+      "mode" : "reps",
+      "name" : "Lat pulldown",
+      "regions" : [
+        "shoulders",
+        "pull",
+        "elbows"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "cable-machine"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "anchor",
+            "band"
+          ],
+          "load" : "band"
         }
       ]
     }
   ],
-  "goal": "Power endurance for sport climbing",
-  "id": "1F5FD0C9-5F4A-4FB5-BEFF-22511C52E903",
-  "phases": [
+  "goal" : "Power endurance for sport climbing",
+  "id" : "1F5FD0C9-5F4A-4FB5-BEFF-22511C52E903",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "You can do all max-hang sets on the 20 mm edge with about 3 s left before failure, 3 x 10 min ARC without a big pump, and 2 x 4x4 at RPE 7. Finger pain stays at 3/10 or below and has settled by the next morning.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "All max-hang sets on a 20 mm edge with about 3 s in reserve, 3 x 10 min ARC without a big pump, and 2 sets of 4x4s at RPE 7. Finger pain stays at 3\/10 or below and has settled by the next morning.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "min-edge-hangs"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 10000000000000000000
               ]
             }
           },
-          "exerciseID": "max-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 8
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "interval-bouldering",
+            "boulder-doubles",
+            "emom-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "four-by-four-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "four-by-four-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 7
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 20
+          "alternatives" : [
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 20
             }
           },
-          "exerciseID": "ring-rows",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 7
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 7
           }
         }
       ],
-      "name": "Base: finger strength and aerobic capacity",
-      "sessionsPerWeek": 3,
-      "weeks": 4
+      "name" : "Base: finger strength and aerobic capacity",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
     },
     {
-      "deload": false,
-      "exitCriteria": "You can do 4 sets of intermittent hangs with only the last rep near failure, all 4 sets of 4x4s without failing before the 3rd lap, and 2 sets of section intervals. Fingers feel fine the next morning.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "4 sets of intermittent hangs with only the last hang near failure, all 4 sets of 4x4s without failing before lap 3, and 2 sets of section intervals. Fingers feel fine the next morning.",
+      "items" : [
         {
-          "dose": {
-            "intervals": {
-              "off": [
+          "alternatives" : [
+            "hangboard-repeaters-7-3",
+            "submax-intermittent-hangs"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 0,
                 5000000000000000000
               ],
-              "on": [
+              "on" : [
                 0,
                 10000000000000000000
               ],
-              "reps": 4
+              "reps" : 4
             }
           },
-          "exerciseID": "intermittent-dead-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "intermittent-dead-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 8
+          "rotates" : false,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "interval-bouldering",
+            "boulder-doubles",
+            "emom-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "four-by-four-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "four-by-four-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 8
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "route-doubles",
+            "thirty-thirty-intervals"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "route-section-intervals",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "route-section-intervals",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 8
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 20
+          "alternatives" : [
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 20
             }
           },
-          "exerciseID": "ring-rows",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
           }
         }
       ],
-      "name": "Power-endurance build",
-      "sessionsPerWeek": 3,
-      "weeks": 4
+      "name" : "Power-endurance build",
+      "sessionsPerWeek" : 3,
+      "weeks" : 4
     },
     {
-      "deload": true,
-      "exitCriteria": "You feel recovered: no lingering finger or elbow soreness, and you want to train again.",
-      "items": [
+      "deload" : true,
+      "exitCriteria" : "No lingering finger or elbow soreness, and you want to train again.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "intervals": {
-              "off": [
+          "alternatives" : [
+            "hangboard-repeaters-7-3",
+            "submax-intermittent-hangs"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 0,
                 5000000000000000000
               ],
-              "on": [
+              "on" : [
                 0,
                 10000000000000000000
               ],
-              "reps": 4
+              "reps" : 4
             }
           },
-          "exerciseID": "intermittent-dead-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 22
+          "exerciseID" : "intermittent-dead-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 22
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "interval-bouldering",
+            "boulder-doubles",
+            "emom-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "four-by-four-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "four-by-four-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "lat-pulldown"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "ring-rows",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "inverted-row",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
           }
         }
       ],
-      "name": "Deload",
-      "sessionsPerWeek": 2,
-      "weeks": 1
+      "name" : "Deload",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
     },
     {
-      "deload": false,
-      "exitCriteria": "You complete 3 sets of section intervals with the rest between sections cut by 5 s each week, and the pump stays under control until the final set.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "3 sets of section intervals with the rest between sections cut by 5 s each week, and the pump under control until the final set.",
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "route-doubles",
+            "thirty-thirty-intervals"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "route-section-intervals",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "route-section-intervals",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 9
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 9
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "interval-bouldering",
+            "boulder-doubles",
+            "emom-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "four-by-four-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "four-by-four-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 4,
-          "targetRPE": {
-            "value": 9
+          "rotates" : true,
+          "sets" : 4,
+          "targetRPE" : {
+            "value" : 9
           }
         },
         {
-          "dose": {
-            "intervals": {
-              "off": [
+          "alternatives" : [
+            "hangboard-repeaters-7-3",
+            "submax-intermittent-hangs"
+          ],
+          "dose" : {
+            "intervals" : {
+              "off" : [
                 0,
                 5000000000000000000
               ],
-              "on": [
+              "on" : [
                 0,
                 10000000000000000000
               ],
-              "reps": 5
+              "reps" : 5
             }
           },
-          "exerciseID": "intermittent-dead-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 18
+          "exerciseID" : "intermittent-dead-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 18
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 8
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 8
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             6,
             9319535557742690304
           ],
-          "sets": 1,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 1,
+          "targetRPE" : {
+            "value" : 4
           }
         }
       ],
-      "name": "Peak: shortened-rest intervals",
-      "sessionsPerWeek": 3,
-      "weeks": 3
+      "name" : "Peak: shortened-rest intervals",
+      "sessionsPerWeek" : 3,
+      "weeks" : 3
     },
     {
-      "deload": true,
-      "items": [
+      "deload" : true,
+      "items" : [
         {
-          "dose": {
-            "reps": {
-              "_0": 4
+          "alternatives" : [
+            "interval-bouldering",
+            "boulder-doubles",
+            "emom-bouldering"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 4
             }
           },
-          "exerciseID": "four-by-four-bouldering",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "four-by-four-bouldering",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             16,
             4852094820647174144
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 7
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "min-edge-hangs"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 0,
                 10000000000000000000
               ]
             }
           },
-          "exerciseID": "max-hangs",
-          "load": {
-            "edge": {
-              "kg": 0,
-              "mm": 20
+          "exerciseID" : "max-hangs",
+          "load" : {
+            "edge" : {
+              "kg" : 0,
+              "mm" : 20
             }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "arc-route-laps",
+            "arc-treadwall"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 32,
                 9704189641294348288
               ]
             }
           },
-          "exerciseID": "arc-continuous-climbing",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "arc-continuous-climbing",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             9,
             13979303336614035456
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
           }
         }
       ],
-      "name": "Taper before performance climbing",
-      "sessionsPerWeek": 2,
-      "weeks": 1
+      "name" : "Taper before performance climbing",
+      "sessionsPerWeek" : 2,
+      "weeks" : 1
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
         "Nicolay Stien",
         "Amund Riiser",
         "Matthew P Shaw",
         "Atle H Saeterbakken",
         "Vidar Andersen"
       ],
-      "doi": "10.5114/biolsport.2023.113295",
-      "id": "stien-2023-meta-analysis",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/",
-      "verification": "resolved",
-      "year": 2023
+      "doi" : "10.5114\/biolsport.2023.113295",
+      "id" : "stien-2023-meta-analysis",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effects of climbing- and resistance-training on climbing-specific performance: a systematic review and meta-analysis",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9806751\/",
+      "verification" : "resolved",
+      "year" : 2023
     },
     {
-      "authors": [
-        "Eva L\u00f3pez-Rivera",
-        "Juan Jos\u00e9 Gonz\u00e1lez-Badillo"
+      "authors" : [
+        "Eva López-Rivera",
+        "Juan José González-Badillo"
       ],
-      "doi": "10.2478/hukin-2018-0057",
-      "id": "lopez-rivera-2019-hangboard",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
-      "url": "https://www.researchgate.net/publication/324731332_Comparison_of_the_Effects_of_Three_Hangboard_Strength_and_Endurance_Training_Programs_on_Grip_Endurance_in_Sport_Climbers",
-      "verification": "resolved",
-      "year": 2019
+      "doi" : "10.2478\/hukin-2018-0057",
+      "id" : "lopez-rivera-2019-hangboard",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC6458579\/",
+      "verification" : "resolved",
+      "year" : 2019
     },
     {
-      "authors": [
+      "authors" : [
         "Marine Devise",
-        "Cl\u00e9ment Lechaptois",
+        "Clément Lechaptois",
         "Eric Berton",
         "Laurent Vigouroux"
       ],
-      "doi": "10.3389/fspor.2022.862782",
-      "id": "devise-2022-hangboard-intensity",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Effects of Different Hangboard Training Intensities on Finger Grip Strength, Stamina, and Endurance",
-      "url": "https://www.researchgate.net/publication/359895375_Effects_of_Different_Hangboard_Training_Intensities_on_Finger_Grip_Strength_Stamina_and_Endurance",
-      "verification": "resolved",
-      "year": 2022
+      "doi" : "10.3389\/fspor.2022.862782",
+      "id" : "devise-2022-hangboard-intensity",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effects of Different Hangboard Training Intensities on Finger Grip Strength, Stamina, and Endurance",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9039162\/",
+      "verification" : "resolved",
+      "year" : 2022
     },
     {
-      "authors": [
+      "authors" : [
         "Espen Hermans",
         "Atle H Saeterbakken",
         "Vegard Vereide",
@@ -911,83 +1586,158 @@
         "Nicolay Stien",
         "Vidar Andersen"
       ],
-      "doi": "10.3389/fspor.2022.888158",
-      "id": "hermans-2022-hangboard-10wk",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9092147/",
-      "verification": "resolved",
-      "year": 2022
+      "doi" : "10.3389\/fspor.2022.888158",
+      "id" : "hermans-2022-hangboard-10wk",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The Effects of 10 Weeks Hangboard Training on Climbing Specific Maximal Strength, Explosive Strength, and Finger Endurance",
+      "url" : "https:\/\/www.ncbi.nlm.nih.gov\/pmc\/articles\/PMC9092147\/",
+      "verification" : "resolved",
+      "year" : 2022
     },
     {
-      "authors": [
+      "authors" : [
         "Saskia Mundry",
         "Gino Steinmetz",
         "Elizabeth J Atkinson",
         "Arndt F Schilling",
-        "Volker R Sch\u00f6ffl",
+        "Volker R Schöffl",
         "Dominik Saul"
       ],
-      "doi": "10.1038/s41598-021-92898-2",
-      "id": "mundry-2021-hangboard-rct",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Hangboard training in advanced climbers: A randomized controlled trial",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8241953/",
-      "verification": "resolved",
-      "year": 2021
+      "doi" : "10.1038\/s41598-021-92898-2",
+      "id" : "mundry-2021-hangboard-rct",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Hangboard training in advanced climbers: A randomized controlled trial",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8241953\/",
+      "verification" : "resolved",
+      "year" : 2021
     },
     {
-      "authors": [
-        "K Langer",
+      "authors" : [
+        "Kaja Langer",
         "Vidar Andersen",
         "Nicolay Stien"
       ],
-      "doi": "10.1371/journal.pone.0306300",
-      "id": "langer-2024-on-off-wall",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "The effects of five weeks of climbing training, on and off the wall, on climbing specific strength, performance, and training experience in female climbers\u2014A randomized controlled trial",
-      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0306300",
-      "verification": "resolved",
-      "year": 2024
+      "doi" : "10.1371\/journal.pone.0306300",
+      "id" : "langer-2024-on-off-wall",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The effects of five weeks of climbing training, on and off the wall, on climbing specific strength, performance, and training experience in female climbers—A randomized controlled trial",
+      "url" : "https:\/\/journals.plos.org\/plosone\/article?id=10.1371\/journal.pone.0306300",
+      "verification" : "resolved",
+      "year" : 2024
     },
     {
-      "authors": [
+      "authors" : [
+        "Espen Hermans",
+        "Vidar Andersen",
+        "Atle H Saeterbakken"
+      ],
+      "doi" : "10.1080\/17461391.2016.1248499",
+      "id" : "hermans-2017-resistance",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The effects of high resistance-few repetitions and low resistance-high repetitions resistance training on climbing performance",
+      "url" : "https:\/\/www.bisp-surf.de\/Record\/PU201705003772",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
         "Matt Pincus"
       ],
-      "id": "trainingbeta-lattice-pe-2017",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Lattice Training: Power Endurance",
-      "url": "https://www.trainingbeta.com/lattice-training-power-endurance/",
-      "verification": "reviewed",
-      "year": 2017
+      "id" : "trainingbeta-lattice-pe-2017",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Lattice Training: Power Endurance",
+      "url" : "https:\/\/www.trainingbeta.com\/lattice-training-power-endurance\/",
+      "verification" : "reviewed",
+      "year" : 2017
     },
     {
-      "authors": [
-        "Eric H\u00f6rst"
+      "authors" : [
+        "Eric Hörst"
       ],
-      "id": "horst-2024-pe-protocols",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "Power-Endurance Training Protocols for Climbers",
-      "url": "https://trainingforclimbing.com/power-endurance-training-protocols-for-climbers/",
-      "verification": "reviewed",
-      "year": 2024
+      "id" : "horst-2024-pe-protocols",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Power-Endurance Training Protocols for Climbers",
+      "url" : "https:\/\/trainingforclimbing.com\/power-endurance-training-protocols-for-climbers\/",
+      "verification" : "reviewed",
+      "year" : 2024
     },
     {
-      "authors": [
-        "Michael Anderson",
-        "Mark Anderson"
+      "authors" : [
+        "Lattice Training"
       ],
-      "id": "anderson-2014-rctm",
-      "kind": "practitioner",
-      "peerReviewed": false,
-      "title": "The Rock Climber's Training Manual: A Guide to Continuous Improvement",
-      "verification": "unchecked",
-      "year": 2014
+      "id" : "lattice-4x4-workout",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "4x4s (Power Endurance workout)",
+      "url" : "https:\/\/latticetraining.com\/workout\/3d29bf02-0431-4365-b779-b5665f2ba041\/4x4s",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-boulder-doubles-workout",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Boulder Doubles (Power Endurance workout)",
+      "url" : "https:\/\/latticetraining.com\/workout\/92637196-666c-41ff-b01c-044d6432a081\/boulder-doubles",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Lattice Training"
+      ],
+      "id" : "lattice-route-doubles-workout",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Route Doubles (Power Endurance workout)",
+      "url" : "https:\/\/latticetraining.com\/workout\/4395bcac-675b-4f2a-b35d-c634f0ce6820\/route-doubles",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Rafa (Lattice Training)"
+      ],
+      "id" : "lattice-5-tips-pe-2023",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "5 Tips for Power Endurance Training for Route Climbing",
+      "url" : "https:\/\/www.latticetraining.com\/blog\/5-tips-for-power-endurance-training-for-route-climbing",
+      "verification" : "reviewed",
+      "year" : 2023
+    },
+    {
+      "authors" : [
+        "Ollie Torr"
+      ],
+      "id" : "lattice-torr-arc-2026",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "ARCing and CARCing. Can something so simple actually help you improve at climbing?",
+      "url" : "https:\/\/latticetraining.com\/blog\/arcing-and-carcing-can-something-so-simple-actually-help-you-improve-at-climbing",
+      "verification" : "reviewed",
+      "year" : 2026
+    },
+    {
+      "authors" : [
+        "Steve House"
+      ],
+      "id" : "house-2017-arc",
+      "kind" : "practitioner",
+      "peerReviewed" : false,
+      "title" : "Rock Climbing Training: ARCing",
+      "url" : "https:\/\/uphillathlete.com\/rock-climbing-training-arcing\/",
+      "verification" : "reviewed",
+      "year" : 2017
     }
   ]
 }
