@@ -1,464 +1,1404 @@
 {
-  "claims": [
+  "claims" : [
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "reverse-wrist-curl",
+        "wrist-extension-iso",
         "eccentric-wrist-extension"
       ],
-      "grade": 4,
-      "sourceIDs": [
-        "cpg-lucado-2022",
-        "yoon-2021"
+      "grade" : 4,
+      "sourceIDs" : [
+        "karanasios-2021"
       ],
-      "statement": "The 2022 JOSPT clinical practice guideline's exercise section reports that eccentric exercise is the most-studied type of resistance training for lateral elbow tendinopathy. It cites the Yoon et al. meta-analysis of six eccentric-exercise trials. This is why slow eccentric wrist extension is the main loading exercise in phases 1 and 2."
+      "statement" : "Karanasios et al. 2021 (30 RCTs, 2123 people): exercise beat passive treatments and, on most outcomes, corticosteroid injection, but the effects were small and the certainty low to very low. Expect gradual change rather than quick relief."
     },
     {
-      "exerciseIDs": [
-        "eccentric-wrist-extension",
-        "wrist-extension-isotonic"
-      ],
-      "grade": 4,
-      "sourceIDs": [
-        "yoon-2021"
-      ],
-      "statement": "Yoon et al. 2021 (6 RCTs, 429 participants): adding eccentric exercise to other treatment reduced pain (SMD -0.63) and increased strength (SMD 1.05). Compared with concentric or isotonic exercise, eccentrics gave a small extra pain benefit (SMD -0.30) but no difference in strength or function. Concentric-eccentric wrist extension is therefore a reasonable later-stage progression. Common protocols were 2-3 sets of 10-15 reps, done anywhere from 3 times a week to twice a day. Equipment included dumbbells, elastic bands, rubber bars and plastic water containers, which is why a water bottle is a valid no-gym variant."
-    },
-    {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "reverse-wrist-curl",
         "eccentric-wrist-extension"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
+        "yoon-2021"
+      ],
+      "statement" : "Yoon et al. 2021 (6 RCTs, 429 people): adding eccentric exercise reduced pain (SMD -0.63) and increased strength (SMD 1.05). Against concentric or isotonic exercise it gave a small extra pain benefit (SMD -0.30) and no difference in strength or function. Protocols used 2-3 sets of 10-15 reps with dumbbells, bands, rubber bars or water containers."
+    },
+    {
+      "exerciseIDs" : [
+        "reverse-wrist-curl",
+        "eccentric-wrist-extension"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "peterson-2014"
+      ],
+      "statement" : "Peterson et al. 2014 (RCT, 120 people with tennis elbow over 3 months): daily home eccentric wrist-extension lowering with gradually increasing load reduced pain and increased strength more than the same concentric lifting (NNT 10), with no difference in function or quality of life. This supports eccentric lowering as the main early exercise and concentric lifting as an acceptable later option."
+    },
+    {
+      "exerciseIDs" : [
+        "tyler-twist",
+        "eccentric-wrist-extension"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
         "tyler-2010"
       ],
-      "statement": "Tyler et al. 2010, a randomised trial with 21 patients with chronic tennis elbow: adding isolated eccentric wrist-extensor work with a rubber FlexBar (the 'Tyler twist') to standard treatment was compared with standard isotonic wrist strengthening. The dose was 3 sets of 15 each day, with each lowering phase lasting about 4 seconds. This is why the FlexBar is listed as a variant and why the plan uses a 4-second lowering cue and 3x15 dosing."
+      "statement" : "Tyler et al. 2010 (RCT, 21 people with chronic tennis elbow): adding the FlexBar eccentric 'Tyler twist' (3x15 daily, about 4 s per lowering) to standard treatment was compared with standard isotonic wrist strengthening alone. This makes the Tyler twist an equal-dose alternative to dumbbell eccentrics."
     },
     {
-      "exerciseIDs": [
-        "wrist-extensor-isometric"
+      "exerciseIDs" : [
+        "wrist-extension-iso",
+        "eccentric-wrist-extension",
+        "eccentric-wrist-extension-elbow-straight",
+        "reverse-wrist-curl",
+        "wrist-extension-elbow-straight",
+        "wrist-extension-iso-elbow-straight"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 2,
+      "sourceIDs" : [
+        "coombes-2015"
+      ],
+      "statement" : "Coombes et al. 2015 recommend gentle wrist-extensor isometrics of 30-60 s daily, elbow at 90 degrees and wrist in 20-30 degrees of extension, for irritable tendons; concentric and eccentric wrist extension done slowly (about 4 s each way) for 2-3 sets of 10 in less irritable tendons; and progression by more load or a straighter elbow. They allow pain up to 3\/10 during exercise but not the next morning."
+    },
+    {
+      "exerciseIDs" : [
+        "wrist-extension-iso"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
+        "vuvan-2020"
+      ],
+      "statement" : "Vuvan et al. 2020 (RCT, 40 people): 8 weeks of daily unsupervised progressive isometric wrist-extension exercise improved pain and disability versus wait-and-see, but not global change or pain-free grip. Isometric holds are therefore a starting point within a loading programme, not the whole treatment."
+    },
+    {
+      "exerciseIDs" : [
+        "wrist-extension-iso-elbow-straight",
+        "wrist-extension-iso"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
         "clifford-2020",
         "stasinopoulos-2022"
       ],
-      "statement": "A 2020 systematic review of isometric exercise across tendinopathies (including 2 lateral-elbow trials) found it was no better than isotonic exercise, and responses varied between people. Its authors suggest using it within a progressive loading programme. A 2022 review of lateral-elbow trials adds that isometrics as the only treatment are of doubtful benefit (Vuvan 2020). It also notes that the one study of immediate effects in tennis elbow found pain went up, not down. So wrist-extensor isometric holds are used here as a low-irritability starting point and warm-up, not as the whole treatment and not for instant pain relief."
+      "statement" : "Clifford et al. 2020 found isometric exercise no better than isotonic exercise across tendinopathies, with varied individual responses; Stasinopoulos 2022 reports lateral-elbow isometric doses from 45-second wrist-extension holds within an eccentric-concentric programme, with mild pain under 4\/10 allowed. This supports 45-second, light-effort holds paired with eccentric and concentric work."
     },
     {
-      "exerciseIDs": [
-        "wrist-extension-isotonic",
-        "wrist-extensor-isometric"
+      "exerciseIDs" : [
+        "wrist-extension-iso",
+        "eccentric-wrist-extension",
+        "reverse-wrist-curl"
       ],
-      "grade": 1,
-      "sourceIDs": [
-        "stasinopoulos-2022"
+      "grade" : 3,
+      "sourceIDs" : [
+        "stasinopoulos-2017"
       ],
-      "statement": "Isometric doses in lateral elbow trials range from 45-second wrist-extension holds done daily inside an eccentric-concentric programme (Stasinopoulos), to Vuvan's 20-35% of maximum effort, to Park's 10-second holds (judged too burdensome). The Stasinopoulos trial allowed mild pain (below 4/10) and stopped at disabling pain. That supports this plan's 45-second, light-effort holds paired with concentric-eccentric wrist extension, and its pain limit of 3/10 or less."
+      "statement" : "Stasinopoulos and Stasinopoulos 2017 (RCT, 34 people): eccentric-concentric training combined with isometric wrist-extensor contractions reduced pain and improved function more than eccentric or eccentric-concentric training alone. This is why the isometric hold stays in every phase."
     },
     {
-      "exerciseIDs": [
+      "exerciseIDs" : [
+        "wrist-extension-iso",
+        "putty-grip-squeeze",
+        "wrist-extension-elbow-straight",
+        "radial-deviation",
+        "stick-twist",
+        "hammer-curl",
+        "reverse-curl",
+        "eccentric-wrist-extension-elbow-straight"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "day-2019"
+      ],
+      "statement" : "Day et al. 2019 describe a phased wrist programme: phase 1 isometric wrist extension, gentle putty squeezes and stick twists; phase 2 band wrist extension, radial deviation, thumb-up and palm-down curls and stick twists with straight elbows; phase 3 wrist extension and radial deviation with the elbow straight. Patients pick 2-3 per phase, 3x10 rising to 3x15 with 60 s rest, adding load only when pain rises no more than 1 point. This makes these exercises interchangeable within each slot."
+    },
+    {
+      "exerciseIDs" : [
+        "putty-grip-squeeze"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "coombes-2015"
+      ],
+      "statement" : "Coombes et al. 2015 advise retraining wrist alignment during gripping, keeping the middle knuckle in line with the forearm; a gentle putty squeeze with the wrist slightly extended is a low-load grip alternative to the isometric hold."
+    },
+    {
+      "exerciseIDs" : [
         "forearm-supination"
       ],
-      "grade": 3,
-      "sourceIDs": [
+      "grade" : 1,
+      "sourceIDs" : [
+        "stasinopoulos-2022b",
         "yoon-2021"
       ],
-      "statement": "One trial in the Yoon et al. 2021 meta-analysis trained both the wrist extensors and the forearm supinators (2 sets of 10, 3 times a week, for 9 weeks). This supports adding forearm supination strengthening at a similar dose in the final phase. The evidence for supination as a separate exercise is limited."
+      "statement" : "Stasinopoulos 2022 recommends progressive strengthening of the supinator along with the wrist extensors, and one trial in Yoon et al. 2021 trained wrist extensors and supinators (2x10, 3 times a week, 9 weeks). Evidence for supination as a separate exercise is limited."
     },
     {
-      "exerciseIDs": [
-        "eccentric-wrist-extension",
-        "wrist-extension-isotonic",
-        "wrist-extensor-isometric"
+      "exerciseIDs" : [
+        "wrist-extensor-stretch",
+        "reverse-wrist-curl",
+        "eccentric-wrist-extension"
       ],
-      "grade": 4,
-      "sourceIDs": [
+      "grade" : 4,
+      "sourceIDs" : [
+        "martinez-silvestrini-2005",
+        "bateman-2021"
+      ],
+      "statement" : "Martinez-Silvestrini et al. 2005 (RCT, 94 people): a 6-week home programme of wrist-extensor stretching alone, or with concentric or eccentric strengthening, all improved pain, function and pain-free grip, with no difference between groups. Bateman et al. 2021 consensus: forearm stretches held 30 s, 3 times, before and after loading."
+    },
+    {
+      "exerciseIDs" : [
+        "wrist-extensor-stretch-elbow-bent",
+        "wrist-extensor-stretch"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "day-2019"
+      ],
+      "statement" : "Day et al. 2019 suggest a gentler stretch with the elbow bent and fingers relaxed when straight-elbow stretching is painful (over 3\/10), 30 s x3, and caution against aggressive stretching when pain is right at the tendon insertion."
+    },
+    {
+      "exerciseIDs" : [
+        "supine-scapular-punch",
+        "prone-ytw",
+        "wall-push-up-plus",
+        "prone-horizontal-abduction-er",
+        "scapular-row",
+        "push-up-plus"
+      ],
+      "grade" : 2,
+      "sourceIDs" : [
+        "cpg-lucado-2022",
+        "bateman-2021"
+      ],
+      "statement" : "The 2022 JOSPT guideline gives a grade C recommendation that shoulder and scapular stabiliser training may be added to wrist-extensor strengthening when impairments are found. Bateman et al. 2021 consensus also includes shoulder girdle exercises. The rows and raises are rotated accessories, not core treatment."
+    },
+    {
+      "exerciseIDs" : [
+        "scapular-row",
+        "prone-ytw",
+        "wall-push-up-plus",
+        "supine-scapular-punch",
+        "push-up-plus",
+        "prone-horizontal-abduction-er"
+      ],
+      "grade" : 3,
+      "sourceIDs" : [
+        "day-2019",
+        "day-2021"
+      ],
+      "statement" : "Day et al. 2019 list band rows, prone extension, prone horizontal abduction and prone raises for the middle and lower trapezius, and wall push-ups, knee push-up plus and supine scapular punches for serratus anterior, at 3x10 rising to 3x15 with 60 s rest. Day et al. 2021 (pilot RCT, 32 people) found adding scapular strengthening gave no extra benefit over local elbow treatment, so these stay optional accessories."
+    },
+    {
+      "exerciseIDs" : [
+        "reverse-wrist-curl",
+        "eccentric-wrist-extension",
+        "wrist-extension-iso"
+      ],
+      "grade" : 4,
+      "sourceIDs" : [
         "coombes-2013"
       ],
-      "statement": "Coombes et al. 2013 (JAMA RCT, 165 people with chronic one-sided tennis elbow): a corticosteroid injection led to worse 1-year outcomes than a placebo injection. Physiotherapy that included exercise did not change 1-year results, but people who had physiotherapy plus a placebo injection reached full recovery more often at 4 weeks. Expect slow progress and keep loading conservatively rather than depending on injections."
+      "statement" : "Coombes et al. 2013 (RCT, 165 people): corticosteroid injection gave worse 1-year outcomes than placebo; physiotherapy with exercise did not change 1-year results but sped early recovery. Keep loading conservatively rather than relying on injections."
+    },
+    {
+      "exerciseIDs" : [
+        "wrist-extension-elbow-straight",
+        "stick-twist",
+        "reverse-wrist-curl"
+      ],
+      "grade" : 1,
+      "sourceIDs" : [
+        "stasinopoulos-2022b"
+      ],
+      "statement" : "Stasinopoulos 2022 argues eccentric training alone should not be the gold standard and suggests concentric-eccentric training alongside or instead of it, which is why phase 3 moves to concentric-eccentric wrist extension."
     }
   ],
-  "exercises": [
+  "exercises" : [
     {
-      "contraindications": [],
-      "cues": [
-        "Rest your forearm palm-down on a table with your wrist off the edge, elbow bent about 90 degrees, and wrist slightly extended.",
-        "Press the back of your hand up into the palm of your other hand, which holds it still. Use light-to-moderate effort, about 30-40% of maximum.",
-        "Hold steady for 45 seconds without moving. Breathe normally.",
-        "Pain must stay at 3/10 or less and settle by the next morning. If not, push more gently."
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "wrist-extensor-isometric",
-      "mode": "timed",
-      "name": "Wrist extensor isometric hold",
-      "regions": [
+      "cues" : [
+        "Rest your forearm palm-down on a table with your wrist off the edge, elbow bent about 90 degrees and wrist slightly extended (20-30 degrees).",
+        "Press the back of your hand up into your other hand, which holds it still. Use light-to-moderate effort, about 20-40% of maximum.",
+        "Keep the wrist straight side to side: middle knuckle in line with the forearm.",
+        "Hold steady for 45 seconds and breathe normally. Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "wrist-extension-iso",
+      "mode" : "timed",
+      "name" : "Wrist extension isometric",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [],
-          "load": "bodyweight"
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Same hold as the bent-elbow version, but with the elbow straight and palm down.",
+        "Use this only once the bent-elbow hold is easy; the straight elbow loads the tendon more.",
+        "Light-to-moderate effort, wrist in line with the forearm, hold 45 seconds.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "wrist-extension-iso-elbow-straight",
+      "mode" : "timed",
+      "name" : "Wrist extension isometric, elbow straight",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold therapy putty or a soft ball with your forearm supported.",
+        "Keep your wrist slightly extended and in line with the forearm while you squeeze gently.",
+        "Hold a light, steady squeeze. Do not grip hard.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "putty-grip-squeeze",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/putty-squeeze",
+      "mode" : "timed",
+      "name" : "Gentle putty grip squeeze hold",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "putty"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "soft-ball"
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
         "Rest your forearm palm-down on a table or your thigh with your wrist off the edge, holding the weight.",
         "Use your other hand to lift the wrist up into extension. Don't lift it with the sore side.",
-        "Lower slowly over about 4 seconds to a fully bent wrist.",
-        "FlexBar variant (Tyler twist): twist the bar with the good wrist, then slowly let it untwist with the sore wrist straight out in front.",
-        "Pain must stay at 3/10 or less and settle by the next morning."
+        "Lower slowly over about 4 seconds. Early on, stop short of a fully bent wrist if the end of range hurts.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
       ],
-      "demand": "rehab",
-      "id": "eccentric-wrist-extension",
-      "mode": "reps",
-      "name": "Eccentric wrist extension",
-      "regions": [
+      "demand" : "rehab",
+      "id" : "eccentric-wrist-extension",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/eccentric-wrist-extension",
+      "mode" : "reps",
+      "name" : "Eccentric wrist extension",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         },
         {
-          "equipment": [
+          "equipment" : [
             "flexbar"
           ],
-          "load": "band"
+          "load" : "band"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Forearm palm-down and supported, wrist off the edge.",
-        "Lift the weight with the affected wrist over about 2 seconds, then lower over about 3-4 seconds.",
-        "Move through the full range and keep your grip relaxed. Don't squeeze hard.",
-        "Increase the load only when 3x12 feels easy and pain stays at 3/10 or less, with no flare the next morning."
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "wrist-extension-isotonic",
-      "mode": "reps",
-      "name": "Wrist extension (concentric-eccentric)",
-      "regions": [
+      "cues" : [
+        "Hold the bar upright in the sore hand with the wrist bent back; grab the top with the other hand.",
+        "Twist the top end with the good hand, then straighten both elbows in front of you.",
+        "Let the bar untwist slowly over about 4 seconds using only the sore wrist.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "tyler-twist",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/tyler-twist",
+      "mode" : "reps",
+      "name" : "Tyler twist (FlexBar eccentric wrist extension)",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
+            "flexbar"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Arm straight in front of you, palm down, holding a light weight.",
+        "Lift the wrist up with your other hand, then lower slowly over about 4 seconds with the sore wrist.",
+        "Use a lighter weight than the bent-elbow version; the long lever is harder.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "eccentric-wrist-extension-elbow-straight",
+      "mode" : "reps",
+      "name" : "Eccentric wrist extension, elbow straight",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
         }
       ]
     },
     {
-      "contraindications": [],
-      "cues": [
-        "Rest your forearm on a table, elbow bent 90 degrees, holding a hammer or bottle by one end.",
-        "Start palm-down and slowly rotate to palm-up, then return over 3 seconds.",
-        "Grip closer to the weighted end to make it easier and further away to make it harder.",
-        "Pain must stay at 3/10 or less and settle by the next morning."
+      "contraindications" : [
+
       ],
-      "demand": "rehab",
-      "id": "forearm-supination",
-      "mode": "reps",
-      "name": "Forearm supination with lever",
-      "regions": [
+      "cues" : [
+        "Forearm palm-down and supported, wrist off the edge.",
+        "Lift the weight with the sore wrist over about 2-4 seconds, then lower over about 3-4 seconds.",
+        "Keep the wrist in line with the forearm and your grip relaxed.",
+        "Add load only when 3x12 feels easy, with pain at 3\/10 or less and no flare the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "reverse-wrist-curl",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wrist-extension-with-dumbbell",
+      "mode" : "reps",
+      "name" : "Reverse wrist curl (wrist extension)",
+      "regions" : [
         "elbows"
       ],
-      "sided": true,
-      "variants": [
+      "sided" : true,
+      "variants" : [
         {
-          "equipment": [
+          "equipment" : [
             "water-bottle"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Arm straight in front of you, palm down, holding a light weight or band.",
+        "Lift the wrist up toward the ceiling, then lower slowly.",
+        "This is a later progression: start lighter than your bent-elbow load.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "wrist-extension-elbow-straight",
+      "mode" : "reps",
+      "name" : "Wrist extension, elbow straight (long lever)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hold a stick or broom handle in both hands in front of you.",
+        "Twist it upward with the sore hand, like opening a motorcycle throttle, then return slowly.",
+        "Start with elbows bent; progress to elbows straight, then hang a light weight from the stick on a string.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "stick-twist",
+      "mode" : "reps",
+      "name" : "Stick twist (throttle)",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "stick"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "weight-on-string",
+            "stick"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Rest your forearm on a table, elbow bent 90 degrees, holding a hammer or bottle by one end.",
+        "Start palm-down and rotate slowly to palm-up, then return over 3 seconds.",
+        "Grip closer to the heavy end to make it easier and further away to make it harder.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "forearm-supination",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/supination-with-hammer",
+      "mode" : "reps",
+      "name" : "Forearm supination with lever",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
             "hammer"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "dumbbell"
           ],
-          "load": "weight"
+          "load" : "weight"
         },
         {
-          "equipment": [
+          "equipment" : [
             "band"
           ],
-          "load": "band"
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Forearm supported thumb-up, wrist over the edge, holding a light weight or band.",
+        "Lift the hand up, leading with the thumb, then lower slowly.",
+        "Progress from elbow bent to elbow straight.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "radial-deviation",
+      "mode" : "reps",
+      "name" : "Wrist radial deviation",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "hammer"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Stand with the weight or band in your hand, thumb pointing up.",
+        "Bend the elbow to lift toward your shoulder, then lower slowly.",
+        "Keep your wrist in line with the forearm.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "hammer-curl",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/hammer-curl",
+      "mode" : "reps",
+      "name" : "Hammer curl (thumb-up curl)",
+      "regions" : [
+        "pull",
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Stand with the band or weight in your hand, palm facing down.",
+        "Bend the elbow to lift toward your shoulder, then lower slowly.",
+        "Palm-down lifting loads the sore tendon most: use it only once palm-down daily tasks are comfortable.",
+        "Pain must stay at 3\/10 or less and settle by the next morning."
+      ],
+      "demand" : "rehab",
+      "id" : "reverse-curl",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/reverse-curl",
+      "mode" : "reps",
+      "name" : "Reverse curl (palm-down curl)",
+      "regions" : [
+        "elbows",
+        "pull"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Straighten your arm in front of you, palm down.",
+        "With the other hand, gently bend the wrist down until you feel a mild stretch on the back of the forearm.",
+        "Hold 30 seconds. A mild pull is fine; stop if pain is sharp or you feel tingling.",
+        "Skip or soften it if the sore spot right on the bone gets worse after stretching."
+      ],
+      "demand" : "mobility",
+      "id" : "wrist-extensor-stretch",
+      "media" : "https:\/\/www.msdmanuals.com\/professional\/multimedia\/video\/wrist-extensor-stretch",
+      "mode" : "timed",
+      "name" : "Wrist extensor stretch, elbow straight",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Keep your elbow bent and your index and middle fingers relaxed.",
+        "With the other hand, gently bend the wrist down. This puts less tension on the tendon than the straight-elbow stretch.",
+        "Hold 30 seconds. Use this version when the straight-elbow stretch hurts more than 3\/10."
+      ],
+      "demand" : "mobility",
+      "id" : "wrist-extensor-stretch-elbow-bent",
+      "mode" : "timed",
+      "name" : "Gentle wrist extensor stretch, elbow bent",
+      "regions" : [
+        "elbows"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Start each rep by drawing your shoulder blades back and down, then bend your elbows.",
+        "Squeeze your shoulder blades together at the end and pause briefly.",
+        "Lower slowly and do not let your shoulders roll forward.",
+        "Begin without load; add resistance once there is no next-day soreness and pain rises no more than 1 point."
+      ],
+      "demand" : "strength",
+      "id" : "scapular-row",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/seated-row-with-band",
+      "mode" : "reps",
+      "name" : "Scapular row (inverted row or band row)",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+            "band"
+          ],
+          "load" : "band"
+        },
+        {
+          "equipment" : [
+            "sturdy-table"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "rings"
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down at the edge of a bed or bench with the arm hanging, thumb up.",
+        "Lift the straight arm out to the side by squeezing the shoulder blade back. No shrug.",
+        "Lower slowly. Start without weight."
+      ],
+      "demand" : "strength",
+      "id" : "prone-horizontal-abduction-er",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-horizontal-abduction",
+      "mode" : "reps",
+      "name" : "Prone horizontal abduction with external rotation (prone T, thumbs up)",
+      "regions" : [
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie face down with your forehead supported.",
+        "Draw your shoulder blades back and down, then lift your arms into a Y, a T and a W shape.",
+        "Small, controlled lifts; do not arch your lower back."
+      ],
+      "demand" : "strength",
+      "id" : "prone-ytw",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/prone-shoulder-y",
+      "mode" : "reps",
+      "name" : "Prone Y-T-W raises",
+      "regions" : [
+        "shoulders",
+        "pull"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "At the top of the push-up, push the floor away so your shoulder blades spread around your ribs.",
+        "Hold the plus 1 second with elbows straight.",
+        "Progress from wall to knees to full push-up. Keep wrist pain at 3\/10 or less; use fists or handles if needed."
+      ],
+      "demand" : "strength",
+      "id" : "push-up-plus",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/push-up-plus",
+      "mode" : "reps",
+      "name" : "Push-up plus",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Hands flat on the wall at shoulder height.",
+        "Do a push-up; when the elbows are straight, push further so your shoulder blades move apart.",
+        "Return slowly."
+      ],
+      "demand" : "strength",
+      "id" : "wall-push-up-plus",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/wall-push-up-plus",
+      "mode" : "reps",
+      "name" : "Wall push-up plus",
+      "regions" : [
+        "shoulders",
+        "push"
+      ],
+      "sided" : false,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        }
+      ]
+    },
+    {
+      "contraindications" : [
+
+      ],
+      "cues" : [
+        "Lie on your back with the arm pointing straight at the ceiling.",
+        "Without bending the elbow, punch the whole arm up toward the ceiling, then let the shoulder sink back.",
+        "Start without weight; add a light weight later."
+      ],
+      "demand" : "strength",
+      "id" : "supine-scapular-punch",
+      "media" : "https:\/\/us.physitrack.com\/home-exercise-video\/supine-serratus-punch",
+      "mode" : "reps",
+      "name" : "Supine scapular punch",
+      "regions" : [
+        "push",
+        "shoulders"
+      ],
+      "sided" : true,
+      "variants" : [
+        {
+          "equipment" : [
+
+          ],
+          "load" : "bodyweight"
+        },
+        {
+          "equipment" : [
+            "water-bottle"
+          ],
+          "load" : "weight"
+        },
+        {
+          "equipment" : [
+            "dumbbell"
+          ],
+          "load" : "weight"
         }
       ]
     }
   ],
-  "goal": "Lateral elbow tendinopathy (tennis elbow)",
-  "id": "1806B0B8-046A-47CD-8630-A79DF7EE9A0D",
-  "phases": [
+  "goal" : "Lateral elbow tendinopathy (tennis elbow)",
+  "id" : "1806B0B8-046A-47CD-8630-A79DF7EE9A0D",
+  "phases" : [
     {
-      "deload": false,
-      "exitCriteria": "For 5 or more days in a row, both exercises stay at 3/10 pain or less during the session and symptoms are back to normal by the next morning. Gripping in daily life is not getting worse. Keep any climbing easy, on big holds, and not painful.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "For 5 or more days in a row, both exercises stay at 3\/10 pain or less and symptoms are back to normal by the next morning. Daily gripping is not getting worse. Keep any climbing easy, on big holds, and pain-free.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "wrist-extension-iso-elbow-straight",
+            "putty-grip-squeeze"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 2,
                 8106511852580896768
               ]
             }
           },
-          "exerciseID": "wrist-extensor-isometric",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "wrist-extension-iso",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 5,
-          "targetRPE": {
-            "value": 3
+          "rotates" : false,
+          "sets" : 5,
+          "targetRPE" : {
+            "value" : 3
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "tyler-twist",
+            "eccentric-wrist-extension-elbow-straight"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-wrist-extension",
-          "load": {
-            "weight": {
-              "_0": 1
+          "exerciseID" : "eccentric-wrist-extension",
+          "load" : {
+            "weight" : {
+              "_0" : 1
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 4
           }
         }
       ],
-      "name": "Phase 1 - Settle and start loading",
-      "sessionsPerWeek": 7,
-      "weeks": 2
+      "name" : "Phase 1 - Settle and start loading",
+      "sessionsPerWeek" : 7,
+      "weeks" : 2
     },
     {
-      "deload": false,
-      "exitCriteria": "3x15 slow eccentrics at 2-3 kg with pain at 2/10 or less and no flare the next morning. Pain-free grip strength is clearly improving compared with the start. Add about 0.5 kg only when 3x15 feels easy.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "3x15 slow eccentrics at 2-3 kg with pain at 2\/10 or less and no flare the next morning. Pain-free grip clearly better than at the start. Add about 0.5 kg only when 3x15 feels easy.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "wrist-extension-iso-elbow-straight",
+            "putty-grip-squeeze"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 2,
                 8106511852580896768
               ]
             }
           },
-          "exerciseID": "wrist-extensor-isometric",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "wrist-extension-iso",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 4
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 4
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 15
+          "alternatives" : [
+            "tyler-twist",
+            "eccentric-wrist-extension-elbow-straight"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
             }
           },
-          "exerciseID": "eccentric-wrist-extension",
-          "load": {
-            "weight": {
-              "_0": 2
+          "exerciseID" : "eccentric-wrist-extension",
+          "load" : {
+            "weight" : {
+              "_0" : 2
             }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 5
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
+          }
+        },
+        {
+          "alternatives" : [
+            "wrist-extensor-stretch-elbow-bent"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "wrist-extensor-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
+          }
+        },
+        {
+          "alternatives" : [
+            "prone-horizontal-abduction-er",
+            "prone-ytw"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "scapular-row",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 5
           }
         }
       ],
-      "name": "Phase 2 - Progressive eccentric loading",
-      "sessionsPerWeek": 6,
-      "weeks": 6
+      "name" : "Phase 2 - Progressive eccentric loading",
+      "sessionsPerWeek" : 6,
+      "weeks" : 6
     },
     {
-      "deload": false,
-      "exitCriteria": "3x12 wrist extension at 3-4 kg and 2x10 supination with no flare the next morning. Pain-free grip is close to the other side. Rebuild climbing volume and intensity step by step (general advice, not from the sources above): easy routes first, then steeper or crimpier terrain. Stay at 3/10 pain or less, with no flare the next morning. Keep 2 strength sessions a week as maintenance.",
-      "items": [
+      "deload" : false,
+      "exitCriteria" : "3x12 wrist extension at 3-4 kg and 2x10 supination with no flare the next morning. Pain-free grip close to the other side. Rebuild climbing step by step (general advice, not from the sources): easy routes first, then steeper or crimpier terrain, staying at 3\/10 pain or less with no next-morning flare. Keep 2 strength sessions a week as maintenance.",
+      "items" : [
         {
-          "dose": {
-            "time": {
-              "_0": [
+          "alternatives" : [
+            "wrist-extension-iso-elbow-straight",
+            "putty-grip-squeeze"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
                 2,
                 8106511852580896768
               ]
             }
           },
-          "exerciseID": "wrist-extensor-isometric",
-          "load": {
-            "bodyweight": {}
+          "exerciseID" : "wrist-extension-iso",
+          "load" : {
+            "bodyweight" : {
+
+            }
           },
-          "rest": [
+          "rest" : [
             3,
             4659767778871345152
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 5
+          "rotates" : false,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 5
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 12
-            }
-          },
-          "exerciseID": "wrist-extension-isotonic",
-          "load": {
-            "weight": {
-              "_0": 3
-            }
-          },
-          "rest": [
-            4,
-            16213023705161793536
+          "alternatives" : [
+            "wrist-extension-elbow-straight",
+            "stick-twist"
           ],
-          "sets": 3,
-          "targetRPE": {
-            "value": 7
+          "dose" : {
+            "reps" : {
+              "_0" : 12
+            }
+          },
+          "exerciseID" : "reverse-wrist-curl",
+          "load" : {
+            "weight" : {
+              "_0" : 3
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : false,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 7
           }
         },
         {
-          "dose": {
-            "reps": {
-              "_0": 10
-            }
-          },
-          "exerciseID": "forearm-supination",
-          "load": {
-            "weight": {
-              "_0": 1.5
-            }
-          },
-          "rest": [
-            4,
-            16213023705161793536
+          "alternatives" : [
+            "radial-deviation",
+            "hammer-curl",
+            "reverse-curl"
           ],
-          "sets": 2,
-          "targetRPE": {
-            "value": 6
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "forearm-supination",
+          "load" : {
+            "weight" : {
+              "_0" : 1.5
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 2,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "prone-horizontal-abduction-er",
+            "prone-ytw"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 15
+            }
+          },
+          "exerciseID" : "scapular-row",
+          "load" : {
+            "band" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "wall-push-up-plus",
+            "supine-scapular-punch"
+          ],
+          "dose" : {
+            "reps" : {
+              "_0" : 10
+            }
+          },
+          "exerciseID" : "push-up-plus",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            3,
+            4659767778871345152
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 6
+          }
+        },
+        {
+          "alternatives" : [
+            "wrist-extensor-stretch-elbow-bent"
+          ],
+          "dose" : {
+            "time" : {
+              "_0" : [
+                1,
+                11553255926290448384
+              ]
+            }
+          },
+          "exerciseID" : "wrist-extensor-stretch",
+          "load" : {
+            "bodyweight" : {
+
+            }
+          },
+          "rest" : [
+            1,
+            11553255926290448384
+          ],
+          "rotates" : true,
+          "sets" : 3,
+          "targetRPE" : {
+            "value" : 2
           }
         }
       ],
-      "name": "Phase 3 - Strength and return to climbing",
-      "sessionsPerWeek": 3,
-      "weeks": 6
+      "name" : "Phase 3 - Strength and return to climbing",
+      "sessionsPerWeek" : 3,
+      "weeks" : 6
     }
   ],
-  "sources": [
+  "sources" : [
     {
-      "authors": [
+      "authors" : [
         "Ann M. Lucado",
         "Joseph M. Day",
         "Joshua I. Vincent",
         "Joy C. MacDermid",
+        "Jane Fedorczyk",
+        "Ruby Grewal",
         "RobRoy L. Martin"
       ],
-      "doi": "10.2519/jospt.2022.0302",
-      "id": "cpg-lucado-2022",
-      "kind": "practitioner",
-      "peerReviewed": true,
-      "title": "Lateral Elbow Pain and Muscle Function Impairments: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health",
-      "url": "https://www.jospt.org/doi/10.2519/jospt.2022.0302",
-      "verification": "mismatch",
-      "year": 2022
+      "doi" : "10.2519\/jospt.2022.0302",
+      "id" : "cpg-lucado-2022",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "Lateral Elbow Pain and Muscle Function Impairments: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health",
+      "url" : "https:\/\/www.jospt.org\/doi\/10.2519\/jospt.2022.0302",
+      "verification" : "mismatch",
+      "year" : 2022
     },
     {
-      "authors": [
+      "authors" : [
         "Stefanos Karanasios",
         "Vasileios Korakakis",
-        "Rod Whiteley"
+        "Rod Whiteley",
+        "I. Vasilogeorgis",
+        "S. Woodbridge",
+        "G. Gioftsos"
       ],
-      "id": "karanasios-2021",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Exercise interventions in lateral elbow tendinopathy have better outcomes than passive interventions, but the effects are small: a systematic review and meta-analysis of 2123 subjects in 30 trials",
-      "url": "https://www.researchgate.net/publication/346652895_Exercise_interventions_in_lateral_elbow_tendinopathy_have_better_outcomes_than_passive_interventions_but_the_effects_are_small_a_systematic_review_and_meta-analysis_of_2123_subjects_in_30_trials",
-      "verification": "unchecked",
-      "year": 2021
+      "doi" : "10.1136\/bjsports-2020-102525",
+      "id" : "karanasios-2021",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Exercise interventions in lateral elbow tendinopathy have better outcomes than passive interventions, but the effects are small: a systematic review and meta-analysis of 2123 subjects in 30 trials",
+      "url" : "https:\/\/doi.org\/10.1136\/bjsports-2020-102525",
+      "verification" : "resolved",
+      "year" : 2021
     },
     {
-      "authors": [
+      "authors" : [
         "Seo Yeon Yoon",
         "Yong Wook Kim",
         "In Soo Shin",
@@ -466,77 +1406,219 @@
         "Hyun Im Moon",
         "Sang Chul Lee"
       ],
-      "doi": "10.3390/jcm10173968",
-      "id": "yoon-2021",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "The Beneficial Effects of Eccentric Exercise in the Management of Lateral Elbow Tendinopathy: A Systematic Review and Meta-Analysis",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432114/",
-      "verification": "resolved",
-      "year": 2021
+      "doi" : "10.3390\/jcm10173968",
+      "id" : "yoon-2021",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "The Beneficial Effects of Eccentric Exercise in the Management of Lateral Elbow Tendinopathy: A Systematic Review and Meta-Analysis",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8432114\/",
+      "verification" : "resolved",
+      "year" : 2021
     },
     {
-      "authors": [
+      "authors" : [
         "Christopher Clifford",
         "Dimitris Challoumas",
         "Lorna Paul",
         "Grant Syme",
         "Neal L Millar"
       ],
-      "doi": "10.1136/bmjsem-2020-000760",
-      "id": "clifford-2020",
-      "kind": "systematicReview",
-      "peerReviewed": true,
-      "title": "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406028/",
-      "verification": "resolved",
-      "year": 2020
+      "doi" : "10.1136\/bmjsem-2020-000760",
+      "id" : "clifford-2020",
+      "kind" : "systematicReview",
+      "peerReviewed" : true,
+      "title" : "Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis of randomised trials",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC7406028\/",
+      "verification" : "resolved",
+      "year" : 2020
     },
     {
-      "authors": [
+      "authors" : [
         "Dimitrios Stasinopoulos"
       ],
-      "doi": "10.3390/jcm12010094",
-      "id": "stasinopoulos-2022",
-      "kind": "opinion",
-      "peerReviewed": true,
-      "title": "Isometric Exercise for the Management of Lateral Elbow Tendinopathy",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9820871/",
-      "verification": "resolved",
-      "year": 2022
+      "doi" : "10.3390\/jcm12010094",
+      "id" : "stasinopoulos-2022",
+      "kind" : "opinion",
+      "peerReviewed" : false,
+      "title" : "Isometric Exercise for the Management of Lateral Elbow Tendinopathy",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC9820871\/",
+      "verification" : "resolved",
+      "year" : 2022
     },
     {
-      "authors": [
+      "authors" : [
+        "Dimitrios Stasinopoulos"
+      ],
+      "doi" : "10.3390\/jcm11051325",
+      "id" : "stasinopoulos-2022b",
+      "kind" : "opinion",
+      "peerReviewed" : false,
+      "title" : "Stop Using the Eccentric Exercises as the Gold Standard Treatment for the Management of Lateral Elbow Tendinopathy",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8911334\/",
+      "verification" : "resolved",
+      "year" : 2022
+    },
+    {
+      "authors" : [
         "Timothy F. Tyler",
         "Gregory C. Thomas",
         "Stephen J. Nicholas",
         "Malachy P. McHugh"
       ],
-      "doi": "10.1016/j.jse.2010.04.041",
-      "id": "tyler-2010",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial",
-      "url": "https://doi.org/10.1016/j.jse.2010.04.041",
-      "verification": "resolved",
-      "year": 2010
+      "doi" : "10.1016\/j.jse.2010.04.041",
+      "id" : "tyler-2010",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jse.2010.04.041",
+      "verification" : "resolved",
+      "year" : 2010
     },
     {
-      "authors": [
+      "authors" : [
         "Brooke K. Coombes",
         "Leanne Bisset",
         "Peter Brooks",
         "Asad Khan",
         "Bill Vicenzino"
       ],
-      "doi": "10.1001/jama.2013.129",
-      "id": "coombes-2013",
-      "kind": "rct",
-      "peerReviewed": true,
-      "title": "Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in patients with unilateral lateral epicondylalgia: a randomized controlled trial",
-      "url": "https://jamanetwork.com/journals/jama/fullarticle/1568252",
-      "verification": "resolved",
-      "year": 2013
+      "doi" : "10.1001\/jama.2013.129",
+      "id" : "coombes-2013",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in patients with unilateral lateral epicondylalgia: a randomized controlled trial",
+      "url" : "https:\/\/jamanetwork.com\/journals\/jama\/fullarticle\/1568252",
+      "verification" : "resolved",
+      "year" : 2013
+    },
+    {
+      "authors" : [
+        "M. Peterson",
+        "S. Butler",
+        "M. Eriksson",
+        "K. Svärdsudd"
+      ],
+      "doi" : "10.1177\/0269215514527595",
+      "id" : "peterson-2014",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "A randomized controlled trial of eccentric vs. concentric graded exercise in chronic tennis elbow (lateral elbow tendinopathy)",
+      "url" : "https:\/\/doi.org\/10.1177\/0269215514527595",
+      "verification" : "resolved",
+      "year" : 2014
+    },
+    {
+      "authors" : [
+        "J.A. Martinez-Silvestrini",
+        "K.L. Newcomer",
+        "R.E. Gay",
+        "M.P. Schaefer",
+        "P. Kortebein",
+        "K.W. Arendt"
+      ],
+      "doi" : "10.1197\/j.jht.2005.07.007",
+      "id" : "martinez-silvestrini-2005",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Chronic lateral epicondylitis: comparative effectiveness of a home exercise program including stretching alone versus stretching supplemented with eccentric or concentric strengthening",
+      "url" : "https:\/\/doi.org\/10.1197\/j.jht.2005.07.007",
+      "verification" : "resolved",
+      "year" : 2005
+    },
+    {
+      "authors" : [
+        "V. Vuvan",
+        "B. Vicenzino",
+        "R. Mellor",
+        "L.J. Heales",
+        "B.K. Coombes"
+      ],
+      "doi" : "10.1249\/MSS.0000000000002128",
+      "id" : "vuvan-2020",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Unsupervised Isometric Exercise versus Wait-and-See for Lateral Elbow Tendinopathy",
+      "url" : "https:\/\/pubmed.ncbi.nlm.nih.gov\/31425384\/",
+      "verification" : "resolved",
+      "year" : 2020
+    },
+    {
+      "authors" : [
+        "Dimitrios Stasinopoulos",
+        "I. Stasinopoulos"
+      ],
+      "doi" : "10.1016\/j.jht.2016.09.001",
+      "id" : "stasinopoulos-2017",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "Comparison of effects of eccentric training, eccentric-concentric training, and eccentric-concentric training combined with isometric contraction in the treatment of lateral elbow tendinopathy",
+      "url" : "https:\/\/doi.org\/10.1016\/j.jht.2016.09.001",
+      "verification" : "resolved",
+      "year" : 2017
+    },
+    {
+      "authors" : [
+        "Joseph M. Day",
+        "Ann M. Lucado",
+        "R.B. Dale",
+        "H. Merriman",
+        "C.D. Marker",
+        "Timothy L. Uhl"
+      ],
+      "doi" : "10.1123\/jsr.2020-0203",
+      "id" : "day-2021",
+      "kind" : "rct",
+      "peerReviewed" : true,
+      "title" : "The Effect of Scapular Muscle Strengthening on Functional Recovery in Patients With Lateral Elbow Tendinopathy: A Pilot Randomized Controlled Trial",
+      "url" : "https:\/\/doi.org\/10.1123\/jsr.2020-0203",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Marcus Bateman",
+        "B. Saunders",
+        "C. Littlewood",
+        "J.C. Hill"
+      ],
+      "doi" : "10.1136\/bmjopen-2021-053841",
+      "id" : "bateman-2021",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "Development of an optimised physiotherapist-led treatment protocol for lateral elbow tendinopathy: a consensus study using an online nominal group technique",
+      "url" : "https:\/\/pmc.ncbi.nlm.nih.gov\/articles\/PMC8712984\/",
+      "verification" : "resolved",
+      "year" : 2021
+    },
+    {
+      "authors" : [
+        "Brooke K. Coombes",
+        "Leanne Bisset",
+        "Bill Vicenzino"
+      ],
+      "doi" : "10.2519\/jospt.2015.5841",
+      "id" : "coombes-2015",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "Management of Lateral Elbow Tendinopathy: One Size Does Not Fit All",
+      "url" : "https:\/\/doi.org\/10.2519\/jospt.2015.5841",
+      "verification" : "resolved",
+      "year" : 2015
+    },
+    {
+      "authors" : [
+        "Joseph M. Day",
+        "Ann M. Lucado",
+        "Timothy L. Uhl"
+      ],
+      "doi" : "10.26603\/ijspt20190818",
+      "id" : "day-2019",
+      "kind" : "practitioner",
+      "peerReviewed" : true,
+      "title" : "A comprehensive rehabilitation program for treating lateral elbow tendinopathy",
+      "url" : "https:\/\/doi.org\/10.26603\/ijspt20190818",
+      "verification" : "resolved",
+      "year" : 2019
     }
   ]
 }
