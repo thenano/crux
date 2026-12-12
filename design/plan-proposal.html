@@ -110,9 +110,11 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .day.rest .d,.day.rest .s{color:var(--ghost)}
 .wk{display:flex;gap:3px;margin-top:4px}.wk i{flex:1;height:3px;border-radius:2px;background:var(--surface-2)}.wk i.f{background:var(--accent)}
 
-.swipe{display:flex;margin:0 -14px;overflow:hidden}.swipe .ex{flex:none;width:100%;transform:translateX(-150px);padding-left:14px;background:var(--surface)}
-.swipe .sa{flex:none;width:75px;margin-left:-150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;line-height:1.2;color:#fff}
-.swipe .sa.g{background:var(--ghost)}.swipe .sa.x{background:var(--alert);margin-left:0}
+.swipe{position:relative;margin:0 -14px;height:46px;overflow:hidden;border-bottom:1px solid var(--line)}
+.swipe .ex{position:absolute;inset:0;padding:0 14px;border:0;transform:translateX(-132px)}
+.swipe .acts2{position:absolute;right:6px;top:5px;bottom:5px;display:flex;gap:6px}
+.swipe .sa{width:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600}
+.swipe .sa.g{background:var(--surface-2);color:var(--text)}.swipe .sa.x{background:var(--alert);color:#0B0C0E}
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 .lift{position:relative;background:var(--surface);border-radius:var(--r-m);padding:2px 14px;z-index:1}
 .menu{position:relative;z-index:1;background:#25282e;border-radius:14px;overflow:hidden;width:220px;font-size:14px}
@@ -186,11 +188,11 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
   <div class="part"><b class="s">1 · Strength &amp; mobility</b><span>45m</span></div>
   <div class="card" style="padding:2px 14px">
     <div class="ex"><span class="dot"></span><span style="flex:1">Max hangs</span><span class="sm">5×10s</span></div>
-    <div class="swipe"><div class="ex"><span class="dot"></span><span style="flex:1">Dumbbell press</span><span class="sm">3×8</span></div><span class="sa g">No dumbbells here</span><span class="sa x">Remove</span></div>
+    <div class="swipe"><div class="ex"><span class="dot"></span><span style="flex:1">Dumbbell press</span><span class="sm">3×8</span></div><div class="acts2"><span class="sa g"><svg class="ic" width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>Not here</span><span class="sa x"><svg class="ic" width="17" height="17" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>Remove</span></div></div>
     <div class="ex"><span class="dot"></span><span style="flex:1">Push-up</span><span class="sm">3×10</span></div>
   </div>
   <div class="spacer"></div>
-</div><p class="cap">Swipe left: “No dumbbells here” (drops it from this place's kit; the plan picks what fits) and Remove (undo from the Removed list).</p></div>
+</div><p class="cap">Swipe left: “Not here” (no dumbbells at this place; the plan picks what fits) and Remove (undo from the Removed list).</p></div>
 
 <!-- B3 Menu -->
 <div><div class="phone">
