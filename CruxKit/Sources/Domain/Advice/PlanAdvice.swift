@@ -176,7 +176,8 @@ public struct PlanAdvice: Equatable, Sendable {
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
             | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"} \
             | {"op": "sets", "sets": <-2 to 2>}],             "unsupported": ["<anything asked that these edits can't do>"]}
-            Use only the ids above. Keep edits few. Put anything else in "unsupported".
+            Use only the ids above. Only make edits that answer the feedback; none is fine. Keep edits few. \
+            Put anything else in "unsupported".
             """
     }
 }

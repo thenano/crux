@@ -20,7 +20,7 @@ struct DraftEdits: Encodable {
         var sets: Int?
     }
 
-    @Guide(description: "Few edits, only with ids from the prompt", .maximumCount(5))
+    @Guide(description: "Only edits that answer the feedback, with ids from the prompt; often none", .maximumCount(5))
     var edits: [Edit]
     @Guide(description: "What was asked that these edits can't do", .maximumCount(3))
     var unsupported: [String]

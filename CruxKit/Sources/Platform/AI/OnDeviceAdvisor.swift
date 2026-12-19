@@ -21,6 +21,6 @@ public struct OnDeviceAdvisor: PlanAdvisor {
     public func advise(_ feedback: String, context: PlanContext) async throws -> PlanAdvice {
         let reply = try await model.generate(
             PlanAdvice.prompt(feedback: String(feedback.prefix(2_000)), context: context))
-        return try PlanAdvice.decode(reply, context: context)
+        return try PlanAdvice.decode(reply, context: context).relevant(to: feedback, context: context)
     }
 }
