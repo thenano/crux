@@ -53,6 +53,16 @@ public struct PlanView: View {
         self.edit = edit
     }
 
+    /// The Plan tab for `model`'s plan; `feedback` and `edit` open their own screens.
+    public init(model: TodayModel, feedback: @escaping () -> Void, edit: @escaping () -> Void) {
+        self.init(
+            week: model.week, openDay: model.openDay, dayPlan: model.dayPlan, open: { model.open($0) },
+            close: model.closeDay, step: { model.step($0) }, showStage: { model.show(stage: $0) },
+            played: model.videoOpened, change: { change in Task { await model.change(change) } },
+            removed: model.removed, skipped: model.skipped, places: model.setup.profile.locations,
+            feedback: feedback, edit: edit, note: model.fingerNote)
+    }
+
     public var body: some View {
         ScrollView {
             content.padding(Space.xl).frame(maxWidth: .infinity, alignment: .topLeading)

@@ -924,6 +924,20 @@ struct TodayModelTests {
             ])
     }
 
+    @Test func thePlanTabReadsTheModel() async {
+        let m = await model(atGym())
+        let view = PlanView(model: m, feedback: {}, edit: {})
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
+        view.open(.monday)
+        view.close()
+        view.step(1)
+        view.showStage(0)
+        view.played()
+        view.change(.restore(slot: "hang"))
+        await wait { await !usage.events.contains(.exerciseRestored) }
+        #expect(await usage.events.contains(.planWeekStepped))
+    }
+
     @Test func careAlwaysLandsAtFullDoseAndIsTagged() async throws {
         let care = Goal(id: UUID(), text: "Finger care", role: .maintenance, programID: Self.program.id)
         var s = atGym(goals: [care])

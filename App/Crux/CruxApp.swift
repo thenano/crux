@@ -40,13 +40,7 @@ struct CruxApp: App {
                             TodayView(model: today, start: app.start, research: app.open, triage: app.triage)
                         }
                         Tab("Plan", systemImage: "calendar") {
-                            PlanView(
-                                week: today.week, openDay: today.openDay, dayPlan: today.dayPlan, open: { today.open($0) },
-                                close: today.closeDay, step: { today.step($0) }, showStage: { today.show(stage: $0) },
-                                played: today.videoOpened,
-                                change: { change in Task { await today.change(change) } }, removed: today.removed, skipped: today.skipped,
-                                places: today.setup.profile.locations, feedback: app.askFeedback, edit: app.edit,
-                                note: today.fingerNote)
+                            PlanView(model: today, feedback: app.askFeedback, edit: app.edit)
                         }
                         if let settings = app.settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings, key: app.aiKey) }
