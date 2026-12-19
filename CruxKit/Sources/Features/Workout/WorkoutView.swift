@@ -35,7 +35,7 @@ public struct WorkoutView: View {
             Spacer(minLength: Space.l)
             Dial(screen: screen, tint: Self.tint(screen))
             if screen.side != .both {
-                Text(WorkoutRunner.hand(screen.side))
+                Text(WorkoutRunner.side(screen.side))
                     .font(.headline).foregroundStyle(Palette.text)
                     .padding(.horizontal, Space.l).padding(.vertical, Space.s)
                     .background(Palette.surface2, in: Capsule())

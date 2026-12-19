@@ -71,7 +71,7 @@ struct WorkoutRunnerTests {
         advance(10, r)
         advance(3, r)
         let s = r.screen
-        #expect(s.phase == .rest && s.label == "Switch" && s.detail == "Right hand" && s.big == "7" && s.side == .right)
+        #expect(s.phase == .rest && s.label == "Switch" && s.detail == "Right" && s.big == "7" && s.side == .right)
     }
 
     @Test func nextIsTheNextDifferentExercise() {
@@ -93,7 +93,9 @@ struct WorkoutRunnerTests {
             step("hips", dose: .reps(8), fills: "hang"),
         ])
         #expect(r.screen.next == Upcoming(label: "In this rest", name: "90/90 hip switch"))
-        #expect(WorkoutRunner.hand(.left) == "Left hand" && WorkoutRunner.hand(.both) == "Both hands")
+        #expect(
+            WorkoutRunner.side(.left) == "Left" && WorkoutRunner.side(.right) == "Right"
+                && WorkoutRunner.side(.both) == "Both sides")
     }
 
     @Test func fillerShowsRepsSideAndRecoveryBar() {
@@ -116,7 +118,7 @@ struct WorkoutRunnerTests {
         advance(10, r)
         advance(10, r)
         let s = r.screen(at: clock.now.addingTimeInterval(2.5))
-        #expect(s.label == "Switch" && s.detail == "Right hand" && s.title == "bridge" && s.progress == 0.25)
+        #expect(s.label == "Switch" && s.detail == "Right" && s.title == "bridge" && s.progress == 0.25)
         #expect(s.rating == nil && s.phase == .rest)
         #expect(s.recovery?.label == "Max hang ready in")
     }

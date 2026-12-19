@@ -310,7 +310,7 @@ public final class WorkoutRunner {
             let switching = owner.exerciseID == step.exerciseID && owner.set == step.set
             screen.phase = .rest
             screen.label = switching ? "Switch" : "Rest"
-            if switching { screen.detail = Self.hand(step.side) }
+            if switching { screen.detail = Self.side(step.side) }
             screen.big = Format.countdown(left)
             screen.left = left
             screen.primary = .skip
@@ -376,11 +376,12 @@ public final class WorkoutRunner {
         workout.steps[..<min(workout.index, workout.steps.count)].last { $0.fills == nil }
     }
 
-    public static func hand(_ side: Side) -> String {
+    /// Generic: sided work includes legs and hips, not only hands.
+    public static func side(_ side: Side) -> String {
         switch side {
-        case .left: "Left hand"
-        case .right: "Right hand"
-        case .both: "Both hands"
+        case .left: "Left"
+        case .right: "Right"
+        case .both: "Both sides"
         }
     }
 
