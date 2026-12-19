@@ -60,9 +60,4 @@ struct ModelTests {
         #expect(log.rpe == nil && log.enjoyment == nil && log.volume == nil && log.note == nil)
         #expect(try Fixture.roundTrip(log) == log)
     }
-
-    @Test func feedbackRoundTrips() throws {
-        let event = FeedbackEvent.pain(.elbows, .right, Pain(3))
-        #expect(try Fixture.roundTrip(event) == event)
-    }
 }

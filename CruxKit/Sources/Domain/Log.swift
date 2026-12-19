@@ -62,12 +62,3 @@ public struct SessionLog: Identifiable, Hashable, Codable, Sendable {
         self.note = note
     }
 }
-
-public enum FeedbackEvent: Hashable, Codable, Sendable {
-    case disliked(Exercise.ID)
-    case tooMuchDay, tooLittleDay, tooMuchWeek, tooLittleWeek
-    case pain(Region, Side, Pain)
-    case noTime
-    case travel(Location.ID)
-    case goalChanged(Goal.ID)
-}
