@@ -20,14 +20,15 @@ public struct Profile: Hashable, Codable, Sendable {
     public var minutesPerSession: Int
     public var locations: [Location]
     public var weightKg: Double?
-    public var tracksCycle: Bool
+    /// Period tracking, when opted in; nil otherwise.
+    public var cycle: Cycle?
     /// Not training regularly in the last 3 months: the plan's first weeks start lighter (losses grow with time off:
     /// Bosquet 2013). Unset: training.
     public var detrained: Bool?
 
     public init(
         ageBand: AgeBand, experience: Experience, grades: [Grade], days: Set<Weekday>,
-        minutesPerSession: Int, locations: [Location], weightKg: Double? = nil, tracksCycle: Bool = false
+        minutesPerSession: Int, locations: [Location], weightKg: Double? = nil, cycle: Cycle? = nil
     ) {
         self.ageBand = ageBand
         self.experience = experience
@@ -36,7 +37,7 @@ public struct Profile: Hashable, Codable, Sendable {
         self.minutesPerSession = minutesPerSession
         self.locations = locations
         self.weightKg = weightKg
-        self.tracksCycle = tracksCycle
+        self.cycle = cycle
     }
 }
 

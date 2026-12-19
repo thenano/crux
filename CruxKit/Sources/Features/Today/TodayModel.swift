@@ -206,6 +206,40 @@ public final class TodayModel {
         await save()
     }
 
+    /// Opt-in period tracking is on.
+    public var tracksCycle: Bool { setup.profile.cycle != nil }
+    /// The period logged in the last few days, if any: shown instead of "Period started".
+    public var period: Cycle.Period? { setup.profile.cycle?.recent(now: now(), calendar: calendar) }
+    public var cycleFlags: [CycleFlag] { setup.profile.cycle?.flags(now: now(), calendar: calendar) ?? [] }
+
+    public func periodStarted() async {
+        guard tracksCycle, period == nil else { return }
+        setup.profile.cycle?.periods.append(Cycle.Period(start: now()))
+        await usage.record(.periodLogged)
+        await save()
+    }
+
+    public func period(heavy: Bool) async {
+        guard let cycle = setup.profile.cycle, period != nil else { return }
+        setup.profile.cycle?.periods[cycle.periods.count - 1].heavy = heavy
+        await usage.record(.periodHeavy)
+        await save()
+    }
+
+    public func undoPeriod() async {
+        guard period != nil else { return }
+        setup.profile.cycle?.periods.removeLast()
+        await usage.record(.periodUndone)
+        await save()
+    }
+
+    /// The user read the clinician flags; they show again only for a new reason.
+    public func answerCycleFlags() async {
+        setup.profile.cycle?.answered = now()
+        await usage.record(.cycleFlagAnswered)
+        await save()
+    }
+
     public func followUp(_ condition: Condition.ID, _ trend: Trend) async {
         setup.followUp(condition, trend, now: now())
         await usage.record(.rehabFollowUp)

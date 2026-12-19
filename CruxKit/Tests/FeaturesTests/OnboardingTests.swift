@@ -77,6 +77,27 @@ struct OnboardingTests {
         #expect(Onboarding(editing: s, programs: Self.seeds, usage: usage).detrained)
     }
 
+    @Test func periodTrackingIsOptInAndOffDeletesTheLog() async {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.endurance)
+        o.page = .you
+        o.track(cycle: true)
+        #expect(o.cycle == false && render(o))
+        o.choose(cycle: true)
+        var s = o.finish(now: .now)
+        #expect(s.profile.cycle == Cycle(hormonal: true))
+        s.profile.cycle?.periods = [.init(start: .now)]
+        let editing = Onboarding(editing: s, programs: Self.seeds, usage: usage)
+        #expect(editing.cycle == true)
+        editing.choose(cycle: false)
+        #expect(editing.finish(now: .now).profile.cycle?.periods.count == 1)
+        editing.track(cycle: false)
+        #expect(editing.cycle == nil && editing.finish(now: .now).profile.cycle == nil)
+        await o.pending?.value
+        await editing.pending?.value
+        #expect(await usage.events.contains(.onboardingCycle))
+    }
+
     @Test func aPainRowOpensThePainPageOnItsArea() throws {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)

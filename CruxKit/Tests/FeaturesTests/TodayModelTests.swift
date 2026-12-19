@@ -621,6 +621,46 @@ struct TodayModelTests {
         #expect(FeedbackFlow.sets(1) == "1 set more on each exercise")
     }
 
+    @Test func periodTapLogsOnceAndCanBeMarkedHeavyOrUndone() async {
+        let off = await model(setup())
+        await off.periodStarted()
+        #expect(!off.tracksCycle && off.period == nil && off.cycleFlags.isEmpty)
+        await off.period(heavy: true)
+        await off.undoPeriod()
+        var tracked = setup()
+        tracked.profile.cycle = Cycle(hormonal: false)
+        let m = await model(tracked)
+        _ = render(m)
+        #expect(m.tracksCycle && m.period == nil)
+        let view = render(m)
+        view.periodStarted()
+        for _ in 0..<100 where m.period == nil { await Task.yield() }
+        #expect(m.period == Cycle.Period(start: monday))
+        await m.periodStarted()
+        #expect(m.setup.profile.cycle?.periods.count == 1)
+        _ = render(m)
+        view.heavy(true)
+        for _ in 0..<100 where m.period?.heavy != true { await Task.yield() }
+        #expect(m.cycleFlags == [.heavy])
+        _ = render(m)
+        view.answerFlags()
+        for _ in 0..<100 where !m.cycleFlags.isEmpty { await Task.yield() }
+        #expect(m.setup.profile.cycle?.answered == monday)
+        view.undoPeriod()
+        for _ in 0..<100 where m.period != nil { await Task.yield() }
+        #expect(m.setup.profile.cycle?.periods.isEmpty == true)
+        var saved = await store.stored?.profile.cycle?.periods.count
+        for _ in 0..<100 where saved != 0 {
+            await Task.yield()
+            saved = await store.stored?.profile.cycle?.periods.count
+        }
+        #expect(saved == 0)
+        let events = await usage.events
+        #expect(
+            [.periodLogged, .periodHeavy, .periodUndone, .cycleFlagAnswered].allSatisfy(events.contains))
+        #expect(TodayView.text([.missed]).hasPrefix("No period logged for 3 months"))
+    }
+
     @Test func feelingWeakLightensTodaysSession() async throws {
         let m = await model(setup())
         let before = try #require(m.today)

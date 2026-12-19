@@ -79,6 +79,7 @@ public struct TodayView: View {
         ChoiceRow(
             options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
             select: ready)
+        if model.tracksCycle { periodRow }
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
@@ -117,6 +118,12 @@ public struct TodayView: View {
                     Button(Self.label(trend), action: followUp(condition, trend))
                         .frame(minWidth: Target.standard, minHeight: Target.standard)
                 }
+            }
+        }
+        if !model.cycleFlags.isEmpty {
+            card(Self.text(model.cycleFlags), icon: "stethoscope") {
+                Button("OK", action: answerFlags)
+                    .frame(minWidth: Target.standard, minHeight: Target.standard)
             }
         }
         ForEach(model.rehab) { suggestion in
@@ -195,9 +202,9 @@ public struct TodayView: View {
         }
     }
 
-    func card(_ text: String, @ViewBuilder buttons: () -> some View) -> some View {
+    func card(_ text: String, icon: String = "bandage", @ViewBuilder buttons: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            Label(text, systemImage: "bandage").foregroundStyle(Palette.text)
+            Label(text, systemImage: icon).foregroundStyle(Palette.text)
             HStack(spacing: Space.s) { buttons() }
         }
         .padding(Space.l)
@@ -239,6 +246,45 @@ public struct TodayView: View {
 
     func volume(apply: Bool) -> () -> Void {
         { Task { await model.answerVolume(apply: apply) } }
+    }
+
+    /// "Period started" until tapped; then heavy or not, and undo.
+    @ViewBuilder var periodRow: some View {
+        if let period = model.period {
+            HStack(spacing: Space.s) {
+                Label("Period logged", systemImage: "drop.fill").foregroundStyle(Palette.cycle)
+                Spacer(minLength: 0)
+                Toggle("Heavy", isOn: Binding(get: { period.heavy }, set: heavy)).toggleStyle(.button)
+                    .frame(minHeight: Target.standard)
+                Button("Undo", action: undoPeriod)
+                    .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+            }
+        } else {
+            Button(action: periodStarted) {
+                Label("Period started", systemImage: "drop").frame(maxWidth: .infinity, minHeight: Target.standard)
+            }
+            .foregroundStyle(Palette.cycle)
+            .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.line))
+        }
+    }
+
+    func periodStarted() { Task { await model.periodStarted() } }
+    func undoPeriod() { Task { await model.undoPeriod() } }
+    func answerFlags() { Task { await model.answerCycleFlags() } }
+
+    func heavy(_ heavy: Bool) {
+        Task { await model.period(heavy: heavy) }
+    }
+
+    static func text(_ flags: [CycleFlag]) -> String {
+        flags.map {
+            switch $0 {
+            case .missed:
+                "No period logged for 3 months. That can mean too little energy for your training (REDs). "
+                    + "Worth seeing a clinician."
+            case .heavy: "Heavy periods can lower iron. Worth asking a clinician about a ferritin test."
+            }
+        }.joined(separator: " ")
     }
 
     func ready(_ readiness: Readiness) {

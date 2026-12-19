@@ -24,7 +24,7 @@ struct ModelTests {
             ageBand: .adult, experience: .intermediate, grades: [], days: [.monday], minutesPerSession: 90,
             locations: []
         )
-        #expect(p.weightKg == nil && !p.tracksCycle)
+        #expect(p.weightKg == nil && p.cycle == nil)
         #expect(try Fixture.roundTrip(p) == p)
     }
 

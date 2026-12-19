@@ -101,6 +101,18 @@ public struct OnboardingView: View {
                 ChoiceRow(
                     options: [(false, "Yes"), (true, "No")], selected: model.detrained, columns: 2,
                     select: model.choose(detrained:))
+                Text("Track your period?").font(.headline).foregroundStyle(Palette.muted)
+                ChoiceRow(
+                    options: [(false, "No"), (true, "Yes")], selected: model.cycle != nil, columns: 2,
+                    select: model.track(cycle:))
+                if let hormonal = model.cycle {
+                    Text("Hormonal contraception?").font(.headline).foregroundStyle(Palette.muted)
+                    ChoiceRow(
+                        options: [(false, "No"), (true, "Yes")], selected: hormonal, columns: 2,
+                        select: model.choose(cycle:))
+                }
+                Text("Optional. Stays on this phone, never sent to AI. Flags reasons to see a clinician.")
+                    .font(.footnote).foregroundStyle(Palette.muted)
             }
         case .days:
             ChoiceRow(

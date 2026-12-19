@@ -45,6 +45,8 @@ public final class Onboarding {
     public var minutes = 60
     public var climbFirst = false
     public var detrained = false
+    /// Period tracking: nil off; else whether on hormonal contraception.
+    public var cycle: Bool?
     /// The date to peak by, if any; it sets the plan's length.
     public private(set) var peak: Date?
     /// In the order picked; the first is where sessions are built for.
@@ -93,6 +95,7 @@ public final class Onboarding {
         ailments = setup.ailments
         experience = setup.profile.experience
         detrained = setup.profile.detrained ?? false
+        cycle = setup.profile.cycle?.hormonal
         ageBand = setup.profile.ageBand
         days = setup.profile.days
         minutes = setup.profile.minutesPerSession
@@ -226,6 +229,11 @@ public final class Onboarding {
     public func choose(minutes: Int) { self.minutes = minutes }
     public func choose(climbFirst: Bool) { self.climbFirst = climbFirst }
     public func choose(detrained: Bool) { self.detrained = detrained }
+    public func track(cycle: Bool) { choose(cycle: cycle ? false : nil) }
+    public func choose(cycle: Bool?) {
+        self.cycle = cycle
+        record(.onboardingCycle)
+    }
 
     /// A peak date starts 12 weeks out.
     public func choose(peaking: Bool) {
@@ -292,6 +300,12 @@ public final class Onboarding {
         profile.ageBand = ageBand
         profile.experience = experience
         profile.detrained = detrained
+        // Off deletes the log: store the minimum.
+        profile.cycle = cycle.map { hormonal in
+            var kept = profile.cycle ?? Cycle(hormonal: hormonal)
+            kept.hormonal = hormonal
+            return kept
+        }
         profile.days = days
         profile.minutesPerSession = minutes
         profile.locations = locations
