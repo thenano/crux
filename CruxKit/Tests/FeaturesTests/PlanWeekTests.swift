@@ -126,6 +126,8 @@ struct PlanWeekTests {
         #expect(stages.map(\.name) == ["Base", "Deload 1", "Peak", "Deload"])
         #expect(stages.map(\.weeks) == [5, 1, 2, 1] && stages.map(\.current) == [true, false, false, false])
         #expect(stages.map(\.first) == [0, 5, 6, 8])
+        #expect(stages.map(\.deloads) == [[4], [], [], []])
+        #expect(stages.map(PlanView.weeks) == ["wk 1–5 · deload 4", "wk 6", "wk 7–8", "wk 9"])
     }
 
     @Test func nothingAfterThePlan() {

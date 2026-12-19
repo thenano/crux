@@ -40,6 +40,8 @@ public struct Schedule: Hashable, Sendable {
 /// region has a weekly hard-set limit shared by all Programs. What doesn't fit comes back as `tradeoffs`.
 public struct Planner: Sendable {
     public var deloadEvery: Int
+    /// Plan weeks a deload should land on when it can: one hard week early or late (her weak stretch, `Cycle`).
+    public var deloadOn: Set<Int> = []
     public var timing: SessionTiming
     let makeID: @Sendable () -> UUID
 
@@ -285,7 +287,7 @@ public struct Planner: Sendable {
         for week in Self.weeks(of: program) {
             if week.deload {
                 hard = 0
-            } else if hard == deloadEvery, let last = result.last {
+            } else if due(hard: hard, at: result.count), let last = result.last {
                 result.append(Self.deload(of: last))
                 hard = 0
             }
@@ -293,6 +295,13 @@ public struct Planner: Sendable {
             hard += week.deload ? 0 : 1
         }
         return result
+    }
+
+    /// Every `deloadEvery` hard weeks; with `deloadOn`, one early to land on it, or one late when the next week is it.
+    func due(hard: Int, at index: Int) -> Bool {
+        guard !deloadOn.isEmpty else { return hard == deloadEvery }
+        if deloadOn.contains(index) { return hard >= deloadEvery - 1 }
+        return hard == deloadEvery + 1 || (hard == deloadEvery && !deloadOn.contains(index + 1))
     }
 
     static func weeks(of program: Program) -> [WeekSpec] {

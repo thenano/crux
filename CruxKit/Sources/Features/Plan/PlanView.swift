@@ -144,12 +144,18 @@ public struct PlanView: View {
     }
 
     /// A block: the current one outlined in lime, recovery in blue, the one on screen filled.
-    static func tile(_ stage: PlanWeek.Stage) -> some View {
+    /// "wk 1–5 · deload 4".
+    static func weeks(_ stage: PlanWeek.Stage) -> String {
         let last = stage.first + stage.weeks
-        return VStack(alignment: .leading, spacing: Space.xs) {
+        return (stage.weeks == 1 ? "wk \(last)" : "wk \(stage.first + 1)–\(last)")
+            + stage.deloads.map { " · deload \($0)" }.joined()
+    }
+
+    static func tile(_ stage: PlanWeek.Stage) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
             Text(split(stage.name).label).font(.subheadline.weight(.semibold)).lineLimit(1)
                 .foregroundStyle(stage.deload ? Palette.rest : stage.current ? Palette.accent : Palette.text)
-            Text(stage.weeks == 1 ? "wk \(last)" : "wk \(stage.first + 1)–\(last)")
+            Text(weeks(stage))
                 .font(.caption.monospacedDigit()).foregroundStyle(Palette.muted)
         }
         .padding(.horizontal, Space.m).padding(.vertical, Space.s)

@@ -79,15 +79,10 @@ public struct TodayView: View {
         ChoiceRow(
             options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
             select: ready)
-        if today.eased {
-            HStack(spacing: Space.s) {
-                Label("Lighter: the week before your period", systemImage: "drop").foregroundStyle(Palette.cycle)
-                Spacer(minLength: 0)
-                Button("Stop", action: stopEasing).frame(minWidth: Target.standard, minHeight: Target.standard)
-                    .foregroundStyle(Palette.muted)
-            }
+        if model.tracksCycle {
+            periodRow
+            cycleNotes
         }
-        if model.tracksCycle { periodRow }
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
@@ -128,13 +123,15 @@ public struct TodayView: View {
                 }
             }
         }
-        if model.easeSuggested {
+        if model.cycleSuggested, let weak = model.weakStretch {
             card(
-                "Your logs show a weak week before your period in 2 of the last 3 cycles. "
-                    + "Make that week lighter from now on?", icon: "drop"
+                "You've felt weak in \(weak.text) in 3 of your last 4 cycles. Plan around it?", icon: "drop"
             ) {
-                Button("Yes", action: ease(true)).frame(minWidth: Target.standard, minHeight: Target.standard)
-                Button("Not now", action: ease(false))
+                Button("Move deload", action: choose(.deload))
+                    .frame(minWidth: Target.standard, minHeight: Target.standard)
+                Button("Ease those days", action: choose(.ease))
+                    .frame(minWidth: Target.standard, minHeight: Target.standard)
+                Button("Not now", action: choose(nil))
                     .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
             }
         }
@@ -289,8 +286,30 @@ public struct TodayView: View {
     func periodStarted() { Task { await model.periodStarted() } }
     func undoPeriod() { Task { await model.undoPeriod() } }
     func answerFlags() { Task { await model.answerCycleFlags() } }
-    func stopEasing() { Task { await model.stopEasing() } }
-    func ease(_ apply: Bool) -> () -> Void { { Task { await model.answerEase(apply: apply) } } }
+    func stopCycleChoice() { Task { await model.stopCycleChoice() } }
+    func choose(_ choice: Cycle.Choice?) -> () -> Void { { Task { await model.choose(choice) } } }
+
+    /// What her cycle pattern changes, and her strong stretch, shown under the period row.
+    @ViewBuilder var cycleNotes: some View {
+        if let cycle = model.setup.profile.cycle, let choice = cycle.choice, let weak = cycle.weak {
+            HStack(spacing: Space.s) {
+                Text(Self.text(choice, weak)).font(.subheadline).foregroundStyle(Palette.muted)
+                Spacer(minLength: 0)
+                Button("Stop", action: stopCycleChoice).frame(minWidth: Target.standard, minHeight: Target.standard)
+                    .foregroundStyle(Palette.muted)
+            }
+        }
+        if let strong = model.strongStretch {
+            Text("You usually feel strong in \(strong.text).").font(.subheadline).foregroundStyle(Palette.muted)
+        }
+    }
+
+    static func text(_ choice: Cycle.Choice, _ weak: Stretch) -> String {
+        switch choice {
+        case .deload: "Deloads move to \(weak.text)."
+        case .ease: "Lighter in \(weak.text)."
+        }
+    }
 
     func heavy(_ heavy: Bool) {
         Task { await model.period(heavy: heavy) }

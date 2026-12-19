@@ -661,38 +661,53 @@ struct TodayModelTests {
         #expect(TodayView.text([.missed]).hasPrefix("No period logged for 3 months"))
     }
 
-    @Test func aWeakWeekBeforeHerPeriodIsOfferedAndThenEased() async throws {
-        func day(_ n: Int) -> Date { Self.calendar.date(byAdding: .day, value: n - 106, to: monday)! }
+    @Test func herWeakStretchIsOfferedThenEasedOrGivenTheDeload() async throws {
+        func day(_ n: Int) -> Date { Self.calendar.date(byAdding: .day, value: n - 134, to: monday)! }
         var tracked = setup()
-        tracked.profile.cycle = Cycle(hormonal: false, periods: [0, 28, 57, 84].map { .init(start: day($0)) })
-        for (start, next) in [(0, 28), (28, 57), (57, 84)] {
-            await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: day(start + 10), readiness: .normal))
+        tracked.peak = monday.addingTimeInterval(10 * 7 * 86_400)
+        tracked.profile.cycle = Cycle(hormonal: false, periods: [0, 28, 57, 84, 112].map { .init(start: day($0)) })
+        for (start, next) in [(0, 28), (28, 57), (57, 84), (84, 112)] {
+            await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: day(start + 4), readiness: .strong))
+            await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: day(start + 15), readiness: .normal))
             await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: day(next - 3), readiness: .weak))
         }
         let m = await model(tracked)
         let plain = try #require(m.today)
-        #expect(m.easeSuggested && !plain.eased && plain.readiness == nil)
+        let deloads = { m.plan.blocks.flatMap { b in b.weeks.map { _ in b.deload } } }
+        let grid = deloads()
+        #expect(m.weakStretch == .before(0) && m.strongStretch == .after(0) && m.cycleSuggested)
+        #expect(!plain.eased && plain.readiness == nil)
         let view = render(m)
-        view.ease(true)()
+        view.choose(.ease)()
         for _ in 0..<100 where m.today?.eased != true { await Task.yield() }
         let eased = try #require(m.today)
-        #expect(eased.readiness == .weak && eased.steps.count < plain.steps.count && !m.easeSuggested)
+        #expect(eased.readiness == .weak && eased.steps.count < plain.steps.count && !m.cycleSuggested)
+        #expect(m.setup.profile.cycle?.weak == .before(0))
         _ = render(m)
         await m.ready(.normal)
         #expect(m.today?.eased == false && m.today?.readiness == .normal)
-        tracked.readiness = [:]
-        tracked.profile.cycle?.ease = true
-        let again = await model(tracked)
-        #expect(again.today?.eased == true)
-        render(again).stopEasing()
-        for _ in 0..<100 where again.today?.eased != false { await Task.yield() }
-        #expect(!again.easeSuggested && again.setup.profile.cycle?.ease == false)
-        tracked.profile.cycle?.ease = false
-        let no = await model(tracked)
-        await no.answerEase(apply: false)
-        #expect(!no.easeSuggested && no.today?.eased == false)
+        view.stopCycleChoice()
+        for _ in 0..<100 where m.setup.profile.cycle?.choice != nil { await Task.yield() }
+        #expect(!m.cycleSuggested)
+        tracked.profile.cycle?.asked = .distantPast
+        let d = await model(tracked)
+        await d.choose(.deload)
+        #expect(deloads() == grid && grid[3] && !grid[4])
+        let moved = d.plan.blocks.flatMap { b in b.weeks.map { _ in b.deload } }
+        #expect(!moved[3] && moved[4])
+        #expect(TodayView.text(.deload, .before(0)) == "Deloads move to the week before your period.")
+        #expect(TodayView.text(.ease, .after(0)) == "Lighter in days 1–7 of your cycle.")
+        await d.choose(nil)
+        #expect(d.setup.profile.cycle?.choice == nil)
+        // The pattern fades: the kept stretch follows.
+        tracked.profile.cycle?.choice = .ease
+        tracked.profile.cycle?.weak = .after(5)
+        let stale = await model(tracked)
+        #expect(stale.setup.profile.cycle?.weak == .before(0))
         let events = await usage.events
-        #expect([.cycleEaseApplied, .cycleEaseStopped, .cycleEaseDismissed].allSatisfy(events.contains))
+        #expect(
+            [.cycleEaseApplied, .cycleEaseStopped, .cycleEaseDismissed, .cycleDeloadChosen].allSatisfy(
+                events.contains))
     }
 
     @Test func feelingWeakLightensTodaysSession() async throws {

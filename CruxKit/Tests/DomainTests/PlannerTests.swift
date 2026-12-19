@@ -80,6 +80,18 @@ struct PlannerTests {
         #expect(s.plan.blocks[1].deload && !s.plan.blocks[0].deload)
     }
 
+    @Test func aDeloadMovesAWeekEarlyOrLateToLandOnHerWeakWeek() {
+        let base = [PlannedProgram(program: program([phase("Base", weeks: 8)]), role: .primary)]
+        func blocks(on weeks: Set<Int>) -> [String] {
+            var p = planner
+            p.deloadOn = weeks
+            return self.blocks(p.schedule(base, days: [.monday], minutesPerSession: 60, start: .distantPast))
+        }
+        #expect(blocks(on: [2]) == ["Base×2", "Deload×1", "Base×3", "Deload×1", "Base×3"])
+        #expect(blocks(on: [4]) == ["Base×4", "Deload×1", "Base×3", "Deload×1", "Base×1"])
+        #expect(blocks(on: [20]) == blocks(on: []))
+    }
+
     @Test func aPeakDateStretchesOrSqueezesThePhasesToFit() {
         let p = program([phase("Base", weeks: 4), phase("Strength", weeks: 3)])
         let weeks = { (n: Int) in

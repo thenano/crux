@@ -97,7 +97,11 @@ public final class TodayModel {
             }
         }
         let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
-        let schedule = Planner(makeID: UUID.init).schedule(
+        var planner = Planner(makeID: UUID.init)
+        planner.deloadOn =
+            setup.profile.cycle?.deloadWeeks(
+                planStart: setup.start, weeks: setup.weeks ?? 52, calendar: Calendar(identifier: .gregorian)) ?? []
+        let schedule = planner.schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
             conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays)
         var plan = schedule.plan
@@ -213,38 +217,48 @@ public final class TodayModel {
     /// The period logged in the last few days, if any: shown instead of "Period started".
     public var period: Cycle.Period? { setup.profile.cycle?.recent(now: now(), calendar: calendar) }
     public var cycleFlags: [CycleFlag] { setup.profile.cycle?.flags(now: now(), calendar: calendar) ?? [] }
-    /// Her logs show a weak week before her period (`Cycle.pattern`).
-    public private(set) var cyclePattern = false
-    /// Offer to ease that week: once per period, until she says yes.
-    public var easeSuggested: Bool {
-        guard cyclePattern, let cycle = setup.profile.cycle, !cycle.ease else { return false }
+    /// Her own weak and strong stretches, from her logs (`Cycle.pattern`).
+    public private(set) var weakStretch: Stretch?
+    public private(set) var strongStretch: Stretch?
+    /// Offer a choice for her weak stretch: once per period, until she picks one.
+    public var cycleSuggested: Bool {
+        guard weakStretch != nil, let cycle = setup.profile.cycle, cycle.choice == nil else { return false }
         return cycle.asked < cycle.periods.last!.start
     }
 
-    /// Yes: the predicted window trains as a weak day. Either way, not asked again this cycle.
-    public func answerEase(apply: Bool) async {
-        setup.profile.cycle?.ease = apply
+    /// Her answer to the weak-stretch card; nil is "not now". Either way, not asked again this cycle.
+    public func choose(_ choice: Cycle.Choice?) async {
+        setup.profile.cycle?.choice = choice
+        setup.profile.cycle?.weak = weakStretch
         setup.profile.cycle?.asked = now()
-        await usage.record(apply ? .cycleEaseApplied : .cycleEaseDismissed)
+        reschedule()
+        let event: UsageEvent =
+            switch choice {
+            case .deload: .cycleDeloadChosen
+            case .ease: .cycleEaseApplied
+            case nil: .cycleEaseDismissed
+            }
+        await usage.record(event)
         await save()
     }
 
-    public func stopEasing() async {
-        setup.profile.cycle?.ease = false
+    public func stopCycleChoice() async {
+        setup.profile.cycle?.choice = nil
         setup.profile.cycle?.asked = now()
+        reschedule()
         await usage.record(.cycleEaseStopped)
         await save()
     }
 
-    /// In her predicted weak window, with easing on and the pattern still there.
-    func eased(_ date: Date) -> Bool {
-        guard cyclePattern, let cycle = setup.profile.cycle, cycle.ease else { return false }
-        return cycle.window(contains: date, calendar: calendar)
-    }
+    func eased(_ date: Date) -> Bool { setup.profile.cycle?.eases(date, calendar: calendar) ?? false }
+
+    /// The plan again after a change it depends on.
+    func reschedule() { (plan, library, title) = Self.schedule(setup, programs) }
 
     public func periodStarted() async {
         guard tracksCycle, period == nil else { return }
         setup.profile.cycle?.periods.append(Cycle.Period(start: now()))
+        reschedule()
         await usage.record(.periodLogged)
         await save()
     }
@@ -259,6 +273,7 @@ public final class TodayModel {
     public func undoPeriod() async {
         guard period != nil else { return }
         setup.profile.cycle?.periods.removeLast()
+        reschedule()
         await usage.record(.periodUndone)
         await save()
     }
@@ -382,7 +397,13 @@ public final class TodayModel {
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
-        cyclePattern = setup.profile.cycle?.pattern(all, calendar: calendar) ?? false
+        weakStretch = setup.profile.cycle?.pattern(.weak, in: all, calendar: calendar)
+        strongStretch = setup.profile.cycle?.pattern(.strong, in: all, calendar: calendar)
+        if let cycle = setup.profile.cycle, cycle.choice != nil, cycle.weak != weakStretch {
+            setup.profile.cycle?.weak = weakStretch
+            reschedule()
+            try? await store.save(setup)
+        }
         followUps = setup.followUpsDue(in: all, exercises: library, now: now())
         rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)

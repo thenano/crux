@@ -29,6 +29,8 @@ public struct PlanWeek: Equatable, Sendable {
         public internal(set) var shown: Bool
         /// Its first week, counted over the whole plan.
         public let first: Int
+        /// Deload weeks inside it (1-based over the plan), shown so they aren't hidden by the block.
+        public internal(set) var deloads: [Int] = []
     }
 
     public let block: String
@@ -78,6 +80,7 @@ public struct PlanWeek: Equatable, Sendable {
             defer { first = range.upperBound }
             if let last = stages.last, !last.deload, b.name == last.name || (b.deload && next == last.name) {
                 stages[stages.count - 1].weeks += b.weeks.count
+                if b.deload { stages[stages.count - 1].deloads += range.map { $0 + 1 } }
                 stages[stages.count - 1].current = last.current || k == now.block
                 stages[stages.count - 1].shown = last.shown || range.contains(index)
                 continue
