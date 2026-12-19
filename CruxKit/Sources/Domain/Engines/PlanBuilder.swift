@@ -21,12 +21,10 @@ public struct PlanBuilder: Sendable {
                     program.phases[p].items.removeAll {
                         setup.removed.contains($0.slot) || gated.contains($0.exerciseID)
                     }
-                    for i in program.phases[p].items.indices { program.phases[p].items[i].care = goal.role.isHealth }
-                    guard goal.role != .rehab else { continue }
-                    for i in program.phases[p].items.indices {
-                        program.phases[p].items[i].sets = VolumeRule.sets(
-                            program.phases[p].items[i].sets, offset: setup.sets)
-                    }
+                }
+                program.editItems { item in
+                    item.care = goal.role.isHealth
+                    if goal.role != .rehab { item.sets = VolumeRule.sets(item.sets, offset: setup.sets) }
                 }
                 return PlannedProgram(program: program, role: goal.role)
             }
@@ -54,14 +52,10 @@ public struct PlanBuilder: Sendable {
 
     static func rampIn(_ plan: Plan, library: [Exercise.ID: Exercise]) -> Plan {
         var plan = plan
-        var left = rampWeeks
-        for b in plan.blocks.indices {
-            for w in plan.blocks[b].weeks.indices where left > 0 {
-                left -= 1
-                for s in plan.blocks[b].weeks[w].sessions.indices {
-                    plan.blocks[b].weeks[w].sessions[s].items = Readiness.weak.adjust(
-                        plan.blocks[b].weeks[w].sessions[s].items, library: library)
-                }
+        plan.editWeeks { index, week in
+            guard index < rampWeeks else { return }
+            for s in week.sessions.indices {
+                week.sessions[s].items = Readiness.weak.adjust(week.sessions[s].items, library: library)
             }
         }
         return plan

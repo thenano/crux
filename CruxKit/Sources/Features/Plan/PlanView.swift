@@ -269,9 +269,9 @@ public struct PlanView: View {
     /// SF Symbol for a place.
     static func icon(_ place: String) -> String {
         switch place {
-        case "Gym": "dumbbell"
-        case "Home board": "house"
-        case "Travel kit": "suitcase"
+        case Location.gym: "dumbbell"
+        case Location.homeBoard: "house"
+        case Location.travelKit: "suitcase"
         case Location.crag: "mountain.2"
         default: "mappin"
         }

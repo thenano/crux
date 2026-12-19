@@ -12,7 +12,6 @@ public final class Onboarding: Identifiable {
         case goal, side, conditions, you, days, minutes, peak, places, equipment
     }
 
-    public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
     public static let minuteChoices = [45, 60, 90, 120, 150, 180]
     public static let lightMinuteChoices = [20, 30, 45, 60, 90]
     /// A new peak date starts this far out.
@@ -129,7 +128,7 @@ public final class Onboarding: Identifiable {
 
     /// The usual places plus any the saved setup has that aren't among them.
     public var placeOptions: [String] {
-        Self.placeChoices + places.filter { !Self.placeChoices.contains($0) }
+        Location.presets + places.filter { !Location.presets.contains($0) }
     }
 
     public var broadChoices: [BroadGoal] { BroadGoal.allCases.filter { $0.isAvailable(in: programs) } }
@@ -428,10 +427,6 @@ public final class Onboarding: Identifiable {
     }
 
     func record(_ event: UsageEvent) {
-        let previous = pending
-        pending = Task { [usage] in
-            await previous?.value
-            await usage.record(event)
-        }
+        pending = after(pending) { [usage] in await usage.record(event) }
     }
 }

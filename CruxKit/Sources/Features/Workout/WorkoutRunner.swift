@@ -288,10 +288,7 @@ public final class WorkoutRunner: Identifiable {
     }
 
     func chain(_ work: @escaping @Sendable () async -> Void) {
-        pending = Task { [previous = pending] in
-            await previous?.value
-            await work()
-        }
+        pending = after(pending, work)
     }
 
     /// Pure in `t`, so the view can redraw it every frame for a continuous ring.

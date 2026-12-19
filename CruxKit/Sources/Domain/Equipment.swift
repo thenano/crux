@@ -66,8 +66,8 @@ extension Equipment {
     /// What a place could have: a bag or a crag can't hold a board or a wall.
     public static func checklist(for place: String) -> [Equipment] {
         switch place {
-        case "Travel kit": ["portable-hangboard", "lifting-edge", "band", "rings"]
-        case "Crag": ["rope", "portable-hangboard", "lifting-edge", "band", "rings"]
+        case Location.travelKit: ["portable-hangboard", "lifting-edge", "band", "rings"]
+        case Location.crag: ["rope", "portable-hangboard", "lifting-edge", "band", "rings"]
         default: checklist
         }
     }
@@ -75,10 +75,10 @@ extension Equipment {
     /// A starting checklist for a place the user picked; they adjust it.
     public static func defaults(for place: String) -> Set<Equipment> {
         switch place {
-        case "Gym": Set(checklist).subtracting(["portable-hangboard"])
-        case "Home board": ["hangboard", "pull-up-bar", "band"]
-        case "Travel kit": ["portable-hangboard", "band"]
-        case "Crag": ["rope"]
+        case Location.gym: Set(checklist).subtracting(["portable-hangboard"])
+        case Location.homeBoard: ["hangboard", "pull-up-bar", "band"]
+        case Location.travelKit: ["portable-hangboard", "band"]
+        case Location.crag: ["rope"]
         default: []
         }
     }

@@ -47,20 +47,27 @@ public struct Plan: Hashable, Codable, Sendable {
 
     public var weeks: [Week] { blocks.flatMap(\.weeks) }
 
+    /// Changes every week in order, with its index across blocks.
+    public mutating func editWeeks(_ edit: (Int, inout Week) -> Void) {
+        var index = 0
+        for b in blocks.indices {
+            for w in blocks[b].weeks.indices {
+                edit(index, &blocks[b].weeks[w])
+                index += 1
+            }
+        }
+    }
+
     /// Same plan with each session's id derived from its date (at most one session a day), so a session logged on a
     /// day stays done when the plan is rebuilt, reshaped or restarted.
     public func keyed() -> Plan {
         let first = Int((start.timeIntervalSinceReferenceDate / 86_400).rounded(.down))
-        var week = 0
         var copy = self
-        for b in copy.blocks.indices {
-            for w in copy.blocks[b].weeks.indices {
-                copy.blocks[b].weeks[w].sessions = copy.blocks[b].weeks[w].sessions.map { session in
-                    let day = first + week * 7 + session.day.rawValue - 1
-                    let id = String(format: "%08X-0000-0000-0000-000000000000", day)
-                    return Session(id: UUID(uuidString: id)!, day: session.day, items: session.items)
-                }
-                week += 1
+        copy.editWeeks { index, week in
+            week.sessions = week.sessions.map { session in
+                let day = first + index * 7 + session.day.rawValue - 1
+                let id = String(format: "%08X-0000-0000-0000-000000000000", day)
+                return Session(id: UUID(uuidString: id)!, day: session.day, items: session.items)
             }
         }
         return copy

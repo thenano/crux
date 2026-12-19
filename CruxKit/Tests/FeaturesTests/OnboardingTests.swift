@@ -268,8 +268,8 @@ struct OnboardingTests {
             o.ailments.map(\.goal) == [elbow.goal] && o.ailments[0].impact == .limits && o.days == [.monday, .friday]
                 && o.minutes == 45)
         #expect(o.experience == .advanced && o.ageBand == .over40 && o.places == ["Home board", "Garage"])
-        #expect(o.placeOptions == Onboarding.placeChoices + ["Garage"])
-        #expect(!onboarding().isEditing && onboarding().placeOptions == Onboarding.placeChoices)
+        #expect(o.placeOptions == Location.presets + ["Garage"])
+        #expect(!onboarding().isEditing && onboarding().placeOptions == Location.presets)
         var typed = saved()
         typed.goals[0] = Goal(id: UUID(), text: "surf pop-up", role: .primary)
         let t = editing(typed)

@@ -119,16 +119,13 @@ public struct Agenda: Sendable {
         var all: [Reminder] = []
         if alerts.sessions {
             all += slots.map { slot in
-                slot.allDay
-                    ? Reminder(
-                        kind: .session, at: slot.start.addingTimeInterval(-Double(Self.lead) * 60),
-                        title: "Crag day", body: slot.place)
+                let at = slot.start.addingTimeInterval(-Double(Self.lead) * 60)
+                let length = Profile.label(minutes: Int(slot.end.timeIntervalSince(slot.start) / 60))
+                return slot.allDay
+                    ? Reminder(kind: .session, at: at, title: "Crag day", body: slot.place)
                     : Reminder(
-                        kind: .session, at: slot.start.addingTimeInterval(-Double(Self.lead) * 60),
-                        title: "Training at \(time(slot.start))",
-                        body:
-                            "\(Profile.label(minutes: Int(slot.end.timeIntervalSince(slot.start) / 60))) at \(slot.place)"
-                    )
+                        kind: .session, at: at, title: "Training at \(time(slot.start))",
+                        body: "\(length) at \(slot.place)")
             }
         }
         if alerts.followUps, let due = followUp {

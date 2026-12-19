@@ -59,6 +59,13 @@ public struct Program: Identifiable, Hashable, Codable, Sendable {
         self.sources = sources
     }
 
+    /// Changes every prescription in every phase.
+    public mutating func editItems(_ edit: (inout Prescription) -> Void) {
+        for p in phases.indices {
+            for i in phases[p].items.indices { edit(&phases[p].items[i]) }
+        }
+    }
+
     /// Treats an injury or pain rather than building performance: at least three rehab exercises.
     public var treatsCondition: Bool {
         exercises.filter { $0.demand == .rehab }.count >= 3

@@ -31,12 +31,7 @@ extension Planner {
                 rename[exercise.id] = id
             }
             var program = planned.program
-            for p in program.phases.indices {
-                for i in program.phases[p].items.indices {
-                    let id = program.phases[p].items[i].exerciseID
-                    program.phases[p].items[i].exerciseID = rename[id] ?? id
-                }
-            }
+            program.editItems { $0.exerciseID = rename[$0.exerciseID] ?? $0.exerciseID }
             return PlannedProgram(program: program, role: planned.role)
         }
         return (library, merged)

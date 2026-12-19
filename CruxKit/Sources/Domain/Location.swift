@@ -20,6 +20,12 @@ public struct Location: Identifiable, Hashable, Codable, Sendable {
 
     /// Outdoor rock: its days are open-ended climbing after a short warm-up.
     public var isCrag: Bool { name == Self.crag }
+
+    public static let gym = "Gym"
+    public static let homeBoard = "Home board"
+    public static let travelKit = "Travel kit"
     public static let crag = "Crag"
+    /// The places onboarding offers.
+    public static let presets = [gym, homeBoard, travelKit, crag]
 
 }
