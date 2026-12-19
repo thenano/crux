@@ -21,16 +21,14 @@ public struct PlanWeek: Equatable, Sendable {
     /// One block of the whole plan; tapping it shows its first week.
     public struct Stage: Equatable, Sendable {
         public let name: String
-        public internal(set) var weeks: Int
+        public let weeks: Int
         public let deload: Bool
         /// Holds today's week.
-        public internal(set) var current: Bool
+        public let current: Bool
         /// Holds the week on screen.
-        public internal(set) var shown: Bool
+        public let shown: Bool
         /// Its first week, counted over the whole plan.
         public let first: Int
-        /// Deload weeks inside it (1-based over the plan), shown so they aren't hidden by the block.
-        public internal(set) var deloads: [Int] = []
     }
 
     public let block: String
@@ -71,26 +69,13 @@ public struct PlanWeek: Equatable, Sendable {
                 extra: summary?.extra ?? "", minutes: summary?.minutes ?? 0, place: plan?.location ?? "",
                 outside: plan?.outside ?? false)
         }
-        // A phase the Planner split around a recovery week reads as one stage that includes it.
-        var stages: [Stage] = []
         var first = 0
-        for (k, b) in plan.blocks.enumerated() {
-            let next = plan.blocks.dropFirst(k + 1).first?.name
-            let range = first..<(first + b.weeks.count)
-            defer { first = range.upperBound }
-            if let last = stages.last, !last.deload, b.name == last.name || (b.deload && next == last.name) {
-                stages[stages.count - 1].weeks += b.weeks.count
-                if b.deload { stages[stages.count - 1].deloads += range.map { $0 + 1 } }
-                stages[stages.count - 1].current = last.current || k == now.block
-                stages[stages.count - 1].shown = last.shown || range.contains(index)
-                continue
-            }
-            stages.append(
-                Stage(
-                    name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == now.block,
-                    shown: range.contains(index), first: first))
+        stages = plan.blocks.enumerated().map { k, b in
+            defer { first += b.weeks.count }
+            return Stage(
+                name: b.name, weeks: b.weeks.count, deload: b.deload, current: k == now.block,
+                shown: (first..<(first + b.weeks.count)).contains(index), first: first)
         }
-        self.stages = stages
     }
 
     static func summary(_ plan: TodayPlan?) -> (focus: String, extra: String, minutes: Int) {

@@ -109,9 +109,23 @@ struct PlannerTests {
         #expect(planner.fitted(rest, to: 5).phases.map(\.weeks) == [3, 1])
     }
 
-    @Test func programDeloadResetsTheCount() {
-        let p = program([phase("A", weeks: 3), phase("Rest", weeks: 1, deload: true), phase("B", weeks: 3)])
-        #expect(blocks(plan([(p, .primary)])) == ["A×3", "Rest×1", "B×3"])
+    @Test func programsOwnDeloadsGiveWayToTheSharedThreeToOneGrid() {
+        let p = program([phase("A", weeks: 4), phase("Rest", weeks: 1, deload: true), phase("B", weeks: 5)])
+        #expect(blocks(plan([(p, .primary)])) == ["A×3", "Deload×1", "A×1", "B×2", "Deload×1", "B×3"])
+        let taper = program([phase("A", weeks: 3), phase("Taper", weeks: 1, deload: true)])
+        #expect(blocks(plan([(taper, .primary)])) == ["A×3", "Taper×1"])
+    }
+
+    @Test func everyProgramPausesOnTheSharedDeloadAndDropsItsOwn() {
+        let lead = program([phase("L", weeks: 6)])
+        let side = program([
+            phase("X", weeks: 2), phase("Y", weeks: 2), phase("Off", weeks: 1, deload: true), phase("Z", weeks: 2),
+        ])
+        let s = plan([(lead, .primary), (side, .secondary)])
+        let sides = s.plan.weeks.map { $0.sessions[0].items.last! }
+        #expect(sides.map(\.exerciseID) == ["X", "X", "Y", "Y", "Y", "Z", "Z"])
+        #expect(sides.map(\.sets) == [1, 1, 1, 1, 1, 1, 1] && s.plan.blocks[1].deload)
+        #expect(s.plan.weeks[3].sessions[0].items.first!.exerciseID == "L")
     }
 
     @Test func blocksCarryTheirPhaseType() {

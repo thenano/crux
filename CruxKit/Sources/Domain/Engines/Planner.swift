@@ -62,14 +62,17 @@ public struct Planner: Sendable {
         let (library, programs) = Self.merge(byRole.map(\.element))
         guard let lead = programs.first(where: { $0.role == .primary }) ?? programs.min(by: { $0.role < $1.role })
         else { return Schedule(plan: Plan(start: start, blocks: []), tradeoffs: [], library: [:]) }
-        let leadWeeks = primaryWeeks(weeks.map { fitted(lead.program, to: $0) } ?? lead.program)
+        let slots = primaryWeeks(weeks.map { fitted(lead.program, to: $0) } ?? lead.program)
 
         var tradeoffs: [Tradeoff] = []
         var built: [Week] = []
-        for (index, leadSpec) in leadWeeks.enumerated() {
+        for (index, slot) in slots.enumerated() {
+            let leadSpec = slot.spec
             let weekly = programs.compactMap { planned -> ProgramWeek? in
                 if planned.program.id == lead.program.id { return ProgramWeek(planned, leadSpec) }
-                return week(index, of: planned).map { ProgramWeek(planned, leadSpec.deload ? Self.deload(of: $0) : $0) }
+                return week(slot.step, of: planned).map {
+                    ProgramWeek(planned, leadSpec.deload ? Self.deload(of: $0) : $0)
+                }
             }
             let allotted = Self.allot(weekly, library: library, budget: budget, conditions: conditions)
             tradeoffs += allotted.over.map {
@@ -86,7 +89,8 @@ public struct Planner: Sendable {
         }
 
         return Schedule(
-            plan: Plan(start: start, blocks: Self.blocks(leadWeeks, built)), tradeoffs: tradeoffs, library: library)
+            plan: Plan(start: start, blocks: Self.blocks(slots.map(\.spec), built)), tradeoffs: tradeoffs,
+            library: library)
     }
 
     /// One Program's share of a plan week.
@@ -281,17 +285,25 @@ public struct Planner: Sendable {
         return best
     }
 
-    func primaryWeeks(_ program: Program) -> [WeekSpec] {
-        var result: [WeekSpec] = []
+    /// A plan week: what the lead Program does, and which of its weeks (`step`) every Program is on. A shared
+    /// deload repeats the step before it, lighter, so every Program pauses rather than losing a week.
+    struct Slot {
+        var spec: WeekSpec
+        var step: Int
+    }
+
+    /// The lead's weeks on the shared grid: a deload after every `deloadEvery` hard weeks, for all Programs.
+    func primaryWeeks(_ program: Program) -> [Slot] {
+        var result: [Slot] = []
         var hard = 0
-        for week in Self.weeks(of: program) {
+        for (step, week) in Self.weeks(of: program).enumerated() {
             if week.deload {
                 hard = 0
             } else if due(hard: hard, at: result.count), let last = result.last {
-                result.append(Self.deload(of: last))
+                result.append(Slot(spec: Self.deload(of: last.spec), step: last.step))
                 hard = 0
             }
-            result.append(week)
+            result.append(Slot(spec: week, step: step))
             hard += week.deload ? 0 : 1
         }
         return result
@@ -304,8 +316,10 @@ public struct Planner: Sendable {
         return hard == deloadEvery + 1 || (hard == deloadEvery && !deloadOn.contains(index + 1))
     }
 
+    /// A Program's weeks in order. Its own deloads give way to the shared grid (one rhythm across Programs, and one
+    /// to align with a cycle); a deload or taper that ends it stays.
     static func weeks(of program: Program) -> [WeekSpec] {
-        program.phases.flatMap { phase in
+        program.phases.enumerated().filter { !$1.deload || $0 == program.phases.count - 1 }.flatMap { _, phase in
             Array(
                 repeating: WeekSpec(
                     name: phase.name, type: phase.type, deload: phase.deload, sessions: phase.sessionsPerWeek,
