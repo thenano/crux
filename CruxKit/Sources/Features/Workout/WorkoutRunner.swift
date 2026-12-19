@@ -30,6 +30,17 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var rating: SetRating?
     /// Time left on what `big` counts down; nil for reps.
     public var left: Duration?
+
+    /// A skippable rest counting down `left` of `length`.
+    mutating func count(down label: String, left: Duration, of length: Duration) {
+        phase = .rest
+        self.label = label
+        big = Format.countdown(left)
+        self.left = left
+        primary = .skip
+        progress = WorkoutRunner.fraction(1 - left / length)
+        resting = true
+    }
 }
 
 public struct SetRating: Equatable, Sendable {
@@ -296,28 +307,14 @@ public final class WorkoutRunner: Identifiable {
             title: name(of: step.exerciseID), label: "Reps", big: "", detail: Format.describe(step.load),
             side: step.side,
             primary: .done, progress: 0, resting: false, next: upcoming(after: step))
-        if case .ready(let until) = workout.state {
-            let left = Duration.seconds(until.timeIntervalSince(t))
-            screen.phase = .rest
-            screen.label = "Get ready"
-            screen.big = Format.countdown(left)
-            screen.left = left
-            screen.primary = .skip
-            screen.progress = Self.fraction(1 - left / leadIn)
-            screen.resting = true
+        if case .ready = workout.state {
+            screen.count(down: "Get ready", left: workout.remaining(at: t)!, of: leadIn)
             return screen
         }
-        if case .resting(let until) = workout.state, let owner = restOwner, let length = owner.recovery {
-            let left = Duration.seconds(until.timeIntervalSince(t))
+        if case .resting = workout.state, let owner = restOwner, let length = owner.recovery {
             let switching = owner.exerciseID == step.exerciseID && owner.set == step.set
-            screen.phase = .rest
-            screen.label = switching ? "Switch" : "Rest"
+            screen.count(down: switching ? "Switch" : "Rest", left: workout.remaining(at: t)!, of: length)
             if switching { screen.detail = Self.side(step.side) }
-            screen.big = Format.countdown(left)
-            screen.left = left
-            screen.primary = .skip
-            screen.progress = Self.fraction(1 - left / length)
-            screen.resting = true
             screen.recovery = recoveryBar(for: step, at: t)
             screen.rating = rateable.flatMap { set in
                 workout.log(set: set.set, of: set.exerciseID).map {
@@ -369,13 +366,16 @@ public final class WorkoutRunner: Identifiable {
 
     /// The step whose rest is running: a side switch belongs to the side just done, else the main set's recovery.
     var restOwner: Step? {
-        let previous = workout.steps[..<min(workout.index, workout.steps.count)].last
+        let previous = past.last
         return previous?.recovery != nil ? previous : mainStep
     }
 
+    /// Steps before the current one.
+    var past: ArraySlice<Step> { workout.steps[..<min(workout.index, workout.steps.count)] }
+
     /// The last main step before the current one; its recovery is the rest or filler window.
     var mainStep: Step? {
-        workout.steps[..<min(workout.index, workout.steps.count)].last { $0.fills == nil }
+        past.last { $0.fills == nil }
     }
 
     /// Generic: sided work includes legs and hips, not only hands.
@@ -387,5 +387,5 @@ public final class WorkoutRunner: Identifiable {
         }
     }
 
-    static func fraction(_ x: Double) -> Double { min(1, max(0, x)) }
+    nonisolated static func fraction(_ x: Double) -> Double { min(1, max(0, x)) }
 }

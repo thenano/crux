@@ -23,6 +23,9 @@ public struct TodaySession: Equatable, Sendable {
 /// location with the equipment ticked for it in onboarding (or Edit plan); exercises it can't do are left out.
 @MainActor @Observable
 public final class TodayModel {
+    /// A session built for the current location: its steps, exercise names and how Today shows it.
+    typealias Built = (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)
+
     public internal(set) var setup: Setup
     public internal(set) var today: TodaySession?
     /// The Plan tab's week on screen.
@@ -229,9 +232,7 @@ public final class TodayModel {
     }
 
     /// A session as the current location can run it.
-    func built(_ session: Session, readiness: Readiness? = nil) -> (
-        steps: [Step], names: [Exercise.ID: String], plan: TodayPlan
-    )? {
+    func built(_ session: Session, readiness: Readiness? = nil) -> Built? {
         var session = session
         let readiness = readiness ?? setup.readiness[session.id]
         session.items = readiness?.adjust(session.items, library: library) ?? session.items
@@ -254,9 +255,7 @@ public final class TodayModel {
     }
 
     /// `items` of a session as the current location can run them.
-    func built(_ session: Session, items: [Prescription]) -> (
-        steps: [Step], names: [Exercise.ID: String], plan: TodayPlan
-    )? {
+    func built(_ session: Session, items: [Prescription]) -> Built? {
         let location = setup.location(for: session) ?? Location(id: UUID(), name: "No equipment", equipment: [])
         guard
             let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(items)

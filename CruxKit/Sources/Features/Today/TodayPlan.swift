@@ -37,6 +37,8 @@ public struct TodayPlan: Equatable, Sendable {
     /// What a row trains, for its colour: lifts and fingers, prehab and mobility, or climbing.
     public enum Kind: Equatable, Sendable {
         case strength, care, climbing
+
+        var part: SessionPart { self == .climbing ? .climbing : .strength }
     }
 
     /// A session part with its own minutes; strength and climbing never mix.
@@ -108,7 +110,7 @@ public struct TodayPlan: Equatable, Sendable {
         var order: [Exercise.ID] = []
         var sets: [Exercise.ID: Set<Int>] = [:]
         var first: [Exercise.ID: Step] = [:]
-        let part = { (id: Exercise.ID) in kinds[id] == .climbing ? SessionPart.climbing : .strength }
+        let part = { (id: Exercise.ID) in (kinds[id] ?? .strength).part }
         for step in steps {
             if first[step.exerciseID] == nil {
                 order.append(step.exerciseID)
@@ -130,16 +132,13 @@ public struct TodayPlan: Equatable, Sendable {
         rows = order.map { id in
             let step = first[id]!
             return Row(
-                name: names[id] ?? id, dose: "\(sets[id]!.count) × " + Self.describe(step.dose),
-                load: step.load == .bodyweight ? "" : Format.describe(step.load), inRest: step.fills != nil,
+                name: names[id] ?? id, dose: Self.describe(step.dose, times: sets[id]!.count),
+                load: Self.describe(step.load), inRest: step.fills != nil,
                 video: media[id], swaps: swaps[id] ?? [], slot: slots[id],
                 needs: needs[id] ?? [], kind: kinds[id] ?? .strength
             )
         }
-        let tagged = Array(zip(order.map(part), rows))
-        self.parts = parts.map { p in
-            Part(part: p, minutes: mins(seconds(p)), rows: tagged.filter { $0.0 == p }.map(\.1))
-        }
+        self.parts = Self.parts(rows) { mins(seconds($0)) }
     }
 
     /// A done session as logged: what was actually done, where, and how long, whatever the plan says now.
@@ -151,19 +150,27 @@ public struct TodayPlan: Equatable, Sendable {
         session = log.sessionID
         // One set per round: a right side follows its left.
         let sets = log.sets.filter { !$0.skipped && $0.side != .right }
-        let order = sets.map(\.exerciseID).reduce(into: [Exercise.ID]()) { if !$0.contains($1) { $0.append($1) } }
-        let rows = order.map { id in
+        rows = sets.map(\.exerciseID).uniqued().map { id in
             let done = sets.filter { $0.exerciseID == id }
             return Row(
-                name: names[id] ?? id, dose: "\(done.count) × " + Self.describe(done[0].dose),
-                load: done[0].load == .bodyweight ? "" : Format.describe(done[0].load), inRest: false,
-                kind: kinds[id] ?? .strength)
+                name: names[id] ?? id, dose: Self.describe(done[0].dose, times: done.count),
+                load: Self.describe(done[0].load), inRest: false, kind: kinds[id] ?? .strength)
         }
-        let part = { (row: Row) in row.kind == .climbing ? SessionPart.climbing : .strength }
-        let shown = rows.map(part).uniqued()
-        self.rows = rows
-        parts = shown.map { p in Part(part: p, minutes: 0, rows: rows.filter { part($0) == p }) }
+        parts = Self.parts(rows) { _ in 0 }
     }
+
+    /// Rows grouped into their parts, in the order the parts first appear.
+    static func parts(_ rows: [Row], minutes: (SessionPart) -> Int) -> [Part] {
+        rows.map(\.kind.part).uniqued().map { p in
+            Part(part: p, minutes: minutes(p), rows: rows.filter { $0.kind.part == p })
+        }
+    }
+
+    /// "3 × 10s".
+    static func describe(_ dose: Dose, times: Int) -> String { "\(times) × " + describe(dose) }
+
+    /// Blank for bodyweight.
+    static func describe(_ load: Load) -> String { load == .bodyweight ? "" : Format.describe(load) }
 
     static func describe(_ dose: Dose) -> String {
         switch dose {
