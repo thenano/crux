@@ -44,7 +44,7 @@ struct CruxApp: App {
                                 week: today.week, openDay: today.openDay, dayPlan: today.dayPlan, open: { today.open($0) },
                                 close: today.closeDay, step: { today.step($0) }, showStage: { today.show(stage: $0) },
                                 played: today.videoOpened,
-                                change: { change in Task { await today.change(change) } }, removed: today.removed,
+                                change: { change in Task { await today.change(change) } }, removed: today.removed, skipped: today.skipped,
                                 places: today.setup.profile.locations, feedback: app.askFeedback, edit: app.edit,
                                 note: today.fingerNote)
                         }

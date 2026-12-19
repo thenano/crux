@@ -864,4 +864,41 @@ struct TodayModelTests {
         #expect(care.hasHealth && care.adviceContext(health: false).slots.isEmpty)
         #expect(care.adviceContext(health: true).slots.map(\.id) == ["hang", "pull"])
     }
+
+    @Test func workThatDidntFitShowsOnThePlanTabWithWhy() async {
+        let row = Exercise(
+            id: "row", name: "Inverted row", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        let pulls = Program(
+            id: UUID(), goal: "Pull strength", exercises: [row],
+            phases: [
+                ProgramPhase(
+                    name: "Base", type: .base, weeks: 2, sessionsPerWeek: 2,
+                    items: [
+                        Prescription(
+                            exerciseID: "row", sets: 3, dose: .reps(8), load: .bodyweight, rest: .seconds(90),
+                            targetRPE: RPE(8))
+                    ])
+            ], claims: [], sources: [])
+        var s = setup(goals: [
+            Goal(id: UUID(), text: "fingers", role: .primary, programID: Self.program.id),
+            Goal(id: UUID(), text: "pulls", role: .secondary, programID: pulls.id),
+        ])
+        s.profile.minutesPerSession = 5
+        let m = TodayModel(
+            setup: s, programs: [Self.program, pulls], store: store, logs: logs, usage: usage,
+            now: { [monday] in monday },
+            calendar: Self.calendar)
+        await m.refresh()
+        let skipped = m.skipped
+        #expect(skipped == [Skipped(name: "Inverted row", reason: "No room in 5 min sessions")])
+        let view = PlanView(
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            change: { _ in }, skipped: skipped, feedback: {}, edit: {})
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
+        #expect(TodayModel.reason(.regionLoad(.fingers), minutes: 60) == "Finger already at its weekly limit")
+        #expect(TodayModel.reason(.injury(.fingers), minutes: 60) == "Rested for your finger")
+        #expect(await model(setup()).skipped.isEmpty)
+    }
+
 }

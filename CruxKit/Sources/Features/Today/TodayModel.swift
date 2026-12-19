@@ -27,6 +27,8 @@ public final class TodayModel {
     public private(set) var today: TodaySession?
     /// The Plan tab's week on screen.
     public private(set) var week: PlanWeek?
+    /// Work the planner couldn't fit, by week.
+    private(set) var tradeoffs: [Tradeoff] = []
     /// The Plan tab's week on screen, over the whole plan; nil follows this week.
     var shownWeek: Int?
     var done: Set<Session.ID> { Set(logged.keys) }
@@ -74,11 +76,11 @@ public final class TodayModel {
         self.usage = usage
         self.now = now
         self.calendar = calendar
-        (plan, library, title) = Self.schedule(setup, programs, calendar: calendar)
+        (plan, library, title, tradeoffs) = Self.schedule(setup, programs, calendar: calendar)
     }
 
     static func schedule(_ setup: Setup, _ programs: [Program], calendar: Calendar) -> (
-        Plan, [Exercise.ID: Exercise], String
+        Plan, [Exercise.ID: Exercise], String, [Tradeoff]
     ) {
         let planned = setup.planned.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
@@ -110,7 +112,7 @@ public final class TodayModel {
         if setup.profile.detrained == true {
             plan = Self.rampIn(plan, library: schedule.library)
         }
-        return (plan.keyed(), schedule.library, title)
+        return (plan.keyed(), schedule.library, title, schedule.tradeoffs)
     }
 
     /// Keeps the change for the rest of the plan and rebuilds it.
@@ -229,7 +231,7 @@ public final class TodayModel {
     func eased(_ date: Date) -> Bool { setup.profile.cycle?.eases(date, calendar: calendar) ?? false }
 
     /// The plan again after a change it depends on.
-    func reschedule() { (plan, library, title) = Self.schedule(setup, programs, calendar: calendar) }
+    func reschedule() { (plan, library, title, tradeoffs) = Self.schedule(setup, programs, calendar: calendar) }
 
     /// One user change: edit the setup, rebuild the plan unless it can't change, count the control, save (which
     /// refreshes).
@@ -343,6 +345,28 @@ public final class TodayModel {
 
     public static func area(_ region: Region) -> String {
         BodyArea(region: region)?.title ?? region.rawValue.capitalized
+    }
+
+    /// What didn't fit the week on screen: each exercise once, with why.
+    public var skipped: [Skipped] {
+        guard let week else { return [] }
+        var seen: Set<Skipped> = []
+        return tradeoffs.filter { $0.week == week.index }.flatMap { tradeoff in
+            tradeoff.items.map {
+                Skipped(
+                    name: Self.name($0.exerciseID, in: programs),
+                    reason: Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession))
+            }
+        }
+        .filter { seen.insert($0).inserted }
+    }
+
+    static func reason(_ reason: Tradeoff.Reason, minutes: Int) -> String {
+        switch reason {
+        case .time: "No room in \(minutes) min sessions"
+        case .regionLoad(let region): "\(area(region)) already at its weekly limit"
+        case .injury(let region): "Rested for your \(area(region).lowercased())"
+        }
     }
 
     /// Removed slots by name, to restore from the Plan tab.

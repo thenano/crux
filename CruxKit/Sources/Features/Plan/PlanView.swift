@@ -3,6 +3,12 @@ import SwiftUI
 
 /// Plan tab: every block as a tile, any week stepped with ‹ ›, each day a short focus and its minutes. A day opens
 /// as a sheet with its two parts. Edit plan reopens the setup.
+/// An exercise the planner couldn't fit this week, and why.
+public struct Skipped: Hashable, Sendable {
+    public let name: String
+    public let reason: String
+}
+
 public struct PlanView: View {
     let week: PlanWeek?
     let openDay: Weekday?
@@ -14,6 +20,7 @@ public struct PlanView: View {
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
+    let skipped: [Skipped]
     let places: [Location]
     let feedback: () -> Void
     let edit: () -> Void
@@ -24,7 +31,8 @@ public struct PlanView: View {
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
-        removed: [(slot: Exercise.ID, name: String)] = [], places: [Location] = [], feedback: @escaping () -> Void,
+        removed: [(slot: Exercise.ID, name: String)] = [], skipped: [Skipped] = [], places: [Location] = [],
+        feedback: @escaping () -> Void,
         edit: @escaping () -> Void, note: String? = nil
     ) {
         self.note = note
@@ -40,6 +48,7 @@ public struct PlanView: View {
         self.played = played
         self.change = change
         self.removed = removed
+        self.skipped = skipped
         self.edit = edit
     }
 
@@ -103,6 +112,7 @@ public struct PlanView: View {
                     .frame(minHeight: Target.standard)
                     .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.line))
                 }
+                skippedRows
                 removedRows
             }
         } else {
@@ -127,6 +137,20 @@ public struct PlanView: View {
                 .target()
         }
         .labelStyle(.iconOnly).foregroundStyle(Palette.text)
+    }
+
+    @ViewBuilder var skippedRows: some View {
+        if !skipped.isEmpty {
+            Eyebrow(text: "Didn't fit this week", tint: Palette.muted)
+            ForEach(skipped, id: \.self) { item in
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text(item.name).foregroundStyle(Palette.text)
+                    Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+        }
     }
 
     @ViewBuilder var removedRows: some View {
