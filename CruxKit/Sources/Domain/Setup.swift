@@ -23,6 +23,8 @@ public struct Setup: Hashable, Codable, Sendable {
     public var sessionPlaces: [Session.ID: Location.ID]
     /// What limits training, now or (chronic) when it flares up.
     public var conditions: [Condition]
+    /// When the user last answered a "pain logged, check it?" row, per region.
+    public var painChecked: [Region: Date]
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
@@ -30,6 +32,7 @@ public struct Setup: Hashable, Codable, Sendable {
         conditions: [Condition] = []
     ) {
         self.conditions = conditions
+        painChecked = [:]
         self.peak = peak
         places = [:]
         sessionPlaces = [:]
@@ -44,7 +47,8 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions
+        case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions,
+            painChecked
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -62,6 +66,7 @@ public struct Setup: Hashable, Codable, Sendable {
         places = try c.decodeIfPresent([Weekday: Location.ID].self, forKey: .places) ?? [:]
         sessionPlaces = try c.decodeIfPresent([Session.ID: Location.ID].self, forKey: .sessionPlaces) ?? [:]
         conditions = try c.decodeIfPresent([Condition].self, forKey: .conditions) ?? []
+        painChecked = try c.decodeIfPresent([Region: Date].self, forKey: .painChecked) ?? [:]
     }
 
     /// Whole weeks from the start to the peak, 4 to 52; nil without a peak.
@@ -147,6 +152,18 @@ public struct Setup: Hashable, Codable, Sendable {
             programs.filter { rehab.contains($0.id) }.flatMap(\.exercises).filter { $0.demand == .rehab }
                 .flatMap(\.regions)
         ).union(conditions.filter(\.isActive).map(\.region))
+    }
+
+    /// Regions with pain past the OK line (> 3/10) logged since last checked, where no condition is: each asks to
+    /// go through triage. Quiet chronic conditions ask about a flare-up instead.
+    public func newPains(in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [Region] {
+        let covered = Set(conditions.map(\.region))
+        let regions = logs.flatMap { log in
+            log.sets.filter { ($0.pain?.value ?? 0) > 3 }.flatMap { set in
+                (exercises[set.exerciseID]?.regions ?? []).filter { log.date > painChecked[$0] ?? .distantPast }
+            }
+        }
+        return Set(regions).subtracting(covered).sorted()
     }
 
     /// Quiet chronic conditions with pain logged on their region since last asked: is it flaring up?

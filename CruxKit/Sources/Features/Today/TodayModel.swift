@@ -33,6 +33,8 @@ public final class TodayModel {
     public private(set) var trainedToday = false
     /// Quiet chronic conditions with pain logged since last asked.
     public private(set) var flareUps: [Condition] = []
+    /// Regions with pain logged and no condition yet: each asks to check it.
+    public private(set) var newPains: [Region] = []
     /// Chronic conditions flaring up, until the user says they've settled.
     public var flaring: [Condition] { setup.conditions.filter { $0.chronic && $0.flaring } }
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
@@ -174,9 +176,21 @@ public final class TodayModel {
         await save()
     }
 
+    /// The user answered a pain row: checking it (triage follows) or not now. Either way it stops asking until new pain.
+    public func check(pain region: Region, dismissed: Bool) async {
+        setup.painChecked[region] = now()
+        newPains.removeAll { $0 == region }
+        await usage.record(dismissed ? .painDismissed : .painChecked)
+        await save()
+    }
+
     /// Where a condition is, as the user named it.
     public static func area(_ condition: Condition) -> String {
-        BodyArea.allCases.first { $0.region == condition.region }?.title ?? condition.region.rawValue.capitalized
+        area(condition.region)
+    }
+
+    public static func area(_ region: Region) -> String {
+        BodyArea.allCases.first { $0.region == region }?.title ?? region.rawValue.capitalized
     }
 
     /// Removed slots by name, to restore from the Plan tab.
@@ -197,6 +211,7 @@ public final class TodayModel {
         let all = (try? await logs.logs()) ?? []
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
         flareUps = setup.flareUps(in: all, exercises: library)
+        newPains = setup.newPains(in: all, exercises: library)
         today = build(skipping: done)
         showWeek()
         dayPlan = openDay.flatMap(dayPlan(for:))

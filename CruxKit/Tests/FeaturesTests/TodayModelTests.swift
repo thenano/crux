@@ -567,6 +567,32 @@ struct TodayModelTests {
         #expect(names(s) == ["hang", "pull"])
     }
 
+    @Test func painLoggedOnAnAreaWithNoConditionAsksToCheckIt() async {
+        let m = await model(setup())
+        await logs.save(
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(-60),
+                sets: [
+                    SetLog(exerciseID: "hang", load: .edge(mm: 20, kg: 0), dose: .reps(1), pain: Pain(5)),
+                    SetLog(exerciseID: "pull", load: .addedKg(0), dose: .reps(5), pain: Pain(6)),
+                ]))
+        await m.refresh()
+        #expect(m.newPains == [.fingers, .pull] && TodayModel.area(.fingers) == "Finger")
+        var opened: [Region] = []
+        let view = TodayView(model: m, start: { _ in }, research: { _ in }, triage: { opened.append($0) })
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        view.check(.fingers, dismissed: false)()
+        for _ in 0..<100 where opened.isEmpty { await Task.yield() }
+        #expect(opened == [.fingers] && m.newPains == [.pull] && m.setup.painChecked[.fingers] == monday)
+        await m.check(pain: .pull, dismissed: true)
+        #expect(m.newPains.isEmpty && opened == [.fingers])
+        await m.refresh()
+        let checked = await store.stored?.painChecked.count
+        #expect(m.newPains.isEmpty && checked == 2)
+        let events = await usage.events
+        #expect(events.contains(.painChecked) && events.contains(.painDismissed))
+    }
+
     @Test func feedbackSendsPainExercisesOnlyWhenIncluded() async {
         let m = await model(setup())
         #expect(!m.hasHealth && m.adviceContext(health: false).slots.count == 2)

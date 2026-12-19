@@ -7,11 +7,17 @@ public struct TodayView: View {
     let model: TodayModel
     let start: (TodaySession) -> Void
     let research: (Goal) -> Void
+    /// Opens the pain questions for a region.
+    let triage: ((Region) -> Void)?
 
-    public init(model: TodayModel, start: @escaping (TodaySession) -> Void, research: @escaping (Goal) -> Void) {
+    public init(
+        model: TodayModel, start: @escaping (TodaySession) -> Void, research: @escaping (Goal) -> Void,
+        triage: ((Region) -> Void)? = nil
+    ) {
         self.model = model
         self.start = start
         self.research = research
+        self.triage = triage
     }
 
     public var body: some View {
@@ -83,6 +89,19 @@ public struct TodayView: View {
 
     /// Typed goals no seed fits, each one tap from its research; first, chronic conditions to ask about.
     @ViewBuilder var researchRows: some View {
+        ForEach(model.newPains, id: \.self) { region in
+            HStack(spacing: Space.s) {
+                Image(systemName: "bandage").foregroundStyle(Palette.rehab)
+                Text("\(TodayModel.area(region)) pain logged. Check it?").foregroundStyle(Palette.text)
+                Spacer(minLength: 0)
+                Button("Check", action: check(region, dismissed: false)).frame(minWidth: Target.standard)
+                Button("Not now", action: check(region, dismissed: true)).frame(minWidth: Target.standard)
+                    .foregroundStyle(Palette.muted)
+            }
+            .padding(.horizontal, Space.l)
+            .frame(minHeight: Target.standard)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        }
         ForEach(model.flareUps) { condition in
             flareRow("\(TodayModel.area(condition)) pain logged. Flaring up?", condition, yes: true)
         }
@@ -122,6 +141,15 @@ public struct TodayView: View {
 
     func answer(_ condition: Condition, flaring: Bool) -> () -> Void {
         { Task { await model.answer(condition.id, flaring: flaring) } }
+    }
+
+    func check(_ region: Region, dismissed: Bool) -> () -> Void {
+        {
+            Task {
+                await model.check(pain: region, dismissed: dismissed)
+                if !dismissed { triage?(region) }
+            }
+        }
     }
 
     func pick(_ goal: Goal) -> () -> Void {

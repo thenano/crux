@@ -167,6 +167,12 @@ public final class Onboarding {
     public func removeSide(_ text: String) { typedSides.removeAll { $0 == text } }
 
     /// Starts triage for a sore area.
+    /// From a "pain logged" row: straight to the pain page, its area picked when it maps to one.
+    public func check(pain region: Region) {
+        page = .conditions
+        if let area = BodyArea.allCases.first(where: { $0.region == region }) { pick(area: area) }
+    }
+
     public func pick(area: BodyArea) {
         self.area = area
         question = area.triage
@@ -300,6 +306,7 @@ public final class Onboarding {
             let ids = Set(locations.map(\.id))
             setup.places = saved.places.filter { ids.contains($0.value) }
             setup.sessionPlaces = (samePlan?.sessionPlaces ?? [:]).filter { ids.contains($0.value) }
+            setup.painChecked = saved.painChecked
         } else {
             setup.weekendsAtTheCrag(makeID: makeID)
         }

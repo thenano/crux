@@ -77,6 +77,25 @@ struct SetupTests {
         #expect(s.profile.locations.count == 3 && s.places[.sunday] == id)
     }
 
+    @Test func painPastTheOKLineAsksOncePerRegionUntilChecked() {
+        var s = setup(home.id)
+        let hang = Exercise(id: "hang", name: "Hang", regions: [.fingers, .elbows], demand: .strength, mode: .timed)
+        let day = s.start.addingTimeInterval(86_400)
+        func log(_ pain: Int, at date: Date) -> SessionLog {
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: date,
+                sets: [SetLog(exerciseID: "hang", load: .bodyweight, dose: .reps(1), pain: Pain(pain))])
+        }
+        let ex = ["hang": hang]
+        #expect(s.newPains(in: [log(3, at: day)], exercises: ex).isEmpty)
+        #expect(s.newPains(in: [log(4, at: day)], exercises: ex) == [.fingers, .elbows])
+        #expect(s.newPains(in: [log(4, at: day)], exercises: [:]).isEmpty)
+        s.painChecked[.fingers] = day
+        s.conditions = [Condition(id: UUID(), region: .elbows, side: .left, pain: Pain(4))]
+        #expect(s.newPains(in: [log(4, at: day)], exercises: ex).isEmpty)
+        #expect(s.newPains(in: [log(5, at: day.addingTimeInterval(60))], exercises: ex) == [.fingers])
+    }
+
     @Test func swapsRoundTripAndOlderSetupsDecodeWithoutThem() throws {
         var s = setup(home.id)
         s.swaps = ["pull-up": "inverted-row"]
@@ -86,6 +105,7 @@ struct SetupTests {
         s.peak = s.start.addingTimeInterval(12 * 7 * 86_400 + 3_600)
         s.places = [.saturday: home.id]
         s.sessionPlaces = [UUID(): gym.id]
+        s.painChecked = [.elbows: s.start]
         #expect(s.weeks == 13)
         let data = try JSONEncoder().encode(s)
         #expect(try JSONDecoder().decode(Setup.self, from: data) == s)
@@ -98,10 +118,12 @@ struct SetupTests {
         json["places"] = nil
         json["sessionPlaces"] = nil
         json["conditions"] = nil
+        json["painChecked"] = nil
         var old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(old.swaps.isEmpty && old.removed.isEmpty && old.locationID == home.id)
         #expect(old.order == [.strength, .climbing] && old.fits.isEmpty && old.peak == nil && old.weeks == nil)
         #expect(old.places.isEmpty && old.sessionPlaces.isEmpty && old.conditions.isEmpty)
+        #expect(old.painChecked.isEmpty)
         old.peak = old.start
         #expect(old.weeks == 4)
         old.peak = old.start.addingTimeInterval(400 * 86_400)

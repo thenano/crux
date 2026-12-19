@@ -66,6 +66,19 @@ struct OnboardingTests {
         #expect(await usage.events.contains(.onboardingGoal))
     }
 
+    @Test func aPainRowOpensThePainPageOnItsArea() throws {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.endurance)
+        var saved = o.finish(now: .now)
+        saved.painChecked = [.elbows: .distantPast]
+        let edit = Onboarding(editing: saved, programs: Self.seeds, usage: usage)
+        edit.check(pain: .elbows)
+        #expect(edit.page == .conditions && edit.area == .elbow && edit.question != nil)
+        edit.check(pain: .pull)
+        #expect(edit.area == .elbow)
+        #expect(edit.finish(now: .now).painChecked == saved.painChecked)
+    }
+
     @Test func weekendsStartAtTheCragAndEditingKeepsEachDaysPlace() throws {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)

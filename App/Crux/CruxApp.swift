@@ -49,7 +49,7 @@ struct CruxApp: App {
             Group {
                 if let today {
                     TabView {
-                        Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start, research: open) }
+                        Tab("Today", systemImage: "figure.climbing") { TodayView(model: today, start: start, research: open, triage: triage) }
                         Tab("Plan", systemImage: "calendar") { PlanView(
                                 week: today.week, openDay: today.openDay, dayPlan: today.dayPlan, open: { today.open($0) },
                                 close: today.closeDay, step: { today.step($0) }, showStage: { today.show(stage: $0) },
@@ -150,6 +150,12 @@ struct CruxApp: App {
         guard let today else { return }
         editing = Onboarding(
             editing: today.setup, programs: programs + researched, usage: usage, planEnded: today.week == nil)
+    }
+
+    /// A "pain logged" row: the edit pages, open on the pain questions for that area.
+    func triage(_ region: Region) {
+        edit()
+        editing?.check(pain: region)
     }
 
     func researchNext() {
