@@ -10,6 +10,8 @@ public enum PlanEdit: Hashable, Sendable {
     case lacks(Equipment)
     /// Every such weekday trains at the named place.
     case place(Weekday, String)
+    /// Sets added to (or taken from) every exercise outside rehab; absolute, within ±`VolumeRule.limit`.
+    case sets(Int)
 }
 
 /// What the AI may change: the plan's slots outside rehab, with their alternatives; lengths; the place's equipment.
@@ -69,6 +71,7 @@ public struct PlanContext: Sendable {
         case .order(let parts): Set(parts) == Set(SessionPart.allCases) && parts.count == SessionPart.allCases.count
         case .lacks(let item): equipment.contains(item)
         case .place(let day, let name): days.contains(day) && places.contains(name)
+        case .sets(let n): abs(n) <= VolumeRule.limit
         }
     }
 }
@@ -181,6 +184,7 @@ extension Setup {
         case .days(let days): profile.days = days
         case .order(let parts): order = parts
         case .lacks(let item): lacks(item)
+        case .sets(let n): sets = n
         case .place(let day, let name):
             if let place = profile.locations.first(where: { $0.name == name }) {
                 places[day] = place.id == locationID ? nil : place.id

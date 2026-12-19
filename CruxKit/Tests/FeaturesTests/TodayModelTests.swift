@@ -593,6 +593,48 @@ struct TodayModelTests {
         #expect(events.contains(.painChecked) && events.contains(.painDismissed))
     }
 
+    @Test func twoTooMuchAnswersOfferASetLessUntilAnswered() async {
+        let care = Goal(id: UUID(), text: "Finger rehab", role: .rehab, programID: Self.program.id)
+        let m = await model(setup())
+        for k in 1...2 {
+            await logs.save(
+                SessionLog(
+                    id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(Double(-k) * 60), volume: .tooMuch))
+        }
+        await m.refresh()
+        #expect(m.volume == .sets(-1))
+        let view = render(m)
+        view.volume(apply: true)()
+        for _ in 0..<100 where m.volume != nil || m.setup.sets == 0 { await Task.yield() }
+        #expect(m.setup.sets == -1 && m.setup.volumeAsked == monday)
+        #expect(m.plan.weeks[0].sessions[0].items.allSatisfy { $0.sets == 1 })
+        await m.refresh()
+        #expect(m.volume == nil)
+        await m.answerVolume(apply: false)
+        #expect(m.setup.sets == -1)
+        let events = await usage.events
+        #expect(events.contains(.volumeApplied) && events.contains(.volumeDismissed))
+        var rehab = setup(goals: [care])
+        rehab.sets = -1
+        #expect(TodayModel.schedule(rehab, [Self.program]).0.weeks[0].sessions[0].items.allSatisfy { $0.sets == 2 })
+        #expect(FeedbackFlow.sets(-2) == "2 sets fewer on each exercise" && FeedbackFlow.sets(0).hasPrefix("Back"))
+        #expect(FeedbackFlow.sets(1) == "1 set more on each exercise")
+    }
+
+    @Test func wantingMoreTwiceOffersASetMore() async {
+        var s = setup()
+        s.sets = -1
+        let m = await model(s)
+        for k in 1...2 {
+            await logs.save(
+                SessionLog(
+                    id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(Double(-k) * 60), volume: .more))
+        }
+        await m.refresh()
+        #expect(m.volume == .sets(0))
+        _ = render(m)
+    }
+
     @Test func feedbackSendsPainExercisesOnlyWhenIncluded() async {
         let m = await model(setup())
         #expect(!m.hasHealth && m.adviceContext(health: false).slots.count == 2)

@@ -35,6 +35,8 @@ public final class TodayModel {
     public private(set) var flareUps: [Condition] = []
     /// Regions with pain logged and no condition yet: each asks to check it.
     public private(set) var newPains: [Region] = []
+    /// A set more or less, from two matching post-session amount answers.
+    public private(set) var volume: PlanEdit?
     /// Chronic conditions flaring up, until the user says they've settled.
     public var flaring: [Condition] { setup.conditions.filter { $0.chronic && $0.flaring } }
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
@@ -73,6 +75,11 @@ public final class TodayModel {
                     to: $0, available: setup.equipment, swaps: setup.swaps)
                 for p in program.phases.indices {
                     program.phases[p].items.removeAll { setup.removed.contains($0.slot) }
+                    guard goal.role != .rehab else { continue }
+                    for i in program.phases[p].items.indices {
+                        program.phases[p].items[i].sets = VolumeRule.sets(
+                            program.phases[p].items[i].sets, offset: setup.sets)
+                    }
                 }
                 return PlannedProgram(program: program, role: goal.role)
             }
@@ -184,6 +191,16 @@ public final class TodayModel {
         await save()
     }
 
+    /// The volume suggestion, applied or not now; either way only later answers count.
+    public func answerVolume(apply: Bool) async {
+        if apply, let volume { setup.apply(volume) }
+        setup.volumeAsked = now()
+        volume = nil
+        (plan, library, title) = Self.schedule(setup, programs)
+        await usage.record(apply ? .volumeApplied : .volumeDismissed)
+        await save()
+    }
+
     /// Where a condition is, as the user named it.
     public static func area(_ condition: Condition) -> String {
         area(condition.region)
@@ -212,6 +229,7 @@ public final class TodayModel {
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
+        volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
         today = build(skipping: done)
         showWeek()
         dayPlan = openDay.flatMap(dayPlan(for:))

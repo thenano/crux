@@ -89,6 +89,24 @@ public struct TodayView: View {
 
     /// Typed goals no seed fits, each one tap from its research; first, chronic conditions to ask about.
     @ViewBuilder var researchRows: some View {
+        if case .sets(let n) = model.volume {
+            VStack(alignment: .leading, spacing: Space.s) {
+                Text(n < model.setup.sets ? "Two sessions felt like too much." : "Two sessions left you wanting more.")
+                    .foregroundStyle(Palette.muted)
+                Text(FeedbackFlow.sets(n)).foregroundStyle(Palette.text)
+                HStack(spacing: Space.s) {
+                    Button("Apply", action: volume(apply: true)).frame(
+                        minWidth: Target.standard, minHeight: Target.standard)
+                    Button("Not now", action: volume(apply: false)).frame(
+                        minWidth: Target.standard, minHeight: Target.standard
+                    )
+                    .foregroundStyle(Palette.muted)
+                }
+            }
+            .padding(Space.l)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        }
         ForEach(model.newPains, id: \.self) { region in
             HStack(spacing: Space.s) {
                 Image(systemName: "bandage").foregroundStyle(Palette.rehab)
@@ -150,6 +168,10 @@ public struct TodayView: View {
                 if !dismissed { triage?(region) }
             }
         }
+    }
+
+    func volume(apply: Bool) -> () -> Void {
+        { Task { await model.answerVolume(apply: apply) } }
     }
 
     func pick(_ goal: Goal) -> () -> Void {

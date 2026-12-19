@@ -84,6 +84,15 @@ public final class FeedbackFlow {
         case .order(let parts): return parts.first == .climbing ? "Climbing first" : "Strength first"
         case .lacks(let item): return "No \(Equipment.label(item).lowercased()) at \(context.place)"
         case .place(let day, let name): return "\(DayMark.long(day))s at \(name)"
+        case .sets(let n): return Self.sets(n)
+        }
+    }
+
+    public static func sets(_ n: Int) -> String {
+        switch n {
+        case ..<0: "\(-n) set\(n == -1 ? "" : "s") fewer on each exercise"
+        case 0: "Back to the planned sets"
+        default: "\(n) set\(n == 1 ? "" : "s") more on each exercise"
         }
     }
 }

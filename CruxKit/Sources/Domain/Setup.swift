@@ -25,6 +25,10 @@ public struct Setup: Hashable, Codable, Sendable {
     public var conditions: [Condition]
     /// When the user last answered a "pain logged, check it?" row, per region.
     public var painChecked: [Region: Date]
+    /// Sets added to every exercise outside rehab (post-session amount answers).
+    public var sets: Int
+    /// When the user last answered a volume suggestion; only later answers count.
+    public var volumeAsked: Date
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
@@ -33,6 +37,8 @@ public struct Setup: Hashable, Codable, Sendable {
     ) {
         self.conditions = conditions
         painChecked = [:]
+        sets = 0
+        volumeAsked = .distantPast
         self.peak = peak
         places = [:]
         sessionPlaces = [:]
@@ -48,7 +54,7 @@ public struct Setup: Hashable, Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions,
-            painChecked
+            painChecked, sets, volumeAsked
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -67,6 +73,8 @@ public struct Setup: Hashable, Codable, Sendable {
         sessionPlaces = try c.decodeIfPresent([Session.ID: Location.ID].self, forKey: .sessionPlaces) ?? [:]
         conditions = try c.decodeIfPresent([Condition].self, forKey: .conditions) ?? []
         painChecked = try c.decodeIfPresent([Region: Date].self, forKey: .painChecked) ?? [:]
+        sets = try c.decodeIfPresent(Int.self, forKey: .sets) ?? 0
+        volumeAsked = try c.decodeIfPresent(Date.self, forKey: .volumeAsked) ?? .distantPast
     }
 
     /// Whole weeks from the start to the peak, 4 to 52; nil without a peak.
