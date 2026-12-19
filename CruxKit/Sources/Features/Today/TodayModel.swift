@@ -107,7 +107,8 @@ public final class TodayModel {
                 planStart: setup.start, weeks: setup.weeks ?? Setup.weekRange.upperBound, calendar: calendar) ?? []
         let schedule = planner.schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
-            conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays)
+            conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays,
+            places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available })
         var plan = schedule.plan
         if setup.profile.detrained == true {
             plan = Self.rampIn(plan, library: schedule.library)
@@ -366,6 +367,7 @@ public final class TodayModel {
         case .time: "No room in \(minutes) min sessions"
         case .regionLoad(let region): "\(area(region)) load already at its weekly limit"
         case .injury(let region): "Held back for your \(area(region).lowercased())"
+        case .equipment: "Can't be done where its days train"
         }
     }
 

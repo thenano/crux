@@ -20,6 +20,8 @@ public struct Tradeoff: Hashable, Sendable {
         case regionLoad(Region)
         /// Contraindicated while this region is injured.
         case injury(Region)
+        /// Neither it nor an alternative runs with the equipment where its days train.
+        case equipment
     }
 
     public let week: Int
@@ -54,7 +56,7 @@ public struct Planner: Sendable {
     public func schedule(
         _ goals: [PlannedProgram], days: Set<Weekday>, minutesPerSession: Int, start: Date,
         budget: RegionBudget = RegionBudget(), conditions: Set<Region> = [], weeks: Int? = nil,
-        cragDays: Set<Weekday> = []
+        cragDays: Set<Weekday> = [], places: [Weekday: Set<Equipment>] = [:]
     ) -> Schedule {
         let byRole = goals.enumerated().sorted { ($0.element.role, $0.offset) < ($1.element.role, $1.offset) }
         let (library, programs) = Self.merge(byRole.map(\.element))
@@ -79,10 +81,15 @@ public struct Planner: Sendable {
             tradeoffs += allotted.unsafe.map {
                 Tradeoff(week: index, programID: $0.program, items: $0.items, reason: .injury($0.region))
             }
-            let placed = place(
-                allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted(),
-                minutes: minutesPerSession, library: library, crag: cragDays)
+            var placer = Placement(
+                library: library, timing: timing, limit: .seconds(minutesPerSession * 60), crag: cragDays,
+                places: places)
+            let placed = placer.place(
+                allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted())
             tradeoffs += placed.unplaced.map { Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .time) }
+            tradeoffs += placer.missing.map {
+                Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .equipment)
+            }
             built.append(Week(sessions: placed.sessions.map { Session(id: makeID(), day: $0.0, items: $0.1) }))
         }
 
@@ -145,90 +152,6 @@ public struct Planner: Sendable {
             result.kept.append(week)
         }
         return result
-    }
-
-    /// The lead's sessions spread over `days`, off crag days when enough others are free; the rest, in priority order,
-    /// join a session with room, else take a free day, else come back unplaced, crag days last. Accessories go last as
-    /// add-ons (`addOns`). A crag day only warms up (`CragDay`), so hard work goes elsewhere when the week allows; a
-    /// crag day left empty still gets the lead's session to warm up from. Empty days are left out.
-    func place(
-        _ allotted: [ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday], minutes: Int,
-        library: [Exercise.ID: Exercise], crag: Set<Weekday> = []
-    ) -> (sessions: [(Weekday, [Prescription])], unplaced: [(Program.ID, [Prescription])]) {
-        let limit = Duration.seconds(minutes * 60)
-        let off = days.filter { !crag.contains($0) }
-        let outside = days.filter { crag.contains($0) }
-        let leadItems = allotted.first { $0.id == lead }!.spec.items
-        var sessions: [Weekday: [Prescription]] = [:]
-        let leadDays =
-            off.count >= leadSessions
-            ? Self.spread(leadSessions, over: off) : off + Self.spread(leadSessions - off.count, over: outside)
-        for day in leadDays { sessions[day] = leadItems }
-        var unplaced: [(Program.ID, [Prescription])] = []
-        let others = allotted.filter { $0.id != lead && !$0.spec.items.isEmpty }
-        for week in others where week.role != .accessory {
-            let spec = week.spec
-            var candidates = Self.spread(spec.sessions, over: off)
-            candidates += (off + outside).filter { !candidates.contains($0) }
-            var placed = 0
-            for day in candidates where placed < spec.sessions {
-                let items = sessions[day, default: []] + spec.items
-                guard length(of: items, library) <= limit else { continue }
-                sessions[day] = items
-                placed += 1
-            }
-            unplaced += Array(repeating: (week.id, spec.items), count: spec.sessions - placed)
-        }
-        unplaced += addOns(
-            others.filter { $0.role == .accessory }, into: &sessions, days: off + outside, limit: limit,
-            library: library, crag: crag)
-        for day in outside where sessions[day] == nil && !leadItems.isEmpty { sessions[day] = leadItems }
-        return (
-            sessions.keys.sorted().compactMap { day in sessions[day]!.isEmpty ? nil : (day, sessions[day]!) }, unplaced
-        )
-    }
-
-    /// Accessories (base strength, mobility) go in one item at a time, taking turns across Programs so each area gets
-    /// some, into the sessions with the most room, up to their sessions a week. What finds no room then fills one free
-    /// day as its own session. Items placed fewer times than asked come back per Program.
-    func addOns(
-        _ weeks: [ProgramWeek], into sessions: inout [Weekday: [Prescription]], days: [Weekday], limit: Duration,
-        library: [Exercise.ID: Exercise], crag: Set<Weekday> = []
-    ) -> [(Program.ID, [Prescription])] {
-        let longest = weeks.map(\.spec.items.count).max() ?? 0
-        let turns = (0..<longest).flatMap { k in weeks.filter { k < $0.spec.items.count }.map { ($0, $0.spec.items[k]) }
-        }
-        // Crag days only warm up, so add-ons there would never run.
-        let trained = sessions.keys.sorted().filter { !crag.contains($0) }
-        let free = days.first { sessions[$0] == nil && !crag.contains($0) }
-        var short: [Program.ID: [Prescription]] = [:]
-        var left: [(ProgramWeek, Prescription)] = []
-        for (week, item) in turns {
-            let roomiest = trained.sorted { length(of: sessions[$0]!, library) < length(of: sessions[$1]!, library) }
-            var placed = 0
-            for day in roomiest where placed < week.spec.sessions {
-                guard length(of: sessions[day]! + [item], library) <= limit else { continue }
-                sessions[day]!.append(item)
-                placed += 1
-            }
-            if placed == 0 {
-                left.append((week, item))
-            } else if placed < week.spec.sessions {
-                short[week.id, default: []].append(item)
-            }
-        }
-        for (week, item) in left {
-            if let free, length(of: sessions[free, default: []] + [item], library) <= limit {
-                sessions[free, default: []].append(item)
-                if week.spec.sessions == 1 { continue }
-            }
-            short[week.id, default: []].append(item)
-        }
-        return weeks.compactMap { w in short[w.id].map { (w.id, $0) } }
-    }
-
-    func length(of items: [Prescription], _ library: [Exercise.ID: Exercise]) -> Duration {
-        items.reduce(Duration.zero) { $0 + timing.length(of: $1, exercise: library[$1.exerciseID]) }
     }
 
     /// Consecutive weeks with the same phase name, type and deload flag form one block.

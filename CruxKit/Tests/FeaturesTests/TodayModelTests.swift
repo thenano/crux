@@ -51,6 +51,13 @@ struct TodayModelTests {
             locationID: home.id, start: monday)
     }
 
+    /// Every day at the Gym, which can run the whole program.
+    func atGym(goals: [Goal]? = nil) -> Setup {
+        var s = setup(goals: goals)
+        s.locationID = gym.id
+        return s
+    }
+
     func model(_ setup: Setup, at date: Date? = nil) async -> TodayModel {
         let m = TodayModel(
             setup: setup, programs: [Self.program], store: store, logs: logs, usage: usage,
@@ -279,7 +286,8 @@ struct TodayModelTests {
     @Test func feedbackSeesTheEditableSlotsAndAppliesEditsInOneSave() async {
         let m = await model(setup())
         let context = m.adviceContext(health: false)
-        #expect(context.slots.map(\.id) == ["hang", "pull"] && context.slots[0].name == "Max hang")
+        // Home has no pull-up bar, so Monday's plan leaves pull-ups out.
+        #expect(context.slots.map(\.id) == ["hang"] && context.slots[0].name == "Max hang")
         #expect(context.place == "Home" && context.equipment == ["hangboard"] && context.minutes == 60)
         #expect(context.week.first?.hasPrefix("Mon: ") == true && context.week.first?.contains("Max") == false)
         #expect(context.places == ["Home", "Gym"] && context.dayPlaces[.monday] == "Home")
@@ -559,6 +567,7 @@ struct TodayModelTests {
         var program = Self.program
         program.exercises = [Self.hang, pull]
         var s = setup()
+        s.locationID = gym.id
         let names = { (s: Setup) in
             TodayModel.schedule(s, [program], calendar: Self.calendar).0.weeks[0].sessions[0].items.map(\.exerciseID)
         }
@@ -792,6 +801,7 @@ struct TodayModelTests {
 
     @Test func newClimbersAndTeensWaitForHangboardWork() async {
         var s = setup()
+        s.locationID = gym.id
         #expect(
             TodayModel.schedule(s, [Self.program], calendar: Self.calendar).0.weeks[0].sessions[0].items.map(
                 \.exerciseID) == ["hang", "pull"])
@@ -815,6 +825,7 @@ struct TodayModelTests {
 
     @Test func afterTimeOffTheFirstWeeksStartLighter() {
         var s = setup()
+        s.locationID = gym.id
         s.profile.detrained = true
         let plan = TodayModel.schedule(s, [Self.program], calendar: Self.calendar).0
         #expect(plan.weeks[0].sessions[0].items.map(\.sets) == [1, 1])
@@ -826,7 +837,7 @@ struct TodayModelTests {
     }
 
     @Test func aSpikeOnTheWeekOffersASetLess() async {
-        let m = await model(setup())
+        let m = await model(atGym())
         for k in 1...4 {
             await logs.save(
                 SessionLog(
@@ -857,10 +868,10 @@ struct TodayModelTests {
     }
 
     @Test func feedbackSendsPainExercisesOnlyWhenIncluded() async {
-        let m = await model(setup())
+        let m = await model(atGym())
         #expect(!m.hasHealth && m.adviceContext(health: false).slots.count == 2)
         let care = await model(
-            setup(goals: [Goal(id: UUID(), text: "Finger care", role: .maintenance, programID: Self.program.id)]))
+            atGym(goals: [Goal(id: UUID(), text: "Finger care", role: .maintenance, programID: Self.program.id)]))
         #expect(care.hasHealth && care.adviceContext(health: false).slots.isEmpty)
         #expect(care.adviceContext(health: true).slots.map(\.id) == ["hang", "pull"])
     }
@@ -885,6 +896,7 @@ struct TodayModelTests {
             Goal(id: UUID(), text: "pulls", role: .secondary, programID: pulls.id),
         ])
         s.profile.minutesPerSession = 5
+        s.locationID = gym.id
         let m = TodayModel(
             setup: s, programs: [Self.program, pulls], store: store, logs: logs, usage: usage,
             now: { [monday] in monday },
@@ -898,7 +910,9 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         #expect(TodayModel.reason(.regionLoad(.fingers), minutes: 60) == "Finger load already at its weekly limit")
         #expect(TodayModel.reason(.injury(.fingers), minutes: 60) == "Held back for your finger")
-        #expect(await model(setup()).skipped.isEmpty)
+        #expect(await model(atGym()).skipped.isEmpty)
+        #expect(
+            await model(setup()).skipped == [Skipped(name: "Pull-up", reason: "Can't be done where its days train")])
     }
 
 }

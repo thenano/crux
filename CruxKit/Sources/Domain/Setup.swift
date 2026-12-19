@@ -137,7 +137,7 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     /// Everything the user has at any place they train, household items included.
-    public var equipment: Set<Equipment> { Set(profile.locations.flatMap(\.equipment)).union(Equipment.everyday) }
+    public var equipment: Set<Equipment> { Set(profile.locations.flatMap(\.available)).union(Equipment.everyday) }
 
     /// What a researcher is told about a typed goal: no conditions (health sharing isn't opted into), and the
     /// equipment of every place the user trains.

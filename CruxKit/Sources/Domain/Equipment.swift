@@ -39,6 +39,12 @@ extension Equipment {
         "towel", "rolled-towel", "book", "backpack", "chair",
     ]
 
+    /// What owning `equipment` also gives: a bouldering or spray wall is a climbing wall (ARC, limit bouldering), just
+    /// not a roped one.
+    public static func implied(by equipment: Set<Equipment>) -> Set<Equipment> {
+        equipment.isDisjoint(with: ["bouldering-wall", "spray-wall"]) ? equipment : equipment.union(["climbing-wall"])
+    }
+
     /// Walls, boards and rock: an exercise that only runs on these is climbing.
     public static let climbing: Set<Equipment> = [
         "climbing-wall", "bouldering-wall", "system-board", "spray-wall", "board", "treadwall", "rope-wall",

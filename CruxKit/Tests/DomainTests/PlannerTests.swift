@@ -69,6 +69,29 @@ struct PlannerTests {
         s.plan.weeks[week].sessions.map { $0.items.map(\.exerciseID) }
     }
 
+    @Test func eachDayRunsWhatItsPlaceCanSwappingToAnAlternative() {
+        func onWall(_ id: String, _ wall: Equipment) -> Exercise {
+            Exercise(
+                id: id, name: id, regions: [.fingers], demand: .endurance, mode: .timed,
+                variants: [Variant(equipment: [wall], load: .bodyweight)])
+        }
+        var lead = item("lead")
+        lead.alternatives = ["arc"]
+        let rope = Exercise(
+            id: "lead", name: "lead", regions: [.fingers], demand: .endurance, mode: .timed,
+            variants: [Variant(equipment: ["rope", "climbing-wall"], load: .bodyweight)])
+        let p = program(
+            [phase("p", weeks: 1, items: [lead, item("ladder")])],
+            exercises: [rope, onWall("arc", "climbing-wall"), onWall("ladder", "campus-board")])
+        let gym = Equipment.implied(by: ["bouldering-wall"])
+        let s = planner.schedule(
+            [PlannedProgram(program: p, role: .primary)], days: [.monday], minutesPerSession: 60, start: .distantPast,
+            places: [.monday: gym])
+        #expect(ids(s) == [["arc"]])
+        #expect(s.tradeoffs.map(\.reason) == [.equipment] && s.tradeoffs[0].items.map(\.exerciseID) == ["ladder"])
+        #expect(Equipment.implied(by: ["rope"]) == ["rope"])
+    }
+
     @Test func noProgramsIsEmpty() {
         let s = plan([])
         #expect(s.plan.blocks.isEmpty && s.tradeoffs.isEmpty && s.plan.start == .distantPast && s.library.isEmpty)
