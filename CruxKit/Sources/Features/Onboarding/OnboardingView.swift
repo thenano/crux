@@ -4,6 +4,7 @@ import SwiftUI
 /// Onboarding pages: a progress bar, one question, chips, then Next (or Finish).
 public struct OnboardingView: View {
     @Bindable var model: Onboarding
+    @Environment(\.calendar) var calendar
     let done: (Setup) -> Void
     /// Editing only: leaves without saving.
     let cancel: (() -> Void)?
@@ -126,6 +127,15 @@ public struct OnboardingView: View {
                         tint: Palette.rest, columns: 4, select: model.toggle(light:))
                     Text("Core, mobility and care only: no climbing or finger work.")
                         .font(.footnote).foregroundStyle(Palette.muted)
+                    Text("Usual start").font(.headline).foregroundStyle(Palette.muted)
+                    ForEach(model.days.sorted(), id: \.self) { day in
+                        DatePicker(
+                            day.name, selection: startBinding(day), displayedComponents: .hourAndMinute
+                        )
+                        .tint(Palette.accent)
+                        .target()
+                    }
+                    Text("For reminders and your calendar.").font(.footnote).foregroundStyle(Palette.muted)
                 }
             }
         case .minutes:
@@ -261,6 +271,22 @@ public struct OnboardingView: View {
     }
 
     func peakDate() -> Date { model.peak ?? model.now() }
+
+    /// `day`'s usual start as a time today, for the picker; picking stores it as minutes after midnight.
+    func startBinding(_ day: Weekday) -> Binding<Date> {
+        Binding(
+            get: { Self.time(model.start(on: day), on: model.now(), calendar) },
+            set: { model.choose(start: Self.minutes(of: $0, calendar), on: day) })
+    }
+
+    static func time(_ minutes: Int, on day: Date, _ calendar: Calendar) -> Date {
+        calendar.date(byAdding: .minute, value: minutes, to: calendar.startOfDay(for: day))!
+    }
+
+    static func minutes(of date: Date, _ calendar: Calendar) -> Int {
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        return parts.hour! * 60 + parts.minute!
+    }
 
     static func title(_ page: Onboarding.Page) -> String {
         switch page {

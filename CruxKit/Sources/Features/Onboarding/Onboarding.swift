@@ -51,6 +51,8 @@ public final class Onboarding: Identifiable {
     /// Training days for core, mobility and care only, and their length.
     public private(set) var lightDays: Set<Weekday> = []
     public var lightMinutes = Profile.defaultLightMinutes
+    /// Usual start per training day, minutes after midnight.
+    public private(set) var starts: [Weekday: Int] = [:]
     public var climbFirst = false
     public var detrained = false
     /// Period tracking: nil off; else whether on hormonal contraception.
@@ -115,6 +117,7 @@ public final class Onboarding: Identifiable {
         minutes = setup.profile.minutesPerSession
         lightDays = setup.profile.light
         lightMinutes = setup.profile.lightMinutes ?? Profile.defaultLightMinutes
+        starts = setup.profile.starts ?? [:]
         climbFirst = setup.order.first == .climbing
         peak = setup.peak
         places = setup.profile.locations.map(\.name)
@@ -299,6 +302,9 @@ public final class Onboarding: Identifiable {
 
     public func choose(lightMinutes: Int) { answer { $0.lightMinutes = lightMinutes } }
 
+    public func start(on day: Weekday) -> Int { starts[day] ?? Profile.defaultStart }
+    public func choose(start: Int, on day: Weekday) { answer { $0.starts[day] = start } }
+
     public func toggle(place: String) {
         if let k = places.firstIndex(of: place) {
             places.remove(at: k)
@@ -359,6 +365,7 @@ public final class Onboarding: Identifiable {
         profile.minutesPerSession = minutes
         profile.lightDays = lightDays.intersection(days)
         profile.lightMinutes = lightMinutes
+        profile.starts = starts.filter { days.contains($0.key) }
         profile.locations = locations
         let place = saved?.locationID.flatMap { id in locations.first { $0.id == id } } ?? locations.first
         record(isEditing ? .planEdited : .onboardingFinished)

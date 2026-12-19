@@ -29,6 +29,8 @@ public struct Profile: Hashable, Codable, Sendable {
     /// none.
     public var lightDays: Set<Weekday>?
     public var lightMinutes: Int?
+    /// Usual start per training day, in minutes after midnight. Unset day: `defaultStart`.
+    public var starts: [Weekday: Int]?
 
     public init(
         ageBand: AgeBand, experience: Experience, grades: [Grade], days: Set<Weekday>,
@@ -56,6 +58,12 @@ extension Profile {
     public func minutes(on day: Weekday) -> Int {
         light.contains(day) ? lightMinutes ?? Self.defaultLightMinutes : minutesPerSession
     }
+
+    /// 18:00, when the user hasn't picked a start.
+    public static let defaultStart = 18 * 60
+
+    /// When `day`'s session usually starts, in minutes after midnight.
+    public func start(on day: Weekday) -> Int { starts?[day] ?? Self.defaultStart }
 
     public var fingerGate: FingerGate? {
         ageBand == .under18 ? .growing : experience == .new ? .newClimber : nil

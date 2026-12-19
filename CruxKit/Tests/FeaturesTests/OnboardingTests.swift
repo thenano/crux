@@ -611,4 +611,26 @@ struct OnboardingTests {
         #expect(plain.minutes(on: .wednesday) == Profile.defaultLightMinutes)
     }
 
+    @Test func eachTrainingDayKeepsItsUsualStart() throws {
+        let o = onboarding()
+        o.pick(goal: fingers.id)
+        o.toggle(.tuesday)
+        o.toggle(.saturday)
+        let view = OnboardingView(model: o, done: { _ in }, cancel: {})
+        o.page = .days
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        let binding = view.startBinding(.saturday)
+        #expect(OnboardingView.minutes(of: binding.wrappedValue, view.calendar) == Profile.defaultStart)
+        binding.wrappedValue = OnboardingView.time(9 * 60 + 30, on: .now, view.calendar)
+        o.choose(start: 7 * 60, on: .monday)
+        o.toggle(place: "Gym")
+        let setup = o.finish(now: .now)
+        #expect(setup.profile.starts == [.saturday: 9 * 60 + 30])
+        #expect(setup.profile.start(on: .saturday) == 570 && setup.profile.start(on: .tuesday) == Profile.defaultStart)
+        #expect(Onboarding(editing: setup, programs: [fingers], usage: usage).start(on: .saturday) == 570)
+        var old = setup.profile
+        old.starts = nil
+        #expect(old.start(on: .saturday) == Profile.defaultStart)
+    }
+
 }
