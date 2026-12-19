@@ -5,9 +5,9 @@ import Foundation
 /// window: filler steps run inside it, then the next main step waits out what is left.
 public struct Workout: Equatable, Sendable {
     public enum State: Equatable, Sendable {
-        /// `banked`: work already done before a pause.
         /// Lead-in before the first step, so the user can get on the board.
         case ready(until: Date)
+        /// `banked`: work already done before a pause.
         case working(started: Date, banked: Duration)
         case paused(banked: Duration)
         case resting(until: Date)

@@ -194,13 +194,13 @@ public final class Onboarding: Identifiable {
         record(.onboardingAnswer)
     }
 
-    /// Starts triage for a sore area.
     /// From a "pain logged" row: straight to the pain page, its area picked when it maps to one.
     public func check(pain region: Region) {
         page = .conditions
         if let area = BodyArea(region: region) { pick(area: area) }
     }
 
+    /// Starts triage for a sore area.
     public func pick(area: BodyArea) {
         self.area = area
         question = area.triage

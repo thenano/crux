@@ -35,12 +35,12 @@ public struct Variant: Hashable, Codable, Sendable {
     public static let bodyweight = Self(load: .bodyweight)
 }
 
-/// Exercise from a researched Program.
 /// A session runs its strength part (fingers, lifts, mobility) and its climbing part one after the other, never mixed.
 public enum SessionPart: String, CaseIterable, Codable, Sendable {
     case strength, climbing
 }
 
+/// Exercise from a researched Program.
 public struct Exercise: Identifiable, Hashable, Codable, Sendable {
     public var id: String
     public var name: String

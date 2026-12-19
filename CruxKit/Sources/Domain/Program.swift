@@ -1,6 +1,5 @@
 import Foundation
 
-/// A stage of a Program, e.g. a rehab phase or a strength block.
 /// What a phase trains (Anderson & Anderson: base, strength/power, power endurance, performance), plus rehab and
 /// recovery. Crag days and plan feedback read it; names are for people only.
 public enum PhaseType: String, CaseIterable, Codable, Sendable {
@@ -14,6 +13,7 @@ public enum PhaseType: String, CaseIterable, Codable, Sendable {
     }
 }
 
+/// A stage of a Program, e.g. a rehab phase or a strength block.
 public struct ProgramPhase: Hashable, Codable, Sendable {
     public var name: String
     public var type: PhaseType

@@ -29,7 +29,7 @@ public struct TodayView: View {
             } else {
                 Text("Nothing planned").font(.title.bold()).foregroundStyle(Palette.text)
                 Text(Self.empty(model.needsResearch)).foregroundStyle(Palette.muted)
-                researchRows
+                questionRows
                 Spacer()
             }
         }
@@ -43,7 +43,7 @@ public struct TodayView: View {
         Eyebrow(text: "Today")
         Text(model.trainedToday ? "Done for today" : "Rest day").font(.title.bold()).foregroundStyle(Palette.text)
         Text(Self.next(next)).foregroundStyle(Palette.muted)
-        researchRows
+        questionRows
         Spacer()
         if next.canStart {
             Button(action: anyway(next)) {
@@ -83,7 +83,7 @@ public struct TodayView: View {
         }
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
-        researchRows
+        questionRows
         Button(today.plan.outside ? "Start warm-up" : "Start", action: begin(today))
             .buttonStyle(
                 FillStyle(
@@ -92,8 +92,8 @@ public struct TodayView: View {
             .disabled(!today.canStart)
     }
 
-    /// Typed goals no seed fits, each one tap from its research; first, chronic conditions to ask about.
-    @ViewBuilder var researchRows: some View {
+    /// Rows asking the user something: volume, follow-ups, cycle, rehab steps, new pain, flares, unresearched goals.
+    @ViewBuilder var questionRows: some View {
         if case .sets(let n) = model.volume {
             VStack(alignment: .leading, spacing: Space.s) {
                 Text(Self.why(n, model))

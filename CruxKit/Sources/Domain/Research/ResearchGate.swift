@@ -141,7 +141,6 @@ public enum ResearchGate {
         }
     }
 
-    /// Load bounds; finger hangs at most 60 s.
     /// One continuous hang: the whole time, or one interval hold.
     static func hold(_ dose: Dose) -> Duration? {
         switch dose {
@@ -151,6 +150,7 @@ public enum ResearchGate {
         }
     }
 
+    /// Load bounds; finger hangs at most 60 s.
     static func isSane(_ load: Load, _ dose: Dose) -> Bool {
         if let mm = load.edgeMM {
             guard (6...40).contains(mm) else { return false }

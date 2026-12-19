@@ -367,13 +367,13 @@ public final class WorkoutRunner: Identifiable {
 
     func name(of id: Exercise.ID) -> String { names[id] ?? id }
 
-    /// The last main step before the current one; its recovery is the rest or filler window.
     /// The step whose rest is running: a side switch belongs to the side just done, else the main set's recovery.
     var restOwner: Step? {
         let previous = workout.steps[..<min(workout.index, workout.steps.count)].last
         return previous?.recovery != nil ? previous : mainStep
     }
 
+    /// The last main step before the current one; its recovery is the rest or filler window.
     var mainStep: Step? {
         workout.steps[..<min(workout.index, workout.steps.count)].last { $0.fills == nil }
     }

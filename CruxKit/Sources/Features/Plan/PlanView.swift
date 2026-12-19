@@ -1,8 +1,6 @@
 import Domain
 import SwiftUI
 
-/// Plan tab: every block as a tile, any week stepped with ‹ ›, each day a short focus and its minutes. A day opens
-/// as a sheet with its two parts. Edit plan reopens the setup.
 /// An exercise the planner couldn't fit this week, the goal it's for, and why.
 public struct Skipped: Hashable, Sendable {
     public let goal: String
@@ -10,6 +8,8 @@ public struct Skipped: Hashable, Sendable {
     public let reason: String
 }
 
+/// Plan tab: every block as a tile, any week stepped with ‹ ›, each day a short focus and its minutes. A day opens
+/// as a sheet with its two parts. Edit plan reopens the setup.
 public struct PlanView: View {
     let week: PlanWeek?
     let openDay: Weekday?
@@ -204,13 +204,13 @@ public struct PlanView: View {
         }
     }
 
-    /// A block: the current one outlined in lime, recovery in blue, the one on screen filled.
     /// "wk 1–3".
     static func weeks(_ stage: PlanWeek.Stage) -> String {
         let last = stage.first + stage.weeks
         return stage.weeks == 1 ? "wk \(last)" : "wk \(stage.first + 1)–\(last)"
     }
 
+    /// A block: the current one outlined in lime, recovery in blue, the one on screen filled.
     static func tile(_ stage: PlanWeek.Stage) -> some View {
         VStack(alignment: .leading, spacing: Space.xs) {
             Text(split(stage.name).label).font(.subheadline.weight(.semibold)).lineLimit(1)
