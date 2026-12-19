@@ -36,8 +36,6 @@ public struct PlanWeek: Equatable, Sendable {
     /// The week on screen, from 0 over the whole plan, of `total`.
     public let index: Int
     public let total: Int
-    /// The week on screen is this week.
-    public let isCurrent: Bool
     public let days: [Day]
     public let stages: [Stage]
 
@@ -55,7 +53,6 @@ public struct PlanWeek: Equatable, Sendable {
         deload = block.deload
         self.index = index
         total = weeks.count
-        isCurrent = index == now.index
         let dateOf = { plan.date(week: index, day: $0, calendar: calendar) }
         days = Weekday.allCases.map { day in
             let session = week.sessions.first { $0.day == day }

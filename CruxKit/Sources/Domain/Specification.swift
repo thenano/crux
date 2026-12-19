@@ -28,11 +28,6 @@ extension Specification where Candidate == Exercise {
         }
     }
 
-    /// Some variant is doable with this equipment.
-    public static func available(with equipment: Set<Equipment>) -> Self {
-        Self { $0.variant(with: equipment) != nil }
-    }
-
     /// Loads no injured region, unless it is rehab or mobility work. Doesn't rely on the model's contraindications.
     public static func spares(_ injured: Set<Region>) -> Self {
         Self { $0.regions.isDisjoint(with: injured) || $0.demand.isTissueDosed }

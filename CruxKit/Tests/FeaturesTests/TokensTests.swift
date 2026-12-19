@@ -19,7 +19,7 @@ struct TokensTests {
     }
 
     @Test func spacingScaleAscends() {
-        let scale = [Space.xs, Space.s, Space.m, Space.l, Space.xl, Space.xxl]
+        let scale = [Space.xs, Space.s, Space.m, Space.l, Space.xl]
         #expect(scale == scale.sorted())
         #expect(Radius.s < Radius.m && Radius.m < Radius.l)
     }

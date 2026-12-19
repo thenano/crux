@@ -49,7 +49,6 @@ public enum Handoff {
     /// skip verification, review or the gate.
     public struct Pending: PastedResearch {
         let program: Program
-        public var goal: String { program.goal }
 
         public func reviewPrompt() throws -> String {
             try Handoff.reviewPrompt(self)

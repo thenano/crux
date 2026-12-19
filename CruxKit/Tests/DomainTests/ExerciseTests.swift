@@ -58,18 +58,13 @@ struct ExerciseTests {
 struct SpecificationTests {
     let all = [Fixture.maxHang, Fixture.pushUp]
 
-    @Test func availableNeedsSomeVariant() {
-        #expect(all.filter(.available(with: [])).map(\.id) == ["push-up"])
-        #expect(all.filter(.available(with: ["hangboard", "mat"])).count == 2)
-    }
-
     @Test func safeDropsContraindicated() {
         #expect(all.filter(.safe(with: [.fingers])).map(\.id) == ["push-up"])
         #expect(all.filter(.safe(with: [.legs])).count == 2)
     }
 
     @Test func composes() {
-        #expect(all.filter(.safe(with: [.fingers]) && .available(with: [])).map(\.id) == ["push-up"])
-        #expect(all.filter(.safe(with: []) && .available(with: [])).count == 1)
+        #expect(all.filter(.safe(with: []) && .isolatesFingers).map(\.id) == ["max-hang"])
+        #expect(all.filter(.safe(with: [.fingers]) && .isolatesFingers).isEmpty)
     }
 }

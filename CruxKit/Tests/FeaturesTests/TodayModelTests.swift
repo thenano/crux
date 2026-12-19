@@ -361,7 +361,7 @@ struct TodayModelTests {
         let total = m.week!.total
         #expect(m.step(-1) == nil && m.week?.index == 0)
         await m.step(1)?.value
-        #expect(m.week?.index == 1 && !m.week!.isCurrent)
+        #expect(m.week?.index == 1)
         await m.show(stage: m.week!.stages.count - 1)?.value
         #expect(m.week?.index == m.week!.stages.last!.first)
         await m.refresh()

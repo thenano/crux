@@ -53,7 +53,7 @@ struct PlanWeekTests {
         let wednesday = monday.addingTimeInterval(9 * 86_400)
         let week = PlanWeek(
             plan: plan, at: wednesday, done: [a.id], built: Self.built([:]), calendar: Self.calendar)!
-        #expect(week.block == "Strength" && !week.deload && week.index == 1 && week.total == 4 && week.isCurrent)
+        #expect(week.block == "Strength" && !week.deload && week.index == 1 && week.total == 4)
         #expect(week.days.map(\.focus) == ["Max hangs", nil, nil, "Pull-up", nil, nil, nil])
         #expect(week.days[0].extra == "pull-up" && week.days[0].minutes == 20 && week.days[3].extra.isEmpty)
         #expect(week.days[0].date == Self.calendar.startOfDay(for: monday).addingTimeInterval(7 * 86_400))
@@ -101,7 +101,7 @@ struct PlanWeekTests {
         let (plan, _, _) = plan()
         let last = PlanWeek(
             plan: plan, showing: 3, at: monday, done: [], built: Self.built([:]), calendar: Self.calendar)!
-        #expect(last.block == "Deload" && last.deload && last.index == 3 && !last.isCurrent)
+        #expect(last.block == "Deload" && last.deload && last.index == 3)
         #expect(last.days.allSatisfy { !$0.today } && last.stages.map(\.shown) == [false, true])
         let clamped = PlanWeek(
             plan: plan, showing: 9, at: monday, done: [], built: Self.built([:]), calendar: Self.calendar)!

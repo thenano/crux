@@ -58,7 +58,7 @@ struct ClaudeResearchTests {
         #expect(prompt.contains(Prompts.research) && prompt.contains(Schemas.program))
         let pasted = "Here you go:\n```json\n\(AIFixture.programJSON)\n```"
         let pending = try await Handoff.program(fromPasted: pasted, id: Self.id, verifier: Verifies())
-        #expect(pending.goal == "Tennis elbow")
+        #expect(pending.program.goal == "Tennis elbow")
         #expect(pending.program.sources.allSatisfy { $0.verification == .resolved })
         #expect(try Handoff.reviewPrompt(pending).contains(Schemas.review))
         let review = AIFixture.reviewJSON.replacingOccurrences(of: #"["moderate","bogus"]"#, with: #"["moderate"]"#)
