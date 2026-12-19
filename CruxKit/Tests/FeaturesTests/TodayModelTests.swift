@@ -908,7 +908,6 @@ struct TodayModelTests {
             week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
             change: { _ in }, skipped: skipped, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
-        #expect(TodayModel.reason(.regionLoad(.fingers), minutes: 60) == "Finger load already at its weekly limit")
         #expect(TodayModel.reason(.injury(.fingers), minutes: 60) == "Held back for your finger")
         #expect(await model(atGym()).skipped.isEmpty)
         #expect(

@@ -365,7 +365,6 @@ public final class TodayModel {
     static func reason(_ reason: Tradeoff.Reason, minutes: Int) -> String {
         switch reason {
         case .time: "No room in \(minutes) min sessions"
-        case .regionLoad(let region): "\(area(region)) load already at its weekly limit"
         case .injury(let region): "Held back for your \(area(region).lowercased())"
         case .equipment: "Can't be done where its days train"
         }
@@ -404,7 +403,7 @@ public final class TodayModel {
         if volume == nil, setup.sets > -VolumeRule.limit, let at = plan.position(at: now(), calendar: calendar) {
             let start = calendar.date(byAdding: .day, value: at.index * 7, to: calendar.startOfDay(for: plan.start))!
             if setup.volumeAsked < start {
-                spikes = RegionBudget().spikes(
+                spikes = RegionLoad().spikes(
                     plan.weeks[at.index], logs: all, library: library, start: start, calendar: calendar)
                 volume = spikes.isEmpty ? nil : .sets(setup.sets - 1)
             }

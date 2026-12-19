@@ -16,8 +16,6 @@ public struct Tradeoff: Hashable, Sendable {
     public enum Reason: Hashable, Sendable {
         /// No day had room in the session length.
         case time
-        /// The week's hard sets on this region were already at the limit.
-        case regionLoad(Region)
         /// Contraindicated while this region is injured.
         case injury(Region)
         /// Neither it nor an alternative runs with the equipment where its days train.
@@ -55,7 +53,7 @@ public struct Planner: Sendable {
 
     public func schedule(
         _ goals: [PlannedProgram], days: Set<Weekday>, minutesPerSession: Int, start: Date,
-        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = [], weeks: Int? = nil,
+        conditions: Set<Region> = [], weeks: Int? = nil,
         cragDays: Set<Weekday> = [], places: [Weekday: Set<Equipment>] = [:]
     ) -> Schedule {
         let byRole = goals.enumerated().sorted { ($0.element.role, $0.offset) < ($1.element.role, $1.offset) }
@@ -74,10 +72,7 @@ public struct Planner: Sendable {
                     ProgramWeek(planned, leadSpec.deload ? Self.deload(of: $0) : $0)
                 }
             }
-            let allotted = Self.allot(weekly, library: library, budget: budget, conditions: conditions)
-            tradeoffs += allotted.over.map {
-                Tradeoff(week: index, programID: $0.program, items: $0.items, reason: .regionLoad($0.region))
-            }
+            let allotted = Self.allot(weekly, library: library, conditions: conditions)
             tradeoffs += allotted.unsafe.map {
                 Tradeoff(week: index, programID: $0.program, items: $0.items, reason: .injury($0.region))
             }
@@ -113,40 +108,26 @@ public struct Planner: Sendable {
 
     struct Allotment {
         var kept: [ProgramWeek] = []
-        var over: [(program: Program.ID, region: Region, items: [Prescription])] = []
         var unsafe: [(program: Program.ID, region: Region, items: [Prescription])] = []
     }
 
-    /// In priority order: drops items already planned this week (merged movements), moves items contraindicated by an
-    /// injured region into `unsafe`, and items that would push a region past its weekly limit into `over`.
+    /// In priority order: drops items already planned this week (merged movements) and moves items contraindicated by
+    /// an injured region into `unsafe`.
     static func allot(
-        _ weekly: [ProgramWeek], library: [Exercise.ID: Exercise], budget: RegionBudget,
-        conditions: Set<Region>
+        _ weekly: [ProgramWeek], library: [Exercise.ID: Exercise], conditions: Set<Region>
     ) -> Allotment {
         var result = Allotment()
-        var load: [Region: Double] = [:]
         var seen: Set<Exercise.ID> = []
         for var week in weekly {
             var kept: [Prescription] = []
-            var over: [Region: [Prescription]] = [:]
             var unsafe: [Region: [Prescription]] = [:]
             for item in week.spec.items where seen.insert(item.exerciseID).inserted {
                 if let region = library[item.exerciseID]?.contraindications.intersection(conditions).min() {
                     unsafe[region, default: []].append(item)
-                    continue
-                }
-                let perSession = library[item.exerciseID].map { budget.load(of: item, exercise: $0) } ?? [:]
-                let added = perSession.mapValues { $0 * Double(week.spec.sessions) }
-                if let region = added.keys.sorted().first(where: {
-                    load[$0, default: 0] + added[$0]! > budget.limit(for: $0, conditions: conditions)
-                }) {
-                    over[region, default: []].append(item)
                 } else {
-                    for (region, sets) in added { load[region, default: 0] += sets }
                     kept.append(item)
                 }
             }
-            result.over += over.keys.sorted().map { (week.id, $0, over[$0]!) }
             result.unsafe += unsafe.keys.sorted().map { (week.id, $0, unsafe[$0]!) }
             week.spec.items = kept
             result.kept.append(week)

@@ -31,11 +31,11 @@ struct PlannerTests {
 
     func plan(
         _ goals: [(Program, GoalRole)], days: Set<Weekday> = [.monday], minutes: Int = 60,
-        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = [], crag: Set<Weekday> = []
+        conditions: Set<Region> = [], crag: Set<Weekday> = []
     ) -> Schedule {
         planner.schedule(
             goals.map { PlannedProgram(program: $0.0, role: $0.1) }, days: days, minutesPerSession: minutes,
-            start: .distantPast, budget: budget, conditions: conditions, cragDays: crag)
+            start: .distantPast, conditions: conditions, cragDays: crag)
     }
 
     func days(_ s: Schedule) -> [Weekday] { s.plan.weeks[0].sessions.map(\.day) }
@@ -296,25 +296,13 @@ struct PlannerTests {
         #expect(s.library["plank-2"]?.name == "Copenhagen side bridge")
     }
 
-    @Test func regionBudgetTradesOffTheLowerRole() {
+    @Test func noRegionIsCappedTheUserDosesByFeel() {
         let fingers = exercise("hang", regions: [.fingers])
         let more = exercise("pinch", regions: [.fingers])
-        let send = program([phase("Send", weeks: 1, items: [item("hang", sets: 8)])], exercises: [fingers])
-        let extra = program([phase("Extra", weeks: 1, items: [item("pinch", sets: 4)])], exercises: [more])
-        let budget = RegionBudget(hardSetsPerWeek: [.fingers: 10])
-        let both = program(
-            [phase("Both", weeks: 1, items: [item("hang", sets: 4), item("pinch", sets: 4)])],
-            exercises: [fingers, more])
-        #expect(plan([(both, .primary)], budget: budget).tradeoffs.isEmpty)
-        let s = plan([(send, .primary), (extra, .secondary)], budget: budget)
-        #expect(ids(s) == [["hang"]])
-        #expect(s.tradeoffs.map(\.reason) == [.regionLoad(.fingers)])
-        #expect(
-            plan([(send, .primary), (extra, .secondary)], budget: budget, conditions: [.fingers]).tradeoffs.count == 1)
-        #expect(
-            plan([(send, .primary)], budget: budget, conditions: [.fingers]).tradeoffs.map(\.reason) == [
-                .regionLoad(.fingers)
-            ])
+        let send = program([phase("Send", weeks: 1, items: [item("hang", sets: 30)])], exercises: [fingers])
+        let extra = program([phase("Extra", weeks: 1, items: [item("pinch", sets: 20)])], exercises: [more])
+        let s = plan([(send, .primary), (extra, .secondary)], minutes: 120)
+        #expect(ids(s) == [["hang", "pinch"]] && s.tradeoffs.isEmpty)
     }
 
     @Test func contraindicatedWorkLeavesWhileItsRegionIsLimited() {
@@ -328,17 +316,11 @@ struct PlannerTests {
     }
 
     @Test func hardSetsWeighByDemand() {
-        let budget = RegionBudget()
+        let budget = RegionLoad()
         func load(_ demand: Demand) -> Double {
             budget.load(of: item("x", sets: 4), exercise: exercise("x", demand: demand))[.core] ?? 0
         }
         #expect(load(.strength) == 4 && load(.endurance) == 2 && load(.rehab) == 2 && load(.mobility) == 0)
-    }
-
-    @Test func fingersHaveALowerLimitAndConditionsLowerIt() {
-        let budget = RegionBudget()
-        #expect(budget.limit(for: .fingers, conditions: []) == 40 && budget.limit(for: .legs, conditions: []) == 60)
-        #expect(budget.limit(for: .fingers, conditions: [.fingers]) == 24)
     }
 
     @Test func movementsMatchOnRegionsDemandModeAndName() {

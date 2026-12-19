@@ -40,7 +40,7 @@ struct LoadSpikeTests {
     }
 
     @Test func flagsRegionsPlannedWellAboveRecentLoad() {
-        let budget = RegionBudget()
+        let budget = RegionLoad()
         #expect(
             budget.spikes(
                 week(10), logs: logs(weeks: 1, setsPerWeek: 2), library: library, start: start, calendar: calendar
@@ -54,6 +54,6 @@ struct LoadSpikeTests {
                 week(14), logs: logs(weeks: 2, setsPerWeek: 10), library: library, start: start, calendar: calendar)
                 == [.fingers]
         )
-        #expect(RegionBudget.weight(.mobility) == 0 && RegionBudget.weight(.rehab) == 0.5)
+        #expect(RegionLoad.weight(.mobility) == 0 && RegionLoad.weight(.rehab) == 0.5)
     }
 }

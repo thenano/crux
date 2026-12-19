@@ -4,7 +4,7 @@ import Foundation
 public enum Demand: String, CaseIterable, Codable, Sendable {
     case neural, strength, power, endurance, hypertrophy, mobility, rehab
 
-    /// Full hard sets for load budgets, and what a weak day or the finger gate lightens.
+    /// Full hard sets for load-spike warnings, and what a weak day or the finger gate lightens.
     public var isIntense: Bool { [.neural, .strength, .power, .hypertrophy].contains(self) }
     /// Dosed for the tissue, not the day: readiness and load rules leave it alone.
     public var isTissueDosed: Bool { [.rehab, .mobility].contains(self) }
