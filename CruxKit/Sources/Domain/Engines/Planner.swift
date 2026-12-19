@@ -16,6 +16,8 @@ public struct Tradeoff: Hashable, Sendable {
     public enum Reason: Hashable, Sendable {
         /// No day had room in the session length.
         case time
+        /// More sessions a week than there are training days to take them.
+        case days
         /// Contraindicated while this region is injured.
         case injury(Region)
         /// Neither it nor an alternative runs with the equipment where its days train.
@@ -82,7 +84,7 @@ public struct Planner: Sendable {
                 light: light.subtracting(cragDays), lightMinutes: lightMinutes)
             let placed = placer.place(
                 allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted())
-            tradeoffs += placed.unplaced.map { Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .time) }
+            tradeoffs += placed.unplaced.map { Tradeoff(week: index, programID: $0.0, items: $0.1, reason: $0.2) }
             tradeoffs += placer.missing.map {
                 Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .equipment)
             }

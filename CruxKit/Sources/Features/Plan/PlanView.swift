@@ -3,8 +3,9 @@ import SwiftUI
 
 /// Plan tab: every block as a tile, any week stepped with ‹ ›, each day a short focus and its minutes. A day opens
 /// as a sheet with its two parts. Edit plan reopens the setup.
-/// An exercise the planner couldn't fit this week, and why.
+/// An exercise the planner couldn't fit this week, the goal it's for, and why.
 public struct Skipped: Hashable, Sendable {
+    public let goal: String
     public let name: String
     public let reason: String
 }
@@ -142,14 +143,26 @@ public struct PlanView: View {
     @ViewBuilder var skippedRows: some View {
         if !skipped.isEmpty {
             Eyebrow(text: "Didn't fit this week", tint: Palette.muted)
-            ForEach(skipped, id: \.self) { item in
-                VStack(alignment: .leading, spacing: Space.xs) {
-                    Text(item.name).foregroundStyle(Palette.text)
-                    Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
+            ForEach(Self.byGoal(skipped), id: \.goal) { group in
+                VStack(alignment: .leading, spacing: Space.s) {
+                    Text(group.goal).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.muted)
+                    ForEach(group.items, id: \.self) { item in
+                        VStack(alignment: .leading, spacing: Space.xs) {
+                            Text(item.name).foregroundStyle(Palette.text)
+                            Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityElement(children: .combine)
+                    }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityElement(children: .combine)
             }
+        }
+    }
+
+    /// Skipped work by goal, in the order goals first appear.
+    static func byGoal(_ skipped: [Skipped]) -> [(goal: String, items: [Skipped])] {
+        skipped.map(\.goal).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }.map { goal in
+            (goal, skipped.filter { $0.goal == goal })
         }
     }
 

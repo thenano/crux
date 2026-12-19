@@ -70,7 +70,7 @@ struct Placement {
     /// crag day left empty still gets the lead's session to warm up from. Empty days are left out.
     mutating func place(
         _ allotted: [Planner.ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday]
-    ) -> (sessions: [(Weekday, [Prescription])], unplaced: [(Program.ID, [Prescription])]) {
+    ) -> (sessions: [(Weekday, [Prescription])], unplaced: [(Program.ID, [Prescription], Tradeoff.Reason)]) {
         let off = days.filter { !crag.contains($0) }
         let full = off.filter { !light.contains($0) }
         let easy = off.filter(light.contains)
@@ -82,7 +82,7 @@ struct Placement {
             ? Planner.spread(leadSessions, over: full)
             : full + Planner.spread(leadSessions - full.count, over: outside.isEmpty ? easy : outside)
         for day in leadDays { sessions[day] = adding(leadItems, of: lead, to: [], on: day) }
-        var unplaced: [(Program.ID, [Prescription])] = []
+        var unplaced: [(Program.ID, [Prescription], Tradeoff.Reason)] = []
         let others = allotted.filter { $0.id != lead && !$0.spec.items.isEmpty }
         for week in others where week.role != .accessory {
             let spec = week.spec
@@ -91,17 +91,23 @@ struct Placement {
             var candidates = Planner.spread(spec.sessions, over: first)
             candidates += (first + outside).filter { !candidates.contains($0) }
             var placed = 0
+            var full = false
             for day in candidates where placed < spec.sessions {
                 let current = sessions[day, default: []]
                 // Care always lands, over the session length if need be.
                 guard week.role.isHealth || length(of: current + runnable(spec.items, on: day).kept) <= limit(day)
-                else { continue }
+                else {
+                    full = true
+                    continue
+                }
                 sessions[day] = adding(spec.items, of: week.id, to: current, on: day)
                 placed += 1
             }
-            unplaced += Array(repeating: (week.id, spec.items), count: spec.sessions - placed)
+            unplaced += Array(repeating: (week.id, spec.items, full ? .time : .days), count: spec.sessions - placed)
         }
-        unplaced += addOns(others.filter { $0.role == .accessory }, into: &sessions, days: off + outside)
+        unplaced += addOns(others.filter { $0.role == .accessory }, into: &sessions, days: off + outside).map {
+            ($0.0, $0.1, .time)
+        }
         climbEveryWallDay(full, from: allotted, into: &sessions)
         for day in outside where sessions[day] == nil && !leadItems.isEmpty { sessions[day] = leadItems }
         return (

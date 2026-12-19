@@ -905,15 +905,23 @@ struct TodayModelTests {
             calendar: Self.calendar)
         await m.refresh()
         let skipped = m.skipped
-        #expect(skipped == [Skipped(name: "Inverted row", reason: "No room in 5 min sessions")])
+        #expect(skipped == [Skipped(goal: "pulls", name: "Inverted row", reason: "No room in 5 min sessions")])
         let view = PlanView(
             week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
             change: { _ in }, skipped: skipped, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         #expect(TodayModel.reason(.injury(.fingers), minutes: 60) == "Held back for your finger")
-        #expect(await model(atGym()).skipped.isEmpty)
+        #expect(TodayModel.reason(.days, minutes: 60) == "More sessions than training days")
+        let a = Skipped(goal: "a", name: "x", reason: "")
+        let b = Skipped(goal: "b", name: "y", reason: "")
         #expect(
-            await model(setup()).skipped == [Skipped(name: "Pull-up", reason: "Can't be done where its days train")])
+            PlanView.byGoal([a, b, a]).map(\.goal) == ["a", "b"] && PlanView.byGoal([a, b, a])[0].items.count == 2)
+        #expect(await model(atGym()).skipped.isEmpty)
+        #expect(await model(setup(goals: [])).skipped.isEmpty)
+        #expect(
+            await model(setup()).skipped == [
+                Skipped(goal: "fingers", name: "Pull-up", reason: "Can't be done where its days train")
+            ])
     }
 
     @Test func careAlwaysLandsAtFullDoseAndIsTagged() async throws {

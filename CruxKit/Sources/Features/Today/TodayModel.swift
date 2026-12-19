@@ -354,14 +354,18 @@ public final class TodayModel {
     public var skipped: [Skipped] {
         guard let week else { return [] }
         var seen: Set<Skipped> = []
-        return tradeoffs.filter { $0.week == week.index }.flatMap { tradeoff in
-            tradeoff.items.map {
-                Skipped(
-                    name: Self.name($0.exerciseID, in: programs),
-                    reason: Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession))
-            }
+        let goals = setup.goals.reduce(into: [Program.ID: String]()) { goals, goal in
+            if let id = goal.programID, goals[id] == nil { goals[id] = goal.text }
         }
-        .filter { seen.insert($0).inserted }
+        return tradeoffs.filter { $0.week == week.index }.compactMap { t in goals[t.programID].map { (t, $0) } }
+            .flatMap { tradeoff, goal in
+                tradeoff.items.map {
+                    Skipped(
+                        goal: goal, name: Self.name($0.exerciseID, in: programs),
+                        reason: Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession))
+                }
+            }
+            .filter { seen.insert($0).inserted }
     }
 
     static func reason(_ reason: Tradeoff.Reason, minutes: Int) -> String {
@@ -369,6 +373,7 @@ public final class TodayModel {
         case .time: "No room in \(minutes) min sessions"
         case .injury(let region): "Held back for your \(area(region).lowercased())"
         case .equipment: "Can't be done where its days train"
+        case .days: "More sessions than training days"
         }
     }
 
