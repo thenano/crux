@@ -28,7 +28,7 @@ public final class TodayModel {
     /// The Plan tab's week on screen.
     public internal(set) var week: PlanWeek?
     /// Work the planner couldn't fit, by week.
-    internal(set) var tradeoffs: [Tradeoff] = []
+    var tradeoffs: [Tradeoff] = []
     /// The Plan tab's week on screen, over the whole plan; nil follows this week.
     var shownWeek: Int?
     var done: Set<Session.ID> { Set(logged.keys) }

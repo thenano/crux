@@ -138,6 +138,11 @@ struct PlannerTests {
             ],
             into: &sessions)
         #expect(sessions == [.tuesday: []])
+        let wallDay = Placement(
+            library: [:], timing: SessionTiming(), minutes: 60, crag: [], places: [.monday: ["bouldering-wall"]])
+        var empty: [Weekday: [Prescription]] = [.monday: []]
+        wallDay.climbEveryWallDay([.monday], from: [], into: &empty)
+        #expect(empty == [.monday: []] && wallDay.climbs(nil))
     }
 
     @Test func noProgramsIsEmpty() {

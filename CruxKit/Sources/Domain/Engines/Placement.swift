@@ -121,14 +121,16 @@ struct Placement {
         _ days: [Weekday], from allotted: [Planner.ProgramWeek], into sessions: inout [Weekday: [Prescription]]
     ) {
         let climbing = allotted.flatMap(\.spec.items).filter { library[$0.exerciseID]?.part == .climbing }
-        for day in days {
-            guard let available = places[day], let today = sessions[day],
-                !available.isDisjoint(with: Equipment.climbing),
-                !today.contains(where: { library[$0.exerciseID]?.part == .climbing }),
-                let climb = runnable(climbing, on: day).kept.first
-            else { continue }
-            sessions[day] = today + [climb]
+        for day in days where atWall(day) && !climbs(sessions[day]) {
+            if let climb = runnable(climbing, on: day).kept.first { sessions[day]!.append(climb) }
         }
+    }
+
+    func atWall(_ day: Weekday) -> Bool { places[day].map { !$0.isDisjoint(with: Equipment.climbing) } ?? false }
+
+    /// No session (nothing to add to) counts as climbing.
+    func climbs(_ session: [Prescription]?) -> Bool {
+        session.map { $0.contains { library[$0.exerciseID]?.part == .climbing } } ?? true
     }
 
     /// Accessories (base strength, mobility) go in one item at a time, taking turns across Programs so each area gets
