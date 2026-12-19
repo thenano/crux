@@ -87,7 +87,7 @@ public struct PlanView: View {
                     }
                     .scrollTargetLayout()
                 }
-                .scrollPosition(id: .constant(Self.shown(week)), anchor: .center)
+                .scrollPosition(id: .constant(Self.shown(week)))
                 header(week)
                 if let note {
                     Label(note, systemImage: "hand.raised").font(.subheadline).foregroundStyle(Palette.muted)
