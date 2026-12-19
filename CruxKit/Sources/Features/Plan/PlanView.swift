@@ -184,7 +184,7 @@ public struct PlanView: View {
 
     /// Skipped work by goal, in the order goals first appear.
     static func byGoal(_ skipped: [Skipped]) -> [(goal: String, items: [Skipped])] {
-        skipped.map(\.goal).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }.map { goal in
+        skipped.map(\.goal).uniqued().map { goal in
             (goal, skipped.filter { $0.goal == goal })
         }
     }

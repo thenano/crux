@@ -53,9 +53,7 @@ public struct PlanContext: Sendable {
     /// The safety gate: an edit survives only if it names what the user could pick by hand.
     /// The allowed edits, each once, in order.
     public func gate(_ edits: [PlanEdit]) -> [PlanEdit] {
-        edits.reduce(into: []) { kept, edit in
-            if allows(edit) && !kept.contains(edit) { kept.append(edit) }
-        }
+        edits.filter(allows).uniqued()
     }
 
     public func allows(_ edit: PlanEdit) -> Bool {
@@ -76,6 +74,8 @@ public struct PlanContext: Sendable {
 public struct PlanAdvice: Equatable, Sendable {
     public static let maxEdits = 10
     public static let maxCharacters = 20_000
+    /// Longest feedback read; the rest is dropped.
+    public static let maxFeedback = 2_000
     /// Notes kept from "unsupported", and their length.
     static let maxNotes = 5
     static let maxNoteLength = 200
@@ -108,8 +108,7 @@ public struct PlanAdvice: Equatable, Sendable {
     /// Decodes a pasted reply (code fences and chatter ignored) and keeps what `context` allows.
     public static func decode(_ text: String, context: PlanContext) throws(Failure) -> PlanAdvice {
         guard text.count <= maxCharacters else { throw .tooLong }
-        guard let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start < end,
-            let raw = try? JSONDecoder().decode(Raw.self, from: Data(text[start...end].utf8))
+        guard let json = text.outermostJSONObject, let raw = try? JSONDecoder().decode(Raw.self, from: Data(json.utf8))
         else { throw .unreadable }
         let parsed = raw.edits.prefix(maxEdits).map(edit)
         let kept = context.gate(parsed.compactMap(\.self))
@@ -149,7 +148,7 @@ public struct PlanAdvice: Equatable, Sendable {
             You adjust a climbing training plan. The athlete says what's off; reply with edits the app can apply.
 
             Athlete's feedback:
-            \(feedback)
+            \(feedback.prefix(maxFeedback))
 
             This week\(context.block.map { " (a \($0.title) block)" } ?? ""):
             \(context.week.joined(separator: "\n"))

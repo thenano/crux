@@ -41,25 +41,17 @@ public struct CrossrefVerifier: SourceVerifier {
             return .retracted
         }
         let year = work.issued?.dateParts.first?.first
-        let cited = Set(source.authors.flatMap(words))
+        let cited = Set(source.authors.flatMap { $0.words() })
         let authorMatches =
             source.authors.isEmpty
-            || (work.author ?? []).contains { $0.family.map { !cited.isDisjoint(with: words($0)) } ?? false }
+            || (work.author ?? []).contains { $0.family.map { !cited.isDisjoint(with: $0.words()) } ?? false }
         let matches =
             similarity(title, source.title) >= 0.6 && year.map { abs($0 - source.year) <= 1 } == true && authorMatches
         return matches ? .resolved : .mismatch
     }
 
-    static func words(_ s: String) -> Set<Substring> {
-        Set(s.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }))
-    }
-
     /// Jaccard similarity of lowercase word sets.
-    static func similarity(_ a: String, _ b: String) -> Double {
-        let (x, y) = (words(a), words(b))
-        guard !x.isEmpty || !y.isEmpty else { return 0 }
-        return Double(x.intersection(y).count) / Double(x.union(y).count)
-    }
+    static func similarity(_ a: String, _ b: String) -> Double { a.words().jaccard(b.words()) }
 
     struct Envelope: Decodable {
         let message: Work

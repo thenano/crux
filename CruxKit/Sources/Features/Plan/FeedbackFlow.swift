@@ -45,7 +45,7 @@ public final class FeedbackFlow: Identifiable {
 
     public func ask() async {
         guard canAsk else { return }
-        let words = String(text.prefix(2_000))
+        let words = String(text.prefix(PlanAdvice.maxFeedback))
         let rules = RuleAdvisor().advise(words, context: context(true))
         if !rules.isEmpty {
             sent = true
@@ -72,7 +72,7 @@ public final class FeedbackFlow: Identifiable {
     func handoff() {
         let shared = health && includeHealth
         sent = shared
-        stage = .copy(PlanAdvice.prompt(feedback: String(text.prefix(2_000)), context: context(shared)))
+        stage = .copy(PlanAdvice.prompt(feedback: text, context: context(shared)))
     }
 
     public func copied() { stage = .paste }

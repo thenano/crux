@@ -176,7 +176,7 @@ public final class Onboarding: Identifiable {
     }
 
     public func toggle(side: SideGoal) {
-        if sides.remove(side) == nil { sides.insert(side) }
+        sides.toggle(side)
         record(.onboardingSideGoal)
     }
 
@@ -227,7 +227,7 @@ public final class Onboarding: Identifiable {
     }
 
     public func toggle(flag: RedFlag) {
-        if flags.remove(flag) == nil { flags.insert(flag) }
+        flags.toggle(flag)
         record(.onboardingAnswer)
     }
 
@@ -284,14 +284,14 @@ public final class Onboarding: Identifiable {
     public func choose(peak: Date) { answer { $0.peak = peak } }
 
     public func toggle(_ day: Weekday) {
-        if days.remove(day) == nil { days.insert(day) }
+        days.toggle(day)
         lightDays.formIntersection(days)
         record(.onboardingAnswer)
     }
 
     /// A training day goes light (core, mobility, care) or back to full.
     public func toggle(light day: Weekday) {
-        if lightDays.remove(day) == nil { lightDays.insert(day) }
+        lightDays.toggle(day)
         record(.onboardingAnswer)
     }
 

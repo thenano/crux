@@ -10,8 +10,8 @@ public struct ProgramMatch: Sendable {
     }
 
     public func matches(_ text: String) -> [Program] {
-        let wanted = Self.words(text)
-        return programs.map { ($0, Self.words($0.goal).intersection(wanted).count) }
+        let wanted = text.words(stemmed: true).subtracting(Self.ignored)
+        return programs.map { ($0, $0.goal.words(stemmed: true).intersection(wanted).count) }
             .enumerated()
             .filter { $0.element.1 > 0 }
             .sorted { ($1.element.1, $0.offset) < ($0.element.1, $1.offset) }
@@ -23,14 +23,4 @@ public struct ProgramMatch: Sendable {
         "a", "an", "and", "the", "for", "of", "on", "to", "in", "my", "with", "at", "or", "i", "want",
         "climb", "climbing", "climber", "sport", "rehab", "return", "training", "plan", "pain", "fun", "get",
     ]
-
-    /// Lower-cased words without apostrophes or a plural "s".
-    static func words(_ text: String) -> Set<String> {
-        let plain = text.lowercased().replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "’", with: "")
-        return Set(
-            plain.split { !$0.isLetter && !$0.isNumber }.map { word in
-                word.count > 3 && word.hasSuffix("s") ? String(word.dropLast()) : String(word)
-            }
-        ).subtracting(ignored)
-    }
 }

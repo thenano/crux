@@ -17,3 +17,41 @@ extension KeyedDecodingContainer {
         try decodeIfPresent(type, forKey: key) ?? fallback
     }
 }
+
+extension String {
+    /// Lower-cased words of letters and digits, apostrophes dropped. `stemmed` also drops a plural "s" from words
+    /// over three letters.
+    public func words(stemmed: Bool = false) -> Set<String> {
+        let plain = lowercased().replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "’", with: "")
+        return Set(
+            plain.split { !$0.isLetter && !$0.isNumber }.map { word in
+                stemmed && word.count > 3 && word.hasSuffix("s") ? String(word.dropLast()) : String(word)
+            })
+    }
+
+    /// Outermost `{…}`, so code fences or chatter around a reply are ignored; nil without one.
+    public var outermostJSONObject: Substring? {
+        guard let start = firstIndex(of: "{"), let end = lastIndex(of: "}"), start < end else { return nil }
+        return self[start...end]
+    }
+}
+
+extension Set {
+    /// Jaccard similarity: shared over combined; 0 when both are empty.
+    public func jaccard(_ other: Set) -> Double {
+        let all = union(other)
+        return all.isEmpty ? 0 : Double(intersection(other).count) / Double(all.count)
+    }
+
+    /// Inserts `element`, or removes it if present.
+    public mutating func toggle(_ element: Element) {
+        if remove(element) == nil { insert(element) }
+    }
+}
+
+extension Sequence where Element: Equatable {
+    /// Each element once, in first-seen order.
+    public func uniqued() -> [Element] {
+        reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
+    }
+}

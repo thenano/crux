@@ -96,8 +96,7 @@ public enum Handoff {
     /// Outermost `{…}`, so code fences or chatter around the reply are ignored.
     static func extractJSON(_ text: String) throws(HandoffError) -> String {
         guard text.count <= maxPastedCharacters else { throw .tooLong }
-        guard let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start < end else { return text }
-        return String(text[start...end])
+        return String(text.outermostJSONObject ?? Substring(text))
     }
 }
 

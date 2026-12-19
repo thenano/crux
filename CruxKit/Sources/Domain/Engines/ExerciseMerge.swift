@@ -46,16 +46,6 @@ extension Planner {
     /// hang"). Conservative: a near-miss stays two exercises, which only costs time.
     static func sameMovement(_ a: Exercise, _ b: Exercise) -> Bool {
         guard a.regions == b.regions, a.demand == b.demand, a.mode == b.mode else { return false }
-        let x = words(a.name)
-        let y = words(b.name)
-        return Double(x.intersection(y).count) / Double(max(x.union(y).count, 1)) >= 0.5
-    }
-
-    /// Lowercased words, trailing plural "s" dropped.
-    static func words(_ name: String) -> Set<String> {
-        Set(
-            name.lowercased().split { !$0.isLetter }.map { word in
-                word.count > 3 && word.hasSuffix("s") ? String(word.dropLast()) : String(word)
-            })
+        return a.name.words(stemmed: true).jaccard(b.name.words(stemmed: true)) >= 0.5
     }
 }

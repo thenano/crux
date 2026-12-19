@@ -124,7 +124,7 @@ public struct TodayPlan: Equatable, Sendable {
         let mins = { (d: Duration) in Int((d / .seconds(60)).rounded(.up)) }
         minutes = mins(seconds(nil))
         // Parts in the order they run; rows within a part in plan order, so a swap keeps its place.
-        let parts = order.map(part).reduce(into: [SessionPart]()) { if !$0.contains($1) { $0.append($1) } }
+        let parts = order.map(part).uniqued()
         let rank = { (id: Exercise.ID) in plan.firstIndex(of: id) ?? plan.count + order.firstIndex(of: id)! }
         order = parts.flatMap { p in order.filter { part($0) == p }.sorted { rank($0) < rank($1) } }
         rows = order.map { id in
@@ -160,7 +160,7 @@ public struct TodayPlan: Equatable, Sendable {
                 kind: kinds[id] ?? .strength)
         }
         let part = { (row: Row) in row.kind == .climbing ? SessionPart.climbing : .strength }
-        let shown = rows.map(part).reduce(into: [SessionPart]()) { if !$0.contains($1) { $0.append($1) } }
+        let shown = rows.map(part).uniqued()
         self.rows = rows
         parts = shown.map { p in Part(part: p, minutes: 0, rows: rows.filter { part($0) == p }) }
     }
