@@ -5,3 +5,6 @@ Platform/Keychain/SystemKeychain.swift
 Features/Today/HTTPSOnly.swift
 # Foundation Models binding; logic lives in OnDeviceAdvisor.swift, tested with an injected model.
 Platform/AI/SystemModel.swift
+# UserNotifications and EventKit bindings; what they send and change is Agenda's, tested.
+Platform/Alerts/SystemNotifier.swift
+Platform/Alerts/SystemCalendar.swift

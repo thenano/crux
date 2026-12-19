@@ -87,6 +87,18 @@ struct AgendaTests {
         #expect(Agenda(calendar: calendar).time(at(0, 18)).isEmpty == false)
     }
 
+    @Test func theCalendarChangesOnlyWhatMoved() {
+        let kept = Slot(id: UUID(), start: at(0, 18), end: at(0, 19), allDay: false, place: "Gym")
+        var moved = Slot(id: UUID(), start: at(1, 18), end: at(1, 19), allDay: false, place: "Gym")
+        let gone = Slot(id: UUID(), start: at(2, 18), end: at(2, 19), allDay: false, place: "Gym")
+        let have = [kept, moved, gone]
+        moved.start = at(1, 19)
+        let new = Slot(id: UUID(), start: at(3, 18), end: at(3, 19), allDay: false, place: "Gym")
+        let changes = Agenda.changes([kept, moved, new], have: have)
+        #expect(changes.save == [moved, new] && changes.delete == [gone.id])
+        #expect(agenda.window(from: at(0, 12)) == DateInterval(start: at(0, 0), end: at(14, 0)))
+    }
+
     @Test func alertsDecodeFromOlderSetups() throws {
         var s = setup()
         s.alerts.calendar = true

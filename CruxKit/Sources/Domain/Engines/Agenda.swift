@@ -17,6 +17,14 @@ public struct Slot: Hashable, Sendable {
     public var end: Date
     public let allDay: Bool
     public let place: String
+
+    public init(id: Session.ID, start: Date, end: Date, allDay: Bool, place: String) {
+        self.id = id
+        self.start = start
+        self.end = end
+        self.allDay = allDay
+        self.place = place
+    }
 }
 
 /// Time taken in another calendar.
@@ -141,6 +149,18 @@ public struct Agenda: Sendable {
         }
         let last = calendar.adding(days: Self.days, to: calendar.startOfDay(for: now))
         return all.filter { $0.at > now && $0.at < last }.sorted { $0.at < $1.at }
+    }
+
+    /// The days the calendar and reminders cover, from `now`'s.
+    public func window(from now: Date) -> DateInterval {
+        let today = calendar.startOfDay(for: now)
+        return DateInterval(start: today, end: calendar.adding(days: Self.days, to: today))
+    }
+
+    /// What to save and delete so the Crux calendar holds `want` and nothing else.
+    public static func changes(_ want: [Slot], have: [Slot]) -> (save: [Slot], delete: [Session.ID]) {
+        let wanted = Set(want.map(\.id))
+        return (want.filter { !have.contains($0) }, have.map(\.id).filter { !wanted.contains($0) })
     }
 
     /// `date`, or the next morning when it falls at night.
