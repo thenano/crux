@@ -97,6 +97,23 @@ public enum Load: Hashable, Codable, Sendable {
         default: 0
         }
     }
+
+    /// Kg lifted, for weights and edge lifts.
+    public var liftedKg: Double? {
+        switch self {
+        case .weight(let kg), .edgeLift(_, let kg): kg
+        default: nil
+        }
+    }
+
+    /// This load lifting `kg` (never below 0); other loads unchanged.
+    public func lifting(_ kg: Double) -> Load {
+        switch self {
+        case .weight: .weight(max(0, kg))
+        case .edgeLift(let mm, _): .edgeLift(mm: mm, kg: max(0, kg))
+        default: self
+        }
+    }
 }
 
 /// What the Program set out for a set, before progression changed it.
@@ -111,18 +128,24 @@ public struct Planned: Hashable, Codable, Sendable {
 }
 
 extension Load {
-    /// One correction step: 2.5 kg for weights and lifts (never below 0), 1 kg added or assisted; nil for
-    /// bodyweight and bands, which progress by dose.
-    public func stepped(up: Bool) -> Load? {
-        let sign = up ? 1.0 : -1.0
+    /// One correction step of `kg` (never below 0 for weights and lifts); nil for bodyweight and bands, which progress
+    /// by dose.
+    public func stepped(up: Bool, by kg: Double) -> Load? {
+        let change = up ? kg : -kg
         return switch self {
-        case .weight(let kg): .weight(max(0, kg + 2.5 * sign))
-        case .edgeLift(let mm, let kg): .edgeLift(mm: mm, kg: max(0, kg + 2.5 * sign))
-        case .addedKg(let kg): .addedKg(kg + sign)
-        case .edge(let mm, let kg): .edge(mm: mm, kg: kg + sign)
+        case .weight(let w): .weight(max(0, w + change))
+        case .edgeLift(let mm, let w): .edgeLift(mm: mm, kg: max(0, w + change))
+        case .addedKg(let w): .addedKg(w + change)
+        case .edge(let mm, let w): .edge(mm: mm, kg: w + change)
         case .bodyweight, .band: nil
         }
     }
+
+    /// Corrected in kg, not by dose.
+    public var adjustable: Bool { stepped(up: true, by: 1) != nil }
+
+    /// `kg` to the nearest `step`.
+    public static func rounded(_ kg: Double, to step: Double) -> Double { (kg / step).rounded() * step }
 }
 
 /// One exercise in a session.
@@ -147,6 +170,8 @@ public struct Prescription: Hashable, Codable, Sendable {
     public var care = false
     /// The Program's dose and load before progression. Set by `Loading`, never stored.
     public var planned: Planned? = nil
+    /// Smallest load change for the variant chosen. Set by `Loading`, never stored.
+    public var stepKg: Double = 1
 
     public init(
         exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,

@@ -233,7 +233,7 @@ struct TodayModelTests {
         let wednesday = Self.calendar.adding(days: 2, to: monday)
         let m = await model(s, at: wednesday)
         let pull = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" })
-        #expect(pull.load == Format.describe(Load.addedKg(2)))
+        #expect(pull.load == Format.describe(Load.addedKg(4)))
     }
 
     @Test func aDayOpensAsASheetWithItsExercises() async {

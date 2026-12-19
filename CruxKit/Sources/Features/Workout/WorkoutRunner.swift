@@ -231,7 +231,8 @@ public final class WorkoutRunner: Identifiable {
 
     /// The load the set whose rest is running was really done with, one step up or down; later sets follow.
     public func correct(heavier: Bool) {
-        guard let set = rateable, let load = workout.log(set: set.set, of: set.exerciseID)?.load.stepped(up: heavier)
+        guard let set = rateable,
+            let load = workout.log(set: set.set, of: set.exerciseID)?.load.stepped(up: heavier, by: set.stepKg)
         else { return }
         workout.correct(load: load, set: set.set, of: set.exerciseID)
         record(.loadCorrected)
@@ -329,7 +330,7 @@ public final class WorkoutRunner: Identifiable {
             screen.rating = rateable.flatMap { set in
                 workout.log(set: set.set, of: set.exerciseID).map {
                     SetRating(
-                        set: set.set, rpe: $0.rpe, pain: $0.pain, load: $0.load.stepped(up: true) == nil ? nil : $0.load
+                        set: set.set, rpe: $0.rpe, pain: $0.pain, load: $0.load.adjustable ? $0.load : nil
                     )
                 }
             }

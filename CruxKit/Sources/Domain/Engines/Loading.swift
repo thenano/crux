@@ -2,8 +2,8 @@ import Foundation
 
 /// Working loads. The first time an exercise runs, the Program's load is a starting guess the user corrects during the
 /// workout; after that it progresses from the last logged sets (`RPEProgression`). A deload, eased or ramp-in session
-/// can lower a load but never raise it. When the Program's dose or load changes (a new block), the user's offset from
-/// the old one carries over instead. Rehab and mobility keep the Program's dose: their phases move them.
+/// can lower a load but never raise it. When the Program's dose or load changes (a new block), the last set's estimated
+/// one-rep max sets the new load (`carry`). Rehab and mobility keep the Program's dose: their phases move them.
 public struct Loading: Sendable {
     /// The latest logged sets of one exercise, skipped ones included.
     public struct Last: Hashable, Sendable {
@@ -48,19 +48,21 @@ public struct Loading: Sendable {
         item.load = SessionBuilder.adapt(item.load, to: variant.load, edges: location.edgesMM)
         let planned = Planned(dose: item.dose, load: item.load)
         item.planned = planned
+        item.stepKg = variant.stepKg
         guard !exercise.demand.isTissueDosed, let last = last[item.exerciseID],
             let done = last.sets.last(where: { !$0.skipped }) ?? last.sets.last, Self.same(done.load, item.load)
         else { return item }
         let logged = SessionBuilder.adapt(done.load, to: variant.load, edges: location.edgesMM)
         let before = done.planned ?? Planned(dose: done.target ?? item.dose, load: item.load)
         guard before == planned else {
-            item.load = Self.held(Self.carry(item.load, from: before.load, to: logged), by: variant)
+            let carried = Self.carry(item, from: before, done: done, logged: logged)
+            item.load = Self.held(Self.rounded(carried, to: variant.stepKg), by: variant)
             return item
         }
         var shown = item
         shown.load = logged
         shown.dose = done.target ?? item.dose
-        let next = RPEProgression(bodyweightKg: bodyweightKg, location: location, variant: variant)
+        let next = RPEProgression(bodyweightKg: bodyweightKg, exercise: exercise, variant: variant, location: location)
             .next(after: shown, logs: last.sets)
         let kept = next.decision == .increase && !last.mayIncrease ? shown : next.prescription
         item.load = Self.held(kept.load, by: variant)
@@ -68,25 +70,39 @@ public struct Loading: Sendable {
         return item
     }
 
-    /// `load`, moved as far from the Program as the user had moved from `old`: by the same ratio for weights and
-    /// lifts, by the same kg for added weight.
-    static func carry(_ load: Load, from old: Load, to logged: Load) -> Load {
-        switch (load, old, logged) {
-        case (.weight(let new), .weight(let was), .weight(let did)):
-            .weight(scaled(new, was, did))
-        case (.edgeLift(let mm, let new), .edgeLift(_, let was), .edgeLift(_, let did)):
-            .edgeLift(mm: mm, kg: scaled(new, was, did))
+    /// The new block's load. Weights and lifts with reps on both sides: the last set's one-rep max (Epley, with reps
+    /// left in reserve from its RPE) at the new reps and target RPE. Otherwise the user's offset from the old Program
+    /// load: by ratio for weights and lifts, by kg for added weight.
+    static func carry(_ item: Prescription, from before: Planned, done: SetLog, logged: Load) -> Load {
+        if case .reps(let was) = done.dose, case .reps(let now) = item.dose, let kg = logged.liftedKg {
+            let max = kg * (1 + (Double(was) + reserve(done.rpe ?? item.targetRPE)) / 30)
+            return item.load.lifting(max / (1 + (Double(now) + reserve(item.targetRPE)) / 30))
+        }
+        switch (item.load, before.load, logged) {
+        case (.weight(let new), .weight(let was), .weight(let did)),
+            (.edgeLift(_, let new), .edgeLift(_, let was), .edgeLift(_, let did)):
+            return item.load.lifting(was > 0 ? new * did / was : new + did)
         case (.addedKg(let new), _, _):
-            .addedKg(new + logged.addedKg - old.addedKg)
+            return .addedKg(new + logged.addedKg - before.load.addedKg)
         case (.edge(let mm, let new), _, _):
-            .edge(mm: mm, kg: new + logged.addedKg - old.addedKg)
+            return .edge(mm: mm, kg: new + logged.addedKg - before.load.addedKg)
         default:
-            load
+            return item.load
         }
     }
 
-    static func scaled(_ new: Double, _ was: Double, _ did: Double) -> Double {
-        max(0, rounded(was > 0 ? new * did / was : new + did))
+    /// Reps left at an RPE: 10 − RPE.
+    static func reserve(_ rpe: RPE) -> Double { 10 - rpe.value }
+
+    /// Lifted and added kg to the nearest step.
+    static func rounded(_ load: Load, to step: Double) -> Load {
+        switch load {
+        case .weight(let kg): .weight(Load.rounded(kg, to: step))
+        case .edgeLift(let mm, let kg): .edgeLift(mm: mm, kg: Load.rounded(kg, to: step))
+        case .addedKg(let kg): .addedKg(Load.rounded(kg, to: step))
+        case .edge(let mm, let kg): .edge(mm: mm, kg: Load.rounded(kg, to: step))
+        case .bodyweight, .band: load
+        }
     }
 
     /// Without weights to hang, an edge takes no added kg.
@@ -94,9 +110,6 @@ public struct Loading: Sendable {
         guard case .edge(let mm, let kg) = load, kg > 0, variant.load != .weightedEdge else { return load }
         return .edge(mm: mm, kg: 0)
     }
-
-    /// To the nearest half kilo.
-    static func rounded(_ kg: Double) -> Double { (kg * 2).rounded() / 2 }
 
     /// Both loads progress the same way.
     static func same(_ a: Load, _ b: Load) -> Bool {

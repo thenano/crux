@@ -32,11 +32,37 @@ struct FoundationTests {
 }
 
 struct LoadStepTests {
-    @Test func stepsByKindNeverBelowZeroForWeights() {
-        #expect(Load.weight(1).stepped(up: false) == .weight(0) && Load.weight(10).stepped(up: true) == .weight(12.5))
-        #expect(Load.edgeLift(mm: 20, kg: 20).stepped(up: false) == .edgeLift(mm: 20, kg: 17.5))
-        #expect(Load.addedKg(0).stepped(up: false) == .addedKg(-1))
-        #expect(Load.edge(mm: 20, kg: 0).stepped(up: true) == .edge(mm: 20, kg: 1))
-        #expect(Load.bodyweight.stepped(up: true) == nil && Load.band.stepped(up: false) == nil)
+    @Test func stepsByTheGivenKgNeverBelowZeroForWeights() {
+        #expect(Load.weight(1).stepped(up: false, by: 2.5) == .weight(0))
+        #expect(Load.weight(10).stepped(up: true, by: 1) == .weight(11))
+        #expect(Load.edgeLift(mm: 20, kg: 20).stepped(up: false, by: 2.5) == .edgeLift(mm: 20, kg: 17.5))
+        #expect(Load.addedKg(0).stepped(up: false, by: 1) == .addedKg(-1))
+        #expect(Load.edge(mm: 20, kg: 0).stepped(up: true, by: 1) == .edge(mm: 20, kg: 1))
+        #expect(Load.bodyweight.stepped(up: true, by: 1) == nil && !Load.band.adjustable && Load.weight(0).adjustable)
+    }
+
+    @Test func liftedKgAndLifting() {
+        #expect(Load.weight(8).liftedKg == 8 && Load.edgeLift(mm: 20, kg: 5).liftedKg == 5)
+        #expect(Load.addedKg(5).liftedKg == nil)
+        #expect(
+            Load.weight(8).lifting(-2) == .weight(0)
+                && Load.edgeLift(mm: 20, kg: 5).lifting(7) == .edgeLift(mm: 20, kg: 7))
+        #expect(Load.band.lifting(7) == .band)
+        #expect(Load.rounded(23.4, to: 2.5) == 22.5)
+    }
+
+    @Test func stepsFollowTheKit() {
+        #expect(Variant(equipment: ["dumbbell"], load: .weight).stepKg == 1)
+        #expect(Variant(equipment: ["bench", "barbell"], load: .weight).stepKg == 2.5)
+        #expect(Variant(equipment: ["kettlebell"], load: .weight).stepKg == 4)
+        #expect(Variant(equipment: ["kettlebell", "box"], load: .weight).stepKg == 1)
+    }
+
+    @Test func increasesFollowTheRegion() {
+        let e = { (regions: Set<Region>) in
+            Exercise(id: "x", name: "X", regions: regions, demand: .strength, mode: .reps).increase
+        }
+        #expect(
+            e([.legs]) == 0.10 && e([.hips, .core]) == 0.10 && e([.push]) == 0.05 && e([.fingers, .pull]) == 0.025)
     }
 }

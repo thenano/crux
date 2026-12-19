@@ -33,11 +33,28 @@ public struct Variant: Hashable, Codable, Sendable {
     }
 
     public static let bodyweight = Self(load: .bodyweight)
+
+    /// Smallest real load change: 2.5 kg on barbells, plates and cable stacks, 4 kg between kettlebells, else 1 kg
+    /// (dumbbells, loading pins, belts). Assumption from common gym kit.
+    public var stepKg: Double {
+        if !equipment.isDisjoint(with: ["barbell", "bumper-plate", "weight-plates", "cable", "cable-machine"]) {
+            return 2.5
+        }
+        return equipment == ["kettlebell"] ? 4 : 1
+    }
 }
 
 /// A session runs its strength part (fingers, lifts, mobility) and its climbing part one after the other, never mixed.
 public enum SessionPart: String, CaseIterable, Codable, Sendable {
     case strength, climbing
+}
+
+extension Exercise {
+    /// Share of the load an easy session adds (NSCA: 2–10 %): 10 % for hips and legs, 5 % for the rest, 2.5 % of system
+    /// mass for fingers (hangboard studies add about 1 kg a week).
+    public var increase: Double {
+        regions.contains(.fingers) ? 0.025 : regions.isDisjoint(with: [.hips, .legs]) ? 0.05 : 0.10
+    }
 }
 
 /// Exercise from a researched Program.

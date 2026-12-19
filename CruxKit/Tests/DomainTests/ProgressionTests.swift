@@ -79,9 +79,11 @@ struct ProgressionTests {
         #expect(strategy.next(after: p, logs: [log(rpe: 10)]).prescription.load == .edge(mm: 20, kg: 4))
     }
 
+    static let hang = Exercise(id: "hang", name: "Hang", regions: [.fingers], demand: .neural, mode: .timed)
+
     @Test func edgeWithoutWeightsMovesToNextAvailableEdge() {
         let board = Location(id: Fixture.id, name: "Board", equipment: ["hangboard"], edgesMM: [10, 15, 20, 25])
-        let s = RPEProgression(bodyweightKg: 70, location: board, variant: Variant(load: .edge))
+        let s = RPEProgression(bodyweightKg: 70, exercise: Self.hang, variant: Variant(load: .edge), location: board)
         let p = rx(.edge(mm: 20, kg: 0))
         #expect(s.next(after: p, logs: [log(rpe: 6)]).prescription.load == .edge(mm: 15, kg: 0))
         #expect(s.next(after: p, logs: [log(rpe: 10)]).prescription.load == .edge(mm: 25, kg: 0))
@@ -96,7 +98,8 @@ struct ProgressionTests {
 
     @Test func weightedEdgeVariantAddsKg() {
         let board = Location(id: Fixture.id, name: "Board", equipment: ["hangboard"], edgesMM: [15, 20])
-        let s = RPEProgression(bodyweightKg: 70, location: board, variant: Variant(load: .weightedEdge))
+        let s = RPEProgression(
+            bodyweightKg: 70, exercise: Self.hang, variant: Variant(load: .weightedEdge), location: board)
         #expect(
             s.next(after: rx(.edge(mm: 20, kg: 10)), logs: [log(rpe: 6)]).prescription.load == .edge(mm: 20, kg: 12))
     }

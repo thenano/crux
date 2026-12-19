@@ -47,8 +47,8 @@ struct LoadingTests {
     }
 
     @Test func easySetsRaiseTheLoggedLoadAndKeepRaisingIt() {
-        #expect(load(loading([set(.weight(20))])).load == .weight(20.5))
-        #expect(load(loading([set(.weight(20.5))])).load == .weight(21))
+        #expect(load(loading([set(.weight(20))])).load == .weight(21))
+        #expect(load(loading([set(.weight(21))])).load == .weight(22))
     }
 
     @Test func doseProgressionKeepsClimbing() {
@@ -67,8 +67,8 @@ struct LoadingTests {
 
     @Test func skippedSetsCountAsMissed() {
         let sets = [set(.weight(20)), set(.weight(20), rpe: nil, skipped: true)]
-        #expect(load(loading(sets)).load == .weight(18.5))
-        #expect(load(loading([set(.weight(20), rpe: nil, skipped: true)])).load == .weight(18.5))
+        #expect(load(loading(sets)).load == .weight(18))
+        #expect(load(loading([set(.weight(20), rpe: nil, skipped: true)])).load == .weight(18))
     }
 
     @Test func theLastDoneSetsLoadCountsAfterACorrection() {
@@ -77,32 +77,52 @@ struct LoadingTests {
 
     @Test func easedSessionsHoldButCanStillLower() {
         #expect(load(loading([set(.weight(20))], mayIncrease: false)).load == .weight(20))
-        #expect(load(loading([set(.weight(20), rpe: 10)], mayIncrease: false)).load == .weight(18.5))
+        #expect(load(loading([set(.weight(20), rpe: 10)], mayIncrease: false)).load == .weight(18))
     }
 
-    @Test func aNewBlockCarriesTheUsersOffsetFromTheProgram() {
+    @Test func aNewBlockSetsTheLoadFromTheOneRepMax() {
         let block = rx(dose: .reps(4))
         let heavier = load(
             loading([set(.weight(20))]),
             Prescription(
                 exerciseID: "press", sets: 3, dose: .reps(4), load: .weight(24), rest: .seconds(90), targetRPE: RPE(8)))
-        #expect(heavier.load == .weight(30) && heavier.dose == .reps(4))
-        #expect(load(loading([set(.weight(20))]), block).load == .weight(20))
+        #expect(heavier.load == .weight(24) && heavier.dose == .reps(4))
+        #expect(load(loading([set(.weight(20))]), block).load == .weight(24))
         let old = SetLog(exerciseID: "press", load: .weight(20), dose: .reps(10), rpe: RPE(6), target: .reps(10))
-        #expect(load(loading([old]), block).load == .weight(20))
-        #expect(load(loading([old])).load == .weight(20.5))
+        #expect(load(loading([old]), block).load == .weight(24))
+        #expect(load(loading([old])).load == .weight(21))
     }
 
-    @Test func carryMovesByRatioForWeightsAndByKgForAddedWeight() {
-        #expect(Loading.carry(.weight(10), from: .weight(0), to: .weight(4)) == .weight(14))
+    @Test func carryUsesTheOneRepMaxForRepsElseTheOffset() {
+        let carry = { (item: Load, dose: Dose, was: Load, wasDose: Dose, did: Load) in
+            Loading.carry(
+                Prescription(exerciseID: "x", sets: 1, dose: dose, load: item, rest: .zero, targetRPE: RPE(8)),
+                from: Planned(dose: wasDose, load: was),
+                done: SetLog(exerciseID: "x", load: did, dose: wasDose, rpe: RPE(8)), logged: did)
+        }
+        let ten = Dose.reps(10)
+        let hold = Dose.time(.seconds(10))
+        #expect(carry(.weight(24), .reps(4), .weight(16), ten, .weight(20)) == .weight(20 * 1.4 / 1.2))
         #expect(
-            Loading.carry(.edgeLift(mm: 20, kg: 30), from: .edgeLift(mm: 20, kg: 20), to: .edgeLift(mm: 20, kg: 25))
+            carry(.edgeLift(mm: 20, kg: 30), hold, .edgeLift(mm: 20, kg: 20), hold, .edgeLift(mm: 20, kg: 25))
                 == .edgeLift(mm: 20, kg: 37.5))
-        #expect(Loading.carry(.addedKg(5), from: .addedKg(0), to: .addedKg(3)) == .addedKg(8))
+        #expect(carry(.weight(10), hold, .weight(0), hold, .weight(4)) == .weight(14))
+        #expect(carry(.addedKg(5), ten, .addedKg(0), .reps(5), .addedKg(3)) == .addedKg(8))
         #expect(
-            Loading.carry(.edge(mm: 15, kg: 0), from: .edge(mm: 20, kg: 0), to: .edge(mm: 20, kg: -5))
+            carry(.edge(mm: 15, kg: 0), hold, .edge(mm: 20, kg: 0), hold, .edge(mm: 20, kg: -5))
                 == .edge(mm: 15, kg: -5))
-        #expect(Loading.carry(.band, from: .band, to: .band) == .band)
+        #expect(carry(.band, ten, .band, .reps(5), .band) == .band)
+        #expect(Loading.rounded(.edgeLift(mm: 20, kg: 23.4), to: 2.5) == .edgeLift(mm: 20, kg: 22.5))
+        #expect(
+            Loading.rounded(.addedKg(2.4), to: 1) == .addedKg(2)
+                && Loading.rounded(.edge(mm: 20, kg: 1.6), to: 1) == .edge(mm: 20, kg: 2))
+        #expect(Loading.rounded(.band, to: 1) == .band)
+        let unrated = Loading.carry(
+            Prescription(exerciseID: "x", sets: 1, dose: .reps(10), load: .weight(9), rest: .zero, targetRPE: RPE(8)),
+            from: Planned(dose: .reps(10), load: .weight(8)),
+            done: SetLog(exerciseID: "x", load: .weight(8), dose: .reps(10)),
+            logged: .weight(8))
+        #expect(unrated == .weight(8))
     }
 
     @Test func noAddedKgWhereThereAreNoWeights() {

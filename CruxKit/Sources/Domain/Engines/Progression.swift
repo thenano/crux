@@ -38,9 +38,11 @@ public struct RPEProgression: ProgressionStrategy {
         self.addsWeight = addsWeight
     }
 
-    /// Strategy for a location's edges and the variant chosen there.
-    public init(bodyweightKg: Double?, location: Location, variant: Variant) {
-        self.init(bodyweightKg: bodyweightKg, edgesMM: location.edgesMM, addsWeight: variant.load == .weightedEdge)
+    /// Strategy for an exercise, the variant chosen for it and a location's edges.
+    public init(bodyweightKg: Double?, exercise: Exercise, variant: Variant, location: Location) {
+        self.init(
+            bodyweightKg: bodyweightKg, up: exercise.increase, incrementKg: variant.stepKg, edgesMM: location.edgesMM,
+            addsWeight: variant.load == .weightedEdge)
     }
 
     public func next(after prescription: Prescription, logs: [SetLog]) -> Progression {
@@ -108,7 +110,7 @@ public struct RPEProgression: ProgressionStrategy {
 
     /// ± pct of `base`, rounded to the increment, at least one increment.
     func step(_ base: Double, harder: Bool, pct: Double) -> Double {
-        let size = max(incrementKg, (base * pct / incrementKg).rounded() * incrementKg)
+        let size = max(incrementKg, Load.rounded(base * pct, to: incrementKg))
         return harder ? size : -size
     }
 

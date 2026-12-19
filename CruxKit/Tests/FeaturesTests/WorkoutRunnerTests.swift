@@ -196,8 +196,8 @@ struct WorkoutRunnerTests {
         r.heavier()
         r.lighter()
         #expect(
-            r.workout.logs[0].load == .weight(18.5)
-                && r.workout.steps.map(\.load) == [.weight(16), .weight(18.5), .weight(18.5)])
+            r.workout.logs[0].load == .weight(17)
+                && r.workout.steps.map(\.load) == [.weight(16), .weight(17), .weight(17)])
         let view = RatingView(rating: r.screen.rating!, askingPain: false, runner: r)
         #expect(ImageRenderer(content: view.frame(width: 390)).cgImage != nil)
         await r.pending?.value
