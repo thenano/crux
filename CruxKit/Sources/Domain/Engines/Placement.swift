@@ -83,10 +83,27 @@ struct Placement {
             unplaced += Array(repeating: (week.id, spec.items), count: spec.sessions - placed)
         }
         unplaced += addOns(others.filter { $0.role == .accessory }, into: &sessions, days: off + outside)
+        climbEveryWallDay(off, from: allotted, into: &sessions)
         for day in outside where sessions[day] == nil && !leadItems.isEmpty { sessions[day] = leadItems }
         return (
             sessions.keys.sorted().compactMap { day in sessions[day]!.isEmpty ? nil : (day, sessions[day]!) }, unplaced
         )
+    }
+
+    /// A training day at a place with a wall or board always climbs: one with no climbing gets the week's first
+    /// climbing item that runs there, over the session length if need be.
+    func climbEveryWallDay(
+        _ days: [Weekday], from allotted: [Planner.ProgramWeek], into sessions: inout [Weekday: [Prescription]]
+    ) {
+        let climbing = allotted.flatMap(\.spec.items).filter { library[$0.exerciseID]?.part == .climbing }
+        for day in days {
+            guard let available = places[day], let today = sessions[day],
+                !available.isDisjoint(with: Equipment.climbing),
+                !today.contains(where: { library[$0.exerciseID]?.part == .climbing }),
+                let climb = runnable(climbing, on: day).kept.first
+            else { continue }
+            sessions[day] = today + [climb]
+        }
     }
 
     /// Accessories (base strength, mobility) go in one item at a time, taking turns across Programs so each area gets

@@ -92,6 +92,19 @@ struct PlannerTests {
         #expect(Equipment.implied(by: ["rope"]) == ["rope"])
     }
 
+    @Test func aDayAtAWallAlwaysClimbs() {
+        let wall = Exercise(
+            id: "boulder", name: "boulder", regions: [.fingers], demand: .power, mode: .timed,
+            variants: [Variant(equipment: ["bouldering-wall"], load: .bodyweight)])
+        let lead = program([phase("lift", weeks: 1, items: [item("lift", sets: 60)])], exercises: [exercise("lift")])
+        let climbs = program([phase("c", weeks: 1, items: [item("boulder")])], exercises: [wall])
+        let s = planner.schedule(
+            [PlannedProgram(program: lead, role: .primary), PlannedProgram(program: climbs, role: .secondary)],
+            days: [.monday, .tuesday], minutesPerSession: 60, start: .distantPast,
+            places: [.monday: ["bouldering-wall"], .tuesday: ["band"]])
+        #expect(ids(s) == [["lift", "boulder"]])
+    }
+
     @Test func noProgramsIsEmpty() {
         let s = plan([])
         #expect(s.plan.blocks.isEmpty && s.tradeoffs.isEmpty && s.plan.start == .distantPast && s.library.isEmpty)
