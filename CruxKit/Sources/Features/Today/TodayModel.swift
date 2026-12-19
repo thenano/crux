@@ -12,6 +12,8 @@ public struct TodaySession: Equatable, Sendable {
     public let names: [Exercise.ID: String]
     public let plan: TodayPlan
     public var readiness: Readiness?
+    /// Weak by her own cycle pattern, not her answer today.
+    public var eased: Bool
 
     /// Nothing to run until the location can do at least one exercise.
     public var canStart: Bool { !steps.isEmpty }
@@ -211,6 +213,34 @@ public final class TodayModel {
     /// The period logged in the last few days, if any: shown instead of "Period started".
     public var period: Cycle.Period? { setup.profile.cycle?.recent(now: now(), calendar: calendar) }
     public var cycleFlags: [CycleFlag] { setup.profile.cycle?.flags(now: now(), calendar: calendar) ?? [] }
+    /// Her logs show a weak week before her period (`Cycle.pattern`).
+    public private(set) var cyclePattern = false
+    /// Offer to ease that week: once per period, until she says yes.
+    public var easeSuggested: Bool {
+        guard cyclePattern, let cycle = setup.profile.cycle, !cycle.ease else { return false }
+        return cycle.asked < cycle.periods.last!.start
+    }
+
+    /// Yes: the predicted window trains as a weak day. Either way, not asked again this cycle.
+    public func answerEase(apply: Bool) async {
+        setup.profile.cycle?.ease = apply
+        setup.profile.cycle?.asked = now()
+        await usage.record(apply ? .cycleEaseApplied : .cycleEaseDismissed)
+        await save()
+    }
+
+    public func stopEasing() async {
+        setup.profile.cycle?.ease = false
+        setup.profile.cycle?.asked = now()
+        await usage.record(.cycleEaseStopped)
+        await save()
+    }
+
+    /// In her predicted weak window, with easing on and the pattern still there.
+    func eased(_ date: Date) -> Bool {
+        guard cyclePattern, let cycle = setup.profile.cycle, cycle.ease else { return false }
+        return cycle.window(contains: date, calendar: calendar)
+    }
 
     public func periodStarted() async {
         guard tracksCycle, period == nil else { return }
@@ -352,6 +382,7 @@ public final class TodayModel {
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
+        cyclePattern = setup.profile.cycle?.pattern(all, calendar: calendar) ?? false
         followUps = setup.followUpsDue(in: all, exercises: library, now: now())
         rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
@@ -449,17 +480,22 @@ public final class TodayModel {
     }
 
     func build(_ session: Session, on date: Date) -> TodaySession? {
-        guard let built = built(session) else { return nil }
+        let eased = setup.readiness[session.id] == nil && eased(date)
+        let readiness = setup.readiness[session.id] ?? (eased ? .weak : nil)
+        guard let built = built(session, readiness: readiness) else { return nil }
         return TodaySession(
             sessionID: session.id, day: session.day, date: date, isToday: calendar.isDate(date, inSameDayAs: now()),
             steps: built.steps,
-            names: built.names, plan: built.plan, readiness: setup.readiness[session.id])
+            names: built.names, plan: built.plan, readiness: readiness, eased: eased)
     }
 
     /// A session as the current location can run it.
-    func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
+    func built(_ session: Session, readiness: Readiness? = nil) -> (
+        steps: [Step], names: [Exercise.ID: String], plan: TodayPlan
+    )? {
         var session = session
-        session.items = setup.readiness[session.id]?.adjust(session.items, library: library) ?? session.items
+        let readiness = readiness ?? setup.readiness[session.id]
+        session.items = readiness?.adjust(session.items, library: library) ?? session.items
         if setup.location(for: session)?.isCrag == true {
             guard var warm = built(session, items: CragDay.warmUp(session.items, library: library)) else { return nil }
             warm.plan.climbOutside(cragFocus(for: session))

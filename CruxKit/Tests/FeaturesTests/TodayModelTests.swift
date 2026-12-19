@@ -661,6 +661,40 @@ struct TodayModelTests {
         #expect(TodayView.text([.missed]).hasPrefix("No period logged for 3 months"))
     }
 
+    @Test func aWeakWeekBeforeHerPeriodIsOfferedAndThenEased() async throws {
+        func day(_ n: Int) -> Date { Self.calendar.date(byAdding: .day, value: n - 106, to: monday)! }
+        var tracked = setup()
+        tracked.profile.cycle = Cycle(hormonal: false, periods: [0, 28, 57, 84].map { .init(start: day($0)) })
+        for (start, next) in [(0, 28), (28, 57), (57, 84)] {
+            await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: day(start + 10), readiness: .normal))
+            await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: day(next - 3), readiness: .weak))
+        }
+        let m = await model(tracked)
+        let plain = try #require(m.today)
+        #expect(m.easeSuggested && !plain.eased && plain.readiness == nil)
+        let view = render(m)
+        view.ease(true)()
+        for _ in 0..<100 where m.today?.eased != true { await Task.yield() }
+        let eased = try #require(m.today)
+        #expect(eased.readiness == .weak && eased.steps.count < plain.steps.count && !m.easeSuggested)
+        _ = render(m)
+        await m.ready(.normal)
+        #expect(m.today?.eased == false && m.today?.readiness == .normal)
+        tracked.readiness = [:]
+        tracked.profile.cycle?.ease = true
+        let again = await model(tracked)
+        #expect(again.today?.eased == true)
+        render(again).stopEasing()
+        for _ in 0..<100 where again.today?.eased != false { await Task.yield() }
+        #expect(!again.easeSuggested && again.setup.profile.cycle?.ease == false)
+        tracked.profile.cycle?.ease = false
+        let no = await model(tracked)
+        await no.answerEase(apply: false)
+        #expect(!no.easeSuggested && no.today?.eased == false)
+        let events = await usage.events
+        #expect([.cycleEaseApplied, .cycleEaseStopped, .cycleEaseDismissed].allSatisfy(events.contains))
+    }
+
     @Test func feelingWeakLightensTodaysSession() async throws {
         let m = await model(setup())
         let before = try #require(m.today)

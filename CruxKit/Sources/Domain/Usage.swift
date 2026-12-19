@@ -14,7 +14,8 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared, aiKeySaved, aiKeyRemoved, painChecked,
         painDismissed, volumeApplied, volumeDismissed, readinessWeak,
         readinessNormal, readinessStrong, rehabFollowUp, rehabAdvanced, rehabSteppedBack, rehabDismissed,
-        periodLogged, periodHeavy, periodUndone, cycleFlagAnswered, onboardingCycle
+        periodLogged, periodHeavy, periodUndone, cycleFlagAnswered, onboardingCycle,
+        cycleEaseApplied, cycleEaseDismissed, cycleEaseStopped
 }
 
 /// On-device counters. They leave only through the user's own share.

@@ -79,6 +79,14 @@ public struct TodayView: View {
         ChoiceRow(
             options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
             select: ready)
+        if today.eased {
+            HStack(spacing: Space.s) {
+                Label("Lighter: the week before your period", systemImage: "drop").foregroundStyle(Palette.cycle)
+                Spacer(minLength: 0)
+                Button("Stop", action: stopEasing).frame(minWidth: Target.standard, minHeight: Target.standard)
+                    .foregroundStyle(Palette.muted)
+            }
+        }
         if model.tracksCycle { periodRow }
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
@@ -118,6 +126,16 @@ public struct TodayView: View {
                     Button(Self.label(trend), action: followUp(condition, trend))
                         .frame(minWidth: Target.standard, minHeight: Target.standard)
                 }
+            }
+        }
+        if model.easeSuggested {
+            card(
+                "Your logs show a weak week before your period in 2 of the last 3 cycles. "
+                    + "Make that week lighter from now on?", icon: "drop"
+            ) {
+                Button("Yes", action: ease(true)).frame(minWidth: Target.standard, minHeight: Target.standard)
+                Button("Not now", action: ease(false))
+                    .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
             }
         }
         if !model.cycleFlags.isEmpty {
@@ -271,6 +289,8 @@ public struct TodayView: View {
     func periodStarted() { Task { await model.periodStarted() } }
     func undoPeriod() { Task { await model.undoPeriod() } }
     func answerFlags() { Task { await model.answerCycleFlags() } }
+    func stopEasing() { Task { await model.stopEasing() } }
+    func ease(_ apply: Bool) -> () -> Void { { Task { await model.answerEase(apply: apply) } } }
 
     func heavy(_ heavy: Bool) {
         Task { await model.period(heavy: heavy) }
