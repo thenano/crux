@@ -11,7 +11,7 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater
     case planEdited
     case feedbackAsked, feedbackApplied, feedbackDiscarded
-    case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared
+    case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared, aiKeySaved, aiKeyRemoved
 }
 
 /// On-device counters. They leave only through the user's own share.

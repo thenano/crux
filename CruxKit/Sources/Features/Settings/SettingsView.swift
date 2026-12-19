@@ -5,12 +5,18 @@ import UniformTypeIdentifiers
 /// Settings (design 15, data part): export to a file the user shares, and delete-all behind one confirmation.
 public struct SettingsView: View {
     let settings: DataSettings
+    let key: AIKey?
 
-    public init(settings: DataSettings) {
+    public init(settings: DataSettings, key: AIKey? = nil) {
         self.settings = settings
+        self.key = key
     }
 
     public var body: some View {
+        ScrollView { content }.background(Palette.bg)
+    }
+
+    var content: some View {
         VStack(alignment: .leading, spacing: Space.l) {
             Text("Settings").font(.title.bold()).foregroundStyle(Palette.text)
             Text("Your data stays on this phone. Export it or erase it here.").foregroundStyle(Palette.muted)
@@ -22,7 +28,7 @@ public struct SettingsView: View {
             .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
             if settings.confirmingDelete {
                 Text(
-                    "This erases your plan, sessions, researched programs and usage counts from this phone. It can't be undone."
+                    "This erases your plan, sessions, researched programs, usage counts and AI key from this phone. It can't be undone."
                 )
                 .foregroundStyle(Palette.alert)
                 HStack(spacing: Space.s) {
@@ -35,10 +41,11 @@ public struct SettingsView: View {
             if settings.failed {
                 Text("Some data couldn't be deleted. Try again.").foregroundStyle(Palette.alert)
             }
+            if let key { AIKeyView(key: key) }
             Spacer(minLength: 0)
         }
         .padding(Space.xl)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
         .background(Palette.bg)
     }
 
@@ -62,5 +69,47 @@ struct ExportFile: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .json) { try await $0.settings.export() }
             .suggestedFileName("crux-data.json")
+    }
+}
+
+/// Optional Anthropic key: research runs in the app with it, else through the Claude app.
+struct AIKeyView: View {
+    @Bindable var key: AIKey
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            Text("AI").font(.headline).foregroundStyle(Palette.text).padding(.top, Space.m)
+            if key.saved {
+                Text("Your Anthropic key is saved on this phone only. Research runs in the app.")
+                    .foregroundStyle(Palette.muted)
+                Button("Remove key", action: run(key.remove)).frame(minHeight: Target.standard)
+                    .foregroundStyle(Palette.alert)
+            } else {
+                Text("Optional. With an Anthropic API key, research runs in the app; without one, use the Claude app.")
+                    .foregroundStyle(Palette.muted)
+                // No content type: iOS must not offer to save the key to Passwords.
+                SecureField("sk-ant-…", text: $key.draft)
+                    .autocorrectionDisabled()
+                    .padding(Space.m).frame(minHeight: Target.standard)
+                    .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+                    .foregroundStyle(Palette.text)
+                Button("Save key", action: run(key.save)).frame(minHeight: Target.standard)
+                    .foregroundStyle(key.canSave ? Palette.accent : Palette.ghost).disabled(!key.canSave)
+            }
+            if let problem = key.problem {
+                Text(Self.message(problem)).font(.subheadline).foregroundStyle(Palette.alert)
+            }
+        }
+    }
+
+    static func message(_ problem: AIKey.Problem) -> String {
+        switch problem {
+        case .notAKey: "That doesn't look like an Anthropic key. They start with sk-ant-."
+        case .unsaved: "The key couldn't be changed. Try again."
+        }
+    }
+
+    func run(_ action: @escaping () async -> Void) -> () -> Void {
+        { Task { await action() } }
     }
 }

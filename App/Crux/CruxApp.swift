@@ -21,6 +21,7 @@ struct CruxApp: App {
     @State private var unreadable = false
     @State private var runner: WorkoutRunner?
     @State private var settings: DataSettings?
+    @State private var aiKey: AIKey?
     @State private var researched: [Program] = []
     @State private var research: ResearchFlow?
     @State private var editing: Onboarding?
@@ -60,7 +61,7 @@ struct CruxApp: App {
                                     apply: today.apply, usage: usage) },
                                 edit: edit) }
                         if let settings {
-                            Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
+                            Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings, key: aiKey) }
                         }
                     }
                     .tint(Palette.accent)
@@ -68,7 +69,7 @@ struct CruxApp: App {
                     VStack(spacing: Space.l) {
                         Text("Your saved plan couldn't be read.").font(.title2.bold()).foregroundStyle(Palette.text)
                         Text("Update Crux, or erase it and start again.").foregroundStyle(Palette.muted)
-                        SettingsView(settings: settings)
+                        SettingsView(settings: settings, key: aiKey)
                     }
                 } else if loaded {
                     OnboardingView(model: onboarding, done: finish)
@@ -103,7 +104,10 @@ struct CruxApp: App {
     }
 
     func load() async {
-        settings = DataSettings(setups: setups, logs: logs, programs: researchStore, usage: usage, erased: erased)
+        let keys = KeychainKeyStore(account: "anthropic")
+        aiKey = AIKey(keys: keys, usage: usage)
+        settings = DataSettings(
+            setups: setups, logs: logs, programs: researchStore, usage: usage, keys: keys, erased: erased)
         researched = (try? await researchStore.programs()) ?? []
         do {
             if let saved = try await setups.setup() { show(saved) }

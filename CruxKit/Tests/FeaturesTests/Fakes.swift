@@ -1,5 +1,6 @@
 import Domain
 import Foundation
+import Platform
 
 @testable import Features
 
@@ -50,4 +51,28 @@ actor FakePrograms: ProgramRepository {
     func programs() -> [Program] { stored }
     func save(_ program: Program) { stored.removeAll { $0.id == program.id }; stored.append(program) }
     func deleteAll() { stored = [] }
+}
+
+/// An in-memory key store; `broken` makes every call throw.
+final class FakeKeys: KeyStore, @unchecked Sendable {
+    struct Broken: Error {}
+    var key: String?
+    var broken = false
+
+    init(_ key: String? = nil) { self.key = key }
+
+    func save(_ key: String) throws {
+        if broken { throw Broken() }
+        self.key = key
+    }
+
+    func load() throws -> String? {
+        if broken { throw Broken() }
+        return key
+    }
+
+    func delete() throws {
+        if broken { throw Broken() }
+        key = nil
+    }
 }

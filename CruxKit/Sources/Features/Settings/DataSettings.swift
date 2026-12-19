@@ -1,6 +1,7 @@
 import Domain
 import Foundation
 import Observation
+import Platform
 
 /// Everything the app stores, as one JSON file the user shares themselves.
 public struct Export: Codable, Sendable {
@@ -20,12 +21,15 @@ public final class DataSettings {
     let logs: any SessionLogRepository
     let programs: any ProgramRepository
     let usage: any UsageCounter
+    /// The AI key, if the app has one: delete-all removes it too.
+    let keys: (any KeyStore)?
     let erased: () -> Void
 
     public init(
         setups: any SetupRepository, logs: any SessionLogRepository, programs: any ProgramRepository,
-        usage: any UsageCounter, erased: @escaping () -> Void
+        usage: any UsageCounter, keys: (any KeyStore)? = nil, erased: @escaping () -> Void
     ) {
+        self.keys = keys
         self.setups = setups
         self.logs = logs
         self.programs = programs
@@ -53,6 +57,7 @@ public final class DataSettings {
             try await logs.deleteAll()
             try await setups.deleteAll()
             try await programs.deleteAll()
+            try keys?.delete()
             await usage.deleteAll()
             confirmingDelete = false
             erased()

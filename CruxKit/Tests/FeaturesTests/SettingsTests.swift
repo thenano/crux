@@ -53,6 +53,16 @@ struct SettingsTests {
         #expect(erased == 1 && !s.confirmingDelete)
     }
 
+    @Test func deleteAllRemovesTheAIKeyToo() async {
+        let keys = FakeKeys("sk-ant-api03-abcdefghijklmnop")
+        let s = DataSettings(setups: setups, logs: logs, programs: programs, usage: usage, keys: keys, erased: {})
+        await s.deleteAll()
+        #expect(keys.key == nil && !s.failed)
+        let key = AIKey(keys: keys, usage: usage)
+        #expect(
+            ImageRenderer(content: SettingsView(settings: s, key: key).frame(width: 390, height: 844)).cgImage != nil)
+    }
+
     @Test func failuresAreReportedNotSwallowed() async {
         let s = DataSettings(setups: setups, logs: BrokenLogs(), programs: programs, usage: usage, erased: {})
         await #expect(throws: BrokenLogs.Broken.self) { try await s.export() }
