@@ -87,3 +87,36 @@ final class FakeKeys: KeyStore, @unchecked Sendable {
     }
     Issue.record("still pending", sourceLocation: sourceLocation)
 }
+
+actor FakeNotifier: Notifier {
+    var allow = true
+    var asked = 0
+    var pending: [Reminder] = []
+    func set(allow: Bool) { self.allow = allow }
+    func authorize() -> Bool {
+        asked += 1
+        return allow
+    }
+    func replace(_ reminders: [Reminder]) { pending = reminders }
+}
+
+actor FakeCalendars: CalendarStore {
+    var allow = true
+    var busyTimes: [Busy] = []
+    var events: [Slot] = []
+    var removed = false
+    func set(allow: Bool) { self.allow = allow }
+    func set(busy: [Busy]) { busyTimes = busy }
+    func authorize() -> Bool { allow }
+    func busy(in interval: DateInterval) -> [Busy] { busyTimes }
+    func entries(in interval: DateInterval) -> [Slot] { events }
+    func save(_ slot: Slot) {
+        events.removeAll { $0.id == slot.id }
+        events.append(slot)
+    }
+    func delete(_ id: Session.ID) { events.removeAll { $0.id == id } }
+    func remove() {
+        removed = true
+        events = []
+    }
+}

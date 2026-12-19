@@ -51,6 +51,12 @@ public final class TodayModel {
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
     public internal(set) var openDay: Weekday?
     public internal(set) var dayPlan: TodayPlan?
+    /// When a rehab follow-up next falls due, for its reminder.
+    var followUpDue: Date?
+    /// Reminders and calendar, kept after every refresh; none in tests that don't need them.
+    public var keeper: AgendaKeeper?
+    /// Clashes the user kept.
+    public internal(set) var kept: Set<Session.ID> = []
     let programs: [Program]
     /// Session ids come from their place in the plan, so logs survive rebuilds.
     var plan: Plan
@@ -156,6 +162,7 @@ public final class TodayModel {
             try? await store.save(setup)  // not `save()`: that refreshes, and this is the refresh
         }
         followUps = setup.followUpsDue(in: all, exercises: library, now: now())
+        followUpDue = setup.followUpDue(in: all, exercises: library)
         rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
         spikes = []
@@ -174,6 +181,7 @@ public final class TodayModel {
             plan.next(from: now(), calendar: calendar).map {
                 calendar.isDate($0.date, inSameDayAs: now()) && done.contains($0.session.id)
             } ?? false
+        await keeper?.update(self)
     }
 
     /// Starting the next session on a rest day is counted, to see whether rest days hold; after today's is done it

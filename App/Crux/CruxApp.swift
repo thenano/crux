@@ -20,7 +20,8 @@ struct CruxApp: App {
                 programs: try SeedPrograms.load(), setups: SwiftDataSetupStore(modelContainer: container),
                 logs: SwiftDataLogStore(modelContainer: container),
                 researched: SwiftDataProgramStore(modelContainer: container),
-                usage: SwiftDataUsageCounter(modelContainer: container), keys: keys,
+                usage: SwiftDataUsageCounter(modelContainer: container), keys: keys, notifier: SystemNotifier(),
+                calendars: SystemCalendar(),
                 researcher: { (try? ResearchFactory.pipeline(keys: keys, http: http)) ?? nil },
                 handoff: { ClaudeAppHandoff(verifier: CrossrefVerifier(http: http)) },
                 advisor: OnDeviceAdvisor.system, cues: { ToneCues() }, live: { LiveActivities() },
@@ -40,10 +41,12 @@ struct CruxApp: App {
                             TodayView(model: today, start: app.start, research: app.open, triage: app.triage)
                         }
                         Tab("Plan", systemImage: "calendar") {
-                            PlanView(model: today, feedback: app.askFeedback, edit: app.edit)
+                            PlanView(model: today, feedback: app.askFeedback, edit: app.edit, calendar: app.openCalendar)
                         }
                         if let settings = app.settings {
-                            Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings, key: app.aiKey) }
+                            Tab("Settings", systemImage: "gearshape") {
+                                SettingsView(settings: settings, key: app.aiKey, today: today)
+                            }
                         }
                     }
                     .tint(Palette.accent)
@@ -79,6 +82,11 @@ struct CruxApp: App {
                 OnboardingView(model: model, done: finish) { app.editing = nil }
             }
             .sheet(item: $app.feedback) { FeedbackView(flow: $0) { app.feedback = nil } }
+            .sheet(isPresented: $app.calendarOpen) {
+                if let today = app.today {
+                    CalendarView(model: today, keeper: app.keeper) { app.calendarOpen = false }
+                }
+            }
             .fullScreenCover(item: $app.research) { ResearchView(flow: $0) { app.research = nil } }
             .preferredColorScheme(.dark)
         }

@@ -9,6 +9,8 @@ public struct AppServices {
     public var researched: any ProgramRepository
     public var usage: any UsageCounter
     public var keys: any KeyStore
+    public var notifier: any Notifier
+    public var calendars: any CalendarStore
     /// Research with the stored key; nil without one (the Claude app handoff is offered instead).
     public var researcher: () -> (any Researcher)?
     public var handoff: () -> any ResearchHandoff
@@ -21,7 +23,8 @@ public struct AppServices {
 
     public init(
         programs: [Program], setups: any SetupRepository, logs: any SessionLogRepository,
-        researched: any ProgramRepository, usage: any UsageCounter, keys: any KeyStore,
+        researched: any ProgramRepository, usage: any UsageCounter, keys: any KeyStore, notifier: any Notifier,
+        calendars: any CalendarStore,
         researcher: @escaping () -> (any Researcher)?, handoff: @escaping () -> any ResearchHandoff,
         advisor: (any PlanAdvisor)?, cues: @escaping @MainActor () -> (any CuePlayer)?,
         live: @escaping @MainActor () -> (any LivePresenter)?, leadIn: Duration,
@@ -33,6 +36,8 @@ public struct AppServices {
         self.researched = researched
         self.usage = usage
         self.keys = keys
+        self.notifier = notifier
+        self.calendars = calendars
         self.researcher = researcher
         self.handoff = handoff
         self.advisor = advisor
@@ -61,6 +66,9 @@ public final class AppModel {
     public var editing: Onboarding?
     public var feedback: FeedbackFlow?
     public var research: ResearchFlow?
+    /// The calendar screen, from the Plan tab.
+    public var calendarOpen = false
+    public let keeper: AgendaKeeper
     /// Set on save; research opens once the edit pages have closed (two covers can't change in one update).
     var pendingResearch = false
 
@@ -68,6 +76,8 @@ public final class AppModel {
         self.services = services
         onboarding = Onboarding(programs: services.programs, usage: services.usage, now: services.now)
         aiKey = AIKey(keys: services.keys, usage: services.usage)
+        keeper = AgendaKeeper(
+            notifier: services.notifier, calendars: services.calendars, calendar: services.calendar, now: services.now)
     }
 
     var programs: [Program] { services.programs + researched }
@@ -91,7 +101,25 @@ public final class AppModel {
         guard (try? await services.setups.save(setup)) != nil else { return }
         show(setup)
         pendingResearch = true
-        if editing == nil { researchNext() } else { editing = nil }
+        if editing == nil {
+            researchNext()
+            await askNotifications()
+        } else {
+            editing = nil
+        }
+    }
+
+    /// End of onboarding: reminders need the user's yes; allowed, they're scheduled at once.
+    func askNotifications() async {
+        await services.usage.record(.notificationsAsked)
+        guard await services.notifier.authorize() else { return }
+        await services.usage.record(.notificationsAllowed)
+        await today?.refresh()
+    }
+
+    public func openCalendar() {
+        calendarOpen = true
+        Task { await services.usage.record(.calendarOpened) }
     }
 
     func erased() {
@@ -108,6 +136,7 @@ public final class AppModel {
         let model = TodayModel(
             setup: setup, programs: programs, store: services.setups, logs: services.logs, usage: services.usage,
             now: services.now, calendar: services.calendar)
+        model.keeper = keeper
         today = model
         Task { await model.refresh() }
     }

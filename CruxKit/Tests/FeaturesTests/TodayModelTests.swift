@@ -926,7 +926,8 @@ struct TodayModelTests {
 
     @Test func thePlanTabReadsTheModel() async {
         let m = await model(atGym())
-        let view = PlanView(model: m, feedback: {}, edit: {})
+        var opened = false
+        let view = PlanView(model: m, feedback: {}, edit: {}, calendar: { opened = true })
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         view.open(.monday)
         view.close()
@@ -936,6 +937,8 @@ struct TodayModelTests {
         view.change(.restore(slot: "hang"))
         await wait { await !usage.events.contains(.exerciseRestored) }
         #expect(await usage.events.contains(.planWeekStepped))
+        view.calendar?()
+        #expect(opened)
     }
 
     @Test func careAlwaysLandsAtFullDoseAndIsTagged() async throws {

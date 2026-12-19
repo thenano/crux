@@ -6,10 +6,13 @@ import UniformTypeIdentifiers
 public struct SettingsView: View {
     let settings: DataSettings
     let key: AIKey?
+    /// Reminders and calendar switches, once there's a plan.
+    let today: TodayModel?
 
-    public init(settings: DataSettings, key: AIKey? = nil) {
+    public init(settings: DataSettings, key: AIKey? = nil, today: TodayModel? = nil) {
         self.settings = settings
         self.key = key
+        self.today = today
     }
 
     public var body: some View {
@@ -41,6 +44,7 @@ public struct SettingsView: View {
             if settings.failed {
                 Text("Some data couldn't be deleted. Try again.").foregroundStyle(Palette.alert)
             }
+            if let today { AlertsView(model: today) }
             if let key { AIKeyView(key: key) }
             Spacer(minLength: 0)
         }

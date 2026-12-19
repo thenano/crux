@@ -25,6 +25,8 @@ public struct PlanView: View {
     let places: [Location]
     let feedback: () -> Void
     let edit: () -> Void
+    /// Opens the calendar screen; none hides its button.
+    let calendar: (() -> Void)?
     /// Why some work is held back (finger gate).
     let note: String?
 
@@ -34,8 +36,9 @@ public struct PlanView: View {
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
         removed: [(slot: Exercise.ID, name: String)] = [], skipped: [Skipped] = [], places: [Location] = [],
         feedback: @escaping () -> Void,
-        edit: @escaping () -> Void, note: String? = nil
+        edit: @escaping () -> Void, calendar: (() -> Void)? = nil, note: String? = nil
     ) {
+        self.calendar = calendar
         self.note = note
         self.places = places
         self.feedback = feedback
@@ -54,13 +57,16 @@ public struct PlanView: View {
     }
 
     /// The Plan tab for `model`'s plan; `feedback` and `edit` open their own screens.
-    public init(model: TodayModel, feedback: @escaping () -> Void, edit: @escaping () -> Void) {
+    public init(
+        model: TodayModel, feedback: @escaping () -> Void, edit: @escaping () -> Void,
+        calendar: @escaping () -> Void
+    ) {
         self.init(
             week: model.week, openDay: model.openDay, dayPlan: model.dayPlan, open: { model.open($0) },
             close: model.closeDay, step: { model.step($0) }, showStage: { model.show(stage: $0) },
             played: model.videoOpened, change: { change in Task { await model.change(change) } },
             removed: model.removed, skipped: model.skipped, places: model.setup.profile.locations,
-            feedback: feedback, edit: edit, note: model.fingerNote)
+            feedback: feedback, edit: edit, calendar: calendar, note: model.fingerNote)
     }
 
     public var body: some View {
@@ -87,6 +93,13 @@ public struct PlanView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Plan").font(.largeTitle.bold()).foregroundStyle(Palette.text)
                     Spacer()
+                    if let calendar {
+                        Button(action: calendar) {
+                            Image(systemName: "calendar.badge.plus").font(.title3).target()
+                        }
+                        .foregroundStyle(Palette.text)
+                        .accessibilityLabel("Calendar")
+                    }
                     Pill(text: "\(week.total) wks", tint: Palette.muted)
                 }
                 ScrollView(.horizontal, showsIndicators: false) {

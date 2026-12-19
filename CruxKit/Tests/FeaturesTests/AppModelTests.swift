@@ -33,13 +33,15 @@ actor BrokenPrograms: ProgramRepository {
 struct AppModelTests {
     let setups = FlakySetups()
     let usage = FakeUsage()
+    let notifier = FakeNotifier()
     let program = TodayModelTests.program
 
     func app(researched: any ProgramRepository = FakePrograms(), researcher: (any Researcher)? = nil) -> AppModel {
         AppModel(
             services: AppServices(
                 programs: [program], setups: setups, logs: FakeLogs(), researched: researched, usage: usage,
-                keys: FakeKeys(), researcher: { researcher }, handoff: { StubHandoff(program: nil) }, advisor: nil,
+                keys: FakeKeys(), notifier: notifier, calendars: FakeCalendars(), researcher: { researcher },
+                handoff: { StubHandoff(program: nil) }, advisor: nil,
                 cues: { Cues() }, live: { Live() }, leadIn: .zero,
                 now: { Date(timeIntervalSinceReferenceDate: 9 * 3_600) }, calendar: TodayModelTests.calendar))
     }
@@ -61,6 +63,20 @@ struct AppModelTests {
         await app.finish(setup())
         #expect(app.today != nil && app.research == nil)
         #expect(await setups.stored != nil)
+        let allowed = await usage.events.contains(.notificationsAllowed)
+        #expect(await notifier.asked == 1 && allowed)
+        app.openCalendar()
+        #expect(app.calendarOpen && app.today?.keeper === app.keeper)
+        await wait { await !usage.events.contains(.calendarOpened) }
+    }
+
+    @Test func declinedNotificationsScheduleNothingNew() async throws {
+        await notifier.set(allow: false)
+        let app = app()
+        await app.load()
+        await app.finish(setup())
+        let allowed = await usage.events.contains(.notificationsAllowed)
+        #expect(await notifier.asked == 1 && !allowed)
     }
 
     @Test func aFailedSaveKeepsTheOnboardingPagesUp() async throws {
