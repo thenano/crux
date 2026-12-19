@@ -194,6 +194,7 @@ public struct PlanView: View {
                             .accessibilityElement(children: .combine)
                             if item.need != nil {
                                 Button("I have one", action: has(item)).foregroundStyle(Palette.accent).target()
+                                    .accessibilityLabel("I have one: \(item.reason)")
                             }
                         }
                     }

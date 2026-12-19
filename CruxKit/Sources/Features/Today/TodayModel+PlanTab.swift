@@ -87,8 +87,7 @@ extension TodayModel {
     /// The one item that would let `item` (or an alternative) run at the place of an equipment tradeoff's day.
     func need(_ item: Prescription, for reason: Tradeoff.Reason) -> (item: Equipment, id: Location.ID, place: String)? {
         guard case .equipment(let day) = reason, let place = setup.location(on: day) else { return nil }
-        let exercises = programs.flatMap(\.exercises)
-        let options = ([item.exerciseID] + item.alternatives).compactMap { id in exercises.first { $0.id == id } }
+        let options = ([item.exerciseID] + item.alternatives).compactMap { library[$0] }
         let fewest = options.flatMap { $0.missing(from: place.available) }.min { $0.count < $1.count }
         guard let fewest, fewest.count == 1 else { return nil }
         return (fewest.first!, place.id, place.name)
