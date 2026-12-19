@@ -20,9 +20,10 @@ public actor SwiftDataProgramStore: ProgramRepository {
         SwiftDataProgramStore(modelContainer: try Persistence.inMemory())
     }
 
+    /// One that no longer decodes (saved in an older shape) is left out, not the lot: its goal asks for research again.
     public func programs() throws -> [Program] {
-        try modelContext.fetch(FetchDescriptor<StoredProgram>()).map {
-            try JSONDecoder().decode(Program.self, from: $0.payload)
+        try modelContext.fetch(FetchDescriptor<StoredProgram>()).compactMap {
+            try? JSONDecoder().decode(Program.self, from: $0.payload)
         }
     }
 

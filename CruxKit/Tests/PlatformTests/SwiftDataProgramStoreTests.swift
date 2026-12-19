@@ -5,6 +5,14 @@ import Testing
 
 @testable import Platform
 
+extension SwiftDataProgramStore {
+    /// A payload as an older app version may have stored it.
+    func insert(raw: Data) throws {
+        modelContext.insert(StoredProgram(id: UUID(), payload: raw))
+        try modelContext.save()
+    }
+}
+
 /// Integration: in-memory SwiftData.
 struct SwiftDataProgramStoreTests {
     func program(_ goal: String) -> Program {
@@ -21,6 +29,13 @@ struct SwiftDataProgramStoreTests {
         #expect(Set(try await store.programs().map(\.goal)) == ["surf pop-up power", "knee"])
         try await store.deleteAll()
         #expect(try await store.programs().isEmpty)
+    }
+
+    @Test func anUnreadableProgramDoesntHideTheOthers() async throws {
+        let store = try SwiftDataProgramStore.inMemory()
+        try await store.save(program("knee"))
+        try await store.insert(raw: Data(#"{"goal":"old shape"}"#.utf8))
+        #expect(try await store.programs().map(\.goal) == ["knee"])
     }
 
     @Test func researchedProgramsNeverSync() {
