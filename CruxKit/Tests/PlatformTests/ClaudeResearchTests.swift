@@ -137,6 +137,7 @@ struct ClaudeResearchTests {
         #expect(item.alternatives == ["y", "z"] && !item.rotates)
         #expect(Schemas.program.contains(#""required":["exercise_id","alternatives","rotates","#))
         #expect(Prompts.research.contains("media_url") && Prompts.research.contains("alternatives"))
+        #expect(!Prompts.research.contains("   "))
     }
 
     @Test func doseKindsMap() {

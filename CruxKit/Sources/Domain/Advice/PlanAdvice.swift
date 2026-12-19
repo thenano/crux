@@ -162,7 +162,7 @@ public struct PlanAdvice: Equatable, Sendable {
             Settings: \(context.minutes) min per session (choices: \(context.minuteChoices.map(String.init).joined(separator: ", "))); \
             training days (ISO, Monday = 1): \(days); parts run \(context.order.map(\.rawValue).joined(separator: " then ")); \
             place: \(context.place), with \(context.equipment.sorted().map(\.id).joined(separator: ", ")); \
-            sets added to every non-rehab exercise: \(context.sets) (-2 to 2).
+            sets added to every non-rehab exercise: \(context.sets) (\(-VolumeRule.limit) to \(VolumeRule.limit)).
             Places: \(context.places.joined(separator: ", ")); by day: \(
                 context.dayPlaces.sorted { $0.key < $1.key }.map { "\($0.key.rawValue): \($0.value)" }
                     .joined(separator: ", ")). Crag days are a warm-up, then climbing outside.
@@ -175,7 +175,8 @@ public struct PlanAdvice: Equatable, Sendable {
             | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
             | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"} \
-            | {"op": "sets", "sets": <-2 to 2>}],             "unsupported": ["<anything asked that these edits can't do>"]}
+            | {"op": "sets", "sets": <\(-VolumeRule.limit) to \(VolumeRule.limit)>}], \
+            "unsupported": ["<anything asked that these edits can't do>"]}
             Use only the ids above. Only make edits that answer the feedback; none is fine. Keep edits few. \
             Put anything else in "unsupported".
             """

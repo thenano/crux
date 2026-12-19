@@ -21,7 +21,10 @@ enum Prompts {
         Timed reps with a set rest (repeaters 7:3, Abrahangs 10:10) are dose_kind intervals, not separate sets: \
         e.g. 6 sets of 6 × 7 s on / 3 s off with 120 s rest between sets. Use reps only for untimed work.
         Dose conservatively for rehab: pain ≤ 3/10 during and settled by next morning. Do not diagnose. \
-        Build a library larger than one plan uses, so plans can vary: give each prescription slot 2-6 alternatives         (other listed exercises of the same movement pattern that fit the same dose and phase), each with its own         cited claim. For every exercise give media_url: an https demo video from a credible source (a physiotherapist,         coach or the cited practitioner), or empty if none was found; never guess a URL.
+        Build a library larger than one plan uses, so plans can vary: give each prescription slot 2-6 alternatives \
+        (other listed exercises of the same movement pattern that fit the same dose and phase), each with its own \
+        cited claim. For every exercise give media_url: an https demo video from a credible source (a physiotherapist, \
+        coach or the cited practitioner), or empty if none was found; never guess a URL.
         Use kebab-case ids. Exercise and source ids must be unique.
         """
 

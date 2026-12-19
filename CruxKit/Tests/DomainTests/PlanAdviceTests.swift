@@ -63,6 +63,7 @@ struct PlanAdviceTests {
             order: [], place: "", equipment: [], week: [])
         #expect(PlanAdvice.prompt(feedback: "", context: bare).contains("- pull: Pull-up\n"))
         #expect(PlanAdvice.prompt(feedback: "", context: bare).contains("This week:\n"))
+        #expect(!prompt.contains("   ") && prompt.contains("<-2 to 2>"))
         let typed = PlanContext(
             slots: [], minuteChoices: [], minutes: 60, days: [], order: [], place: "", equipment: [], week: [],
             block: .powerEndurance)
