@@ -553,6 +553,20 @@ struct TodayModelTests {
         #expect(TodayModel.area(other) == "Pull")
     }
 
+    @Test func anActiveConditionLimitsThePlan() {
+        var pull = Self.pull
+        pull.contraindications = [.pull]
+        var program = Self.program
+        program.exercises = [Self.hang, pull]
+        var s = setup()
+        let names = { (s: Setup) in TodayModel.schedule(s, [program]).0.weeks[0].sessions[0].items.map(\.exerciseID) }
+        #expect(names(s) == ["hang", "pull"])
+        s.conditions = [Condition(id: UUID(), region: .pull, side: .both, pain: Pain(4))]
+        #expect(names(s) == ["hang"])
+        s.conditions[0].chronic = true
+        #expect(names(s) == ["hang", "pull"])
+    }
+
     @Test func feedbackSendsPainExercisesOnlyWhenIncluded() async {
         let m = await model(setup())
         #expect(!m.hasHealth && m.adviceContext(health: false).slots.count == 2)

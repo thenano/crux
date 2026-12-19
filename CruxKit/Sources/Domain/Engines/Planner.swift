@@ -18,6 +18,8 @@ public struct Tradeoff: Hashable, Sendable {
         case time
         /// The week's hard sets on this region were already at the limit.
         case regionLoad(Region)
+        /// Contraindicated while this region is injured.
+        case injury(Region)
     }
 
     public let week: Int
@@ -71,6 +73,9 @@ public struct Planner: Sendable {
             tradeoffs += allotted.over.map {
                 Tradeoff(week: index, programID: $0.program, items: $0.items, reason: .regionLoad($0.region))
             }
+            tradeoffs += allotted.unsafe.map {
+                Tradeoff(week: index, programID: $0.program, items: $0.items, reason: .injury($0.region))
+            }
             let placed = place(
                 allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted(),
                 minutes: minutesPerSession, library: library, crag: cragDays)
@@ -98,10 +103,11 @@ public struct Planner: Sendable {
     struct Allotment {
         var kept: [ProgramWeek] = []
         var over: [(program: Program.ID, region: Region, items: [Prescription])] = []
+        var unsafe: [(program: Program.ID, region: Region, items: [Prescription])] = []
     }
 
-    /// In priority order: drops items already planned this week (merged movements) and moves items that would push a
-    /// region past its weekly limit into `over`.
+    /// In priority order: drops items already planned this week (merged movements), moves items contraindicated by an
+    /// injured region into `unsafe`, and items that would push a region past its weekly limit into `over`.
     static func allot(
         _ weekly: [ProgramWeek], library: [Exercise.ID: Exercise], budget: RegionBudget,
         conditions: Set<Region>
@@ -112,7 +118,12 @@ public struct Planner: Sendable {
         for var week in weekly {
             var kept: [Prescription] = []
             var over: [Region: [Prescription]] = [:]
+            var unsafe: [Region: [Prescription]] = [:]
             for item in week.spec.items where seen.insert(item.exerciseID).inserted {
+                if let region = library[item.exerciseID]?.contraindications.intersection(conditions).min() {
+                    unsafe[region, default: []].append(item)
+                    continue
+                }
                 let perSession = library[item.exerciseID].map { budget.load(of: item, exercise: $0) } ?? [:]
                 let added = perSession.mapValues { $0 * Double(week.spec.sessions) }
                 if let region = added.keys.sorted().first(where: {
@@ -125,6 +136,7 @@ public struct Planner: Sendable {
                 }
             }
             result.over += over.keys.sorted().map { (week.id, $0, over[$0]!) }
+            result.unsafe += unsafe.keys.sorted().map { (week.id, $0, unsafe[$0]!) }
             week.spec.items = kept
             result.kept.append(week)
         }

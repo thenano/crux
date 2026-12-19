@@ -255,6 +255,16 @@ struct PlannerTests {
             ])
     }
 
+    @Test func contraindicatedWorkLeavesWhileItsRegionIsLimited() {
+        var hang = exercise("hang", regions: [.fingers])
+        hang.contraindications = [.fingers]
+        let send = program([phase("Send", weeks: 1, items: [item("hang"), item("Send")])], exercises: [hang])
+        #expect(ids(plan([(send, .primary)])) == [["hang", "Send"]])
+        let s = plan([(send, .primary)], conditions: [.fingers])
+        #expect(ids(s) == [["Send"]])
+        #expect(s.tradeoffs.map(\.reason) == [.injury(.fingers)] && s.tradeoffs[0].items.map(\.exerciseID) == ["hang"])
+    }
+
     @Test func hardSetsWeighByDemand() {
         let budget = RegionBudget()
         func load(_ demand: Demand) -> Double {
