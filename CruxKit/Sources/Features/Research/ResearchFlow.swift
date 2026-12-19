@@ -138,5 +138,5 @@ public final class ResearchFlow: Identifiable {
         return .approve(safe)
     }
 
-    static let unusable = Stage.failed("That reply couldn't be used. Copy the whole reply and paste it again.")
+    static let unusable = Stage.failed(ClaudeApp.unusable)
 }

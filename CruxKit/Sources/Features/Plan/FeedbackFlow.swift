@@ -84,7 +84,7 @@ public final class FeedbackFlow: Identifiable {
         } catch .tooLong {
             stage = .failed("That reply is too long. Copy only Claude's reply.")
         } catch {
-            stage = .failed("That reply couldn't be used. Copy the whole reply and paste it again.")
+            stage = .failed(ClaudeApp.unusable)
         }
     }
 

@@ -10,6 +10,17 @@ extension View {
     func target() -> some View {
         frame(minWidth: Target.standard, minHeight: Target.standard)
     }
+
+    /// A raised panel on the screen background.
+    func surface() -> some View {
+        background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+
+    /// A text field's padding, height and fill.
+    func field() -> some View {
+        padding(Space.m).frame(minHeight: Target.standard)
+            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s)).foregroundStyle(Palette.text)
+    }
 }
 
 /// A full-width button: `fill` behind `text`, at least `height` tall.
@@ -17,10 +28,11 @@ struct FillStyle: ButtonStyle {
     var fill: Color
     var text: Color
     var height: CGFloat = Target.standard
+    var radius: CGFloat = Radius.m
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.headline).frame(maxWidth: .infinity, minHeight: height)
-            .foregroundStyle(text).background(fill, in: RoundedRectangle(cornerRadius: Radius.m))
+            .foregroundStyle(text).background(fill, in: RoundedRectangle(cornerRadius: radius))
     }
 }
 
@@ -29,6 +41,10 @@ extension ButtonStyle where Self == FillStyle {
     static var primary: FillStyle { FillStyle(fill: Palette.accent, text: Palette.bg) }
     /// Its alternatives.
     static var secondary: FillStyle { FillStyle(fill: Palette.surface2, text: Palette.text) }
+    /// A workout-sized primary action, greyed until `enabled`.
+    static func large(enabled: Bool) -> FillStyle {
+        FillStyle(fill: enabled ? Palette.accent : Palette.ghost, text: Palette.bg, height: Target.workout)
+    }
 }
 
 /// Small spaced capitals above a title: "TODAY", "ADJUST PLAN".
@@ -39,4 +55,19 @@ struct Eyebrow: View {
     var body: some View {
         Text(text).font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase).foregroundStyle(tint)
     }
+}
+
+/// A full-width primary button.
+@MainActor func primaryButton(_ title: String, run: @escaping () -> Void) -> some View {
+    Button(title, action: run).buttonStyle(.primary)
+}
+
+/// A full-width secondary button.
+@MainActor func secondaryButton(_ title: String, run: @escaping () -> Void) -> some View {
+    Button(title, action: run).buttonStyle(.secondary)
+}
+
+/// Muted guidance text.
+func note(_ text: String) -> Text {
+    Text(text).foregroundStyle(Palette.muted)
 }

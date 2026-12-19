@@ -74,14 +74,10 @@ public struct PlanView: View {
             content.padding(Space.xl).frame(maxWidth: .infinity, alignment: .topLeading)
         }
         .safeAreaInset(edge: .bottom) {
-            Button(action: edit) {
-                Label("Edit plan", systemImage: "slider.horizontal.3").font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: Target.standard)
-            }
-            .foregroundStyle(Palette.text)
-            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
-            .padding(Space.xl)
-            .background(Palette.bg)
+            Button(action: edit) { Label("Edit plan", systemImage: "slider.horizontal.3") }
+                .buttonStyle(.secondary)
+                .padding(Space.xl)
+                .background(Palette.bg)
         }
         .background(Palette.bg)
         .sheet(isPresented: Binding(get: isOpen, set: dismiss), content: sheet)
@@ -125,7 +121,7 @@ public struct PlanView: View {
                     }
                 }
                 .padding(.horizontal, Space.l)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+                .surface()
                 Button(action: feedback) {
                     HStack(spacing: Space.m) {
                         Image(systemName: "text.bubble").foregroundStyle(Palette.cycle)

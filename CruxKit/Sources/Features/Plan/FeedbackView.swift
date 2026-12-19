@@ -38,40 +38,32 @@ public struct FeedbackView: View {
         case .write:
             TextField("Tuesday is too long. No limit bouldering while I travel.", text: $flow.text, axis: .vertical)
                 .lineLimit(3...8).padding(Space.m).foregroundStyle(Palette.text)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+                .surface()
             if flow.health {
                 Toggle("Include pain exercises", isOn: $flow.includeHealth).tint(Palette.accent)
                     .foregroundStyle(Palette.text).frame(minHeight: Target.standard)
             }
             note(Self.sees(flow.health && flow.includeHealth)).font(.footnote)
-            primary("Suggest changes", run: run(flow.ask)).disabled(!flow.canAsk).opacity(flow.canAsk ? 1 : 0.4)
+            primaryButton("Suggest changes", run: run(flow.ask)).disabled(!flow.canAsk).opacity(flow.canAsk ? 1 : 0.4)
         case .thinking:
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: Target.standard)
             note("Reading it on this phone…")
         case .copy(let prompt):
             if flow.triedHere { note("This phone couldn't turn that into changes.") }
             note("Send this to the Claude app, then copy its whole reply.")
-            ShareLink(item: prompt) {
-                Label("Send to Claude", systemImage: "square.and.arrow.up")
-                    .font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-            }
-            .foregroundStyle(Palette.bg)
-            .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
-            secondary("I have the reply", run: flow.copied)
+            ClaudeApp.send(prompt)
+            secondaryButton("I have the reply", run: flow.copied)
         case .paste:
             note("Paste Claude's reply.")
-            PasteButton(payloadType: String.self, onPaste: flow.paste)
-                .tint(Palette.accent).controlSize(.large)
-                .buttonBorderShape(.roundedRectangle(radius: Radius.m))
-                .frame(maxWidth: .infinity, minHeight: Target.standard)
+            ClaudeApp.paste(flow.paste)
         case .review(let advice):
             review(advice)
         case .failed(let reason):
             Text(reason).foregroundStyle(Palette.alert)
-            secondary("Start again", run: run(flow.discard))
+            secondaryButton("Start again", run: run(flow.discard))
         case .applied:
             note("Applied. Removed exercises can be restored from the Plan tab.")
-            primary("Done", run: done)
+            primaryButton("Done", run: done)
         }
     }
 
@@ -90,7 +82,7 @@ public struct FeedbackView: View {
             }
         }
         .padding(.horizontal, Space.l)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
         ForEach(advice.unsupported, id: \.self) { note in
             Label(note, systemImage: "info.circle").font(.subheadline).foregroundStyle(Palette.muted)
         }
@@ -101,29 +93,9 @@ public struct FeedbackView: View {
             .font(.footnote)
         }
         if !advice.edits.isEmpty {
-            primary("Apply", run: run(flow.approve))
+            primaryButton("Apply", run: run(flow.approve))
         }
-        secondary("Discard", run: run(flow.discard))
-    }
-
-    func note(_ text: String) -> Text {
-        Text(text).foregroundStyle(Palette.muted)
-    }
-
-    func primary(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(action: run) {
-            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-        }
-        .foregroundStyle(Palette.bg)
-        .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
-    }
-
-    func secondary(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(action: run) {
-            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-        }
-        .foregroundStyle(Palette.text)
-        .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
+        secondaryButton("Discard", run: run(flow.discard))
     }
 
 }

@@ -25,10 +25,8 @@ public struct SettingsView: View {
             Text("Your data stays on this phone. Export it or erase it here.").foregroundStyle(Palette.muted)
             ShareLink(item: ExportFile(settings: settings), preview: SharePreview("Crux data")) {
                 Label("Export data", systemImage: "square.and.arrow.up")
-                    .frame(maxWidth: .infinity, minHeight: Target.standard)
             }
-            .foregroundStyle(Palette.text)
-            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
+            .buttonStyle(.secondary)
             if settings.confirmingDelete {
                 Text(
                     "This erases your plan, sessions, researched programs, usage counts and AI key from this phone. It can't be undone."
@@ -92,9 +90,7 @@ struct AIKeyView: View {
                 // No content type: iOS must not offer to save the key to Passwords.
                 SecureField("sk-ant-…", text: $key.draft).submitLabel(.done).onSubmit(run(key.save))
                     .autocorrectionDisabled()
-                    .padding(Space.m).frame(minHeight: Target.standard)
-                    .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
-                    .foregroundStyle(Palette.text)
+                    .field()
                 Button(action: run(key.save)) {
                     Text("Save key").frame(minHeight: Target.standard).contentShape(Rectangle())
                 }

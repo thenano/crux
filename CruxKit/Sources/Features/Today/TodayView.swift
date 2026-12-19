@@ -85,10 +85,7 @@ public struct TodayView: View {
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         questionRows
         Button(today.plan.outside ? "Start warm-up" : "Start", action: begin(today))
-            .buttonStyle(
-                FillStyle(
-                    fill: today.canStart ? Palette.accent : Palette.ghost, text: Palette.bg, height: Target.workout)
-            )
+            .buttonStyle(.large(enabled: today.canStart))
             .disabled(!today.canStart)
     }
 
@@ -100,17 +97,13 @@ public struct TodayView: View {
                     .foregroundStyle(Palette.muted)
                 Text(FeedbackFlow.sets(n)).foregroundStyle(Palette.text)
                 HStack(spacing: Space.s) {
-                    Button("Apply", action: volume(apply: true)).frame(
-                        minWidth: Target.standard, minHeight: Target.standard)
-                    Button("Not now", action: volume(apply: false)).frame(
-                        minWidth: Target.standard, minHeight: Target.standard
-                    )
-                    .foregroundStyle(Palette.muted)
+                    Button("Apply", action: volume(apply: true)).target()
+                    Button("Not now", action: volume(apply: false)).target().foregroundStyle(Palette.muted)
                 }
             }
             .padding(Space.l)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+            .surface()
         }
         ForEach(model.followUps) { condition in
             card("\(TodayModel.area(condition)) since last session?") {
@@ -152,23 +145,19 @@ public struct TodayView: View {
             }
         }
         ForEach(model.newPains, id: \.self) { region in
-            HStack(spacing: Space.s) {
-                Image(systemName: "bandage").foregroundStyle(Palette.rehab)
-                Text("\(TodayModel.area(region)) pain logged. Check it?").foregroundStyle(Palette.text)
-                Spacer(minLength: 0)
-                Button("Check", action: check(region, dismissed: false)).frame(minWidth: Target.standard)
-                Button("Not now", action: check(region, dismissed: true)).frame(minWidth: Target.standard)
-                    .foregroundStyle(Palette.muted)
-            }
-            .padding(.horizontal, Space.l)
-            .frame(minHeight: Target.standard)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+            painRow(
+                "\(TodayModel.area(region)) pain logged. Check it?",
+                yes: ("Check", check(region, dismissed: false)), no: ("Not now", check(region, dismissed: true)))
         }
         ForEach(model.flareUps) { condition in
-            flareRow("\(TodayModel.area(condition)) pain logged. Flaring up?", condition, yes: true)
+            painRow(
+                "\(TodayModel.area(condition)) pain logged. Flaring up?",
+                yes: ("Yes", answer(condition, flaring: true)), no: ("No", answer(condition, flaring: false)))
         }
         ForEach(model.flaring) { condition in
-            flareRow("\(TodayModel.area(condition)) flare-up. Settled?", condition, yes: false)
+            painRow(
+                "\(TodayModel.area(condition)) flare-up. Settled?",
+                yes: ("Yes", answer(condition, flaring: false)), no: ("No", answer(condition, flaring: true)))
         }
         ForEach(model.needsResearch) { goal in
             Button(action: pick(goal)) {
@@ -181,24 +170,26 @@ public struct TodayView: View {
                 }
                 .padding(.horizontal, Space.l)
                 .frame(minHeight: Target.standard)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+                .surface()
             }
         }
     }
 
-    /// A yes/no about a chronic condition. Yes sets flaring to `yes`: on (care runs as rehab) or off (settled).
-    func flareRow(_ text: String, _ condition: Condition, yes: Bool) -> some View {
+    /// A one-line question about pain: an answer and a muted alternative.
+    func painRow(
+        _ text: String, yes: (title: String, action: () -> Void), no: (title: String, action: () -> Void)
+    ) -> some View {
         HStack(spacing: Space.s) {
             Image(systemName: "bandage").foregroundStyle(Palette.rehab)
             Text(text).foregroundStyle(Palette.text)
             Spacer(minLength: 0)
-            Button("Yes", action: answer(condition, flaring: yes)).frame(minWidth: Target.standard)
-            Button("No", action: answer(condition, flaring: !yes)).frame(minWidth: Target.standard)
+            Button(yes.title, action: yes.action).frame(minWidth: Target.standard)
+            Button(no.title, action: no.action).frame(minWidth: Target.standard)
                 .foregroundStyle(Palette.muted)
         }
         .padding(.horizontal, Space.l)
         .frame(minHeight: Target.standard)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
     }
 
     func answer(_ condition: Condition, flaring: Bool) -> () -> Void {
@@ -221,7 +212,7 @@ public struct TodayView: View {
         }
         .padding(Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
     }
 
     static func label(_ trend: Trend) -> String {
@@ -385,23 +376,15 @@ struct FitNote: View {
                         .foregroundStyle(Palette.alert)
                     Text("Trimming drops sets, biggest first.").font(.subheadline).foregroundStyle(Palette.muted)
                     HStack(spacing: Space.s) {
-                        Button(action: choose(.trim)) {
-                            Text("Trim to \(Profile.label(minutes: limit))").font(.headline)
-                                .frame(maxWidth: .infinity, minHeight: Target.standard)
-                        }
-                        .foregroundStyle(Palette.bg)
-                        .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.s))
-                        Button(action: choose(.keep)) {
-                            Text("Keep \(Profile.label(minutes: limit + over))").font(.headline)
-                                .frame(maxWidth: .infinity, minHeight: Target.standard)
-                        }
-                        .foregroundStyle(Palette.text)
-                        .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+                        Button("Trim to \(Profile.label(minutes: limit))", action: choose(.trim))
+                            .buttonStyle(FillStyle(fill: Palette.accent, text: Palette.bg, radius: Radius.s))
+                        Button("Keep \(Profile.label(minutes: limit + over))", action: choose(.keep))
+                            .buttonStyle(FillStyle(fill: Palette.surface2, text: Palette.text, radius: Radius.s))
                     }
                 }
             }
             .padding(Space.m)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+            .surface()
         }
     }
 

@@ -26,9 +26,7 @@ public struct WorkoutView: View {
 
     func content(_ screen: WorkoutScreen) -> some View {
         VStack(spacing: Space.l) {
-            Text(screen.eyebrow.uppercased())
-                .font(.caption.weight(.semibold)).tracking(1.2)
-                .foregroundStyle(Self.tint(screen))
+            Eyebrow(text: screen.eyebrow, tint: Self.tint(screen))
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -68,7 +66,7 @@ struct Dial: View {
         ZStack {
             Track(shape: Circle().rotation(.degrees(-90)), progress: screen.progress, tint: tint, lineWidth: 14)
             VStack(spacing: Space.xs) {
-                Text(screen.label.uppercased()).font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(tint)
+                Eyebrow(text: screen.label, tint: tint)
                 Text(screen.big).font(.system(size: 64, weight: .bold).monospacedDigit())
                     .foregroundStyle(Palette.text).contentTransition(.numericText())
                 Text(screen.detail).font(.subheadline).foregroundStyle(Palette.muted)
@@ -112,7 +110,7 @@ struct RatingView: View {
             }
         }
         .padding(Space.m)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
     }
 }
 
@@ -127,7 +125,7 @@ struct Card: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.m)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
     }
 }
 
@@ -144,7 +142,7 @@ struct RecoveryView: View {
             Track(shape: Bar(width: 6), progress: bar.fraction, tint: Palette.rest, lineWidth: 6).frame(height: 6)
         }
         .padding(Space.m)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
         .accessibilityElement(children: .combine)
     }
 }
@@ -214,8 +212,7 @@ struct PostSessionView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            Text("Done · \(summary.minutes) min".uppercased())
-                .font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(Palette.accent)
+            Eyebrow(text: "Done · \(summary.minutes) min")
             Text("Nice work. \(summary.sets) sets.").font(.title.bold()).foregroundStyle(Palette.text)
             Text("How was it?").font(.headline).foregroundStyle(Palette.muted)
             ChoiceRow(

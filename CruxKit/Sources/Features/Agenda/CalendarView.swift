@@ -62,7 +62,7 @@ public struct CalendarView: View {
             }
         }
         .padding(Space.m)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+        .surface()
         .accessibilityElement(children: .contain)
     }
 

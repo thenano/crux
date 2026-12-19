@@ -31,13 +31,9 @@ public struct OnboardingView: View {
             .foregroundStyle(Palette.muted)
             Text(Self.title(model.page)).font(.title.bold()).foregroundStyle(Palette.text)
             ScrollView { page.frame(maxWidth: .infinity, alignment: .leading) }
-            Button(action: primary) {
-                Text(model.isLast ? (model.isEditing ? "Save" : "Finish") : "Next").font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: Target.workout)
-            }
-            .foregroundStyle(Palette.bg)
-            .background(model.canAdvance ? Palette.accent : Palette.ghost, in: RoundedRectangle(cornerRadius: Radius.m))
-            .disabled(!model.canAdvance)
+            Button(model.isLast ? (model.isEditing ? "Save" : "Finish") : "Next", action: primary)
+                .buttonStyle(.large(enabled: model.canAdvance))
+                .disabled(!model.canAdvance)
         }
         .padding(Space.xl)
         .background(Palette.bg)
@@ -57,9 +53,7 @@ public struct OnboardingView: View {
                     options: model.broadChoices.map { ($0, $0.title) }, selected: model.broad, columns: 1,
                     select: model.pick)
                 TextField("Something else", text: $model.goalText)
-                    .padding(Space.m).frame(minHeight: Target.standard)
-                    .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
-                    .foregroundStyle(Palette.text)
+                    .field()
                 if !model.goalText.isEmpty {
                     if model.suggestions.isEmpty {
                         Text("Nothing bundled fits; Crux will research it.").font(.subheadline)
@@ -82,9 +76,7 @@ public struct OnboardingView: View {
                 }
                 TextField("Something else, like surf pop-ups", text: $model.sideText)
                     .onSubmit(model.addSide)
-                    .padding(Space.m).frame(minHeight: Target.standard)
-                    .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
-                    .foregroundStyle(Palette.text)
+                    .field()
             }
         case .conditions:
             conditions

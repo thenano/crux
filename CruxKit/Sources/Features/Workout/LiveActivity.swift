@@ -47,8 +47,7 @@ public struct LiveActivityView: View {
     public var body: some View {
         HStack(spacing: Space.m) {
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text(state.label.uppercased()).font(.caption.weight(.semibold)).tracking(1.2)
-                    .foregroundStyle(state.resting ? Palette.rest : Palette.accent)
+                Eyebrow(text: state.label, tint: state.resting ? Palette.rest : Palette.accent)
                 Text(state.title).font(.headline).foregroundStyle(Palette.text).lineLimit(1)
                 Text(state.detail).font(.subheadline).foregroundStyle(Palette.muted).lineLimit(1)
             }

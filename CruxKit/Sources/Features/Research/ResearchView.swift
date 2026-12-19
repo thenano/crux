@@ -46,12 +46,12 @@ public struct ResearchView: View {
             note("No bundled program fits this goal. Crux can research one from cited studies.")
             note(Self.sees(health: flow.health)).font(.footnote)
             if !flow.mayShare {
-                primary("Share with Claude", run: run(flow.consent))
+                primaryButton("Share with Claude", run: run(flow.consent))
             } else if flow.canResearchDirectly {
-                primary("Research now", run: run(flow.researchDirectly))
+                primaryButton("Research now", run: run(flow.researchDirectly))
             }
-            if flow.mayShare { secondary("Ask in the Claude app", run: run(flow.useClaudeApp)) }
-            secondary("Later", run: later)
+            if flow.mayShare { secondaryButton("Ask in the Claude app", run: run(flow.useClaudeApp)) }
+            secondaryButton("Later", run: later)
         case .working:
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)
             note("Reading studies and checking sources. This can take a few minutes.")
@@ -60,30 +60,22 @@ public struct ResearchView: View {
                 flow.step == 2
                     ? "Send this to the Claude app so it checks the sources, then copy its whole reply."
                     : "Send this to the Claude app, then copy its whole reply.")
-            ShareLink(item: prompt) {
-                Label("Send to Claude", systemImage: "square.and.arrow.up")
-                    .font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-            }
-            .foregroundStyle(Palette.bg)
-            .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
-            secondary("I have the reply", run: flow.copied)
+            ClaudeApp.send(prompt)
+            secondaryButton("I have the reply", run: flow.copied)
         case .pasteResearch, .pasteReview:
             note(flow.stage == .pasteReview ? "Paste the review." : "Paste the research.")
-            PasteButton(payloadType: String.self, onPaste: paste)
-                .tint(Palette.accent).controlSize(.large)
-                .buttonBorderShape(.roundedRectangle(radius: Radius.m))
-                .frame(maxWidth: .infinity, minHeight: Target.standard)
+            ClaudeApp.paste(paste)
         case .approve(let program):
             summary(program)
-            primary("Use this program", run: run(flow.approve))
-            secondary("Discard", run: run(flow.discard))
+            primaryButton("Use this program", run: run(flow.approve))
+            secondaryButton("Discard", run: run(flow.discard))
         case .failed(let reason):
             Text(reason).foregroundStyle(Palette.alert)
-            secondary("Start again", run: run(flow.discard))
-            secondary("Later", run: later)
+            secondaryButton("Start again", run: run(flow.discard))
+            secondaryButton("Later", run: later)
         case .saved:
             note("Saved. It's in your plan from today.")
-            primary("Continue", run: done)
+            primaryButton("Continue", run: done)
         }
     }
 
@@ -99,19 +91,7 @@ public struct ResearchView: View {
         }
         .padding(Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
-    }
-
-    func note(_ text: String) -> some View {
-        Text(text).foregroundStyle(Palette.muted)
-    }
-
-    func primary(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(title, action: run).buttonStyle(.primary)
-    }
-
-    func secondary(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(title, action: run).buttonStyle(.secondary)
+        .surface()
     }
 
     func later() { leave() }
