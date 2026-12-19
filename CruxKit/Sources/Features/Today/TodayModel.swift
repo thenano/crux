@@ -364,8 +364,8 @@ public final class TodayModel {
     static func reason(_ reason: Tradeoff.Reason, minutes: Int) -> String {
         switch reason {
         case .time: "No room in \(minutes) min sessions"
-        case .regionLoad(let region): "\(area(region)) already at its weekly limit"
-        case .injury(let region): "Rested for your \(area(region).lowercased())"
+        case .regionLoad(let region): "\(area(region)) load already at its weekly limit"
+        case .injury(let region): "Held back for your \(area(region).lowercased())"
         }
     }
 
