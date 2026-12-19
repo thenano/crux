@@ -10,7 +10,7 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case dataExported
     case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater
     case planEdited
-    case feedbackAsked, feedbackApplied, feedbackDiscarded
+    case feedbackAsked, feedbackApplied, feedbackDiscarded, feedbackRules, feedbackOnDevice
     case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared, aiKeySaved, aiKeyRemoved, painChecked,
         painDismissed, volumeApplied, volumeDismissed, readinessWeak,
         readinessNormal, readinessStrong, rehabFollowUp, rehabAdvanced, rehabSteppedBack, rehabDismissed

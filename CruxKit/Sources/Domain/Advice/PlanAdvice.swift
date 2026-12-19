@@ -42,12 +42,15 @@ public struct PlanContext: Sendable {
     public let dayPlaces: [Weekday: String]
     /// What this week's block trains.
     public let block: PhaseType?
+    /// Sets added to every exercise outside rehab now.
+    public let sets: Int
 
     public init(
         slots: [Slot], minuteChoices: [Int], minutes: Int, days: Set<Weekday>, order: [SessionPart], place: String,
         equipment: Set<Equipment>, week: [String], places: [String] = [], dayPlaces: [Weekday: String] = [:],
-        block: PhaseType? = nil
+        block: PhaseType? = nil, sets: Int = 0
     ) {
+        self.sets = sets
         self.block = block
         self.places = places
         self.dayPlaces = dayPlaces
@@ -71,7 +74,7 @@ public struct PlanContext: Sendable {
         case .order(let parts): Set(parts) == Set(SessionPart.allCases) && parts.count == SessionPart.allCases.count
         case .lacks(let item): equipment.contains(item)
         case .place(let day, let name): days.contains(day) && places.contains(name)
-        case .sets(let n): abs(n) <= VolumeRule.limit
+        case .sets(let n): (-VolumeRule.limit...VolumeRule.limit).contains(n)
         }
     }
 }
@@ -96,6 +99,7 @@ public struct PlanAdvice: Equatable, Sendable {
             let equipment: String?
             let day: Int?
             let place: String?
+            let sets: Int?
         }
         let edits: [Edit]
         let unsupported: [String]?
@@ -127,11 +131,12 @@ public struct PlanAdvice: Equatable, Sendable {
         case "order": e.order.map(PlanEdit.order)
         case "lacks": e.equipment.map { .lacks(Equipment($0)) }
         case "place": e.day.flatMap(Weekday.init(rawValue:)).flatMap { day in e.place.map { .place(day, $0) } }
+        case "sets": e.sets.map(PlanEdit.sets)
         default: nil
         }
     }
 
-    init(edits: [PlanEdit], rejected: Int, unsupported: [String]) {
+    public init(edits: [PlanEdit], rejected: Int, unsupported: [String]) {
         self.edits = edits
         self.rejected = rejected
         self.unsupported = unsupported
@@ -156,7 +161,8 @@ public struct PlanAdvice: Equatable, Sendable {
 
             Settings: \(context.minutes) min per session (choices: \(context.minuteChoices.map(String.init).joined(separator: ", "))); \
             training days (ISO, Monday = 1): \(days); parts run \(context.order.map(\.rawValue).joined(separator: " then ")); \
-            place: \(context.place), with \(context.equipment.sorted().map(\.id).joined(separator: ", ")).
+            place: \(context.place), with \(context.equipment.sorted().map(\.id).joined(separator: ", ")); \
+            sets added to every non-rehab exercise: \(context.sets) (-2 to 2).
             Places: \(context.places.joined(separator: ", ")); by day: \(
                 context.dayPlaces.sorted { $0.key < $1.key }.map { "\($0.key.rawValue): \($0.value)" }
                     .joined(separator: ", ")). Crag days are a warm-up, then climbing outside.
@@ -168,7 +174,8 @@ public struct PlanAdvice: Equatable, Sendable {
             {"edits": [{"op": "remove", "slot": "<slot>"} | {"op": "swap", "slot": "<slot>", "to": "<one of its swaps>"} \
             | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
-            | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"}],             "unsupported": ["<anything asked that these edits can't do>"]}
+            | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"} \
+            | {"op": "sets", "sets": <-2 to 2>}],             "unsupported": ["<anything asked that these edits can't do>"]}
             Use only the ids above. Keep edits few. Put anything else in "unsupported".
             """
     }

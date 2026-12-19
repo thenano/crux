@@ -167,7 +167,8 @@ public final class TodayModel {
             dayPlaces: setup.profile.days.reduce(into: [:]) { names, day in
                 names[day] = setup.location(for: Session(id: UUID(), day: day, items: []))?.name
             },
-            block: week.flatMap { shown in plan.blocks.first { $0.weeks.contains(plan.weeks[shown.index]) }?.type })
+            block: week.flatMap { shown in plan.blocks.first { $0.weeks.contains(plan.weeks[shown.index]) }?.type },
+            sets: setup.sets)
     }
 
     /// What a slot could swap to: its other options, only those this place can run, or the row would vanish with

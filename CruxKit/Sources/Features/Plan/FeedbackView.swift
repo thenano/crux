@@ -28,9 +28,10 @@ public struct FeedbackView: View {
 
     /// What leaves the device. Pain exercises' names are health data: only when included, this time.
     static func sees(_ health: Bool) -> String {
-        health
-            ? "Claude sees this, your week and your exercises, pain ones included by name. Nothing else about your health."
-            : "Claude sees this, your week and your exercises. Nothing about pain or rehab."
+        "Read on this phone first. If it needs Claude, Claude sees this, your week and your exercises"
+            + (health
+                ? ", pain ones included by name. Nothing else about your health."
+                : ". Nothing about pain or rehab.")
     }
 
     @ViewBuilder var stage: some View {
@@ -45,7 +46,11 @@ public struct FeedbackView: View {
             }
             note(Self.sees(flow.health && flow.includeHealth)).font(.footnote)
             primary("Suggest changes", run: run(flow.ask)).disabled(!flow.canAsk).opacity(flow.canAsk ? 1 : 0.4)
+        case .thinking:
+            ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: Target.standard)
+            note("Reading it on this phone…")
         case .copy(let prompt):
+            if flow.triedHere { note("This phone couldn't turn that into changes.") }
             note("Send this to the Claude app, then copy its whole reply.")
             ShareLink(item: prompt) {
                 Label("Send to Claude", systemImage: "square.and.arrow.up")

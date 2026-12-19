@@ -3,3 +3,5 @@
 Platform/Keychain/SystemKeychain.swift
 # WebKit navigation binding; the rule is VideoSheet.allows, tested.
 Features/Today/HTTPSOnly.swift
+# Foundation Models binding; logic lives in OnDeviceAdvisor.swift, tested with an injected model.
+Platform/AI/SystemModel.swift

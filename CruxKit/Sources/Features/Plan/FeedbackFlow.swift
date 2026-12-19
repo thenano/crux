@@ -2,13 +2,14 @@ import Domain
 import Foundation
 import Observation
 
-/// Plan feedback (design D): the user's words go to the Claude app with the plan in brief; its reply comes back by
-/// paste, through the gate, as edits the user applies or discards. Pain goals' exercises leave only when the user
-/// includes them, each time; conditions never do.
+/// Plan feedback (design D): the user's words are read on the phone first (rules, then the on-device model); only
+/// if neither finds an edit do they go to the Claude app with the plan in brief, its reply coming back by paste. Every
+/// path goes through the gate as edits the user applies or discards. Pain goals' exercises leave the phone only when
+/// the user includes them, each time; conditions never do.
 @MainActor @Observable
 public final class FeedbackFlow {
     public enum Stage: Equatable {
-        case write, copy(String), paste
+        case write, thinking, copy(String), paste
         case review(PlanAdvice)
         case failed(String)
         case applied
@@ -25,11 +26,15 @@ public final class FeedbackFlow {
     let context: (Bool) -> PlanContext
     let apply: ([PlanEdit]) async -> Void
     let usage: any UsageCounter
+    let local: (any PlanAdvisor)?
+    /// The phone read it and found nothing it could change.
+    public private(set) var triedHere = false
 
     public init(
         health: Bool = false, context: @escaping (Bool) -> PlanContext, apply: @escaping ([PlanEdit]) async -> Void,
-        usage: any UsageCounter
+        usage: any UsageCounter, local: (any PlanAdvisor)? = nil
     ) {
+        self.local = local
         self.health = health
         self.context = context
         self.apply = apply
@@ -40,11 +45,34 @@ public final class FeedbackFlow {
 
     public func ask() async {
         guard canAsk else { return }
+        let words = String(text.prefix(2_000))
+        let rules = RuleAdvisor().advise(words, context: context(true))
+        if !rules.isEmpty {
+            sent = true
+            stage = .review(PlanAdvice(edits: rules, rejected: 0, unsupported: []))
+            await usage.record(.feedbackRules)
+            return
+        }
+        if let local, local.isAvailable {
+            stage = .thinking
+            if let advice = try? await local.advise(words, context: context(true)), !advice.edits.isEmpty {
+                sent = true
+                stage = .review(advice)
+                await usage.record(.feedbackOnDevice)
+                return
+            }
+        }
+        triedHere = true
+        handoff()
+        await usage.record(.feedbackAsked)
+        if sent == true { await usage.record(.healthShared) }
+    }
+
+    /// The Claude app: the prompt to send, with pain work only when included.
+    func handoff() {
         let shared = health && includeHealth
         sent = shared
         stage = .copy(PlanAdvice.prompt(feedback: String(text.prefix(2_000)), context: context(shared)))
-        await usage.record(.feedbackAsked)
-        if shared { await usage.record(.healthShared) }
     }
 
     public func copied() { stage = .paste }

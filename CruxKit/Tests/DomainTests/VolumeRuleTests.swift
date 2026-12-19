@@ -35,7 +35,7 @@ struct VolumeRuleTests {
             goals: [], locationID: nil, start: start)
         let context = PlanContext(
             slots: [], minuteChoices: [], minutes: 60, days: [], order: [], place: "Home", equipment: [], week: [])
-        #expect(context.allows(.sets(-2)) && !context.allows(.sets(3)))
+        #expect(context.allows(.sets(-2)) && !context.allows(.sets(3)) && !context.allows(.sets(Int.min)))
         s.apply(.sets(-1))
         s.volumeAsked = start
         let back = try JSONDecoder().decode(Setup.self, from: JSONEncoder().encode(s))

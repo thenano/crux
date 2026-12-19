@@ -63,6 +63,59 @@ struct FeedbackTests {
         #expect(flow.stage == .review(one) && render(flow))
     }
 
+    struct Advisor: PlanAdvisor {
+        let isAvailable: Bool
+        let reply: PlanAdvice?
+
+        func advise(_ feedback: String, context: PlanContext) async throws -> PlanAdvice {
+            guard let reply else { throw PlanAdvice.Failure.unreadable }
+            return reply
+        }
+    }
+
+    @Test func thePhoneReadsItFirst() async {
+        let rules = FeedbackFlow(context: { _ in context }, apply: { _ in }, usage: usage)
+        rules.text = "Climbing first please"
+        await rules.ask()
+        #expect(
+            rules.stage == .review(PlanAdvice(edits: [.order([.climbing, .strength])], rejected: 0, unsupported: [])))
+        let swap = PlanAdvice(edits: [.swap(slot: "hang", to: "repeaters")], rejected: 0, unsupported: [])
+        let model = FeedbackFlow(
+            context: { _ in context }, apply: { _ in }, usage: usage, local: Advisor(isAvailable: true, reply: swap))
+        model.text = "hangs feel stale"
+        await model.ask()
+        #expect(model.stage == .review(swap) && !model.triedHere && render(model))
+        for local in [
+            Advisor(isAvailable: false, reply: swap), Advisor(isAvailable: true, reply: nil),
+            Advisor(isAvailable: true, reply: PlanAdvice(edits: [], rejected: 0, unsupported: [])),
+        ] {
+            let flow = FeedbackFlow(context: { _ in context }, apply: { _ in }, usage: usage, local: local)
+            flow.text = "hangs feel stale"
+            await flow.ask()
+            guard case .copy = flow.stage else { Issue.record("no handoff"); continue }
+            #expect(flow.triedHere && render(flow))
+        }
+        let events = await usage.events
+        #expect(events.contains(.feedbackRules) && events.contains(.feedbackOnDevice))
+    }
+
+    @Test func thinkingShowsWhileTheModelReads() async {
+        struct Slow: PlanAdvisor {
+            let isAvailable = true
+            func advise(_ feedback: String, context: PlanContext) async throws -> PlanAdvice {
+                try await Task.sleep(for: .seconds(5))
+                throw CancellationError()
+            }
+        }
+        let flow = FeedbackFlow(context: { _ in context }, apply: { _ in }, usage: usage, local: Slow())
+        flow.text = "hangs feel stale"
+        let task = Task { await flow.ask() }
+        for _ in 0..<100 where flow.stage != .thinking { await Task.yield() }
+        #expect(flow.stage == .thinking && render(flow))
+        task.cancel()
+        await task.value
+    }
+
     @Test func describesEachEditInPlainWords() {
         let d = { FeedbackFlow.describe($0, in: context) }
         #expect(d(.remove(slot: "hang")) == "Remove Max hangs" && d(.remove(slot: "x")) == "Remove x")
@@ -84,7 +137,7 @@ struct FeedbackTests {
         #expect(!flow.includeHealth && render(flow))
         await flow.ask()
         flow.paste(["{\"edits\": []}"])
-        #expect(asked == [false, false])
+        #expect(asked == [true, false, false])
         await flow.discard()
         flow.includeHealth = true
         #expect(render(flow))

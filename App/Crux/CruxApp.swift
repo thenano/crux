@@ -58,7 +58,7 @@ struct CruxApp: App {
                                 places: today.setup.profile.locations,
                                 feedback: { feedback = FeedbackFlow(
                                     health: today.hasHealth, context: today.adviceContext(health:),
-                                    apply: today.apply, usage: usage) },
+                                    apply: today.apply, usage: usage, local: OnDeviceAdvisor.system) },
                                 edit: edit, note: today.fingerNote) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings, key: aiKey) }
