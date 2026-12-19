@@ -99,7 +99,9 @@ struct TodayModelTests {
         let pullSlot = try #require(m.adviceContext(health: false).slots.first { $0.id == "pull" })
         #expect(pullSlot.alternatives.map(\.id) == [first.to == "row" ? "pull" : "row"])
         let mobility = Exercise(id: "m", name: "m", regions: [.hips], demand: .mobility, mode: .timed)
-        #expect(TodayModel.kind(mobility) == .care && TodayModel.kind(row) == .strength)
+        let rehab = Exercise(id: "r", name: "r", regions: [.elbows], demand: .rehab, mode: .timed)
+        #expect(TodayModel.kind(mobility) == .strength && TodayModel.kind(rehab) == .care)
+        #expect(TodayModel.kind(row) == .strength)
         await m.change(.remove(slot: "hang"))
         #expect(m.today?.plan.rows.contains { $0.name == "Max hang" } == false)
         #expect(m.removed.map(\.name) == ["Max hang"] && m.removed.map(\.slot) == ["hang"])
@@ -912,6 +914,19 @@ struct TodayModelTests {
         #expect(await model(atGym()).skipped.isEmpty)
         #expect(
             await model(setup()).skipped == [Skipped(name: "Pull-up", reason: "Can't be done where its days train")])
+    }
+
+    @Test func careAlwaysLandsAtFullDoseAndIsTagged() async throws {
+        let care = Goal(id: UUID(), text: "Finger care", role: .maintenance, programID: Self.program.id)
+        var s = atGym(goals: [care])
+        s.profile.minutesPerSession = 1
+        let m = await model(s)
+        let rows = try #require(m.today?.plan.rows)
+        #expect(rows.map(\.name) == ["Max hang", "Pull-up"] && rows.allSatisfy { $0.kind == .care })
+        _ = render(m)
+        var item = Self.program.phases[0].items[0]
+        item.care = true
+        #expect(CragDay.warmUp([item], library: ["hang": Self.hang]) == [item])
     }
 
 }

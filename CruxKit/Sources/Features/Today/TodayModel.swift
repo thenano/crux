@@ -91,6 +91,7 @@ public final class TodayModel {
                     program.phases[p].items.removeAll {
                         setup.removed.contains($0.slot) || gated.contains($0.exerciseID)
                     }
+                    for i in program.phases[p].items.indices { program.phases[p].items[i].care = goal.role.isHealth }
                     guard goal.role != .rehab else { continue }
                     for i in program.phases[p].items.indices {
                         program.phases[p].items[i].sets = VolumeRule.sets(
@@ -549,7 +550,8 @@ public final class TodayModel {
         var plan = TodayPlan(
             title: title, location: location.name, steps: built.steps, names: names,
             media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
-            slots: slots, needs: needs, order: items.map(\.exerciseID), kinds: library.mapValues(Self.kind))
+            slots: slots, needs: needs, order: items.map(\.exerciseID),
+            kinds: library.mapValues(Self.kind).merging(items.filter(\.care).map { ($0.exerciseID, .care) }) { $1 })
         plan.session = session.id
         plan.place = location.id
         plan.limit = setup.profile.minutesPerSession
@@ -558,7 +560,7 @@ public final class TodayModel {
     }
 
     static func kind(_ exercise: Exercise) -> TodayPlan.Kind {
-        exercise.part == .climbing ? .climbing : [.mobility, .rehab].contains(exercise.demand) ? .care : .strength
+        exercise.part == .climbing ? .climbing : exercise.demand == .rehab ? .care : .strength
     }
 
     static func lead(_ planned: PlannedProgram) -> (Int, Int) {

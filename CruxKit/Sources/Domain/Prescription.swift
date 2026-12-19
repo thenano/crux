@@ -117,6 +117,8 @@ public struct Prescription: Hashable, Codable, Sendable {
         set { picked = newValue }
     }
     var picked: Exercise.ID? = nil
+    /// From a rehab or care goal: it always lands, at full dose, crag days included. Set by the plan, never stored.
+    public var care = false
 
     public init(
         exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,

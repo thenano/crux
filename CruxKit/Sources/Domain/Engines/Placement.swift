@@ -76,7 +76,9 @@ struct Placement {
             var placed = 0
             for day in candidates where placed < spec.sessions {
                 let current = sessions[day, default: []]
-                guard length(of: current + runnable(spec.items, on: day).kept) <= limit else { continue }
+                // Care always lands, over the session length if need be.
+                guard week.role.isHealth || length(of: current + runnable(spec.items, on: day).kept) <= limit
+                else { continue }
                 sessions[day] = adding(spec.items, of: week.id, to: current, on: day)
                 placed += 1
             }

@@ -457,7 +457,12 @@ struct TodayRow: View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
             Circle().fill(Self.tint(row.kind)).frame(width: 8, height: 8)
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
+                HStack(spacing: Space.xs) {
+                    if row.kind == .care {
+                        Image(systemName: "bandage").foregroundStyle(Palette.rehab).accessibilityLabel("Care")
+                    }
+                    Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
+                }
                 if !row.detail.isEmpty {
                     Text(row.detail).font(.footnote).foregroundStyle(Palette.muted)
                 }
