@@ -14,8 +14,7 @@ public struct FeedbackView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
-                Text("Adjust plan").font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
-                    .foregroundStyle(Palette.cycle)
+                Eyebrow(text: "Adjust plan", tint: Palette.cycle)
                 Text("What's off?").font(.title.bold()).foregroundStyle(Palette.text)
                 stage
             }
@@ -127,7 +126,4 @@ public struct FeedbackView: View {
         .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
     }
 
-    func run(_ action: @escaping () async -> Void) -> () -> Void {
-        { Task { await action() } }
-    }
 }

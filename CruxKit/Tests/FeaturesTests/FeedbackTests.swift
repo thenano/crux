@@ -25,7 +25,7 @@ struct FeedbackTests {
         #expect(flow.stage == .write)
         flow.text = "Tuesday is too long"
         #expect(render(flow))
-        FeedbackView(flow: flow, done: {}).run({ applied.append([]) })()
+        run({ applied.append([]) })()
         for _ in 0..<50 where applied.isEmpty { await Task.yield() }
         applied = []
         await flow.ask()

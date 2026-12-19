@@ -20,7 +20,7 @@ struct PlaceMenu: View {
     }
 
     @ViewBuilder func items() -> some View {
-        let name = DayMark.long(day)
+        let name = day.name
         Section("This \(name) only") {
             ForEach(places) { Button($0.name, systemImage: PlanView.icon($0.name), action: once($0.id)) }
         }

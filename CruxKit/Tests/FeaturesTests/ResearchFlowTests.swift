@@ -197,7 +197,7 @@ struct ResearchFlowTests {
         var left = false
         let view = ResearchView(flow: f) { left = true }
         var ran = false
-        view.run { ran = true }()
+        run { ran = true }()
         view.paste(["json"])
         view.later()
         await view.leave().value

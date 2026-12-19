@@ -489,7 +489,7 @@ struct TodayModelTests {
         for _ in 0..<50 where m.today?.plan.location != "Gym" { await Task.yield() }
         await m.change(.placeOnce(plan.session!, home.id))
         #expect(m.today?.plan.location == "Home" && m.today?.day == .monday)
-        #expect(DayMark.long(.sunday) == "Sunday")
+        #expect(Weekday.sunday.name == "Sunday")
         let row = TodayRow(
             row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), played: {}, change: { _ in })
         #expect(ImageRenderer(content: row.frame(width: 390)).cgImage != nil)

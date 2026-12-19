@@ -108,10 +108,10 @@ public final class FeedbackFlow {
             let target = context.slots.first { $0.id == slot }?.alternatives.first { $0.id == to }?.name ?? to
             return "Swap \(name(slot)) for \(target)"
         case .minutes(let n): return "Sessions \(Onboarding.label(minutes: n))"
-        case .days(let days): return "Train " + days.sorted().map(DayMark.short).joined(separator: ", ")
+        case .days(let days): return "Train " + days.sorted().map(\.short).joined(separator: ", ")
         case .order(let parts): return parts.first == .climbing ? "Climbing first" : "Strength first"
         case .lacks(let item): return "No \(Equipment.label(item).lowercased()) at \(context.place)"
-        case .place(let day, let name): return "\(DayMark.long(day))s at \(name)"
+        case .place(let day, let name): return "\(day.name)s at \(name)"
         case .sets(let n): return Self.sets(n)
         }
     }

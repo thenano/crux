@@ -6,6 +6,12 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
 
     public var title: String { rawValue.capitalized }
 
+    /// The area a body region's pain is triaged under, if any.
+    public init?(region: Region) {
+        guard let area = Self.allCases.first(where: { $0.region == region }) else { return nil }
+        self = area
+    }
+
     /// Has a left and a right; the back doesn't.
     public var sided: Bool { self != .back }
 

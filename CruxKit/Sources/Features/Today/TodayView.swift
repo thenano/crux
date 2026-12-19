@@ -40,8 +40,7 @@ public struct TodayView: View {
     }
 
     @ViewBuilder func rest(_ next: TodaySession) -> some View {
-        Text("Today").font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase)
-            .foregroundStyle(Palette.accent)
+        Eyebrow(text: "Today")
         Text(model.trainedToday ? "Done for today" : "Rest day").font(.title.bold()).foregroundStyle(Palette.text)
         Text(Self.next(next)).foregroundStyle(Palette.muted)
         researchRows
@@ -68,8 +67,7 @@ public struct TodayView: View {
     }
 
     @ViewBuilder func session(_ today: TodaySession) -> some View {
-        Text("Today")
-            .font(.caption.weight(.semibold)).tracking(1.2).textCase(.uppercase).foregroundStyle(Palette.accent)
+        Eyebrow(text: "Today")
         Text(today.plan.title).font(.title.bold()).foregroundStyle(Palette.text)
         HStack(spacing: Space.s) {
             Pill(text: "\(today.plan.minutes) min", tint: Palette.accent)
@@ -86,13 +84,12 @@ public struct TodayView: View {
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
-        Button(action: begin(today)) {
-            Text(today.plan.outside ? "Start warm-up" : "Start").font(.headline)
-                .frame(maxWidth: .infinity, minHeight: Target.workout)
-        }
-        .foregroundStyle(Palette.bg)
-        .background(today.canStart ? Palette.accent : Palette.ghost, in: RoundedRectangle(cornerRadius: Radius.m))
-        .disabled(!today.canStart)
+        Button(today.plan.outside ? "Start warm-up" : "Start", action: begin(today))
+            .buttonStyle(
+                FillStyle(
+                    fill: today.canStart ? Palette.accent : Palette.ghost, text: Palette.bg, height: Target.workout)
+            )
+            .disabled(!today.canStart)
     }
 
     /// Typed goals no seed fits, each one tap from its research; first, chronic conditions to ask about.
@@ -119,7 +116,7 @@ public struct TodayView: View {
             card("\(TodayModel.area(condition)) since last session?") {
                 ForEach(Trend.allCases, id: \.self) { trend in
                     Button(Self.label(trend), action: followUp(condition, trend))
-                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .target()
                 }
             }
         }
@@ -128,29 +125,29 @@ public struct TodayView: View {
                 "You've felt weak in \(weak.text) in 3 of your last 4 cycles. Plan around it?", icon: "drop"
             ) {
                 Button("Move deload", action: choose(.deload))
-                    .frame(minWidth: Target.standard, minHeight: Target.standard)
+                    .target()
                 Button("Ease those days", action: choose(.ease))
-                    .frame(minWidth: Target.standard, minHeight: Target.standard)
+                    .target()
                 Button("Not now", action: choose(nil))
-                    .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+                    .target().foregroundStyle(Palette.muted)
             }
         }
         if !model.cycleFlags.isEmpty {
             card(Self.text(model.cycleFlags), icon: "stethoscope") {
                 Button("OK", action: answerFlags)
-                    .frame(minWidth: Target.standard, minHeight: Target.standard)
+                    .target()
             }
         }
         ForEach(model.rehab) { suggestion in
             card(Self.text(suggestion)) {
                 if suggestion.advice == .clinician {
                     Button("OK", action: rehab(suggestion, apply: false))
-                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .target()
                 } else {
                     Button("Apply", action: rehab(suggestion, apply: true))
-                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .target()
                     Button("Not now", action: rehab(suggestion, apply: false))
-                        .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+                        .target().foregroundStyle(Palette.muted)
                 }
             }
         }
@@ -272,7 +269,7 @@ public struct TodayView: View {
                 Toggle("Heavy", isOn: Binding(get: { period.heavy }, set: heavy)).toggleStyle(.button)
                     .frame(minHeight: Target.standard)
                 Button("Undo", action: undoPeriod)
-                    .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+                    .target().foregroundStyle(Palette.muted)
             }
         } else {
             Button(action: periodStarted) {
@@ -295,7 +292,7 @@ public struct TodayView: View {
             HStack(spacing: Space.s) {
                 Text(Self.text(choice, weak)).font(.subheadline).foregroundStyle(Palette.muted)
                 Spacer(minLength: 0)
-                Button("Stop", action: stopCycleChoice).frame(minWidth: Target.standard, minHeight: Target.standard)
+                Button("Stop", action: stopCycleChoice).target()
                     .foregroundStyle(Palette.muted)
             }
         }

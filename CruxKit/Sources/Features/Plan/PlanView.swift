@@ -122,24 +122,23 @@ public struct PlanView: View {
             }
             Spacer()
             Button("Previous week", systemImage: "chevron.left", action: back).disabled(week.index == 0)
-                .frame(minWidth: Target.standard, minHeight: Target.standard)
+                .target()
             Button("Next week", systemImage: "chevron.right", action: on).disabled(week.index + 1 == week.total)
-                .frame(minWidth: Target.standard, minHeight: Target.standard)
+                .target()
         }
         .labelStyle(.iconOnly).foregroundStyle(Palette.text)
     }
 
     @ViewBuilder var removedRows: some View {
         if !removed.isEmpty {
-            Text("Removed").font(.caption.weight(.semibold)).tracking(1).textCase(.uppercase)
-                .foregroundStyle(Palette.muted)
+            Eyebrow(text: "Removed", tint: Palette.muted)
             ForEach(removed, id: \.slot) { item in
                 HStack {
                     Text(item.name).foregroundStyle(Palette.muted)
                     Spacer(minLength: 0)
                     Button("Restore \(item.name)", systemImage: "arrow.uturn.backward", action: restore(item.slot))
                         .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
-                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .target()
                 }
             }
         }
@@ -178,7 +177,7 @@ public struct PlanView: View {
     /// "Tue  Limit bouldering + max hangs, mobility  105m ›"; rest days ghosted.
     static func row(_ day: PlanWeek.Day) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-            Text(DayMark.short(day.weekday)).font(.subheadline.weight(.semibold))
+            Text(day.weekday.short).font(.subheadline.weight(.semibold))
                 .foregroundStyle(day.today ? Palette.accent : Palette.muted).frame(width: 40, alignment: .leading)
             if let focus = day.focus {
                 Text(
@@ -230,11 +229,9 @@ public struct PlanView: View {
     func sheet() -> some View {
         VStack(alignment: .leading, spacing: Space.s) {
             if let week, let day = week.days.first(where: { $0.weekday == openDay }) {
-                Text(
-                    day.date.formatted(.dateTime.weekday(.abbreviated).day().month()) + " · "
-                        + Self.split(week.block).label
-                )
-                .font(.caption.weight(.semibold)).tracking(1).textCase(.uppercase).foregroundStyle(Palette.muted)
+                Eyebrow(
+                    text: day.date.formatted(.dateTime.weekday(.abbreviated).day().month()) + " · "
+                        + Self.split(week.block).label, tint: Palette.muted)
                 HStack(alignment: .firstTextBaseline) {
                     Text(day.focus ?? "").font(.title.bold()).foregroundStyle(Palette.text)
                     Spacer()
@@ -278,15 +275,5 @@ public struct PlanView: View {
 
     func restore(_ slot: Exercise.ID) -> () -> Void {
         { change(.restore(slot: slot)) }
-    }
-}
-
-enum DayMark {
-    static func short(_ day: Weekday) -> String {
-        ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day.rawValue - 1]
-    }
-
-    static func long(_ day: Weekday) -> String {
-        ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][day.rawValue - 1]
     }
 }

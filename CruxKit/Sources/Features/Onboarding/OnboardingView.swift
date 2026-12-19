@@ -19,10 +19,10 @@ public struct OnboardingView: View {
             HStack {
                 if model.page != .goal {
                     Button("Previous page", systemImage: "chevron.left", action: model.back).labelStyle(.iconOnly)
-                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .target()
                 } else if let cancel {
                     Button("Cancel", systemImage: "xmark", action: cancel).labelStyle(.iconOnly)
-                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .target()
                 }
                 ProgressView(value: Double(model.page.rawValue + 1), total: Double(Onboarding.Page.allCases.count))
                     .tint(Palette.accent)
@@ -116,7 +116,7 @@ public struct OnboardingView: View {
             }
         case .days:
             ChoiceRow(
-                options: Weekday.allCases.map { ($0, Self.label($0)) }, selected: model.days, columns: 4,
+                options: Weekday.allCases.map { ($0, $0.short) }, selected: model.days, columns: 4,
                 select: model.toggle)
         case .minutes:
             VStack(alignment: .leading, spacing: Space.m) {
@@ -180,7 +180,7 @@ public struct OnboardingView: View {
                     Text(area.title).font(.headline).foregroundStyle(Palette.text)
                     Spacer()
                     Button("Cancel", systemImage: "xmark", action: model.cancelTriage).labelStyle(.iconOnly)
-                        .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+                        .target().foregroundStyle(Palette.muted)
                 }
                 if case .ask(let text, let answers) = model.question {
                     Text(text).foregroundStyle(Palette.muted)
@@ -222,7 +222,7 @@ public struct OnboardingView: View {
             }
             Spacer()
             Button(action: remove) {
-                Image(systemName: "xmark").frame(minWidth: Target.standard, minHeight: Target.standard)
+                Image(systemName: "xmark").target()
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("Remove \(title)")
@@ -276,7 +276,4 @@ public struct OnboardingView: View {
         }
     }
 
-    static func label(_ d: Weekday) -> String {
-        ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.rawValue - 1]
-    }
 }

@@ -48,7 +48,7 @@ struct AIKeyTests {
     @Test func viewButtonsReachTheModel() async {
         let keys = FakeKeys("sk-ant-api03-abcdefghijklmnop")
         let key = AIKey(keys: keys, usage: usage)
-        AIKeyView(key: key).run(key.remove)()
+        run(key.remove)()
         for _ in 0..<100 where key.saved { await Task.yield() }
         #expect(!key.saved)
     }

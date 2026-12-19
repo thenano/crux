@@ -107,23 +107,11 @@ public struct ResearchView: View {
     }
 
     func primary(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(action: run) {
-            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-        }
-        .foregroundStyle(Palette.bg)
-        .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.m))
+        Button(title, action: run).buttonStyle(.primary)
     }
 
     func secondary(_ title: String, run: @escaping () -> Void) -> some View {
-        Button(action: run) {
-            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-        }
-        .foregroundStyle(Palette.text)
-        .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.m))
-    }
-
-    func run(_ action: @escaping () async -> Void) -> () -> Void {
-        { Task { await action() } }
+        Button(title, action: run).buttonStyle(.secondary)
     }
 
     func later() { leave() }

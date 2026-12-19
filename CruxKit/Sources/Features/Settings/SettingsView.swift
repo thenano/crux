@@ -50,11 +50,7 @@ public struct SettingsView: View {
     }
 
     func action(_ title: String, tint: Color, text: Color, run: @escaping () -> Void) -> some View {
-        Button(action: run) {
-            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-        }
-        .foregroundStyle(text)
-        .background(tint, in: RoundedRectangle(cornerRadius: Radius.m))
+        Button(title, action: run).buttonStyle(FillStyle(fill: tint, text: text))
     }
 
     func delete() {
@@ -113,7 +109,4 @@ struct AIKeyView: View {
         }
     }
 
-    func run(_ action: @escaping () async -> Void) -> () -> Void {
-        { Task { await action() } }
-    }
 }

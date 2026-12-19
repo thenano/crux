@@ -149,7 +149,7 @@ public final class TodayModel {
         }
         let lines = (week?.days ?? []).compactMap { day in
             // Day and length only: a day's summary can name rehab work, which never leaves.
-            day.focus.map { _ in "\(DayMark.short(day.weekday)): \(day.minutes) min" }
+            day.focus.map { _ in "\(day.weekday.short): \(day.minutes) min" }
         }
         return PlanContext(
             slots: slots, minuteChoices: Onboarding.minuteChoices, minutes: setup.profile.minutesPerSession,
@@ -342,7 +342,7 @@ public final class TodayModel {
     }
 
     public static func area(_ region: Region) -> String {
-        BodyArea.allCases.first { $0.region == region }?.title ?? region.rawValue.capitalized
+        BodyArea(region: region)?.title ?? region.rawValue.capitalized
     }
 
     /// Removed slots by name, to restore from the Plan tab.
