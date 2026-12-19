@@ -1,5 +1,6 @@
 import Domain
 import Foundation
+import Testing
 
 @testable import Features
 
@@ -74,4 +75,15 @@ final class FakeKeys: KeyStore, @unchecked Sendable {
         if broken { throw Broken() }
         key = nil
     }
+}
+
+/// Yields until `pending` is false; records an issue if it never settles.
+@MainActor func wait(
+    while pending: () async -> Bool, sourceLocation: SourceLocation = #_sourceLocation
+) async {
+    for _ in 0..<1_000 {
+        guard await pending() else { return }
+        await Task.yield()
+    }
+    Issue.record("still pending", sourceLocation: sourceLocation)
 }

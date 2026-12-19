@@ -185,7 +185,7 @@ struct ResearchFlowTests {
         let gate = Gate(program: program)
         let f = flow(direct: gate)
         let running = Task { await f.researchDirectly() }
-        while f.stage != .working { await Task.yield() }
+        await wait { f.stage != .working }
         #expect(ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         gate.open.yield()
         await running.value
@@ -201,7 +201,7 @@ struct ResearchFlowTests {
         view.paste(["json"])
         view.later()
         await view.leave().value
-        while !ran { await Task.yield() }
+        await wait { !ran }
         #expect(left)
         #expect(await usage.events.contains(.researchLater))
     }

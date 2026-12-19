@@ -26,7 +26,7 @@ struct FeedbackTests {
         flow.text = "Tuesday is too long"
         #expect(render(flow))
         run({ applied.append([]) })()
-        for _ in 0..<50 where applied.isEmpty { await Task.yield() }
+        await wait { applied.isEmpty }
         applied = []
         await flow.ask()
         guard case .copy(let prompt) = flow.stage else { Issue.record("no prompt"); return }
@@ -110,7 +110,7 @@ struct FeedbackTests {
         let flow = FeedbackFlow(context: { _ in context }, apply: { _ in }, usage: usage, local: Slow())
         flow.text = "hangs feel stale"
         let task = Task { await flow.ask() }
-        for _ in 0..<100 where flow.stage != .thinking { await Task.yield() }
+        await wait { flow.stage != .thinking }
         #expect(flow.stage == .thinking && render(flow))
         task.cancel()
         await task.value

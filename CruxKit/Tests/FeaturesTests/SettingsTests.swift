@@ -84,7 +84,7 @@ struct SettingsTests {
         await s.cancelDelete()
         #expect(!s.confirmingDelete)
         view.delete()
-        for _ in 0..<50 where erased == 0 { await Task.yield() }
+        await wait { erased == 0 }
         #expect(erased == 1)
         let broken = DataSettings(setups: setups, logs: BrokenLogs(), programs: programs, usage: usage, erased: {})
         await broken.deleteAll()

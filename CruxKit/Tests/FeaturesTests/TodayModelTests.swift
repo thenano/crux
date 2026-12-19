@@ -140,7 +140,7 @@ struct TodayModelTests {
         #expect(TodayRow.tint(.care) == Palette.rehab && TodayRow.tint(.climbing) == Palette.text)
         #expect(swapped == [.swap(first), .remove(slot: "pull")])
         TodayView(model: m, start: { _ in }, research: { _ in }).change(.swap(first))
-        for _ in 0..<50 where await usage.events.filter({ $0 == .exerciseSwapped }).count < 3 { await Task.yield() }
+        await wait { await usage.events.filter { $0 == .exerciseSwapped }.count < 3 }
         #expect(await usage.events.filter { $0 == .exerciseSwapped }.count == 3)
     }
 
@@ -484,9 +484,9 @@ struct TodayModelTests {
                 .placeMain(gym.id),
             ])
         view.change(.placeEvery(.monday, gym.id))
-        for _ in 0..<50 where await usage.events.isEmpty { await Task.yield() }
+        await wait { await usage.events.isEmpty }
         #expect(await usage.events == [.locationChanged])
-        for _ in 0..<50 where m.today?.plan.location != "Gym" { await Task.yield() }
+        await wait { m.today?.plan.location != "Gym" }
         await m.change(.placeOnce(plan.session!, home.id))
         #expect(m.today?.plan.location == "Home" && m.today?.day == .monday)
         #expect(Weekday.sunday.name == "Sunday")
@@ -508,7 +508,7 @@ struct TodayModelTests {
         #expect(!VideoSheet.allows(URL(string: "itms-apps://x")) && !VideoSheet.allows(URL(string: "youtube://x")))
         #expect(ImageRenderer(content: demo.player().frame(width: 390, height: 600)).cgImage != nil)
         m.videoOpened()
-        for _ in 0..<50 where await usage.events.count < 2 { await Task.yield() }
+        await wait { await usage.events.count < 2 }
         #expect(await usage.events.last == .videoOpened)
     }
 
@@ -584,7 +584,7 @@ struct TodayModelTests {
         let view = TodayView(model: m, start: { _ in }, research: { _ in }, triage: { opened.append($0) })
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         view.check(.fingers, dismissed: false)()
-        for _ in 0..<100 where opened.isEmpty { await Task.yield() }
+        await wait { opened.isEmpty }
         #expect(opened == [.fingers] && m.newPains == [.pull] && m.setup.painChecked[.fingers] == monday)
         await m.check(pain: .pull, dismissed: true)
         #expect(m.newPains.isEmpty && opened == [.fingers])
@@ -607,7 +607,7 @@ struct TodayModelTests {
         #expect(m.volume == .sets(-1))
         let view = render(m)
         view.volume(apply: true)()
-        for _ in 0..<100 where m.volume != nil || m.setup.sets == 0 { await Task.yield() }
+        await wait { m.volume != nil || m.setup.sets == 0 }
         #expect(m.setup.sets == -1 && m.setup.volumeAsked == monday)
         #expect(m.plan.weeks[0].sessions[0].items.allSatisfy { $0.sets == 1 })
         await m.refresh()
@@ -638,27 +638,22 @@ struct TodayModelTests {
         #expect(m.tracksCycle && m.period == nil)
         let view = render(m)
         view.periodStarted()
-        for _ in 0..<100 where m.period == nil { await Task.yield() }
+        await wait { m.period == nil }
         #expect(m.period == Cycle.Period(start: monday))
         await m.periodStarted()
         #expect(m.setup.profile.cycle?.periods.count == 1)
         _ = render(m)
         view.heavy(true)
-        for _ in 0..<100 where m.period?.heavy != true { await Task.yield() }
+        await wait { m.period?.heavy != true }
         #expect(m.cycleFlags == [.heavy])
         _ = render(m)
         view.answerFlags()
-        for _ in 0..<100 where !m.cycleFlags.isEmpty { await Task.yield() }
+        await wait { !m.cycleFlags.isEmpty }
         #expect(m.setup.profile.cycle?.answered == monday)
         view.undoPeriod()
-        for _ in 0..<100 where m.period != nil { await Task.yield() }
+        await wait { m.period != nil }
         #expect(m.setup.profile.cycle?.periods.isEmpty == true)
-        var saved = await store.stored?.profile.cycle?.periods.count
-        for _ in 0..<100 where saved != 0 {
-            await Task.yield()
-            saved = await store.stored?.profile.cycle?.periods.count
-        }
-        #expect(saved == 0)
+        await wait { await store.stored?.profile.cycle?.periods.count != 0 }
         let events = await usage.events
         #expect(
             [.periodLogged, .periodHeavy, .periodUndone, .cycleFlagAnswered].allSatisfy(events.contains))
@@ -683,7 +678,7 @@ struct TodayModelTests {
         #expect(!plain.eased && plain.readiness == nil)
         let view = render(m)
         view.choose(.ease)()
-        for _ in 0..<100 where m.today?.eased != true { await Task.yield() }
+        await wait { m.today?.eased != true }
         let eased = try #require(m.today)
         #expect(eased.readiness == .weak && eased.steps.count < plain.steps.count && !m.cycleSuggested)
         #expect(m.setup.profile.cycle?.weak == .before(0))
@@ -691,7 +686,7 @@ struct TodayModelTests {
         await m.ready(.normal)
         #expect(m.today?.eased == false && m.today?.readiness == .normal)
         view.stopCycleChoice()
-        for _ in 0..<100 where m.setup.profile.cycle?.choice != nil { await Task.yield() }
+        await wait { m.setup.profile.cycle?.choice != nil }
         #expect(!m.cycleSuggested)
         tracked.profile.cycle?.asked = .distantPast
         let d = await model(tracked)
@@ -720,15 +715,11 @@ struct TodayModelTests {
         #expect(before.readiness == nil)
         let view = render(m)
         view.ready(.weak)
-        for _ in 0..<100 where m.today?.readiness == nil { await Task.yield() }
+        await wait { m.today?.readiness == nil }
         let weak = try #require(m.today)
         #expect(weak.readiness == .weak && weak.steps.count < before.steps.count)
-        var saved = await store.stored?.readiness[weak.sessionID]
-        for _ in 0..<100 where saved == nil {
-            await Task.yield()
-            saved = await store.stored?.readiness[weak.sessionID]
-        }
-        #expect(saved == .weak)
+        await wait { await store.stored?.readiness[weak.sessionID] == nil }
+        #expect(await store.stored?.readiness[weak.sessionID] == .weak)
         await m.ready(.strong)
         #expect(m.today?.steps.count == before.steps.count && m.today?.readiness == .strong)
         await m.ready(.normal)
@@ -761,12 +752,12 @@ struct TodayModelTests {
         #expect(m.followUps.map(\.id) == [finger.id] && m.rehab.map(\.advice) == [.advance])
         let view = render(m)
         view.followUp(finger, .better)()
-        for _ in 0..<100 where !m.followUps.isEmpty { await Task.yield() }
+        await wait { !m.followUps.isEmpty }
         #expect(m.setup.conditions[0].followUps?.map(\.trend) == [.better])
         let suggestion = try #require(m.rehab.first)
         view.rehab(suggestion, apply: true)()
-        for _ in 0..<100 where !m.rehab.isEmpty { await Task.yield() }
-        for _ in 0..<100 where m.setup.conditions[0].phase == .protected { await Task.yield() }
+        await wait { !m.rehab.isEmpty }
+        await wait { m.setup.conditions[0].phase == .protected }
         #expect(m.setup.conditions[0].phase == .loading)
         await m.answer(RehabSuggestion(condition: m.setup.conditions[0], advice: .stepBack), apply: true)
         #expect(m.setup.conditions[0].phase == .protected)
