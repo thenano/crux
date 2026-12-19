@@ -23,8 +23,9 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 
 ## Domain
 - **Profile:** age band, experience, grades, days/hours, locations; opt-in sex/cycle, weight.
-- **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals, free text ("tennis elbow", "knee OA range", "surf pop-up"). Each resolves to a Program. Date, metric, priority.
-- **Condition:** injury/pain — region, side, mechanism, pain 0–10, red flags, phase (acute → protected → loading → return → healed).
+- **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals ("six-pack", "surf pop-up", "knee OA range", "low back"). Each resolves to a Program. Date, metric, priority. Side goals only add work; a body-area side goal (care) never removes any.
+- **Condition:** limits training — region, side, mechanism, pain 0–10, red flags, phase (acute → protected → loading → return → healed). Only active conditions feed the safety filter and region caps. Chronic issues (OA, back pain) = care goal + **dormant** condition: pain logged on that region asks "flare-up?" → yes activates it; settled (pain rule) → dormant again.
+- **Triage:** region → 2–3 tap questions (on-device decision tree, offline, no AI) → specific condition (elbow: inside/outside → golfer's/tennis; finger: which, crimp pain, pop; shoulder: front/top/back). Unclear → general "<region> care" seed, optional AI research refines. Red-flag answers → see a professional.
 - **Context:** location + equipment (gym, home board, travel kit, nothing, crag). Current location is sticky: set from Today's pill or Settings, used by every session until changed; never changes mid-session.
 - **Plan:** macro (to goal) → 3–4 wk blocks + deload → week → session → exercise prescription (sets, reps/time, load, rest, RPE).
 - **Program:** research output for a goal or condition — exercises, dosing, phase progression, citations, evidence grade.
@@ -98,6 +99,8 @@ Modes:
 
 ## Onboarding
 ~2 min, chips not typing: goal, grade, date, side goals, pains (body map), days/hours, equipment, opt-ins, AI provider → plan preview → add to calendar.
+- **Side goals:** "Anything else to work on?" — core, mobility, another sport, look after a body area, free text.
+- **Pains:** body map → triage (Domain › Triage) → "Stops/limits training" (active condition) · "Long-term, I train around it" (care goal + dormant condition) · "Fine, just want it better" (care goal).
 
 ## Exercise library
 No fixed library: exercises arrive inside Programs. Bundled seed Programs ship offline. Media links from sources; separate CI link check.
@@ -125,6 +128,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
   3. `/security-review` for AI feedback and per-day places.
   4. Simulator pass: place menu, crag day, done day, swap submenu.
   5. M4 left: opt-ins, AI provider step (key entry; see AI › Cost).
+  6. **Side goals vs limits:** split care goals from conditions (dormant + flare-up), side-goal page, pain triage tree, impact question. Before M5: its pain → rehab loop uses flare-up.
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
 - **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
 - **M7** Progress, motivation, voice/photo, sync, TestFlight. Setup sync (holds conditions, free-text goals) is opt-in, never default.
