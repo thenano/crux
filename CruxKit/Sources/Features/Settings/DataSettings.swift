@@ -49,8 +49,15 @@ public final class DataSettings {
         return try encoder.encode(export)
     }
 
-    public func askToDelete() { confirmingDelete = true }
-    public func cancelDelete() { confirmingDelete = false }
+    public func askToDelete() async {
+        confirmingDelete = true
+        await usage.record(.deleteAsked)
+    }
+
+    public func cancelDelete() async {
+        confirmingDelete = false
+        await usage.record(.deleteCancelled)
+    }
 
     public func deleteAll() async {
         do {

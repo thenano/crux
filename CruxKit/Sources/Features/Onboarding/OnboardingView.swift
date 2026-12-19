@@ -137,7 +137,7 @@ public struct OnboardingView: View {
                 if model.peak != nil {
                     DatePicker(
                         "Peak", selection: Binding(get: peakDate, set: model.choose(peak:)),
-                        in: Date.now.addingTimeInterval(28 * 86_400)..., displayedComponents: .date
+                        in: model.peakRange, displayedComponents: .date
                     )
                     .datePickerStyle(.graphical).tint(Palette.accent)
                     Text("The plan's blocks stretch or shrink to peak then.").font(.subheadline)
@@ -243,7 +243,7 @@ public struct OnboardingView: View {
         { model.remove(ailment: goal) }
     }
 
-    func peakDate() -> Date { model.peak ?? .now }
+    func peakDate() -> Date { model.peak ?? model.now() }
 
     static func title(_ page: Onboarding.Page) -> String {
         switch page {

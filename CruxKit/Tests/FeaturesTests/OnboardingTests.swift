@@ -301,7 +301,8 @@ struct OnboardingTests {
         #expect(o.peak == later && view.peakDate() == later)
         o.toggle(place: "Gym")
         let setup = o.finish(now: .now)
-        #expect(setup.peak == later && Onboarding(editing: setup, programs: [fingers], usage: usage).peak == later)
+        let edit = Onboarding(editing: setup, programs: [fingers], usage: usage)
+        #expect(setup.peak == later && edit.peak == later && edit.peakRange.lowerBound > .now)
         o.choose(peaking: false)
         #expect(o.peak == nil && o.finish(now: .now).peak == nil)
     }

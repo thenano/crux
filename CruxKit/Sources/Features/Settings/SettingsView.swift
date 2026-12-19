@@ -32,11 +32,11 @@ public struct SettingsView: View {
                 )
                 .foregroundStyle(Palette.alert)
                 HStack(spacing: Space.s) {
-                    action("Cancel", tint: Palette.surface2, text: Palette.text, run: settings.cancelDelete)
+                    action("Cancel", tint: Palette.surface2, text: Palette.text, run: run(settings.cancelDelete))
                     action("Delete", tint: Palette.alert, text: Palette.bg, run: delete)
                 }
             } else {
-                action("Delete all data", tint: Palette.surface2, text: Palette.alert, run: settings.askToDelete)
+                action("Delete all data", tint: Palette.surface2, text: Palette.alert, run: run(settings.askToDelete))
             }
             if settings.failed {
                 Text("Some data couldn't be deleted. Try again.").foregroundStyle(Palette.alert)

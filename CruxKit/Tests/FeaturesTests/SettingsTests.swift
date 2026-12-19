@@ -42,7 +42,7 @@ struct SettingsTests {
         await programs.save(Program(id: UUID(), goal: "surf", exercises: [], phases: [], claims: [], sources: []))
         var erased = 0
         let s = settings { erased += 1 }
-        s.askToDelete()
+        await s.askToDelete()
         #expect(s.confirmingDelete)
         await s.deleteAll()
         let stored = await setups.stored
@@ -80,8 +80,8 @@ struct SettingsTests {
         var erased = 0
         let s = settings { erased += 1 }
         let view = SettingsView(settings: s)
-        s.askToDelete()
-        s.cancelDelete()
+        await s.askToDelete()
+        await s.cancelDelete()
         #expect(!s.confirmingDelete)
         view.delete()
         for _ in 0..<50 where erased == 0 { await Task.yield() }
@@ -91,10 +91,10 @@ struct SettingsTests {
         #expect(ImageRenderer(content: SettingsView(settings: broken).frame(width: 390, height: 844)).cgImage != nil)
     }
 
-    @Test func renders() {
+    @Test func renders() async {
         let s = settings()
         #expect(ImageRenderer(content: SettingsView(settings: s).frame(width: 390, height: 844)).cgImage != nil)
-        s.askToDelete()
+        await s.askToDelete()
         #expect(ImageRenderer(content: SettingsView(settings: s).frame(width: 390, height: 844)).cgImage != nil)
     }
 }

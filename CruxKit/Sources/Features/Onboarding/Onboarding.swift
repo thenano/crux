@@ -14,6 +14,10 @@ public final class Onboarding {
 
     public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
     public static let minuteChoices = [45, 60, 90, 120, 150, 180]
+    /// A new peak date starts this far out.
+    static let defaultPeakWeeks = 12
+    /// The earliest peak date offered.
+    static let minPeakWeeks = 4
 
     public var page = Page.goal
     public private(set) var broad: BroadGoal?
@@ -58,14 +62,19 @@ public final class Onboarding {
     let programs: [Program]
     let usage: any UsageCounter
     let makeID: () -> UUID
+    let now: () -> Date
     /// The saved setup when editing the plan: its ids, equipment answers and start are kept where nothing changed.
     let saved: Setup?
     let restart: Bool
 
-    public init(programs: [Program], usage: any UsageCounter, makeID: @escaping () -> UUID = UUID.init) {
+    public init(
+        programs: [Program], usage: any UsageCounter, makeID: @escaping () -> UUID = UUID.init,
+        now: @escaping () -> Date = Date.init
+    ) {
         self.programs = programs
         self.usage = usage
         self.makeID = makeID
+        self.now = now
         saved = nil
         restart = false
     }
@@ -74,11 +83,12 @@ public final class Onboarding {
     /// or one that reads as a condition) shows as its text, so saving keeps it. An ended plan restarts on save.
     public init(
         editing setup: Setup, programs: [Program], usage: any UsageCounter, planEnded: Bool = false,
-        makeID: @escaping () -> UUID = UUID.init
+        makeID: @escaping () -> UUID = UUID.init, now: @escaping () -> Date = Date.init
     ) {
         self.programs = programs
         self.usage = usage
         self.makeID = makeID
+        self.now = now
         saved = setup
         restart = planEnded
         broad = BroadGoal.matching(setup.goals)
@@ -103,6 +113,7 @@ public final class Onboarding {
         peak = setup.peak
         places = setup.profile.locations.map(\.name)
         equipment = setup.profile.locations.reduce(into: [:]) { $0[$1.name] = $1.equipment }
+        record(.planEditOpened)
     }
 
     public var isEditing: Bool { saved != nil }
@@ -169,7 +180,10 @@ public final class Onboarding {
         record(.onboardingSideGoal)
     }
 
-    public func removeSide(_ text: String) { typedSides.removeAll { $0 == text } }
+    public func removeSide(_ text: String) {
+        typedSides.removeAll { $0 == text }
+        record(.onboardingAnswer)
+    }
 
     /// Starts triage for a sore area.
     /// From a "pain logged" row: straight to the pain page, its area picked when it maps to one.
@@ -198,10 +212,14 @@ public final class Onboarding {
         record(.onboardingTriage)
     }
 
-    public func choose(side: Side) { self.side = side }
+    public func choose(side: Side) {
+        self.side = side
+        record(.onboardingAnswer)
+    }
 
     public func toggle(flag: RedFlag) {
         if flags.remove(flag) == nil { flags.insert(flag) }
+        record(.onboardingAnswer)
     }
 
     /// How it affects training; adds the pain and ends its triage.
@@ -222,13 +240,22 @@ public final class Onboarding {
         flags = []
     }
 
-    public func remove(ailment goal: String) { ailments.removeAll { $0.goal == goal } }
+    public func remove(ailment goal: String) {
+        ailments.removeAll { $0.goal == goal }
+        record(.onboardingAnswer)
+    }
 
-    public func choose(_ experience: Experience) { self.experience = experience }
-    public func choose(_ ageBand: AgeBand) { self.ageBand = ageBand }
-    public func choose(minutes: Int) { self.minutes = minutes }
-    public func choose(climbFirst: Bool) { self.climbFirst = climbFirst }
-    public func choose(detrained: Bool) { self.detrained = detrained }
+    public func choose(_ experience: Experience) { answer { $0.experience = experience } }
+    public func choose(_ ageBand: AgeBand) { answer { $0.ageBand = ageBand } }
+    public func choose(minutes: Int) { answer { $0.minutes = minutes } }
+    public func choose(climbFirst: Bool) { answer { $0.climbFirst = climbFirst } }
+    public func choose(detrained: Bool) { answer { $0.detrained = detrained } }
+
+    /// A profile answer: set, then counted.
+    func answer(_ set: (Onboarding) -> Void) {
+        set(self)
+        record(.onboardingAnswer)
+    }
     public func track(cycle: Bool) { choose(cycle: cycle ? false : nil) }
     public func choose(cycle: Bool?) {
         self.cycle = cycle
@@ -237,10 +264,15 @@ public final class Onboarding {
 
     /// A peak date starts 12 weeks out.
     public func choose(peaking: Bool) {
-        peak = peaking ? peak ?? Date.now.addingTimeInterval(12 * 7 * 86_400) : nil
+        answer {
+            $0.peak = peaking ? $0.peak ?? $0.now().addingTimeInterval(Double(Self.defaultPeakWeeks) * 7 * 86_400) : nil
+        }
     }
 
-    public func choose(peak: Date) { self.peak = peak }
+    /// Peak dates the picker offers.
+    public var peakRange: PartialRangeFrom<Date> { now().addingTimeInterval(Double(Self.minPeakWeeks) * 7 * 86_400)... }
+
+    public func choose(peak: Date) { answer { $0.peak = peak } }
 
     /// "45 min", "1 h", "1 h 30".
     public static func label(minutes: Int) -> String {
@@ -249,6 +281,7 @@ public final class Onboarding {
 
     public func toggle(_ day: Weekday) {
         if days.remove(day) == nil { days.insert(day) }
+        record(.onboardingAnswer)
     }
 
     public func toggle(place: String) {
@@ -258,6 +291,7 @@ public final class Onboarding {
             places.append(place)
             if equipment[place] == nil { equipment[place] = Equipment.defaults(for: place) }
         }
+        record(.onboardingAnswer)
     }
 
     public func toggle(_ item: Equipment, at place: String) {
