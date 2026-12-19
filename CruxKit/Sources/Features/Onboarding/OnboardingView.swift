@@ -209,9 +209,12 @@ public struct OnboardingView: View {
                 Text(detail).font(.subheadline).foregroundStyle(alert ? Palette.alert : Palette.muted)
             }
             Spacer()
-            Button("Remove \(title)", systemImage: "xmark", action: remove)
-                .labelStyle(.iconOnly).frame(minWidth: Target.standard, minHeight: Target.standard)
-                .foregroundStyle(Palette.muted)
+            Button(action: remove) {
+                Image(systemName: "xmark").frame(minWidth: Target.standard, minHeight: Target.standard)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Remove \(title)")
+            .foregroundStyle(Palette.muted)
         }
     }
 

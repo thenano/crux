@@ -13,7 +13,7 @@ public struct SettingsView: View {
     }
 
     public var body: some View {
-        ScrollView { content }.background(Palette.bg)
+        ScrollView { content }.scrollDismissesKeyboard(.interactively).background(Palette.bg)
     }
 
     var content: some View {
@@ -82,19 +82,23 @@ struct AIKeyView: View {
             if key.saved {
                 Text("Your Anthropic key is saved on this phone only. Research runs in the app.")
                     .foregroundStyle(Palette.muted)
-                Button("Remove key", action: run(key.remove)).frame(minHeight: Target.standard)
-                    .foregroundStyle(Palette.alert)
+                Button(action: run(key.remove)) {
+                    Text("Remove key").frame(minHeight: Target.standard).contentShape(Rectangle())
+                }
+                .foregroundStyle(Palette.alert)
             } else {
                 Text("Optional. With an Anthropic API key, research runs in the app; without one, use the Claude app.")
                     .foregroundStyle(Palette.muted)
                 // No content type: iOS must not offer to save the key to Passwords.
-                SecureField("sk-ant-…", text: $key.draft)
+                SecureField("sk-ant-…", text: $key.draft).submitLabel(.done).onSubmit(run(key.save))
                     .autocorrectionDisabled()
                     .padding(Space.m).frame(minHeight: Target.standard)
                     .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
                     .foregroundStyle(Palette.text)
-                Button("Save key", action: run(key.save)).frame(minHeight: Target.standard)
-                    .foregroundStyle(key.canSave ? Palette.accent : Palette.ghost).disabled(!key.canSave)
+                Button(action: run(key.save)) {
+                    Text("Save key").frame(minHeight: Target.standard).contentShape(Rectangle())
+                }
+                .foregroundStyle(key.canSave ? Palette.accent : Palette.ghost).disabled(!key.canSave)
             }
             if let problem = key.problem {
                 Text(Self.message(problem)).font(.subheadline).foregroundStyle(Palette.alert)
