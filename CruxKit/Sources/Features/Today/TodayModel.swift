@@ -64,6 +64,8 @@ public final class TodayModel {
     /// Session ids come from their place in the plan, so logs survive rebuilds.
     var plan: Plan
     var library: [Exercise.ID: Exercise]
+    /// Each exercise's latest logged sets, for its next load.
+    var last: [Exercise.ID: Loading.Last] = [:]
     /// The lead goal's Program names the session: the primary goal, as the Planner leads with it, else the most urgent.
     var title: String
     let store: any SetupRepository
@@ -155,6 +157,9 @@ public final class TodayModel {
     public func refresh() async {
         let all = (try? await logs.logs()) ?? []
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
+        last = Loading.last(in: all) { [plan, setup, calendar] in
+            Loading.mayIncrease(after: $0, in: plan, detrained: setup.profile.detrained == true, calendar: calendar)
+        }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
         weakStretch = setup.profile.cycle?.pattern(.weak, in: all, calendar: calendar)
@@ -258,7 +263,10 @@ public final class TodayModel {
     func built(_ session: Session, items: [Prescription]) -> Built? {
         let location = setup.location(for: session) ?? Location(id: UUID(), name: "No equipment", equipment: [])
         guard
-            let built = try? SessionBuilder(library: library, location: location, order: setup.order).build(items)
+            let steps = try? SessionBuilder(
+                library: library, location: location, loading: Loading(profile: setup.profile, last: last),
+                order: setup.order
+            ).build(items)
         else { return nil }
         let names = library.mapValues(\.name)
         let swaps = items.reduce(into: [Exercise.ID: [TodayPlan.Swap]]()) { swaps, item in
@@ -271,7 +279,7 @@ public final class TodayModel {
             (exercise.variant(with: location.available)?.equipment ?? []).subtracting(Equipment.everyday).sorted()
         }
         var plan = TodayPlan(
-            title: title, location: location.name, steps: built.steps, names: names,
+            title: title, location: location.name, steps: steps, names: names,
             media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
             slots: slots, needs: needs, order: items.map(\.exerciseID),
             kinds: library.mapValues(Self.kind).merging(items.filter(\.care).map { ($0.exerciseID, .care) }) { $1 })
@@ -279,7 +287,7 @@ public final class TodayModel {
         plan.place = location.id
         plan.limit = setup.profile.minutes(on: session.day)
         plan.fit = setup.fits[session.id]
-        return (built.steps, names, plan)
+        return (steps, names, plan)
     }
 
     static func kind(_ exercise: Exercise) -> TodayPlan.Kind {

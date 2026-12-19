@@ -29,6 +29,10 @@ public struct Profile: Hashable, Codable, Sendable {
     /// none.
     public var lightDays: Set<Weekday>?
     public var lightMinutes: Int?
+    /// Max test, optional: most kg added for a 10 s two-hand hang on a 20 mm edge.
+    public var hangMaxKg: Double?
+    /// Max test, optional: heaviest one-hand lift from a 20 mm edge.
+    public var liftMaxKg: Double?
     /// Usual start per training day, in minutes after midnight. Unset day: `defaultStart`.
     public var starts: [Weekday: Int]?
 
@@ -70,7 +74,9 @@ extension Profile {
     /// When `day`'s session usually starts, in minutes after midnight.
     public func start(on day: Weekday) -> Int { starts?[day] ?? Self.defaultStart }
 
-    public var fingerGate: FingerGate? {
+    public var fingerGate: FingerGate? { Self.fingerGate(ageBand, experience) }
+
+    public static func fingerGate(_ ageBand: AgeBand, _ experience: Experience) -> FingerGate? {
         ageBand == .under18 ? .growing : experience == .new ? .newClimber : nil
     }
 }

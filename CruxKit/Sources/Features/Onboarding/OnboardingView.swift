@@ -106,6 +106,17 @@ public struct OnboardingView: View {
                 }
                 Text("Optional. Stays on this phone, never sent to AI. Flags reasons to see a clinician.")
                     .font(.footnote).foregroundStyle(Palette.muted)
+                Text("Body weight").font(.headline).foregroundStyle(Palette.muted)
+                measure(.weight, "Body weight")
+                if model.showsMaxTest {
+                    Text("Max hang").font(.headline).foregroundStyle(Palette.muted)
+                    note("Most kg added for a 10 s hang on a 20 mm edge, both hands.").font(.footnote)
+                    measure(.hangMax, "Max hang")
+                    Text("Max edge lift").font(.headline).foregroundStyle(Palette.muted)
+                    note("Heaviest one-hand lift from a 20 mm edge.").font(.footnote)
+                    measure(.liftMax, "Max edge lift")
+                }
+                note("Optional, stays on this phone. Sets your first loads and how much they change.").font(.footnote)
             }
         case .days:
             VStack(alignment: .leading, spacing: Space.m) {
@@ -284,6 +295,28 @@ public struct OnboardingView: View {
         case .equipment: "What's there?"
         }
     }
+
+    /// A measure's value with − and + to change it, and a clear button once set.
+    func measure(_ measure: Measure, _ title: String) -> some View {
+        HStack(spacing: Space.s) {
+            Text(model.measures[measure].map(Self.kg) ?? "Not set")
+                .foregroundStyle(model.measures[measure] == nil ? Palette.muted : Palette.text)
+            Spacer(minLength: 0)
+            if model.measures[measure] != nil {
+                Button("Clear \(title)", systemImage: "xmark.circle", action: clear(measure))
+                    .labelStyle(.iconOnly).foregroundStyle(Palette.muted).target()
+            }
+            Stepper(title, onIncrement: adjust(measure, up: true), onDecrement: adjust(measure, up: false))
+                .labelsHidden()
+        }
+    }
+
+    func adjust(_ measure: Measure, up: Bool) -> () -> Void { { model.adjust(measure, up: up) } }
+
+    func clear(_ measure: Measure) -> () -> Void { { model.clear(measure) } }
+
+    /// "70 kg", "2.5 kg".
+    static func kg(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0...1))) + " kg" }
 
     static func label(_ e: Experience) -> String {
         switch e {

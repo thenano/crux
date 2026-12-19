@@ -77,6 +77,34 @@ struct OnboardingTests {
         #expect(Onboarding(editing: s, programs: Self.seeds, usage: usage).detrained)
     }
 
+    @Test func weightAndMaxTestAreOptionalStepsWithinBounds() async {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.endurance)
+        o.page = .you
+        let view = OnboardingView(model: o) { _ in }
+        view.adjust(.weight, up: true)()
+        o.adjust(.weight, up: true)
+        o.adjust(.hangMax, up: false)
+        o.adjust(.hangMax, up: false)
+        view.adjust(.liftMax, up: true)()
+        #expect(o.measures == [.weight: 71, .hangMax: -2.5, .liftMax: 20])
+        _ = ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage
+        for _ in 0..<200 { o.adjust(.weight, up: false) }
+        #expect(o.measures[.weight] == 30)
+        view.clear(.liftMax)()
+        let s = o.finish(now: .now)
+        #expect(s.profile.weightKg == 30 && s.profile.hangMaxKg == -2.5 && s.profile.liftMaxKg == nil)
+        let edit = Onboarding(editing: s, programs: Self.seeds, usage: usage)
+        #expect(edit.measures == [.weight: 30, .hangMax: -2.5])
+        edit.choose(Experience.new)
+        #expect(!edit.showsMaxTest)
+        _ = ImageRenderer(content: OnboardingView(model: edit) { _ in }.frame(width: 390, height: 844)).cgImage
+        #expect(edit.finish(now: .now).profile.hangMaxKg == nil)
+        #expect(OnboardingView.kg(2.5) == "2.5 kg" && OnboardingView.kg(70) == "70 kg")
+        await o.pending?.value
+        #expect(await usage.events.contains(.onboardingAnswer))
+    }
+
     @Test func periodTrackingIsOptInAndOffDeletesTheLog() async {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)

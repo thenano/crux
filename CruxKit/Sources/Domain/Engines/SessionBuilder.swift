@@ -1,55 +1,43 @@
 /// Builds a session's runnable steps for one location: picks each exercise's most preferred variant the location
-/// has, adapts the prescribed load to it, then orders sets with the Interleaver. Exercises the location can't do
-/// come back in `missing`, with the equipment that would unlock them, to ask the user.
+/// has, sets its working load (`Loading`), then orders sets with the Interleaver. Exercises the location can't do
+/// are left out; the planner already places work where it runs.
 public struct SessionBuilder: Sendable {
-    public struct Built: Equatable, Sendable {
-        public let steps: [Step]
-        public let missing: [Exercise.ID: [Set<Equipment>]]
-    }
-
     public let library: [Exercise.ID: Exercise]
     public let location: Location
-    /// Starting kg for edge lifts, from the user's max test.
-    public let liftKg: Double?
+    public let loading: Loading
     /// Which part runs first.
     public let order: [SessionPart]
     let interleaver: Interleaver
 
     public init(
-        library: [Exercise.ID: Exercise], location: Location, liftKg: Double? = nil,
+        library: [Exercise.ID: Exercise], location: Location, loading: Loading = Loading(),
         order: [SessionPart] = SessionPart.allCases, interleaver: Interleaver = Interleaver()
     ) {
         self.order = order
         self.library = library
         self.location = location
-        self.liftKg = liftKg
+        self.loading = loading
         self.interleaver = interleaver
     }
 
-    public func build(_ items: [Prescription]) throws -> Built {
+    public func build(_ items: [Prescription]) throws -> [Step] {
         var ready: [Prescription] = []
-        var missing: [Exercise.ID: [Set<Equipment>]] = [:]
-        for var item in items {
+        for item in items {
             guard let exercise = library[item.exerciseID] else {
                 throw InterleaverError.unknownExercise(item.exerciseID)
             }
-            guard let variant = exercise.variant(with: location.available) else {
-                missing[exercise.id] = exercise.missing(from: location.available)
-                continue
-            }
-            item.load = Self.adapt(item.load, to: variant.load, edges: location.edgesMM, liftKg: liftKg)
-            ready.append(item)
+            guard let variant = exercise.variant(with: location.available) else { continue }
+            ready.append(loading.load(item, variant: variant, location: location))
         }
         // Each part is interleaved on its own, so a part runs whole before the next.
-        let steps = try order.flatMap { part in
+        return try order.flatMap { part in
             try interleaver.steps(for: ready.filter { library[$0.exerciseID]!.part == part }, library: library)
         }
-        return Built(steps: steps, missing: missing)
     }
 
-    /// The prescribed load expressed for `kind`. Keeps edge size and added kg where they carry over; an edge snaps to
-    /// the nearest available one at least as deep (easier), else the deepest.
-    static func adapt(_ load: Load, to kind: LoadKind, edges: [Int], liftKg: Double?) -> Load {
+    /// The prescribed load expressed for `kind`. Keeps edge size and kg where they carry over (a hang's added kg
+    /// isn't a lift's); an edge snaps to the nearest available one at least as deep (easier), else the deepest.
+    static func adapt(_ load: Load, to kind: LoadKind, edges: [Int]) -> Load {
         switch kind {
         case .bodyweight: return .bodyweight
         case .band: return .band
@@ -58,7 +46,13 @@ public struct SessionBuilder: Sendable {
             return .weight(0)
         case .addedKg, .edge, .weightedEdge, .edgeLift:
             let mm = snap(load.edgeMM ?? Load.defaultEdgeMM, to: edges)
-            return Load(kind: kind, kg: kind == .edgeLift ? liftKg : load.addedKg, edgeMM: mm)
+            let kg: Double =
+                switch (load, kind) {
+                case (.edgeLift(_, let kg), .edgeLift): kg
+                case (_, .edgeLift): 0
+                default: load.addedKg
+                }
+            return Load(kind: kind, kg: kg, edgeMM: mm)
         }
     }
 

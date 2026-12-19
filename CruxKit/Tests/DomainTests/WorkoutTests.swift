@@ -66,7 +66,10 @@ struct WorkoutTests {
         w.tick(at(12))
         #expect(w.index == 1 && w.state == .resting(until: at(70)))
         #expect(w.remaining(at: at(40)) == .seconds(30))
-        #expect(w.logs == [SetLog(exerciseID: "hang", load: .bodyweight, dose: .time(.seconds(10)))])
+        #expect(
+            w.logs == [
+                SetLog(exerciseID: "hang", load: .bodyweight, dose: .time(.seconds(10)), target: .time(.seconds(10)))
+            ])
         w.tick(at(71))
         #expect(w.state == .working(started: at(70), banked: .zero))
     }

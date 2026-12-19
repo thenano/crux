@@ -54,6 +54,8 @@ public final class Onboarding: Identifiable {
     public private(set) var starts: [Weekday: Int] = [:]
     public var climbFirst = false
     public var detrained = false
+    /// Optional numbers, kept on this phone: body weight and the max test.
+    public var measures: [Measure: Double] = [:]
     /// Period tracking: nil off; else whether on hormonal contraception.
     public var cycle: Bool?
     /// The date to peak by, if any; it sets the plan's length.
@@ -110,6 +112,9 @@ public final class Onboarding: Identifiable {
         ailments = setup.ailments
         experience = setup.profile.experience
         detrained = setup.profile.detrained ?? false
+        measures = [
+            .weight: setup.profile.weightKg, .hangMax: setup.profile.hangMaxKg, .liftMax: setup.profile.liftMaxKg,
+        ].compactMapValues(\.self)
         cycle = setup.profile.cycle?.hormonal
         ageBand = setup.profile.ageBand
         days = setup.profile.days
@@ -259,6 +264,22 @@ public final class Onboarding: Identifiable {
     public func choose(climbFirst: Bool) { answer { $0.climbFirst = climbFirst } }
     public func choose(detrained: Bool) { answer { $0.detrained = detrained } }
 
+    /// A measure one step up or down within its bounds; unset, its first tap shows `start`.
+    public func adjust(_ measure: Measure, up: Bool) {
+        answer { o in
+            o.measures[measure] =
+                o.measures[measure].map { value in
+                    let next = value + (up ? measure.step : -measure.step)
+                    return min(measure.range.upperBound, max(measure.range.lowerBound, next))
+                } ?? measure.start
+        }
+    }
+
+    public func clear(_ measure: Measure) { answer { $0.measures[measure] = nil } }
+
+    /// The max test is for climbers cleared for finger work.
+    public var showsMaxTest: Bool { Profile.fingerGate(ageBand, experience) == nil }
+
     /// A profile answer: set, then counted.
     func answer(_ set: (Onboarding) -> Void) {
         set(self)
@@ -349,6 +370,9 @@ public final class Onboarding: Identifiable {
         profile.ageBand = ageBand
         profile.experience = experience
         profile.detrained = detrained
+        profile.weightKg = measures[.weight]
+        profile.hangMaxKg = showsMaxTest ? measures[.hangMax] : nil
+        profile.liftMaxKg = showsMaxTest ? measures[.liftMax] : nil
         // Off deletes the log: store the minimum.
         profile.cycle = cycle.map { hormonal in
             var kept = profile.cycle ?? Cycle(hormonal: hormonal)
@@ -428,5 +452,30 @@ public final class Onboarding: Identifiable {
 
     func record(_ event: UsageEvent) {
         pending = after(pending) { [usage] in await usage.record(event) }
+    }
+}
+
+/// An optional number on the About you page, in kg.
+public enum Measure: CaseIterable, Sendable {
+    case weight, hangMax, liftMax
+
+    /// What the first tap shows.
+    public var start: Double {
+        switch self {
+        case .weight: 70
+        case .hangMax: 0
+        case .liftMax: 20
+        }
+    }
+
+    public var step: Double { self == .weight ? 1 : 2.5 }
+
+    /// A negative hang max is assistance.
+    public var range: ClosedRange<Double> {
+        switch self {
+        case .weight: 30...200
+        case .hangMax: -40...100
+        case .liftMax: 2.5...150
+        }
     }
 }

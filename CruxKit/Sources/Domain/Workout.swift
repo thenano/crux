@@ -130,7 +130,9 @@ public struct Workout: Equatable, Sendable {
     mutating func complete(at time: Date, dose: Dose, skipped: Bool = false) {
         let step = current!
         logs.append(
-            SetLog(exerciseID: step.exerciseID, side: step.side, load: step.load, dose: dose, skipped: skipped))
+            SetLog(
+                exerciseID: step.exerciseID, side: step.side, load: step.load, dose: dose, skipped: skipped,
+                target: step.dose))
         index += 1
         guard let next = current else {
             state = .finished

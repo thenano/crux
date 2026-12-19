@@ -223,6 +223,19 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: view.sheet().frame(width: 390, height: 844)).cgImage != nil)
     }
 
+    @Test func easySetsRaiseTheNextSessionsLoad() async throws {
+        var s = atGym()
+        s.profile.weightKg = 70
+        let first = await model(s)
+        let easy = SetLog(exerciseID: "pull", load: .addedKg(0), dose: .reps(5), rpe: RPE(6), target: .reps(5))
+        await logs.save(
+            SessionLog(id: UUID(), sessionID: first.today!.sessionID, date: monday, sets: [easy, easy]))
+        let wednesday = Self.calendar.adding(days: 2, to: monday)
+        let m = await model(s, at: wednesday)
+        let pull = try #require(m.today?.plan.rows.first { $0.name == "Pull-up" })
+        #expect(pull.load == Format.describe(Load.addedKg(2)))
+    }
+
     @Test func aDayOpensAsASheetWithItsExercises() async {
         let m = await model(setup())
         await m.open(.wednesday)?.value
