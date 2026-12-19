@@ -14,7 +14,8 @@ public enum RedFlag: String, CaseIterable, Codable, Sendable {
     case popHeard, numbness, swelling, deformity, nightPain, cannotBear
 }
 
-/// Injury or pain the safety filter and rehab engine act on.
+/// Something that limits training: the safety filter, region caps and rehab act on it while it's active. A chronic
+/// condition (OA, back pain) is served by a care goal and limits nothing until it flares up.
 public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public let id: UUID
     public var region: Region
@@ -23,10 +24,17 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public var redFlags: Set<RedFlag>
     public var phase: RehabPhase
     public var mechanism: String?
+    /// The goal whose Program treats it.
+    public var goalID: Goal.ID?
+    public var chronic: Bool
+    public var flaring: Bool
+    /// Last time the user answered about it; pain logged before then has been asked about.
+    public var since: Date
 
     public init(
         id: UUID, region: Region, side: Side, pain: Pain, redFlags: Set<RedFlag> = [],
-        phase: RehabPhase = .acute, mechanism: String? = nil
+        phase: RehabPhase = .acute, mechanism: String? = nil, goalID: Goal.ID? = nil, chronic: Bool = false,
+        flaring: Bool = false, since: Date = .distantPast
     ) {
         self.id = id
         self.region = region
@@ -35,8 +43,14 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
         self.redFlags = redFlags
         self.phase = phase
         self.mechanism = mechanism
+        self.goalID = goalID
+        self.chronic = chronic
+        self.flaring = flaring
+        self.since = since
     }
 
     public var needsProfessional: Bool { !redFlags.isEmpty }
-    public var isActive: Bool { phase < .healed }
+    public var isActive: Bool { phase < .healed && (!chronic || flaring) }
+    /// Chronic and quiet: pain on its region asks whether it's flaring up.
+    public var isDormant: Bool { chronic && !flaring }
 }

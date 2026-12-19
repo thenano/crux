@@ -520,4 +520,33 @@ struct TodayModelTests {
             TodayView.empty([Goal(id: UUID(), text: "surf", role: .primary)])
                 == "Research your goal to add it to the plan.")
     }
+
+    @Test func painOnAQuietChronicAreaAsksAboutAFlareUp() async throws {
+        let care = Goal(id: UUID(), text: "Finger care", role: .maintenance, programID: Self.program.id)
+        var s = setup(goals: [care])
+        let knee = Condition(id: UUID(), region: .fingers, side: .both, pain: Pain(0), goalID: care.id, chronic: true)
+        s.conditions = [knee]
+        let m = await model(s)
+        #expect(m.flareUps.isEmpty && m.flaring.isEmpty && TodayModel.area(knee) == "Finger")
+        await logs.save(
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: monday,
+                sets: [SetLog(exerciseID: "hang", load: .edge(mm: 20, kg: 0), dose: .reps(1), pain: Pain(3))]))
+        await m.refresh()
+        #expect(m.flareUps.map(\.id) == [knee.id])
+        let view = render(m)
+        view.answer(knee, flaring: true)()
+        await m.answer(knee.id, flaring: true)
+        #expect(m.flareUps.isEmpty && m.flaring.map(\.id) == [knee.id] && m.setup.limited)
+        #expect(await store.stored?.conditions.first?.flaring == true)
+        _ = render(m)
+        await m.answer(knee.id, flaring: false)
+        #expect(m.flaring.isEmpty && !m.setup.limited)
+        let events = await usage.events
+        #expect(events.contains(.flareUp) && events.contains(.notFlaring))
+        let back = Condition(id: UUID(), region: .core, side: .both, pain: Pain(0))
+        #expect(TodayModel.area(back) == "Back")
+        let other = Condition(id: UUID(), region: .pull, side: .both, pain: Pain(0))
+        #expect(TodayModel.area(other) == "Pull")
+    }
 }

@@ -31,6 +31,10 @@ public final class TodayModel {
     var logged: [Session.ID: SessionLog] = [:]
     /// Today's planned session is logged, so today reads as done rather than rest.
     public private(set) var trainedToday = false
+    /// Quiet chronic conditions with pain logged since last asked.
+    public private(set) var flareUps: [Condition] = []
+    /// Chronic conditions flaring up, until the user says they've settled.
+    public var flaring: [Condition] { setup.conditions.filter { $0.chronic && $0.flaring } }
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
     public private(set) var openDay: Weekday?
     public private(set) var dayPlan: TodayPlan?
@@ -61,7 +65,7 @@ public final class TodayModel {
     }
 
     static func schedule(_ setup: Setup, _ programs: [Program]) -> (Plan, [Exercise.ID: Exercise], String) {
-        let planned = setup.goals.compactMap { goal in
+        let planned = setup.planned.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
                 var program = Variety(start: setup.start, goal: goal.id).apply(
                     to: $0, available: setup.equipment, swaps: setup.swaps)
@@ -112,7 +116,7 @@ public final class TodayModel {
 
     /// What the AI may change, for plan feedback: every slot outside rehab, with the swaps the user could pick.
     public var adviceContext: PlanContext {
-        let rehab = Set(setup.goals.filter { $0.role == .rehab }.compactMap(\.programID))
+        let rehab = Set(setup.planned.filter { $0.role == .rehab }.compactMap(\.programID))
         let locked = Set(
             programs.filter { rehab.contains($0.id) }.flatMap(\.phases).flatMap(\.items).map(\.slot))
         let available = setup.location?.available ?? Equipment.everyday
@@ -155,6 +159,21 @@ public final class TodayModel {
         await save()
     }
 
+    /// Whether a chronic condition is flaring up (from a flare-up question) or still is (from a settled question).
+    /// Flaring runs its care as rehab; settled lets it rest again.
+    public func answer(_ condition: Condition.ID, flaring: Bool) async {
+        setup.answer(condition, flaring: flaring, now: now())
+        flareUps.removeAll { $0.id == condition }
+        (plan, library, title) = Self.schedule(setup, programs)
+        await usage.record(flaring ? .flareUp : .notFlaring)
+        await save()
+    }
+
+    /// Where a condition is, as the user named it.
+    public static func area(_ condition: Condition) -> String {
+        BodyArea.allCases.first { $0.region == condition.region }?.title ?? condition.region.rawValue.capitalized
+    }
+
     /// Removed slots by name, to restore from the Plan tab.
     public var removed: [(slot: Exercise.ID, name: String)] {
         setup.removed.sorted().map { ($0, Self.name(setup.swaps[$0] ?? $0, in: programs)) }
@@ -170,7 +189,9 @@ public final class TodayModel {
     }
 
     public func refresh() async {
-        logged = ((try? await logs.logs()) ?? []).reduce(into: [:]) { $0[$1.sessionID] = $1 }
+        let all = (try? await logs.logs()) ?? []
+        logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
+        flareUps = setup.flareUps(in: all, exercises: library)
         today = build(skipping: done)
         showWeek()
         dayPlan = openDay.flatMap(dayPlan(for:))
@@ -217,7 +238,7 @@ public final class TodayModel {
         let block = plan.blocks.first { $0.weeks.contains { $0.sessions.contains { $0.id == session.id } } }
         let focus = CragFocus(
             block: block?.name ?? "", deload: block?.deload ?? false,
-            rehab: setup.goals.contains { $0.role == .rehab })
+            rehab: setup.limited)
         let lead = setup.goals.first { $0.role == .primary }?.text.lowercased() ?? ""
         return focus.describe(bouldering: lead.contains("boulder"))
     }

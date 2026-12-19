@@ -89,10 +89,11 @@ struct SetupTests {
         json["peak"] = nil
         json["places"] = nil
         json["sessionPlaces"] = nil
+        json["conditions"] = nil
         var old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(old.swaps.isEmpty && old.removed.isEmpty && old.locationID == home.id)
         #expect(old.order == [.strength, .climbing] && old.fits.isEmpty && old.peak == nil && old.weeks == nil)
-        #expect(old.places.isEmpty && old.sessionPlaces.isEmpty)
+        #expect(old.places.isEmpty && old.sessionPlaces.isEmpty && old.conditions.isEmpty)
         old.peak = old.start
         #expect(old.weeks == 4)
         old.peak = old.start.addingTimeInterval(400 * 86_400)
@@ -128,6 +129,60 @@ struct SetupTests {
             Goal(id: UUID(), text: "B", role: .primary, programID: other.id),
         ]
         #expect(s.injuredRegions(in: [a2, other]) == [.fingers])
+    }
+
+    @Test func aFlaringChronicConditionRunsItsCareAsRehab() throws {
+        let knee = Exercise(
+            id: "k", name: "Knee extension", regions: [.legs], demand: .rehab, mode: .reps,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        let pull = Exercise(
+            id: "p", name: "Pull-up", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        let care = Program(id: UUID(), goal: "Knee OA", exercises: [knee], phases: [], claims: [], sources: [])
+        var s = setup(nil)
+        let goal = Goal(id: UUID(), text: "Knee OA", role: .maintenance, programID: care.id)
+        let other = Goal(id: UUID(), text: "Back", role: .maintenance)
+        s.goals = [goal, other]
+        let start = Date(timeIntervalSince1970: 100)
+        s.conditions = [
+            Condition(
+                id: UUID(), region: .legs, side: .both, pain: Pain(0), goalID: goal.id, chronic: true, since: start)
+        ]
+        #expect(s.planned == s.goals && !s.limited && s.injuredRegions(in: [care]).isEmpty)
+        #expect(s.ailments.map(\.impact) == [.chronic, .improve] && s.ailments[0].region == .legs)
+
+        let exercises = ["k": knee, "p": pull]
+        func log(_ id: Exercise.ID, pain: Int?, at t: Double) -> SessionLog {
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: Date(timeIntervalSince1970: t),
+                sets: [SetLog(exerciseID: id, load: .bodyweight, dose: .reps(5), pain: pain.map(Pain.init))])
+        }
+        #expect(
+            s.flareUps(
+                in: [
+                    log("k", pain: 4, at: 50), log("p", pain: 4, at: 200), log("k", pain: nil, at: 200),
+                    log("k", pain: 0, at: 200), log("x", pain: 4, at: 200),
+                ], exercises: exercises
+            ).isEmpty)
+        #expect(s.flareUps(in: [log("k", pain: 2, at: 200)], exercises: exercises) == s.conditions)
+
+        s.answer(s.conditions[0].id, flaring: true, now: Date(timeIntervalSince1970: 300))
+        s.answer(UUID(), flaring: false, now: .now)
+        #expect(s.conditions[0].flaring && s.conditions[0].since == Date(timeIntervalSince1970: 300))
+        #expect(s.planned.map(\.role) == [.rehab, .maintenance] && s.limited)
+        #expect(s.injuredRegions(in: [care]) == [.legs])
+        #expect(s.flareUps(in: [log("k", pain: 2, at: 400)], exercises: exercises).isEmpty)
+
+        let back = try JSONDecoder().decode(Setup.self, from: JSONEncoder().encode(s))
+        #expect(back.conditions == s.conditions)
+    }
+
+    @Test func anActiveConditionAloneLimitsItsRegion() {
+        var s = setup(nil)
+        s.conditions = [Condition(id: UUID(), region: .shoulders, side: .left, pain: Pain(3))]
+        #expect(s.limited && s.injuredRegions(in: []) == [.shoulders])
+        s.goals = [Goal(id: UUID(), text: "Elbow", role: .rehab)]
+        #expect(s.ailments.map(\.impact) == [.limits] && s.ailments[0].region == nil)
     }
 
     @Test func nextSessionIsTodayOrTheNextPlannedDay() {

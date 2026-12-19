@@ -28,12 +28,21 @@ struct OnboardingTests {
         }
     }
 
-    @Test func offersBroadGoalsWhoseSeedsAreBundledAndConditionsApart() {
+    @Test func offersBroadAndSideGoalsWhoseSeedsAreBundled() {
         let o = onboarding()
-        #expect(o.broadChoices == [.boulderHarder] && o.conditionChoices == [elbow])
+        #expect(o.broadChoices == [.boulderHarder] && o.sideChoices.isEmpty)
         let seeded = Onboarding(programs: Self.seeds, usage: usage)
         #expect(seeded.broadChoices == BroadGoal.allCases)
-        #expect(seeded.conditionChoices.allSatisfy { !BroadGoal.base.contains($0.goal) })
+        #expect(seeded.sideChoices == [.core, .mobility, .legs, .endurance])
+    }
+
+    /// Elbow → outside → tennis elbow, which `elbow` serves.
+    func addElbow(_ o: Onboarding, _ impact: PainImpact, flags: [RedFlag] = []) {
+        o.pick(area: .elbow)
+        guard case .ask(_, let answers) = o.question else { return }
+        o.answer(answers[1])
+        for flag in flags { o.toggle(flag: flag) }
+        o.choose(impact: impact)
     }
 
     static let seeds = Set(BroadGoal.allCases.flatMap(\.seeds) + BroadGoal.base).sorted().map {
@@ -47,7 +56,7 @@ struct OnboardingTests {
         o.goalText = "x"
         #expect(o.broad == nil)
         o.pick(.routeHarder)
-        o.toggle(condition: elbow.id)
+        addElbow(o, .limits)
         o.toggle(place: "Gym")
         o.toggle(.monday)
         let goals = o.finish(now: .now).goals
@@ -107,7 +116,12 @@ struct OnboardingTests {
         o.pick(goal: fingers.id)
         #expect(o.canAdvance)
         o.next()
+        #expect(o.page == .side && o.canAdvance)
+        o.next()
         #expect(o.page == .conditions && o.canAdvance)
+        o.pick(area: .knee)
+        #expect(!o.canAdvance)
+        o.cancelTriage()
         o.next()
         #expect(o.page == .you && o.canAdvance)
         o.next()
@@ -132,7 +146,7 @@ struct OnboardingTests {
         o.back()
         #expect(o.page == .peak)
         await o.pending?.value
-        #expect(await usage.events.filter { $0 == .onboardingNext }.count == 7)
+        #expect(await usage.events.filter { $0 == .onboardingNext }.count == 8)
         #expect(await usage.events.contains(.onboardingBack))
     }
 
@@ -151,9 +165,7 @@ struct OnboardingTests {
     @Test func finishBuildsTheSetup() async {
         let o = onboarding()
         o.goalText = "surf pop-up"
-        o.toggle(condition: elbow.id)
-        o.toggle(condition: power.id)
-        o.toggle(condition: power.id)
+        addElbow(o, .limits)
         o.experience = .advanced
         o.ageBand = .over40
         o.toggle(.tuesday)
@@ -168,6 +180,8 @@ struct OnboardingTests {
         let setup = o.finish(now: now, calendar: calendar)
         #expect(setup.goals.map(\.text) == ["surf pop-up", elbow.goal])
         #expect(setup.goals.map(\.role) == [.primary, .rehab] && setup.goals.map(\.programID) == [nil, elbow.id])
+        #expect(setup.conditions.map(\.region) == [.elbows] && setup.conditions[0].isActive)
+        #expect(setup.conditions[0].goalID == setup.goals[1].id)
         #expect(setup.profile.experience == .advanced && setup.profile.ageBand == .over40)
         #expect(setup.profile.days == [.tuesday] && setup.profile.minutesPerSession == 45)
         #expect(setup.profile.locations.map(\.name) == ["Home board", "Crag"])
@@ -204,7 +218,9 @@ struct OnboardingTests {
     @Test func editingStartsFromTheSavedSetup() {
         let o = editing(saved())
         #expect(o.isEditing && o.page == .goal && o.goalID == fingers.id && o.goalText.isEmpty)
-        #expect(o.conditions == [elbow.id] && o.days == [.monday, .friday] && o.minutes == 45)
+        #expect(
+            o.ailments.map(\.goal) == [elbow.goal] && o.ailments[0].impact == .limits && o.days == [.monday, .friday]
+                && o.minutes == 45)
         #expect(o.experience == .advanced && o.ageBand == .over40 && o.places == ["Home board", "Garage"])
         #expect(o.placeOptions == Onboarding.placeChoices + ["Garage"])
         #expect(!onboarding().isEditing && onboarding().placeOptions == Onboarding.placeChoices)
@@ -288,7 +304,7 @@ struct OnboardingTests {
         setup.goals.removeLast()
         let o = editing(setup)
         #expect(o.goalID == nil && o.goalText == elbow.goal)
-        o.toggle(condition: elbow.id)
+        addElbow(o, .limits)
         #expect(o.finish(now: .now).goals.map(\.id) == [setup.goals[0].id])
     }
 
@@ -372,12 +388,116 @@ struct OnboardingTests {
         let view = OnboardingView(model: o) { finished.append($0) }
         o.pick(goal: fingers.id)
         view.primary()
-        #expect(o.page == .conditions)
+        #expect(o.page == .side)
         o.toggle(place: "Gym")
         o.page = .equipment
         view.primary(now: .now)
         #expect(finished.count == 1 && finished[0].goals[0].id != finished[0].profile.locations[0].id)
         #expect(finished[0].order == [.climbing, .strength])
         #expect(Onboarding(editing: finished[0], programs: [fingers], usage: usage).climbFirst)
+    }
+
+    @Test func sideGoalsAddSecondaryWorkAndTypedOnesWaitForResearch() async {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.fingers)
+        o.toggle(side: .core)
+        o.toggle(side: .legs)
+        o.toggle(side: .legs)
+        o.sideText = " surf pop-ups "
+        o.addSide()
+        o.sideText = "surf pop-ups"
+        o.addSide()
+        o.addSide()
+        o.sideText = "handstands"
+        o.addSide()
+        o.removeSide("handstands")
+        #expect(o.typedSides == ["surf pop-ups"] && o.sideText.isEmpty)
+        o.toggle(place: "Gym")
+        let goals = o.finish(now: .now).goals
+        let core = SideGoal.core.seed
+        #expect(goals.filter { $0.text == core }.map(\.role) == [.secondary])
+        #expect(goals.first { $0.text == "surf pop-ups" }.map { $0.role == .secondary && $0.programID == nil } == true)
+        #expect(goals.filter { $0.role == .accessory }.count == BroadGoal.base.count - 1)
+        let edit = Onboarding(editing: o.finish(now: .now), programs: Self.seeds, usage: usage)
+        #expect(edit.sides == [.core] && edit.typedSides == ["surf pop-ups"])
+        await o.pending?.value
+        #expect(await usage.events.contains(.onboardingSideGoal))
+    }
+
+    @Test func triageAsksUntilItResolvesThenTakesFlagsAndImpact() async {
+        let o = onboarding()
+        o.choose(impact: .limits)
+        #expect(o.ailments.isEmpty)
+        o.pick(area: .knee)
+        #expect(o.area == .knee && o.resolved == nil)
+        guard case .ask(_, let answers) = o.question else { return #expect(Bool(false)) }
+        o.answer(Triage.Answer(label: "deeper", next: .ask("More?", [])))
+        #expect(o.resolved == nil && o.question == .ask("More?", []))
+        o.answer(answers[0])
+        #expect(o.resolved == "Knee osteoarthritis: range of motion and strength" && o.question == nil)
+        o.toggle(flag: .swelling)
+        o.toggle(flag: .numbness)
+        o.toggle(flag: .numbness)
+        o.choose(impact: .chronic)
+        #expect(o.area == nil && o.flags.isEmpty)
+        #expect(
+            o.ailments == [Ailment(goal: o.ailments[0].goal, region: .legs, impact: .chronic, redFlags: [.swelling])])
+        addElbow(o, .improve)
+        addElbow(o, .chronic)
+        #expect(o.ailments.map(\.impact) == [.chronic, .chronic])
+        o.remove(ailment: elbow.goal)
+        #expect(o.ailments.count == 1)
+        await o.pending?.value
+        let events = await usage.events
+        #expect(events.contains(.onboardingTriage) && events.contains(.onboardingCondition))
+    }
+
+    @Test func chronicPainAddsCareAndAQuietCondition() {
+        let o = onboarding()
+        o.pick(goal: fingers.id)
+        addElbow(o, .chronic)
+        o.toggle(place: "Gym")
+        let now = Date(timeIntervalSinceReferenceDate: 1000)
+        var setup = o.finish(now: now)
+        #expect(setup.goals.map(\.role) == [.primary, .maintenance])
+        #expect(setup.conditions.count == 1 && setup.conditions[0].isDormant && setup.conditions[0].since == now)
+        setup.answer(setup.conditions[0].id, flaring: true, now: now)
+        let kept = editing(setup).finish(now: .now)
+        #expect(kept.conditions == setup.conditions && kept.goals.map(\.id) == setup.goals.map(\.id))
+        let calmer = editing(setup)
+        calmer.remove(ailment: elbow.goal)
+        addElbow(calmer, .limits)
+        let limits = calmer.finish(now: .now)
+        #expect(limits.conditions[0].id == setup.conditions[0].id && !limits.conditions[0].chronic)
+        #expect(!limits.conditions[0].flaring && limits.goals[1].role == .rehab)
+        let improve = editing(setup)
+        addElbow(improve, .improve)
+        let care = improve.finish(now: .now)
+        #expect(care.conditions.isEmpty && care.goals.map(\.role) == [.primary, .maintenance])
+        #expect(editing(care).ailments.map(\.impact) == [.improve])
+    }
+
+    @Test func rendersTriageStepsAndPains() {
+        let o = onboarding()
+        o.page = .conditions
+        o.pick(area: .shoulder)
+        #expect(render(o))
+        guard case .ask(_, let answers) = o.question else { return #expect(Bool(false)) }
+        o.answer(answers[0])
+        #expect(render(o))
+        o.toggle(flag: .popHeard)
+        o.choose(impact: .limits)
+        addElbow(o, .improve)
+        #expect(render(o))
+        OnboardingView(model: o, done: { _ in }).remove(elbow.goal)()
+        #expect(o.ailments.count == 1)
+        o.page = .side
+        o.sideText = "surf"
+        o.addSide()
+        #expect(render(o))
+        let seeded = Onboarding(programs: Self.seeds, usage: usage)
+        seeded.page = .side
+        seeded.toggle(side: .core)
+        #expect(render(seeded))
     }
 }

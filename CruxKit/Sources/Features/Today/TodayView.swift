@@ -81,8 +81,14 @@ public struct TodayView: View {
         .disabled(!today.canStart)
     }
 
-    /// Typed goals no seed fits, each one tap from its research.
-    var researchRows: some View {
+    /// Typed goals no seed fits, each one tap from its research; first, chronic conditions to ask about.
+    @ViewBuilder var researchRows: some View {
+        ForEach(model.flareUps) { condition in
+            flareRow("\(TodayModel.area(condition)) pain logged. Flaring up?", condition, yes: true)
+        }
+        ForEach(model.flaring) { condition in
+            flareRow("\(TodayModel.area(condition)) flare-up. Settled?", condition, yes: false)
+        }
         ForEach(model.needsResearch) { goal in
             Button(action: pick(goal)) {
                 HStack(spacing: Space.m) {
@@ -96,6 +102,25 @@ public struct TodayView: View {
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
             }
         }
+    }
+
+    /// A yes/no about a chronic condition. Yes sets flaring to `yes`: on (care runs as rehab) or off (settled).
+    func flareRow(_ text: String, _ condition: Condition, yes: Bool) -> some View {
+        HStack(spacing: Space.s) {
+            Image(systemName: "bandage").foregroundStyle(Palette.rehab)
+            Text(text).foregroundStyle(Palette.text)
+            Spacer(minLength: 0)
+            Button("Yes", action: answer(condition, flaring: yes)).frame(minWidth: Target.standard)
+            Button("No", action: answer(condition, flaring: !yes)).frame(minWidth: Target.standard)
+                .foregroundStyle(Palette.muted)
+        }
+        .padding(.horizontal, Space.l)
+        .frame(minHeight: Target.standard)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+
+    func answer(_ condition: Condition, flaring: Bool) -> () -> Void {
+        { Task { await model.answer(condition.id, flaring: flaring) } }
     }
 
     func pick(_ goal: Goal) -> () -> Void {

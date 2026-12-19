@@ -21,11 +21,15 @@ public struct Setup: Hashable, Codable, Sendable {
     public var places: [Weekday: Location.ID]
     /// One session somewhere else, this time only.
     public var sessionPlaces: [Session.ID: Location.ID]
+    /// What limits training, now or (chronic) when it flares up.
+    public var conditions: [Condition]
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
-        removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases, peak: Date? = nil
+        removed: Set<Exercise.ID> = [], order: [SessionPart] = SessionPart.allCases, peak: Date? = nil,
+        conditions: [Condition] = []
     ) {
+        self.conditions = conditions
         self.peak = peak
         places = [:]
         sessionPlaces = [:]
@@ -40,7 +44,7 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces
+        case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -57,6 +61,7 @@ public struct Setup: Hashable, Codable, Sendable {
         peak = try c.decodeIfPresent(Date.self, forKey: .peak)
         places = try c.decodeIfPresent([Weekday: Location.ID].self, forKey: .places) ?? [:]
         sessionPlaces = try c.decodeIfPresent([Session.ID: Location.ID].self, forKey: .sessionPlaces) ?? [:]
+        conditions = try c.decodeIfPresent([Condition].self, forKey: .conditions) ?? []
     }
 
     /// Whole weeks from the start to the peak, 4 to 52; nil without a peak.
@@ -112,12 +117,59 @@ public struct Setup: Hashable, Codable, Sendable {
             equipment: Set(profile.locations.flatMap(\.equipment)), shareHealth: false)
     }
 
-    /// Regions this user's rehab goals treat. Kept on device: research results are filtered against them locally.
+    /// Goals as the plan runs them: care for a chronic condition that's flaring up runs as rehab until it settles.
+    public var planned: [Goal] {
+        let flaring = Set(conditions.filter { $0.chronic && $0.isActive }.compactMap(\.goalID))
+        return goals.map { goal in
+            var goal = goal
+            if flaring.contains(goal.id) { goal.role = .rehab }
+            return goal
+        }
+    }
+
+    /// Something limits training now: rehab goals or an active condition.
+    public var limited: Bool { planned.contains { $0.role == .rehab } || conditions.contains(where: \.isActive) }
+
+    /// Regions limited now: those rehab goals treat, and active conditions'. Kept on device: research results are
+    /// filtered against them locally.
     public func injuredRegions(in programs: [Program]) -> Set<Region> {
-        let rehab = Set(goals.filter { $0.role == .rehab }.compactMap(\.programID))
+        let rehab = Set(planned.filter { $0.role == .rehab }.compactMap(\.programID))
         return Set(
             programs.filter { rehab.contains($0.id) }.flatMap(\.exercises).filter { $0.demand == .rehab }
-                .flatMap(\.regions))
+                .flatMap(\.regions)
+        ).union(conditions.filter(\.isActive).map(\.region))
+    }
+
+    /// Quiet chronic conditions with pain logged on their region since last asked: is it flaring up?
+    public func flareUps(in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [Condition] {
+        conditions.filter { condition in
+            condition.isDormant
+                && logs.contains { log in
+                    log.date > condition.since
+                        && log.sets.contains {
+                            $0.pain.map { $0.value > 0 } == true
+                                && exercises[$0.exerciseID]?.regions.contains(condition.region) == true
+                        }
+                }
+        }
+    }
+
+    /// The user's answer about a chronic condition: flaring (or not), or settled again.
+    public mutating func answer(_ id: Condition.ID, flaring: Bool, now: Date) {
+        guard let k = conditions.firstIndex(where: { $0.id == id }) else { return }
+        conditions[k].flaring = flaring
+        conditions[k].since = now
+    }
+
+    /// Each pain answer as onboarding shows it: care goals and rehab goals, with their conditions.
+    public var ailments: [Ailment] {
+        goals.filter { [.rehab, .maintenance].contains($0.role) }.map { goal in
+            let condition = conditions.first { $0.goalID == goal.id }
+            let impact: PainImpact =
+                goal.role == .rehab ? .limits : condition?.chronic == true ? .chronic : .improve
+            return Ailment(
+                goal: goal.text, region: condition?.region, impact: impact, redFlags: condition?.redFlags ?? [])
+        }
     }
 
     /// An approved researched Program now serves its goal.

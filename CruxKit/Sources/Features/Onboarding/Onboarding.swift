@@ -3,12 +3,13 @@ import Foundation
 import Observation
 
 /// Onboarding (design 1): one question per page, chips first, typing optional. Goal chips are broad goals mapped to
-/// bundled seeds; typing suggests specific seeds, and a typed goal nothing matches is kept for research. Every plan
-/// gets the base strength seeds as add-ons. Stores only what PLAN.md allows: no name, email or birthdate.
+/// bundled seeds; typing suggests specific seeds, and a typed goal nothing matches is kept for research. Side goals
+/// add work; pains go through triage and say whether they limit training. Every plan gets the base strength seeds as
+/// add-ons. Stores only what PLAN.md allows: no name, email or birthdate.
 @MainActor @Observable
 public final class Onboarding {
     public enum Page: Int, CaseIterable, Sendable {
-        case goal, conditions, you, days, minutes, peak, places, equipment
+        case goal, side, conditions, you, days, minutes, peak, places, equipment
     }
 
     public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
@@ -27,7 +28,16 @@ public final class Onboarding {
             }
         }
     }
-    public private(set) var conditions: [Program.ID] = []
+    public private(set) var sides: Set<SideGoal> = []
+    /// Side goals in the user's words, kept for research.
+    public private(set) var typedSides: [String] = []
+    public var sideText = ""
+    public private(set) var ailments: [Ailment] = []
+    /// The pain being triaged: its area, the question on screen, and the goal it resolved to.
+    public private(set) var area: BodyArea?
+    public private(set) var question: Triage?
+    public private(set) var resolved: String?
+    public private(set) var flags: Set<RedFlag> = []
     public var experience = Experience.intermediate
     public var ageBand = AgeBand.adult
     public private(set) var days: Set<Weekday> = []
@@ -74,7 +84,11 @@ public final class Onboarding {
             goalID = main.compactMap(\.programID).first { chips.contains($0) }
             goalText = main.filter { $0.programID.map { !chips.contains($0) } ?? true }.map(\.text).joined()
         }
-        conditions = setup.goals.filter { $0.role == .rehab }.compactMap(\.programID)
+        let broadSeeds = Set(broad?.seeds ?? [])
+        let secondary = setup.goals.filter { $0.role == .secondary && !broadSeeds.contains($0.text) }
+        sides = Set(SideGoal.allCases.filter { side in secondary.contains { $0.text == side.seed } })
+        typedSides = secondary.map(\.text).filter { text in !SideGoal.allCases.contains { $0.seed == text } }
+        ailments = setup.ailments
         experience = setup.profile.experience
         ageBand = setup.profile.ageBand
         days = setup.profile.days
@@ -93,10 +107,7 @@ public final class Onboarding {
     }
 
     public var broadChoices: [BroadGoal] { BroadGoal.allCases.filter { $0.isAvailable(in: programs) } }
-    /// Injuries only: base strength seeds carry prehab exercises but treat nothing.
-    public var conditionChoices: [Program] {
-        programs.filter { $0.treatsCondition && !BroadGoal.base.contains($0.goal) }
-    }
+    public var sideChoices: [SideGoal] { SideGoal.allCases.filter { $0.isAvailable(in: programs) } }
 
     /// Seeds that fit the typed goal, best first.
     public var suggestions: [Program] { ProgramMatch(programs).matches(goalText) }
@@ -104,7 +115,8 @@ public final class Onboarding {
     public var canAdvance: Bool {
         switch page {
         case .goal: broad != nil || goalID != nil || !goalText.trimmingCharacters(in: .whitespaces).isEmpty
-        case .conditions, .you, .minutes, .peak, .equipment: true
+        case .conditions: area == nil
+        case .side, .you, .minutes, .peak, .equipment: true
         case .days: !days.isEmpty
         case .places: !places.isEmpty
         }
@@ -137,10 +149,63 @@ public final class Onboarding {
         record(.onboardingGoal)
     }
 
-    public func toggle(condition id: Program.ID) {
-        if let k = conditions.firstIndex(of: id) { conditions.remove(at: k) } else { conditions.append(id) }
+    public func toggle(side: SideGoal) {
+        if sides.remove(side) == nil { sides.insert(side) }
+        record(.onboardingSideGoal)
+    }
+
+    /// Adds the typed side goal; it's researched later.
+    public func addSide() {
+        let text = sideText.trimmingCharacters(in: .whitespaces)
+        sideText = ""
+        guard !text.isEmpty, !typedSides.contains(text) else { return }
+        typedSides.append(text)
+        record(.onboardingSideGoal)
+    }
+
+    public func removeSide(_ text: String) { typedSides.removeAll { $0 == text } }
+
+    /// Starts triage for a sore area.
+    public func pick(area: BodyArea) {
+        self.area = area
+        question = area.triage
+        resolved = nil
+        flags = []
+        record(.onboardingTriage)
+    }
+
+    public func answer(_ answer: Triage.Answer) {
+        switch answer.next {
+        case .goal(let text):
+            resolved = text
+            question = nil
+        case .ask:
+            question = answer.next
+        }
+        record(.onboardingTriage)
+    }
+
+    public func toggle(flag: RedFlag) {
+        if flags.remove(flag) == nil { flags.insert(flag) }
+    }
+
+    /// How it affects training; adds the pain and ends its triage.
+    public func choose(impact: PainImpact) {
+        guard let area, let resolved else { return }
+        ailments.removeAll { $0.goal == resolved }
+        ailments.append(Ailment(goal: resolved, region: area.region, impact: impact, redFlags: flags))
+        cancelTriage()
         record(.onboardingCondition)
     }
+
+    public func cancelTriage() {
+        area = nil
+        question = nil
+        resolved = nil
+        flags = []
+    }
+
+    public func remove(ailment goal: String) { ailments.removeAll { $0.goal == goal } }
 
     public func choose(_ experience: Experience) { self.experience = experience }
     public func choose(_ ageBand: AgeBand) { self.ageBand = ageBand }
@@ -190,7 +255,11 @@ public final class Onboarding {
         let main =
             broad?.goals(in: programs, makeID: makeID)
             ?? picked.map(goal) + (typed.isEmpty ? [] : [Goal(id: makeID(), text: typed, role: .primary)])
-        let side = conditions.compactMap { id in programs.first { $0.id == id } }.map(goal)
+        let side =
+            sideChoices.filter(sides.contains).compactMap { s in programs.first { $0.goal == s.seed } }.map {
+                Goal(id: makeID(), text: $0.goal, role: .secondary, programID: $0.id)
+            } + typedSides.map { Goal(id: makeID(), text: $0, role: .secondary) }
+        let cares = ailments.map { $0.resolve(in: programs, makeID: makeID, now: now) }
         let base = BroadGoal.baseGoals(in: programs, makeID: makeID)
         let kept = saved?.profile.locations ?? []
         let locations = places.map { name in
@@ -198,8 +267,8 @@ public final class Onboarding {
             place.equipment = equipment(at: name)
             return place
         }
-        var seen = Set<Goal.ID>()
-        let goals = (main + side + base).map(reuse).filter { seen.insert($0.id).inserted }
+        let goals = Self.unique((main + cares.map(\.0) + side + base).map(reuse))
+        let conditions = cares.compactMap { goal, condition in condition.map { keep($0, for: goal) } }
         var profile =
             saved?.profile
             ?? Profile(
@@ -218,7 +287,8 @@ public final class Onboarding {
             profile: profile, goals: goals, locationID: place?.id,
             start: samePlan?.start ?? Plan.monday(of: now, calendar: calendar), swaps: samePlan?.swaps ?? [:],
             removed: samePlan?.removed ?? [],
-            order: climbFirst ? [.climbing, .strength] : [.strength, .climbing], peak: peak)
+            order: climbFirst ? [.climbing, .strength] : [.strength, .climbing], peak: peak,
+            conditions: conditions)
         if let saved {
             // Places kept, unless the place itself is gone.
             let ids = Set(locations.map(\.id))
@@ -231,8 +301,33 @@ public final class Onboarding {
     }
 
     func goal(_ program: Program) -> Goal {
-        Goal(
-            id: makeID(), text: program.goal, role: program.treatsCondition ? .rehab : .primary, programID: program.id)
+        Goal(id: makeID(), text: program.goal, role: .primary, programID: program.id)
+    }
+
+    /// One goal per Program (or text), at the highest role any answer gave it, in first-picked order.
+    static func unique(_ goals: [Goal]) -> [Goal] {
+        func key(_ g: Goal) -> String { g.programID?.uuidString ?? g.text }
+        let best = goals.reduce(into: [String: GoalRole]()) { $0[key($1)] = min($0[key($1)] ?? $1.role, $1.role) }
+        var seen = Set<String>()
+        return goals.filter { seen.insert(key($0)).inserted }.map { goal in
+            var goal = goal
+            goal.role = best[key(goal)]!
+            return goal
+        }
+    }
+
+    /// The saved condition for this goal keeps its id, phase and flare-up state; the answer sets the rest.
+    func keep(_ condition: Condition, for goal: Goal) -> Condition {
+        guard var old = saved?.conditions.first(where: { $0.goalID == goal.id }) else {
+            var condition = condition
+            condition.goalID = goal.id
+            return condition
+        }
+        old.region = condition.region
+        old.redFlags = condition.redFlags
+        old.flaring = old.flaring && condition.chronic
+        old.chronic = condition.chronic
+        return old
     }
 
     /// A goal the saved setup already has keeps its id and Program, taking its new role; a typed goal matches by text.

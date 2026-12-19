@@ -70,13 +70,23 @@ public struct OnboardingView: View {
                     }
                 }
             }
-        case .conditions:
+        case .side:
             VStack(alignment: .leading, spacing: Space.m) {
-                Text("Pick any that apply, or none.").font(.subheadline).foregroundStyle(Palette.muted)
+                Text("Optional. Added around the main goal.").font(.subheadline).foregroundStyle(Palette.muted)
                 ChoiceRow(
-                    options: model.conditionChoices.map { ($0.id, $0.goal) }, selected: Set(model.conditions),
-                    tint: Palette.rehab, columns: 1, select: model.toggle(condition:))
+                    options: model.sideChoices.map { ($0, $0.title) }, selected: model.sides, columns: 1,
+                    select: model.toggle(side:))
+                ChoiceRow(
+                    options: model.typedSides.map { ($0, $0) }, selected: Set(model.typedSides), columns: 1,
+                    select: model.removeSide)
+                TextField("Something else, like surf pop-ups", text: $model.sideText)
+                    .onSubmit(model.addSide)
+                    .padding(Space.m).frame(minHeight: Target.standard)
+                    .background(Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+                    .foregroundStyle(Palette.text)
             }
+        case .conditions:
+            conditions
         case .you:
             VStack(alignment: .leading, spacing: Space.m) {
                 Text("Experience").font(.headline).foregroundStyle(Palette.muted)
@@ -140,11 +150,66 @@ public struct OnboardingView: View {
         }
     }
 
+    /// Pains added so far, then the triage for a new one: area, its questions, then red flags and impact.
+    @ViewBuilder var conditions: some View {
+        VStack(alignment: .leading, spacing: Space.m) {
+            ForEach(model.ailments, id: \.goal) { ailment in
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(ailment.goal).foregroundStyle(Palette.text)
+                        Text(ailment.needsProfessional ? "See a professional first" : ailment.impact.title)
+                            .font(.subheadline)
+                            .foregroundStyle(ailment.needsProfessional ? Palette.alert : Palette.muted)
+                    }
+                    Spacer()
+                    Button("Remove", systemImage: "xmark", action: remove(ailment.goal))
+                        .labelStyle(.iconOnly).frame(minWidth: Target.standard, minHeight: Target.standard)
+                        .foregroundStyle(Palette.muted)
+                }
+            }
+            if let area = model.area {
+                HStack {
+                    Text(area.title).font(.headline).foregroundStyle(Palette.text)
+                    Spacer()
+                    Button("Cancel", systemImage: "xmark", action: model.cancelTriage).labelStyle(.iconOnly)
+                        .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+                }
+                if case .ask(let text, let answers) = model.question {
+                    Text(text).foregroundStyle(Palette.muted)
+                    ChoiceRow(
+                        options: answers.map { ($0, $0.label) }, selected: nil, tint: Palette.rehab, columns: 1,
+                        select: model.answer)
+                } else if let resolved = model.resolved {
+                    Text(resolved).foregroundStyle(Palette.text)
+                    Text("Any of these?").foregroundStyle(Palette.muted)
+                    ChoiceRow(
+                        options: RedFlag.allCases.map { ($0, $0.title) }, selected: model.flags, tint: Palette.alert,
+                        columns: 2, select: model.toggle(flag:))
+                    Text("How does it affect training?").foregroundStyle(Palette.muted)
+                    ChoiceRow(
+                        options: PainImpact.allCases.map { ($0, $0.title) }, selected: nil, tint: Palette.rehab,
+                        columns: 1, select: model.choose(impact:))
+                }
+            } else {
+                Text(model.ailments.isEmpty ? "Tap where, or skip." : "Anything else?").font(.subheadline)
+                    .foregroundStyle(Palette.muted)
+                ChoiceRow(
+                    options: BodyArea.allCases.map { ($0, $0.title) }, selected: nil, tint: Palette.rehab,
+                    columns: 3, select: model.pick(area:))
+            }
+        }
+    }
+
+    func remove(_ goal: String) -> () -> Void {
+        { model.remove(ailment: goal) }
+    }
+
     func peakDate() -> Date { model.peak ?? .now }
 
     static func title(_ page: Onboarding.Page) -> String {
         switch page {
         case .goal: "What's the goal?"
+        case .side: "Anything else to work on?"
         case .conditions: "Anything hurt?"
         case .you: "About you"
         case .days: "Which days?"
