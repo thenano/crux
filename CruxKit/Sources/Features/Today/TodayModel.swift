@@ -36,6 +36,10 @@ public final class TodayModel {
     public private(set) var flareUps: [Condition] = []
     /// Regions with pain logged and no condition yet: each asks to check it.
     public private(set) var newPains: [Region] = []
+    /// Rehab conditions to ask "since last session?" about.
+    public private(set) var followUps: [Condition] = []
+    /// Rehab phase suggestions, for the user to confirm.
+    public private(set) var rehab: [RehabSuggestion] = []
     /// A set more or less, from two matching post-session amount answers.
     public private(set) var volume: PlanEdit?
     /// Chronic conditions flaring up, until the user says they've settled.
@@ -192,6 +196,26 @@ public final class TodayModel {
         await save()
     }
 
+    public func followUp(_ condition: Condition.ID, _ trend: Trend) async {
+        setup.followUp(condition, trend, now: now())
+        await usage.record(.rehabFollowUp)
+        await save()
+        await refresh()
+    }
+
+    /// A phase suggestion: applied moves the phase and rebuilds the plan; not now waits for the next session.
+    public func answer(_ suggestion: RehabSuggestion, apply: Bool) async {
+        setup.answer(suggestion.condition.id, suggestion.advice, apply: apply, now: now())
+        rehab.removeAll { $0.id == suggestion.id }
+        (plan, library, title) = Self.schedule(setup, programs)
+        let event: UsageEvent =
+            !apply || suggestion.advice == .clinician
+            ? .rehabDismissed : suggestion.advice == .advance ? .rehabAdvanced : .rehabSteppedBack
+        await usage.record(event)
+        await save()
+        today = build(skipping: done)
+    }
+
     /// "How do you feel?" for today's session: weak lightens it; any answer is logged with the session.
     public func ready(_ readiness: Readiness) async {
         guard let id = today?.sessionID else { return }
@@ -245,6 +269,8 @@ public final class TodayModel {
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
+        followUps = setup.followUpsDue(in: all, exercises: library, now: now())
+        rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
         today = build(skipping: done)
         showWeek()
@@ -398,4 +424,11 @@ public final class TodayModel {
         (planned.role == .primary ? 0 : 1, planned.role.rawValue)
     }
 
+}
+
+/// A rehab phase suggestion on Today.
+public struct RehabSuggestion: Identifiable, Sendable {
+    public let condition: Condition
+    public let advice: RehabAdvice
+    public var id: Condition.ID { condition.id }
 }

@@ -5,8 +5,14 @@ public enum RehabPhase: Int, CaseIterable, Codable, Sendable, Comparable {
     case acute, protected, loading, returning, healed
 
     public var next: Self { Self(rawValue: rawValue + 1) ?? .healed }
+    public var previous: Self { Self(rawValue: rawValue - 1) ?? .acute }
 
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
+}
+
+/// What heals: progression rules differ for tendons and finger pulleys.
+public enum Tissue: String, Codable, Sendable {
+    case tendon, pulley
 }
 
 /// Signs that need a professional before any loading.
@@ -30,6 +36,14 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public var flaring: Bool
     /// Last time the user answered about it; pain logged before then has been asked about.
     public var since: Date
+    /// Unset: tendon.
+    public var tissue: Tissue?
+    /// When the current rehab phase began; unset counts from `since`.
+    public var phaseSince: Date?
+    /// Next-session answers in this phase.
+    public var followUps: [FollowUp]?
+    /// Last time a phase suggestion was answered; only later sessions suggest again.
+    public var advised: Date?
 
     public init(
         id: UUID, region: Region, side: Side, pain: Pain, redFlags: Set<RedFlag> = [],
@@ -50,6 +64,7 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
     }
 
     public var needsProfessional: Bool { !redFlags.isEmpty }
+    public var phaseStart: Date { phaseSince ?? since }
     public var isActive: Bool { phase < .healed && (!chronic || flaring) }
     /// Chronic and quiet: pain on its region asks whether it's flaring up.
     public var isDormant: Bool { chronic && !flaring }

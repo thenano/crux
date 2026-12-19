@@ -150,9 +150,10 @@ public struct Ailment: Hashable, Sendable {
             id: makeID(), text: self.goal, role: impact == .limits ? .rehab : .maintenance,
             programID: programs.first { $0.goal == self.goal }?.id)
         guard impact != .improve, let region else { return (goal, nil) }
-        let condition = Condition(
+        var condition = Condition(
             id: makeID(), region: region, side: side, pain: Pain(0), redFlags: redFlags, goalID: goal.id,
             chronic: impact == .chronic, since: now)
+        condition.tissue = self.goal == Triage.a2 ? .pulley : nil
         return (goal, condition)
     }
 }

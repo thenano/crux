@@ -111,6 +111,27 @@ public struct TodayView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
         }
+        ForEach(model.followUps) { condition in
+            card("\(TodayModel.area(condition)) since last session?") {
+                ForEach(Trend.allCases, id: \.self) { trend in
+                    Button(Self.label(trend), action: followUp(condition, trend))
+                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                }
+            }
+        }
+        ForEach(model.rehab) { suggestion in
+            card(Self.text(suggestion)) {
+                if suggestion.advice == .clinician {
+                    Button("OK", action: rehab(suggestion, apply: false))
+                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                } else {
+                    Button("Apply", action: rehab(suggestion, apply: true))
+                        .frame(minWidth: Target.standard, minHeight: Target.standard)
+                    Button("Not now", action: rehab(suggestion, apply: false))
+                        .frame(minWidth: Target.standard, minHeight: Target.standard).foregroundStyle(Palette.muted)
+                }
+            }
+        }
         ForEach(model.newPains, id: \.self) { region in
             HStack(spacing: Space.s) {
                 Image(systemName: "bandage").foregroundStyle(Palette.rehab)
@@ -172,6 +193,41 @@ public struct TodayView: View {
                 if !dismissed { triage?(region) }
             }
         }
+    }
+
+    func card(_ text: String, @ViewBuilder buttons: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            Label(text, systemImage: "bandage").foregroundStyle(Palette.text)
+            HStack(spacing: Space.s) { buttons() }
+        }
+        .padding(Space.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
+    }
+
+    static func label(_ trend: Trend) -> String {
+        switch trend {
+        case .better: "Better"
+        case .same: "Same"
+        case .worse: "Worse"
+        }
+    }
+
+    static func text(_ suggestion: RehabSuggestion) -> String {
+        let area = TodayModel.area(suggestion.condition)
+        return switch suggestion.advice {
+        case .advance: "\(area) rehab is going well. Move to the next phase?"
+        case .stepBack: "\(area) pain is up. Step back a phase?"
+        case .clinician: "\(area) isn't settling. See a physio or doctor before loading it more."
+        }
+    }
+
+    func followUp(_ condition: Condition, _ trend: Trend) -> () -> Void {
+        { Task { await model.followUp(condition.id, trend) } }
+    }
+
+    func rehab(_ suggestion: RehabSuggestion, apply: Bool) -> () -> Void {
+        { Task { await model.answer(suggestion, apply: apply) } }
     }
 
     func volume(apply: Bool) -> () -> Void {

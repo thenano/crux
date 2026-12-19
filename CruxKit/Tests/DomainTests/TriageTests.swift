@@ -45,7 +45,10 @@ struct TriageTests {
             .resolve(in: [seed], makeID: next, now: now)
         #expect(limits.role == .rehab && limits.programID == seed.id)
         #expect(active?.isActive == true && active?.goalID == limits.id && active?.redFlags == [.swelling])
-        #expect(active?.since == now && active?.region == .legs)
+        #expect(active?.since == now && active?.region == .legs && active?.tissue == nil)
+        let pulley = Ailment(goal: Triage.a2, region: .fingers, impact: .limits).resolve(
+            in: [], makeID: UUID.init, now: now)
+        #expect(pulley.1?.tissue == .pulley)
         let (care, quiet) = Ailment(goal: "Back", region: .core, impact: .chronic).resolve(
             in: [seed], makeID: next, now: now)
         #expect(care.role == .maintenance && care.programID == nil && quiet?.isDormant == true)

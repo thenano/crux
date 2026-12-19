@@ -649,6 +649,63 @@ struct TodayModelTests {
         #expect(rest.setup.readiness.isEmpty == (rest.today == nil))
     }
 
+    @Test func rehabAsksHowItFeelsThenSuggestsTheNextPhase() async throws {
+        let rehab = Goal(id: UUID(), text: "Finger rehab", role: .rehab, programID: Self.program.id)
+        var s = setup(goals: [rehab])
+        let finger = Condition(
+            id: UUID(), region: .fingers, side: .left, pain: Pain(3), phase: .protected, goalID: rehab.id,
+            since: monday.addingTimeInterval(-30 * 86_400))
+        s.conditions = [finger]
+        let m = await model(s)
+        #expect(m.followUps.isEmpty && m.rehab.isEmpty)
+        for day in [3.0, 2.0, 1.0] {
+            await logs.save(
+                SessionLog(
+                    id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(-day * 86_400),
+                    sets: [SetLog(exerciseID: "hang", load: .edge(mm: 20, kg: 0), dose: .reps(1), pain: Pain(1))]))
+        }
+        await m.refresh()
+        #expect(m.followUps.map(\.id) == [finger.id] && m.rehab.map(\.advice) == [.advance])
+        let view = render(m)
+        view.followUp(finger, .better)()
+        for _ in 0..<100 where !m.followUps.isEmpty { await Task.yield() }
+        #expect(m.setup.conditions[0].followUps?.map(\.trend) == [.better])
+        let suggestion = try #require(m.rehab.first)
+        view.rehab(suggestion, apply: true)()
+        for _ in 0..<100 where !m.rehab.isEmpty { await Task.yield() }
+        for _ in 0..<100 where m.setup.conditions[0].phase == .protected { await Task.yield() }
+        #expect(m.setup.conditions[0].phase == .loading)
+        await m.answer(RehabSuggestion(condition: m.setup.conditions[0], advice: .stepBack), apply: true)
+        #expect(m.setup.conditions[0].phase == .protected)
+        await m.answer(RehabSuggestion(condition: m.setup.conditions[0], advice: .clinician), apply: true)
+        await m.answer(RehabSuggestion(condition: m.setup.conditions[0], advice: .advance), apply: false)
+        #expect(m.setup.conditions[0].phase == .protected)
+        let events = await usage.events
+        #expect(
+            [.rehabFollowUp, .rehabAdvanced, .rehabSteppedBack, .rehabDismissed].allSatisfy { events.contains($0) })
+        #expect(Trend.allCases.map(TodayView.label) == ["Better", "Same", "Worse"])
+        for advice in [RehabAdvice.advance, .stepBack, .clinician] {
+            #expect(TodayView.text(RehabSuggestion(condition: finger, advice: advice)).hasPrefix("Finger"))
+        }
+    }
+
+    @Test func clinicianAdviceRendersWithJustOK() async {
+        let rehab = Goal(id: UUID(), text: "Finger rehab", role: .rehab, programID: Self.program.id)
+        var s = setup(goals: [rehab])
+        s.conditions = [
+            Condition(
+                id: UUID(), region: .fingers, side: .left, pain: Pain(3), phase: .acute, goalID: rehab.id,
+                since: monday.addingTimeInterval(-30 * 86_400))
+        ]
+        await logs.save(
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(-86_400),
+                sets: [SetLog(exerciseID: "hang", load: .edge(mm: 20, kg: 0), dose: .reps(1), pain: Pain(8))]))
+        let m = await model(s)
+        #expect(m.rehab.map(\.advice) == [.clinician])
+        _ = render(m)
+    }
+
     @Test func wantingMoreTwiceOffersASetMore() async {
         var s = setup()
         s.sets = -1

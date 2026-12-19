@@ -339,6 +339,7 @@ public final class Onboarding {
         old.region = condition.region
         old.side = condition.side
         old.redFlags = condition.redFlags
+        old.tissue = condition.tissue
         old.flaring = old.flaring && condition.chronic
         old.chronic = condition.chronic
         return old
