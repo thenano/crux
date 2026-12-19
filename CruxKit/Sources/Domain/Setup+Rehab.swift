@@ -41,6 +41,15 @@ extension Setup {
         }
     }
 
+    /// When the next follow-up question falls due, if a rehab session awaits one.
+    public func followUpDue(in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> Date? {
+        rehabbing.compactMap { condition in
+            let answered = condition.followUps?.last?.date ?? condition.phaseStart
+            return sessions(for: condition, in: logs, exercises: exercises).first { $0.date > answered }
+                .map { $0.date.addingTimeInterval(Self.settleHours * 3_600) }
+        }.min()
+    }
+
     /// Phase suggestions, each once per new session after the last answer.
     public func rehabAdvice(in logs: [SessionLog], exercises: [Exercise.ID: Exercise], now: Date) -> [(
         condition: Condition, advice: RehabAdvice

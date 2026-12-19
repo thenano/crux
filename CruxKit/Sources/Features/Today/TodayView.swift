@@ -375,24 +375,24 @@ struct FitNote: View {
             VStack(alignment: .leading, spacing: Space.s) {
                 if plan.fit == .trim {
                     HStack {
-                        Text("Trimmed to your \(Onboarding.label(minutes: limit)).").foregroundStyle(Palette.muted)
+                        Text("Trimmed to your \(Profile.label(minutes: limit)).").foregroundStyle(Palette.muted)
                         Spacer()
                         Button("Keep it all", action: choose(.keep)).foregroundStyle(Palette.accent)
                             .frame(minHeight: Target.standard)
                     }
                 } else {
-                    Text("\(over) min over your \(Onboarding.label(minutes: limit)).").font(.headline)
+                    Text("\(over) min over your \(Profile.label(minutes: limit)).").font(.headline)
                         .foregroundStyle(Palette.alert)
                     Text("Trimming drops sets, biggest first.").font(.subheadline).foregroundStyle(Palette.muted)
                     HStack(spacing: Space.s) {
                         Button(action: choose(.trim)) {
-                            Text("Trim to \(Onboarding.label(minutes: limit))").font(.headline)
+                            Text("Trim to \(Profile.label(minutes: limit))").font(.headline)
                                 .frame(maxWidth: .infinity, minHeight: Target.standard)
                         }
                         .foregroundStyle(Palette.bg)
                         .background(Palette.accent, in: RoundedRectangle(cornerRadius: Radius.s))
                         Button(action: choose(.keep)) {
-                            Text("Keep \(Onboarding.label(minutes: limit + over))").font(.headline)
+                            Text("Keep \(Profile.label(minutes: limit + over))").font(.headline)
                                 .frame(maxWidth: .infinity, minHeight: Target.standard)
                         }
                         .foregroundStyle(Palette.text)

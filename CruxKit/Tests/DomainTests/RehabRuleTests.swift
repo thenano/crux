@@ -92,9 +92,14 @@ struct RehabRuleTests {
         let logs = [log(2, pain: 1), log(4, pain: 2), log(6, pain: 1)]
         let now = start.addingTimeInterval(10 * 86_400)
         #expect(s.followUpsDue(in: [logs[2]], exercises: ex, now: start.addingTimeInterval(6.2 * 86_400)).isEmpty)
+        #expect(s.followUpDue(in: logs, exercises: ex) == logs[0].date.addingTimeInterval(12 * 3_600))
         #expect(s.followUpsDue(in: logs, exercises: ex, now: now).map(\.id) == [c.id])
         s.followUp(c.id, .better, now: now)
         #expect(s.followUpsDue(in: logs, exercises: ex, now: now).isEmpty)
+        #expect(s.followUpDue(in: logs, exercises: ex) == nil)
+        #expect(
+            Setup(profile: s.profile, goals: [], locationID: nil, start: start).followUpDue(in: logs, exercises: ex)
+                == nil)
         let advice = s.rehabAdvice(in: logs, exercises: ex, now: now)
         #expect(advice.map(\.advice) == [.advance])
         s.answer(c.id, .advance, apply: false, now: now)

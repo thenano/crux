@@ -426,7 +426,7 @@ struct OnboardingTests {
         o.choose(climbFirst: true)
         #expect(o.experience == .new && o.ageBand == .over55 && o.minutes == 150 && o.climbFirst)
         #expect(
-            Onboarding.minuteChoices.map(Onboarding.label(minutes:)) == [
+            Onboarding.minuteChoices.map(Profile.label(minutes:)) == [
                 "45 min", "1 h", "1 h 30", "2 h", "2 h 30", "3 h",
             ])
         o.back()

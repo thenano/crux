@@ -141,7 +141,7 @@ public struct OnboardingView: View {
         case .minutes:
             VStack(alignment: .leading, spacing: Space.m) {
                 ChoiceRow(
-                    options: Onboarding.minuteChoices.map { ($0, Onboarding.label(minutes: $0)) },
+                    options: Onboarding.minuteChoices.map { ($0, Profile.label(minutes: $0)) },
                     selected: model.minutes, columns: 3, select: model.choose(minutes:))
                 Text("Each session: strength (fingers, lifts, mobility) and climbing, one after the other.")
                     .font(.subheadline).foregroundStyle(Palette.muted)
@@ -151,7 +151,7 @@ public struct OnboardingView: View {
                 if !model.lightDays.isEmpty {
                     Text("Light days").font(.headline).foregroundStyle(Palette.muted)
                     ChoiceRow(
-                        options: Onboarding.lightMinuteChoices.map { ($0, Onboarding.label(minutes: $0)) },
+                        options: Onboarding.lightMinuteChoices.map { ($0, Profile.label(minutes: $0)) },
                         selected: model.lightMinutes, tint: Palette.rest, columns: 3,
                         select: model.choose(lightMinutes:))
                 }

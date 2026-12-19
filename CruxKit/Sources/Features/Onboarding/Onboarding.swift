@@ -283,11 +283,6 @@ public final class Onboarding: Identifiable {
 
     public func choose(peak: Date) { answer { $0.peak = peak } }
 
-    /// "45 min", "1 h", "1 h 30".
-    public static func label(minutes: Int) -> String {
-        minutes < 60 ? "\(minutes) min" : "\(minutes / 60) h" + (minutes % 60 == 0 ? "" : " \(minutes % 60)")
-    }
-
     public func toggle(_ day: Weekday) {
         if days.remove(day) == nil { days.insert(day) }
         lightDays.formIntersection(days)

@@ -59,6 +59,11 @@ extension Profile {
         light.contains(day) ? lightMinutes ?? Self.defaultLightMinutes : minutesPerSession
     }
 
+    /// "45 min", "1 h", "1 h 30".
+    public static func label(minutes: Int) -> String {
+        minutes < 60 ? "\(minutes) min" : "\(minutes / 60) h" + (minutes % 60 == 0 ? "" : " \(minutes % 60)")
+    }
+
     /// 18:00, when the user hasn't picked a start.
     public static let defaultStart = 18 * 60
 

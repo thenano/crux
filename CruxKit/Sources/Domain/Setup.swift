@@ -31,6 +31,10 @@ public struct Setup: Hashable, Codable, Sendable {
     public var volumeAsked: Date
     /// "How do you feel?" answers, per planned session.
     public var readiness: [Session.ID: Readiness]
+    /// One session moved off its usual start (a calendar clash), in minutes after midnight.
+    public var sessionStarts: [Session.ID: Int]
+    /// Which reminders and calendar the user keeps.
+    public var alerts: Alerts
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
@@ -42,6 +46,8 @@ public struct Setup: Hashable, Codable, Sendable {
         sets = 0
         volumeAsked = .distantPast
         readiness = [:]
+        sessionStarts = [:]
+        alerts = Alerts()
         self.peak = peak
         places = [:]
         sessionPlaces = [:]
@@ -57,7 +63,7 @@ public struct Setup: Hashable, Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions,
-            painChecked, sets, volumeAsked, readiness
+            painChecked, sets, volumeAsked, readiness, sessionStarts, alerts
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -79,6 +85,8 @@ public struct Setup: Hashable, Codable, Sendable {
         sets = try c.decode(Int.self, forKey: .sets, default: 0)
         volumeAsked = try c.decode(Date.self, forKey: .volumeAsked, default: .distantPast)
         readiness = try c.decode([Session.ID: Readiness].self, forKey: .readiness, default: [:])
+        sessionStarts = try c.decode([Session.ID: Int].self, forKey: .sessionStarts, default: [:])
+        alerts = try c.decode(Alerts.self, forKey: .alerts, default: Alerts())
     }
 
     /// Plan length bounds, in weeks.
