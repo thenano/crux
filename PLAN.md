@@ -93,8 +93,10 @@ Modes:
 - Screen stays awake; Live Activity on lock screen shows exercise names (no hide option: decided).
 
 ## Integrations
-- EventKit: write blocks to a "Crux" calendar; optional read for free slots.
-- Notifications: sessions, nutrition, phase, recap. Minimal by default.
+- **Session times (agreed):** usual start per training day (Days page, default 18:00). A calendar clash shows the first free slot that day: move (this session only) or keep. Never moved without asking.
+- **Calendar (agreed):** opt-in, full access (write-only can't edit or delete, so a changed plan would leave stale events). Own "Crux" calendar holds the next 14 days, rewritten when the plan changes; crag days all-day. Other calendars read on device for busy times in that window only; nothing stored or sent. Event text generic ("Crux · Training", place): calendars sync off the device. Off deletes the Crux calendar.
+- **Notifications (agreed):** asked at the end of onboarding. Training-day reminder 1 h before; follow-up next morning (≥ 9:00) when a pain check falls due; weekly recap Sunday 19:00. Each toggle in Settings. Lock-screen text never names pain, conditions, cycle or exercises. Next 14 days only, rescheduled on change (iOS caps pending requests).
+- Nutrition and phase notifications: with nutrition (M6).
 - HealthKit (opt-in): write workouts; read weight, cycle.
 
 ## Onboarding
