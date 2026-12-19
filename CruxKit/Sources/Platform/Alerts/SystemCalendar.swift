@@ -7,7 +7,10 @@ import Foundation
 /// device.
 public actor SystemCalendar: CalendarStore {
     static let title = "Crux"
+    /// The id of the calendar Crux created: only that one is ever written to or deleted, never a user's own "Crux".
+    static let key = "cruxCalendarID"
     let store = EKEventStore()
+    let defaults = UserDefaults.standard
 
     public init() {}
 
@@ -16,7 +19,7 @@ public actor SystemCalendar: CalendarStore {
     var allowed: Bool { EKEventStore.authorizationStatus(for: .event) == .fullAccess }
 
     var crux: EKCalendar? {
-        store.calendars(for: .event).first { $0.title == Self.title && $0.allowsContentModifications }
+        defaults.string(forKey: Self.key).flatMap(store.calendar(withIdentifier:))
     }
 
     func own() throws -> EKCalendar {
@@ -25,6 +28,7 @@ public actor SystemCalendar: CalendarStore {
         calendar.title = Self.title
         calendar.source = store.defaultCalendarForNewEvents?.source ?? store.sources.first { $0.sourceType == .local }
         try store.saveCalendar(calendar, commit: true)
+        defaults.set(calendar.calendarIdentifier, forKey: Self.key)
         return calendar
     }
 
@@ -42,7 +46,8 @@ public actor SystemCalendar: CalendarStore {
     }
 
     static func id(_ event: EKEvent) -> Session.ID? {
-        event.url.flatMap { UUID(uuidString: $0.lastPathComponent) }
+        guard let url = event.url, url.scheme == "crux", url.host() == "session" else { return nil }
+        return UUID(uuidString: url.lastPathComponent)
     }
 
     public func entries(in interval: DateInterval) async -> [Slot] {
@@ -83,5 +88,6 @@ public actor SystemCalendar: CalendarStore {
     public func remove() async {
         guard allowed, let crux else { return }
         try? store.removeCalendar(crux, commit: true)
+        defaults.removeObject(forKey: Self.key)
     }
 }

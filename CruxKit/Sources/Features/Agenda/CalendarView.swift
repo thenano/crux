@@ -103,5 +103,7 @@ struct AlertsView: View {
     func flip(_ alert: WritableKeyPath<Alerts, Bool> & Sendable) -> @Sendable (Bool) -> Void {
         { _ in Task { await model.toggle(alert: alert) } }
     }
-    var calendar: @Sendable (Bool) -> Void { { on in Task { on ? await model.addCalendar() : await model.removeCalendar() } } }
+    var calendar: @Sendable (Bool) -> Void {
+        { on in Task { on ? await model.addCalendar() : await model.removeCalendar() } }
+    }
 }
