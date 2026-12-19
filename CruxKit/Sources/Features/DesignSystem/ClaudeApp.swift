@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The round trip through the Claude app: send a prompt, paste the reply back.
-enum ClaudeApp {
+@MainActor enum ClaudeApp {
     static let unusable = "That reply couldn't be used. Copy the whole reply and paste it again."
 
     /// Shares `prompt` to the Claude app.
