@@ -7,7 +7,7 @@ import Observation
 /// add work; pains go through triage and say whether they limit training. Every plan gets the base strength seeds as
 /// add-ons. Stores only what PLAN.md allows: no name, email or birthdate.
 @MainActor @Observable
-public final class Onboarding {
+public final class Onboarding: Identifiable {
     public enum Page: Int, CaseIterable, Sendable {
         case goal, side, conditions, you, days, minutes, peak, places, equipment
     }

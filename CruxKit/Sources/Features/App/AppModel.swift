@@ -1,0 +1,187 @@
+import Domain
+import Foundation
+
+/// What the app runs on, built by the composition root.
+public struct AppServices {
+    public var programs: [Program]
+    public var setups: any SetupRepository
+    public var logs: any SessionLogRepository
+    public var researched: any ProgramRepository
+    public var usage: any UsageCounter
+    public var keys: any KeyStore
+    /// Research with the stored key; nil without one (the Claude app handoff is offered instead).
+    public var researcher: () -> (any Researcher)?
+    public var handoff: () -> any ResearchHandoff
+    public var advisor: (any PlanAdvisor)?
+    public var cues: @MainActor () -> (any CuePlayer)?
+    public var live: @MainActor () -> (any LivePresenter)?
+    public var leadIn: Duration
+    public var now: @Sendable () -> Date
+    public var calendar: Calendar
+
+    public init(
+        programs: [Program], setups: any SetupRepository, logs: any SessionLogRepository,
+        researched: any ProgramRepository, usage: any UsageCounter, keys: any KeyStore,
+        researcher: @escaping () -> (any Researcher)?, handoff: @escaping () -> any ResearchHandoff,
+        advisor: (any PlanAdvisor)?, cues: @escaping @MainActor () -> (any CuePlayer)?,
+        live: @escaping @MainActor () -> (any LivePresenter)?, leadIn: Duration,
+        now: @escaping @Sendable () -> Date, calendar: Calendar
+    ) {
+        self.programs = programs
+        self.setups = setups
+        self.logs = logs
+        self.researched = researched
+        self.usage = usage
+        self.keys = keys
+        self.researcher = researcher
+        self.handoff = handoff
+        self.advisor = advisor
+        self.cues = cues
+        self.live = live
+        self.leadIn = leadIn
+        self.now = now
+        self.calendar = calendar
+    }
+}
+
+/// The app's flow: first launch shows onboarding; after that, Today for the saved setup, with the workout, Edit plan,
+/// plan feedback and research on top.
+@MainActor @Observable
+public final class AppModel {
+    let services: AppServices
+    public private(set) var onboarding: Onboarding
+    public private(set) var today: TodayModel?
+    public private(set) var loaded = false
+    /// The saved setup exists but can't be read (e.g. after a format change); never overwritten silently.
+    public private(set) var unreadable = false
+    public private(set) var settings: DataSettings?
+    public let aiKey: AIKey
+    public private(set) var researched: [Program] = []
+    public var runner: WorkoutRunner?
+    public var editing: Onboarding?
+    public var feedback: FeedbackFlow?
+    public var research: ResearchFlow?
+    /// Set on save; research opens once the edit pages have closed (two covers can't change in one update).
+    var pendingResearch = false
+
+    public init(services: AppServices) {
+        self.services = services
+        onboarding = Onboarding(programs: services.programs, usage: services.usage, now: services.now)
+        aiKey = AIKey(keys: services.keys, usage: services.usage)
+    }
+
+    var programs: [Program] { services.programs + researched }
+
+    public func load() async {
+        settings = DataSettings(
+            setups: services.setups, logs: services.logs, programs: services.researched, usage: services.usage,
+            keys: services.keys, erased: { [weak self] in self?.erased() })
+        researched = (try? await services.researched.programs()) ?? []
+        do {
+            if let saved = try await services.setups.setup() { show(saved) }
+            loaded = true
+        } catch {
+            unreadable = true
+        }
+    }
+
+    /// From onboarding or Edit plan: Today opens only once the setup is saved (a failed save leaves the pages up to
+    /// try again), the plan is rebuilt with logs kept, and a typed goal is researched next as the last step.
+    public func finish(_ setup: Setup) async {
+        guard (try? await services.setups.save(setup)) != nil else { return }
+        show(setup)
+        pendingResearch = true
+        if editing == nil { researchNext() } else { editing = nil }
+    }
+
+    func erased() {
+        today = nil
+        research = nil
+        researched = []
+        unreadable = false
+        onboarding = Onboarding(programs: services.programs, usage: services.usage, now: services.now)
+        loaded = true
+    }
+
+    /// Rebuilds the plan and loads it at once, so the Plan tab is current even before Today is opened.
+    func show(_ setup: Setup) {
+        let model = TodayModel(
+            setup: setup, programs: programs, store: services.setups, logs: services.logs, usage: services.usage,
+            now: services.now, calendar: services.calendar)
+        today = model
+        Task { await model.refresh() }
+    }
+
+    public func edit() {
+        guard let today else { return }
+        editing = Onboarding(
+            editing: today.setup, programs: programs, usage: services.usage, planEnded: today.week == nil,
+            now: services.now)
+    }
+
+    /// A "pain logged" row: the edit pages, open on the pain questions for that area.
+    public func triage(_ region: Region) {
+        edit()
+        editing?.check(pain: region)
+    }
+
+    /// After the edit pages close: research a typed goal saved there.
+    public func researchNext() {
+        guard pendingResearch else { return }
+        pendingResearch = false
+        if let goal = today?.needsResearch.first { open(goal) }
+    }
+
+    public func askFeedback() {
+        guard let today else { return }
+        feedback = FeedbackFlow(
+            health: today.hasHealth, context: today.adviceContext(health:), apply: today.apply,
+            usage: services.usage, local: services.advisor)
+    }
+
+    public func start(_ session: TodaySession) {
+        runner = WorkoutRunner(
+            sessionID: session.sessionID, steps: session.steps, names: session.names, logs: services.logs,
+            usage: services.usage, now: services.now, cues: services.cues(), live: services.live(),
+            leadIn: services.leadIn, place: session.plan.location, readiness: session.readiness)
+    }
+
+    /// The workout's close button, before the end.
+    public func closeWorkout() async {
+        runner = nil
+        await services.usage.record(.workoutClosed)
+    }
+
+    /// The workout cover went away, closed or finished: its Live Activity ends and Today picks up the new log.
+    public func workoutEnded(_ runner: WorkoutRunner) async {
+        runner.endLive()
+        await today?.refresh()
+    }
+
+    /// Research a typed goal: with the stored key when there is one, otherwise through the Claude app. A pain goal's
+    /// name goes out only after the user agrees on that screen; conditions never do. An approved Program is stored on
+    /// device and joins the plan.
+    public func open(_ goal: Goal) {
+        guard let setup = today?.setup else { return }
+        research = ResearchFlow(
+            goal: goal, health: setup.isHealth(goal), request: setup.researchRequest(for: goal),
+            injured: setup.injuredRegions(in: programs), direct: services.researcher(), handoff: services.handoff(),
+            usage: services.usage, approved: adopt)
+    }
+
+    /// The setup is saved first, so a stored Program is never left without its goal (a goal pointing at a missing
+    /// Program just asks for research again).
+    func adopt(_ goal: Goal, _ program: Program) async -> Bool {
+        guard var setup = today?.setup else { return false }
+        setup.adopt(program, for: goal.id)
+        do {
+            try await services.setups.save(setup)
+            try await services.researched.save(program)
+        } catch {
+            return false
+        }
+        researched.append(program)
+        show(setup)
+        return true
+    }
+}

@@ -7,7 +7,7 @@ import Observation
 /// path goes through the gate as edits the user applies or discards. Pain goals' exercises leave the phone only when
 /// the user includes them, each time; conditions never do.
 @MainActor @Observable
-public final class FeedbackFlow {
+public final class FeedbackFlow: Identifiable {
     public enum Stage: Equatable {
         case write, thinking, copy(String), paste
         case review(PlanAdvice)

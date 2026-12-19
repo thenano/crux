@@ -54,7 +54,7 @@ public struct RecoveryBar: Equatable, Sendable {
 
 /// Drives a `Workout` from the clock and the three controls, saves the session when it ends, and counts control use.
 @MainActor @Observable
-public final class WorkoutRunner {
+public final class WorkoutRunner: Identifiable {
     public private(set) var workout: Workout
     /// Last clock reading; observed, so the screen redraws each tick.
     public private(set) var date: Date
