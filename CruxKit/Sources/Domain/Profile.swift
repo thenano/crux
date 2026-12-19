@@ -6,6 +6,11 @@ public enum Experience: String, CaseIterable, Codable, Sendable {
     case new, intermediate, advanced
 }
 
+/// Why isolated finger work is held back.
+public enum FingerGate: Sendable {
+    case newClimber, growing
+}
+
 /// Stores the minimum: no name, email or birthdate. Sex, weight, cycle only when opted in.
 public struct Profile: Hashable, Codable, Sendable {
     public var ageBand: AgeBand
@@ -37,4 +42,10 @@ public enum Weekday: Int, CaseIterable, Codable, Sendable, Comparable {
     case monday = 1, tuesday, wednesday, thursday, friday, saturday, sunday
 
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
+}
+
+extension Profile {
+    public var fingerGate: FingerGate? {
+        ageBand == .under18 ? .growing : experience == .new ? .newClimber : nil
+    }
 }

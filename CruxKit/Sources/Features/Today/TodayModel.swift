@@ -78,8 +78,11 @@ public final class TodayModel {
             programs.first { $0.id == goal.programID }.map {
                 var program = Variety(start: setup.start, goal: goal.id).apply(
                     to: $0, available: setup.equipment, swaps: setup.swaps)
+                let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
                 for p in program.phases.indices {
-                    program.phases[p].items.removeAll { setup.removed.contains($0.slot) }
+                    program.phases[p].items.removeAll {
+                        setup.removed.contains($0.slot) || gated.contains($0.exerciseID)
+                    }
                     guard goal.role != .rehab else { continue }
                     for i in program.phases[p].items.indices {
                         program.phases[p].items[i].sets = VolumeRule.sets(
@@ -239,6 +242,26 @@ public final class TodayModel {
         (plan, library, title) = Self.schedule(setup, programs)
         await usage.record(apply ? .volumeApplied : .volumeDismissed)
         await save()
+    }
+
+    /// Isolated finger work, when the profile holds it back; else nothing.
+    static func gate(_ setup: Setup) -> Specification<Exercise> {
+        setup.profile.fingerGate == nil ? Specification { _ in false } : .isolatesFingers
+    }
+
+    /// Why hangboard and campus work are missing, when the plan would have had some.
+    public var fingerNote: String? {
+        let planned = Set(setup.planned.compactMap(\.programID))
+        let held = programs.filter { planned.contains($0.id) }.contains { program in
+            let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
+            return program.phases.contains { $0.items.contains { gated.contains($0.exerciseID) } }
+        }
+        guard held, let gate = setup.profile.fingerGate else { return nil }
+        return switch gate {
+        case .newClimber:
+            "Hangboard and campus work start after 6–12 months of climbing; climbing builds your fingers first."
+        case .growing: "No hangboard or campus work while fingers are still growing (until about 17)."
+        }
     }
 
     /// Where a condition is, as the user named it.

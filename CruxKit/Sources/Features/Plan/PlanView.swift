@@ -17,14 +17,17 @@ public struct PlanView: View {
     let places: [Location]
     let feedback: () -> Void
     let edit: () -> Void
+    /// Why some work is held back (finger gate).
+    let note: String?
 
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
         removed: [(slot: Exercise.ID, name: String)] = [], places: [Location] = [], feedback: @escaping () -> Void,
-        edit: @escaping () -> Void
+        edit: @escaping () -> Void, note: String? = nil
     ) {
+        self.note = note
         self.places = places
         self.feedback = feedback
         self.week = week
@@ -74,6 +77,9 @@ public struct PlanView: View {
                     }
                 }
                 header(week)
+                if let note {
+                    Label(note, systemImage: "hand.raised").font(.subheadline).foregroundStyle(Palette.muted)
+                }
                 VStack(spacing: 0) {
                     ForEach(week.days, id: \.weekday) { day in
                         if day.focus != nil {

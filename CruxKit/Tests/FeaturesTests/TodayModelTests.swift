@@ -706,6 +706,26 @@ struct TodayModelTests {
         _ = render(m)
     }
 
+    @Test func newClimbersAndTeensWaitForHangboardWork() async {
+        var s = setup()
+        #expect(
+            TodayModel.schedule(s, [Self.program]).0.weeks[0].sessions[0].items.map(\.exerciseID) == ["hang", "pull"])
+        #expect(await model(s).fingerNote == nil)
+        s.profile.experience = .new
+        #expect(TodayModel.schedule(s, [Self.program]).0.weeks[0].sessions[0].items.map(\.exerciseID) == ["pull"])
+        let new = await model(s)
+        #expect(new.fingerNote?.hasPrefix("Hangboard") == true)
+        s.profile.ageBand = .under18
+        #expect(await model(s).fingerNote?.contains("growing") == true)
+        s.goals = []
+        #expect(await model(s).fingerNote == nil)
+        let view = PlanView(
+            week: new.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            change: { _ in },
+            feedback: {}, edit: {}, note: new.fingerNote)
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+    }
+
     @Test func wantingMoreTwiceOffersASetMore() async {
         var s = setup()
         s.sets = -1

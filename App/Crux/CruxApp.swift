@@ -59,7 +59,7 @@ struct CruxApp: App {
                                 feedback: { feedback = FeedbackFlow(
                                     health: today.hasHealth, context: today.adviceContext(health:),
                                     apply: today.apply, usage: usage) },
-                                edit: edit) }
+                                edit: edit, note: today.fingerNote) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings, key: aiKey) }
                         }
