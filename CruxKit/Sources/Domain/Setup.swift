@@ -79,6 +79,11 @@ public struct Setup: Hashable, Codable, Sendable {
         return profile.locations.first { $0.id == id } ?? location
     }
 
+    /// Training days whose place is a crag: they warm up, then climb outside.
+    public var cragDays: Set<Weekday> {
+        profile.days.filter { location(for: Session(id: UUID(), day: $0, items: []))?.isCrag == true }
+    }
+
     /// Weekends at the crag: adds a Crag place if there's none and puts Saturday and Sunday there.
     public mutating func weekendsAtTheCrag(makeID: () -> UUID) {
         let weekend = profile.days.intersection([.saturday, .sunday])

@@ -31,11 +31,34 @@ struct PlannerTests {
 
     func plan(
         _ goals: [(Program, GoalRole)], days: Set<Weekday> = [.monday], minutes: Int = 60,
-        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = []
+        budget: RegionBudget = RegionBudget(), conditions: Set<Region> = [], crag: Set<Weekday> = []
     ) -> Schedule {
         planner.schedule(
             goals.map { PlannedProgram(program: $0.0, role: $0.1) }, days: days, minutesPerSession: minutes,
-            start: .distantPast, budget: budget, conditions: conditions)
+            start: .distantPast, budget: budget, conditions: conditions, cragDays: crag)
+    }
+
+    func days(_ s: Schedule) -> [Weekday] { s.plan.weeks[0].sessions.map(\.day) }
+
+    @Test func hardSessionsAvoidCragDaysWhenTheWeekAllows() {
+        let primary = program([phase("Climb", weeks: 1, sessions: 2)])
+        let abs = program([phase("Abs", weeks: 1)])
+        let knee = program([phase("Knee", weeks: 1)])
+        let week: Set<Weekday> = [.monday, .wednesday, .saturday, .sunday]
+        let s = plan(
+            [(primary, .primary), (knee, .rehab), (abs, .accessory)], days: week, minutes: 3,
+            crag: [.saturday, .sunday])
+        #expect(days(s) == [.monday, .wednesday, .saturday, .sunday])
+        #expect(ids(s) == [["Climb", "Knee"], ["Climb", "Abs"], ["Climb"], ["Climb"]])
+        let busy = plan(
+            [(program([phase("Climb", weeks: 1, sessions: 3)]), .primary)], days: week, crag: [.saturday, .sunday])
+        #expect(days(busy) == [.monday, .wednesday, .saturday, .sunday])
+        let allOut = plan(
+            [(primary, .primary), (abs, .accessory)], days: [.saturday, .sunday], minutes: 3,
+            crag: [.saturday, .sunday])
+        #expect(ids(allOut) == [["Climb"], ["Climb"]] && allOut.tradeoffs.map(\.items) == [[item("Abs")]])
+        let empty = plan([(program([phase("Climb", weeks: 1, items: [])]), .primary)], days: week, crag: [.sunday])
+        #expect(empty.plan.weeks[0].sessions.isEmpty)
     }
 
     func blocks(_ s: Schedule) -> [String] {

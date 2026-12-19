@@ -56,6 +56,14 @@ struct SetupTests {
         #expect(s.places.isEmpty)
     }
 
+    @Test func cragDaysAreTrainingDaysAtACrag() {
+        var s = setup(gym.id)
+        #expect(s.cragDays.isEmpty)
+        s.profile.days = [.monday, .saturday, .sunday]
+        s.weekendsAtTheCrag(makeID: UUID.init)
+        #expect(s.cragDays == [.saturday, .sunday])
+    }
+
     @Test func weekendsGoToTheCrag() {
         var s = setup(gym.id)
         s.weekendsAtTheCrag { UUID() }

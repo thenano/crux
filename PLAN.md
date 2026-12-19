@@ -124,7 +124,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
   - Edit plan (Plan tab) reopens the onboarding pages prefilled. Saving rebuilds the plan and keeps logs; changed goals restart the plan from this Monday, changed days/minutes/places keep the start.
 - **Next (in order):**
   1. **Phase type:** `ProgramPhase.type` (base, strength, power, powerEndurance, performance, deload), required. Tag every seed; research schema requires it and the gate checks it; Planner carries it onto `Block`. Crag focus and AI context read it; delete block-name parsing. Prototype: no fallback or migration. *Done: plus `rehab`; a taper is `performance` with `deload` true.*
-  2. **Crag days in the planner:** a crag day only warms up, so move its hard strength to another day when the week allows.
+  2. **Crag days in the planner:** a crag day only warms up, so move its hard strength to another day when the week allows. *Done: hard sessions and add-ons go to non-crag days first; a crag day left empty warms up from the lead session.*
   3. `/security-review` for AI feedback and per-day places.
   4. Simulator pass: place menu, crag day, done day, swap submenu.
   5. M4 left: opt-ins, AI provider step (key entry; see AI › Cost).
