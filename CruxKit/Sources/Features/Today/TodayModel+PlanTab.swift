@@ -72,13 +72,33 @@ extension TodayModel {
         }
         return tradeoffs.filter { $0.week == week.index }.compactMap { t in goals[t.programID].map { (t, $0) } }
             .flatMap { tradeoff, goal in
-                tradeoff.items.map {
-                    Skipped(
-                        goal: goal, name: Self.name($0.exerciseID, in: programs),
-                        reason: Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession))
+                tradeoff.items.map { item in
+                    let need = need(item, for: tradeoff.reason)
+                    return Skipped(
+                        goal: goal, name: Self.name(item.exerciseID, in: programs),
+                        reason: need.map { "\($0.place) has no \(Equipment.label($0.item).lowercased())" }
+                            ?? Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession),
+                        need: need.map { Skipped.Need(equipment: $0.item, place: $0.id) })
                 }
             }
             .filter { seen.insert($0).inserted }
+    }
+
+    /// The one item that would let `item` (or an alternative) run at the place of an equipment tradeoff's day.
+    func need(_ item: Prescription, for reason: Tradeoff.Reason) -> (item: Equipment, id: Location.ID, place: String)? {
+        guard case .equipment(let day) = reason, let place = setup.location(on: day) else { return nil }
+        let exercises = programs.flatMap(\.exercises)
+        let options = ([item.exerciseID] + item.alternatives).compactMap { id in exercises.first { $0.id == id } }
+        let fewest = options.flatMap { $0.missing(from: place.available) }.min { $0.count < $1.count }
+        guard let fewest, fewest.count == 1 else { return nil }
+        return (fewest.first!, place.id, place.name)
+    }
+
+    /// Adds the equipment a skipped exercise needs to its place, then replans.
+    public func have(_ skipped: Skipped) async {
+        guard let need = skipped.need, let index = setup.profile.locations.firstIndex(where: { $0.id == need.place })
+        else { return }
+        await commit(.equipmentAdded) { $0.profile.locations[index].equipment.insert(need.equipment) }
     }
 
     static func reason(_ reason: Tradeoff.Reason, minutes: Int) -> String {

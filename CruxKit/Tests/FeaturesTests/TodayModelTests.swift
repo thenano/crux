@@ -931,10 +931,41 @@ struct TodayModelTests {
             PlanView.byGoal([a, b, a]).map(\.goal) == ["a", "b"] && PlanView.byGoal([a, b, a])[0].items.count == 2)
         #expect(await model(atGym()).skipped.isEmpty)
         #expect(await model(setup(goals: [])).skipped.isEmpty)
-        #expect(
-            await model(setup()).skipped == [
-                Skipped(goal: "fingers", name: "Pull-up", reason: "Can't be done where its days train")
-            ])
+        #expect(TodayModel.reason(.equipment(.monday), minutes: 60) == "Can't be done where its days train")
+    }
+
+    @Test func aSkippedExerciseOffersTheOneItemItNeeds() async throws {
+        let m = await model(setup())
+        let need = Skipped.Need(equipment: "pull-up-bar", place: home.id)
+        let pull = Skipped(goal: "fingers", name: "Pull-up", reason: "Home has no pull-up bar", need: need)
+        #expect(m.skipped == [pull])
+        var tapped: Skipped?
+        let view = PlanView(
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            change: { _ in }, skipped: m.skipped, have: { tapped = $0 }, feedback: {}, edit: {})
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
+        view.has(pull)()
+        #expect(tapped == pull)
+        PlanView(
+            week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {}, change: { _ in },
+            feedback: {}, edit: {}
+        ).have(pull)
+        await m.have(Skipped(goal: "fingers", name: "Pull-up", reason: ""))
+        await m.have(Skipped(goal: "", name: "", reason: "", need: .init(equipment: "rings", place: UUID())))
+        #expect(await usage.events.isEmpty)
+        await m.have(pull)
+        #expect(m.setup.location?.equipment == ["hangboard", "pull-up-bar"] && m.skipped.isEmpty)
+        #expect(await usage.events == [.equipmentAdded])
+        let both = Exercise(
+            id: "pull", name: "Pull-up", regions: [.pull], demand: .strength, mode: .reps,
+            variants: [Variant(equipment: ["pull-up-bar", "weights"], load: .addedKg)])
+        let item = Prescription(
+            exerciseID: "pull", sets: 1, dose: .reps(5), load: .addedKg(0), rest: .seconds(60), targetRPE: RPE(8))
+        let two = TodayModel(
+            setup: setup(),
+            programs: [Program(id: UUID(), goal: "x", exercises: [both], phases: [], claims: [], sources: [])],
+            store: store, logs: logs, usage: usage, now: { [monday] in monday }, calendar: Self.calendar)
+        #expect(two.need(item, for: .equipment(.monday)) == nil && two.need(item, for: .time) == nil)
     }
 
     @Test func thePlanTabReadsTheModel() async {
@@ -942,6 +973,7 @@ struct TodayModelTests {
         var opened = false
         let view = PlanView(model: m, feedback: {}, edit: {}, calendar: { opened = true })
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
+        view.have(Skipped(goal: "", name: "", reason: ""))
         view.open(.monday)
         view.close()
         view.step(1)

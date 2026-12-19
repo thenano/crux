@@ -88,7 +88,8 @@ struct PlannerTests {
             [PlannedProgram(program: p, role: .primary)], days: [.monday], minutesPerSession: 60, start: .distantPast,
             places: [.monday: gym])
         #expect(ids(s) == [["arc"]])
-        #expect(s.tradeoffs.map(\.reason) == [.equipment] && s.tradeoffs[0].items.map(\.exerciseID) == ["ladder"])
+        #expect(
+            s.tradeoffs.map(\.reason) == [.equipment(.monday)] && s.tradeoffs[0].items.map(\.exerciseID) == ["ladder"])
         #expect(Equipment.implied(by: ["rope"]) == ["rope"])
     }
 

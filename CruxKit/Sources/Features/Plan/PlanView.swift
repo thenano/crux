@@ -6,6 +6,20 @@ public struct Skipped: Hashable, Sendable {
     public let goal: String
     public let name: String
     public let reason: String
+    /// One item that would let it run, and the place that lacks it.
+    public let need: Need?
+
+    public struct Need: Hashable, Sendable {
+        public let equipment: Equipment
+        public let place: Location.ID
+    }
+
+    public init(goal: String, name: String, reason: String, need: Need? = nil) {
+        self.goal = goal
+        self.name = name
+        self.reason = reason
+        self.need = need
+    }
 }
 
 /// Plan tab: every block as a tile, any week stepped with ‹ ›, each day a short focus and its minutes. A day opens
@@ -22,6 +36,8 @@ public struct PlanView: View {
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
     let skipped: [Skipped]
+    /// The user has what a skipped exercise needs.
+    let have: (Skipped) -> Void
     let places: [Location]
     let feedback: () -> Void
     let edit: () -> Void
@@ -34,7 +50,8 @@ public struct PlanView: View {
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
-        removed: [(slot: Exercise.ID, name: String)] = [], skipped: [Skipped] = [], places: [Location] = [],
+        removed: [(slot: Exercise.ID, name: String)] = [], skipped: [Skipped] = [],
+        have: @escaping (Skipped) -> Void = { _ in }, places: [Location] = [],
         feedback: @escaping () -> Void,
         edit: @escaping () -> Void, calendar: (() -> Void)? = nil, note: String? = nil
     ) {
@@ -53,6 +70,7 @@ public struct PlanView: View {
         self.change = change
         self.removed = removed
         self.skipped = skipped
+        self.have = have
         self.edit = edit
     }
 
@@ -65,7 +83,8 @@ public struct PlanView: View {
             week: model.week, openDay: model.openDay, dayPlan: model.dayPlan, open: { model.open($0) },
             close: model.closeDay, step: { model.step($0) }, showStage: { model.show(stage: $0) },
             played: model.videoOpened, change: { change in Task { await model.change(change) } },
-            removed: model.removed, skipped: model.skipped, places: model.setup.profile.locations,
+            removed: model.removed, skipped: model.skipped, have: { item in Task { await model.have(item) } },
+            places: model.setup.profile.locations,
             feedback: feedback, edit: edit, calendar: calendar, note: model.fingerNote)
     }
 
@@ -166,17 +185,24 @@ public struct PlanView: View {
                 VStack(alignment: .leading, spacing: Space.s) {
                     Text(group.goal).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.muted)
                     ForEach(group.items, id: \.self) { item in
-                        VStack(alignment: .leading, spacing: Space.xs) {
-                            Text(item.name).foregroundStyle(Palette.text)
-                            Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
+                        HStack(spacing: Space.s) {
+                            VStack(alignment: .leading, spacing: Space.xs) {
+                                Text(item.name).foregroundStyle(Palette.text)
+                                Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityElement(children: .combine)
+                            if item.need != nil {
+                                Button("I have one", action: has(item)).foregroundStyle(Palette.accent).target()
+                            }
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityElement(children: .combine)
                     }
                 }
             }
         }
     }
+
+    func has(_ item: Skipped) -> () -> Void { { have(item) } }
 
     /// Skipped work by goal, in the order goals first appear.
     static func byGoal(_ skipped: [Skipped]) -> [(goal: String, items: [Skipped])] {

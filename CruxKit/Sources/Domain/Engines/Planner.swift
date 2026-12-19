@@ -20,8 +20,8 @@ public struct Tradeoff: Hashable, Sendable {
         case days
         /// Contraindicated while this region is injured.
         case injury(Region)
-        /// Neither it nor an alternative runs with the equipment where its days train.
-        case equipment
+        /// Neither it nor an alternative runs with the equipment at this day's place.
+        case equipment(Weekday)
     }
 
     public let week: Int
@@ -86,7 +86,7 @@ public struct Planner: Sendable {
                 allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted())
             tradeoffs += placed.unplaced.map { Tradeoff(week: index, programID: $0.0, items: $0.1, reason: $0.2) }
             tradeoffs += placer.missing.map {
-                Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .equipment)
+                Tradeoff(week: index, programID: $0.0, items: $0.2, reason: .equipment($0.1))
             }
             built.append(Week(sessions: placed.sessions.map { Session(id: makeID(), day: $0.0, items: $0.1) }))
         }

@@ -12,7 +12,7 @@ struct Placement {
     let lightMinutes: Int
     /// Equipment each day's place has; a day not listed runs anything.
     let places: [Weekday: Set<Equipment>]
-    private(set) var missing: [(Program.ID, [Prescription])] = []
+    private(set) var missing: [(Program.ID, Weekday, [Prescription])] = []
 
     init(
         library: [Exercise.ID: Exercise], timing: SessionTiming, minutes: Int, crag: Set<Weekday>,
@@ -59,7 +59,7 @@ struct Placement {
         -> [Prescription]
     {
         let (kept, left) = runnable(items, on: weekday)
-        if !left.isEmpty { missing.append((program, left)) }
+        if !left.isEmpty { missing.append((program, weekday, left)) }
         var seen = Set(day.map(\.exerciseID))
         return day + kept.filter { seen.insert($0.exerciseID).inserted }
     }
