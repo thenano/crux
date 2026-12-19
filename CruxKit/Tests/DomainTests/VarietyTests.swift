@@ -137,3 +137,47 @@ struct VarietyTests {
         #expect(old.alternatives.isEmpty && old.rotates && old.exerciseID == "a")
     }
 }
+
+struct VarietyDoseTests {
+    static let lift = Exercise(
+        id: "wall-foot-lift", name: "Wall foot lift", regions: [.core], demand: .strength, mode: .reps)
+    static let crunch = Exercise(id: "crunch", name: "Crunch", regions: [.core], demand: .strength, mode: .reps)
+    static let plank = Exercise(id: "plank", name: "Plank", regions: [.core], demand: .strength, mode: .timed)
+
+    func program(_ phases: [[Prescription]]) -> Program {
+        Program(
+            id: UUID(), goal: "Core", exercises: [Self.lift, Self.crunch, Self.plank],
+            phases: phases.enumerated().map {
+                ProgramPhase(name: "B\($0.offset)", type: .base, weeks: 2, sessionsPerWeek: 2, items: $0.element)
+            },
+            claims: [], sources: [])
+    }
+
+    func rx(_ id: String, _ dose: Dose, or alternatives: [Exercise.ID] = []) -> Prescription {
+        Prescription(
+            exerciseID: id, sets: 3, dose: dose, load: .bodyweight, rest: .seconds(60), targetRPE: RPE(7),
+            alternatives: alternatives)
+    }
+
+    @Test func aRepsSlotNeverSwapsToATimedExercise() {
+        let slot = rx("wall-foot-lift", .reps(8), or: ["plank", "crunch"])
+        for seed in 0..<20 {
+            let item = Variety(seed: UInt64(seed)).apply(to: program([[slot]]), available: []).phases[0].items[0]
+            #expect(item.exerciseID != "plank" && !item.alternatives.contains("plank"))
+            #expect(item.dose == .reps(8))
+        }
+    }
+
+    @Test func aSwapTakesTheProgramsOwnDoseForThatExerciseFromTheNearestBlock() {
+        let slot = rx("wall-foot-lift", .reps(8), or: ["crunch"])
+        let own = rx("crunch", .reps(15))
+        let later = rx("crunch", .reps(20))
+        let p = program([[slot], [later], [slot, own]])
+        let item = Variety(seed: 0).apply(to: p, available: [], swaps: ["wall-foot-lift": "crunch"]).phases[0].items[0]
+        #expect(item.exerciseID == "crunch" && item.dose == .reps(20))
+        let same = Variety(seed: 0).apply(to: p, available: [], swaps: ["wall-foot-lift": "crunch"]).phases[2].items[0]
+        #expect(same.dose == .reps(15))
+        let alone = Variety(seed: 0).apply(to: program([[slot]]), available: [], swaps: ["wall-foot-lift": "crunch"])
+        #expect(alone.phases[0].items[0].dose == .reps(8))
+    }
+}

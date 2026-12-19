@@ -28,7 +28,11 @@ public struct Variety: Sendable {
         var result = program
         for p in result.phases.indices {
             result.phases[p].items = result.phases[p].items.map { item in
-                let options = [item.exerciseID] + item.alternatives
+                let options =
+                    [item.exerciseID]
+                    + item.alternatives.filter { id in
+                        program.exercises.first { $0.id == id }?.mode == item.dose.mode
+                    }
                 let fitting = options.filter { id in
                     program.exercises.contains {
                         $0.id == id && $0.variants.contains { $0.equipment.isSubset(of: available) }
@@ -46,6 +50,7 @@ public struct Variety: Sendable {
                 var chosen = item
                 chosen.slot = item.exerciseID
                 chosen.exerciseID = picked
+                if picked != item.exerciseID { chosen.dose = Self.dose(of: picked, near: p, in: program) ?? item.dose }
                 // Next options first, so swapping again cycles through the slot. `picked` is always from `pool`.
                 let k = pool.firstIndex(of: picked)!
                 chosen.alternatives = Array(pool[(k + 1)...] + pool[..<k])
@@ -53,6 +58,12 @@ public struct Variety: Sendable {
             }
         }
         return result
+    }
+
+    /// The dose the Program gives `id` as a slot's first option, from the block nearest `phase` (earlier on a tie).
+    static func dose(of id: Exercise.ID, near phase: Int, in program: Program) -> Dose? {
+        program.phases.indices.sorted { (abs($0 - phase), $0) < (abs($1 - phase), $1) }.lazy
+            .compactMap { program.phases[$0].items.first { $0.exerciseID == id }?.dose }.first
     }
 }
 

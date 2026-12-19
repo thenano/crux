@@ -28,6 +28,11 @@ public enum Dose: Hashable, Codable, Sendable {
     }
 
     /// What was done when a timed set stops after `elapsed`: the time held, or the reps started.
+    /// Reps doses wait for a tap; time and intervals run a timer.
+    public var mode: StepMode {
+        if case .reps = self { .reps } else { .timed }
+    }
+
     public func done(after elapsed: Duration) -> Dose {
         switch self {
         case .reps: self
