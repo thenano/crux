@@ -9,6 +9,17 @@ extension Calendar {
     public func adding(days: Int, to date: Date) -> Date {
         self.date(byAdding: .day, value: days, to: date)!
     }
+
+    /// The wall-clock time `minutes` after midnight on `day`'s day.
+    public func date(minutes: Int, on day: Date) -> Date {
+        date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: startOfDay(for: day))!
+    }
+
+    /// Wall-clock minutes after midnight.
+    public func minutes(of date: Date) -> Int {
+        let parts = dateComponents([.hour, .minute], from: date)
+        return parts.hour! * 60 + parts.minute!
+    }
 }
 
 extension KeyedDecodingContainer {

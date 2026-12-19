@@ -89,21 +89,25 @@ public struct Plan: Hashable, Codable, Sendable {
 
     /// The first session on or after `date`'s day, with the day it falls on; nil once the plan is over.
     public func next(from date: Date, calendar: Calendar) -> (session: Session, date: Date)? {
-        let first = calendar.startOfDay(for: start)
-        let today = max(calendar.startOfDay(for: date), first)
+        let today = max(calendar.startOfDay(for: date), calendar.startOfDay(for: start))
         for (w, week) in weeks.enumerated().dropFirst(weekIndex(of: date, calendar)) {
             for session in week.sessions.sorted(by: { $0.day < $1.day }) {
-                let offset = w * 7 + session.day.rawValue - Weekday(first, calendar: calendar).rawValue
-                let day = calendar.adding(days: offset, to: first)
+                let day = self.date(week: w, day: session.day, calendar: calendar)
                 if day >= today { return (session, day) }
             }
         }
         return nil
     }
 
+    /// Start of `day` in plan week `week` (0-based), counted from the plan's first day.
+    public func date(week: Int, day: Weekday, calendar: Calendar) -> Date {
+        let first = calendar.startOfDay(for: start)
+        return calendar.adding(days: week * 7 + day.rawValue - Weekday(first, calendar: calendar).rawValue, to: first)
+    }
+
     /// Start of the Monday of `date`'s week; plans start there so their weeks are Mon–Sun.
     public static func monday(of date: Date, calendar: Calendar) -> Date {
         let day = calendar.startOfDay(for: date)
-        return calendar.date(byAdding: .day, value: 1 - Weekday(day, calendar: calendar).rawValue, to: day)!
+        return calendar.adding(days: 1 - Weekday(day, calendar: calendar).rawValue, to: day)
     }
 }

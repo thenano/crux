@@ -25,7 +25,7 @@ extension TodayModel {
 
     /// One session to another start that day, for a clash.
     public func move(_ slot: Slot, to start: Date) async {
-        let minutes = Int(start.timeIntervalSince(calendar.startOfDay(for: start)) / 60)
+        let minutes = calendar.minutes(of: start)
         await commit(.clashMoved, reschedule: false) { $0.sessionStarts[slot.id] = minutes }
     }
 

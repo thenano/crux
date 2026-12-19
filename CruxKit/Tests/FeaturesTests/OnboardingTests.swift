@@ -620,8 +620,8 @@ struct OnboardingTests {
         o.page = .days
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         let binding = view.startBinding(.saturday)
-        #expect(OnboardingView.minutes(of: binding.wrappedValue, view.calendar) == Profile.defaultStart)
-        binding.wrappedValue = OnboardingView.time(9 * 60 + 30, on: .now, view.calendar)
+        #expect(view.calendar.minutes(of: binding.wrappedValue) == Profile.defaultStart)
+        binding.wrappedValue = view.calendar.date(minutes: 9 * 60 + 30, on: .now)
         o.choose(start: 7 * 60, on: .monday)
         o.toggle(place: "Gym")
         let setup = o.finish(now: .now)

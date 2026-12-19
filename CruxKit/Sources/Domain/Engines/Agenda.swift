@@ -60,6 +60,9 @@ public struct Agenda: Sendable {
     public static let evening = 21 * 60
     public static let recap = (day: Weekday.sunday, at: 19 * 60)
     static let step = 15
+    /// Free slots start 06:00 to 21:00 and end by 22:00.
+    static let earliest = 6 * 60
+    static let latest = evening + 60
 
     let calendar: Calendar
     let locale: Locale
@@ -73,17 +76,14 @@ public struct Agenda: Sendable {
     public func slots(
         _ plan: Plan, setup: Setup, done: Set<Session.ID>, length: (Session) -> Int, from now: Date
     ) -> [Slot] {
-        let first = calendar.startOfDay(for: plan.start)
-        let today = calendar.startOfDay(for: now)
-        let last = calendar.adding(days: Self.days, to: today)
-        let lead = Weekday(first, calendar: calendar).rawValue
+        let window = window(from: now)
         return plan.weeks.enumerated().flatMap { w, week in
             week.sessions.compactMap { session -> Slot? in
-                let day = calendar.adding(days: w * 7 + session.day.rawValue - lead, to: first)
-                guard day >= today, day < last, !done.contains(session.id) else { return nil }
+                let day = plan.date(week: w, day: session.day, calendar: calendar)
+                guard window.start <= day, day < window.end, !done.contains(session.id) else { return nil }
                 let place = setup.location(for: session)
                 let minutes = setup.sessionStarts[session.id] ?? setup.profile.start(on: session.day)
-                let start = calendar.date(byAdding: .minute, value: minutes, to: day)!
+                let start = calendar.date(minutes: minutes, on: day)
                 let crag = place?.isCrag == true
                 return Slot(
                     id: session.id, start: start,
@@ -101,17 +101,17 @@ public struct Agenda: Sendable {
 
     /// The free start nearest `slot`'s on the same day, between 06:00 and 22:00; nil if none.
     public func free(for slot: Slot, busy: [Busy]) -> Date? {
-        let day = calendar.startOfDay(for: slot.start)
         let length = slot.end.timeIntervalSince(slot.start)
-        let usual = slot.start.timeIntervalSince(day) / 60
-        return stride(from: 6 * 60, through: Self.evening, by: Self.step)
-            .map { calendar.date(byAdding: .minute, value: $0, to: day)! }
-            .filter { start in
-                let moved = Slot(id: slot.id, start: start, end: start + length, allDay: false, place: slot.place)
-                return start + length <= calendar.date(byAdding: .minute, value: Self.evening + 60, to: day)!
-                    && clash(moved, busy: busy) == nil
+        let usual = calendar.minutes(of: slot.start)
+        let latest = calendar.date(minutes: Self.latest, on: slot.start)
+        return stride(from: Self.earliest, through: Self.evening, by: Self.step)
+            .map { (minutes: $0, start: calendar.date(minutes: $0, on: slot.start)) }
+            .filter { option in
+                let moved = Slot(
+                    id: slot.id, start: option.start, end: option.start + length, allDay: false, place: slot.place)
+                return moved.end <= latest && clash(moved, busy: busy) == nil
             }
-            .min { abs($0.timeIntervalSince(day) / 60 - usual) < abs($1.timeIntervalSince(day) / 60 - usual) }
+            .min { abs($0.minutes - usual) < abs($1.minutes - usual) }?.start
     }
 
     /// What to notify, after `now` and within `days`: session starts, a due follow-up, the Sunday recap.
@@ -137,18 +137,17 @@ public struct Agenda: Sendable {
                     kind: .followUp, at: waking(due), title: "How did your last session go?",
                     body: "A quick check is waiting."))
         }
+        let window = window(from: now)
         if alerts.recap {
-            let today = calendar.startOfDay(for: now)
-            all += (0..<Self.days).map { calendar.adding(days: $0, to: today) }
+            all += (0..<Self.days).map { calendar.adding(days: $0, to: window.start) }
                 .filter { Weekday($0, calendar: calendar) == Self.recap.day }
                 .map { day in
                     Reminder(
-                        kind: .recap, at: calendar.date(byAdding: .minute, value: Self.recap.at, to: day)!,
+                        kind: .recap, at: calendar.date(minutes: Self.recap.at, on: day),
                         title: "Your week", body: "See how it went.")
                 }
         }
-        let last = calendar.adding(days: Self.days, to: calendar.startOfDay(for: now))
-        return all.filter { $0.at > now && $0.at < last }.sorted { $0.at < $1.at }
+        return all.filter { $0.at > now && $0.at < window.end }.sorted { $0.at < $1.at }
     }
 
     /// The days the calendar and reminders cover, from `now`'s.
@@ -165,11 +164,10 @@ public struct Agenda: Sendable {
 
     /// `date`, or the next morning when it falls at night.
     func waking(_ date: Date) -> Date {
-        let day = calendar.startOfDay(for: date)
-        let minutes = Int(date.timeIntervalSince(day) / 60)
-        if minutes < Self.morning { return calendar.date(byAdding: .minute, value: Self.morning, to: day)! }
+        let minutes = calendar.minutes(of: date)
+        if minutes < Self.morning { return calendar.date(minutes: Self.morning, on: date) }
         if minutes > Self.evening {
-            return calendar.date(byAdding: .minute, value: Self.morning, to: calendar.adding(days: 1, to: day))!
+            return calendar.date(minutes: Self.morning, on: calendar.adding(days: 1, to: date))
         }
         return date
     }

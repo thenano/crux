@@ -275,17 +275,8 @@ public struct OnboardingView: View {
     /// `day`'s usual start as a time today, for the picker; picking stores it as minutes after midnight.
     func startBinding(_ day: Weekday) -> Binding<Date> {
         Binding(
-            get: { Self.time(model.start(on: day), on: model.now(), calendar) },
-            set: { model.choose(start: Self.minutes(of: $0, calendar), on: day) })
-    }
-
-    static func time(_ minutes: Int, on day: Date, _ calendar: Calendar) -> Date {
-        calendar.date(byAdding: .minute, value: minutes, to: calendar.startOfDay(for: day))!
-    }
-
-    static func minutes(of date: Date, _ calendar: Calendar) -> Int {
-        let parts = calendar.dateComponents([.hour, .minute], from: date)
-        return parts.hour! * 60 + parts.minute!
+            get: { calendar.date(minutes: model.start(on: day), on: model.now()) },
+            set: { model.choose(start: calendar.minutes(of: $0), on: day) })
     }
 
     static func title(_ page: Onboarding.Page) -> String {

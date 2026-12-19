@@ -167,7 +167,7 @@ public final class TodayModel {
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
         spikes = []
         if volume == nil, setup.sets > -VolumeRule.limit, let at = plan.position(at: now(), calendar: calendar) {
-            let start = calendar.date(byAdding: .day, value: at.index * 7, to: calendar.startOfDay(for: plan.start))!
+            let start = calendar.adding(days: at.index * 7, to: calendar.startOfDay(for: plan.start))
             if setup.volumeAsked < start {
                 spikes = RegionLoad().spikes(
                     plan.weeks[at.index], logs: all, library: library, start: start, calendar: calendar)
@@ -213,7 +213,7 @@ public final class TodayModel {
         var from = now()
         while let next = plan.next(from: from, calendar: calendar) {
             guard done.contains(next.session.id) else { return build(next.session, on: next.date) }
-            from = calendar.date(byAdding: .day, value: 1, to: next.date)!
+            from = calendar.adding(days: 1, to: next.date)
         }
         return nil
     }

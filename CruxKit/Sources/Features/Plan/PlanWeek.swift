@@ -51,19 +51,18 @@ public struct PlanWeek: Equatable, Sendable {
         let index = min(showing ?? now.index, weeks.count - 1)
         let (block, week) = weeks[index]
         let today = Weekday(date, calendar: calendar)
-        let start = calendar.startOfDay(for: plan.start)
-        let offset = index * 7 - Weekday(start, calendar: calendar).rawValue
         self.block = block.name
         deload = block.deload
         self.index = index
         total = weeks.count
         isCurrent = index == now.index
+        let dateOf = { plan.date(week: index, day: $0, calendar: calendar) }
         days = Weekday.allCases.map { day in
             let session = week.sessions.first { $0.day == day }
             let plan = session.flatMap(built)
             let summary = session.map { _ in Self.summary(plan) }
             return Day(
-                weekday: day, date: calendar.date(byAdding: .day, value: offset + day.rawValue, to: start)!,
+                weekday: day, date: dateOf(day),
                 today: index == now.index && day == today,
                 done: session.map { done.contains($0.id) } ?? false, focus: summary?.focus,
                 extra: summary?.extra ?? "", minutes: summary?.minutes ?? 0, place: plan?.location ?? "",
