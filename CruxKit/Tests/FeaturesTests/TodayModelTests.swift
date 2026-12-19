@@ -571,7 +571,7 @@ struct TodayModelTests {
         var s = setup()
         s.locationID = gym.id
         let names = { (s: Setup) in
-            TodayModel.schedule(s, [program], calendar: Self.calendar).0.weeks[0].sessions[0].items.map(\.exerciseID)
+            PlanBuilder.build(s, [program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(\.exerciseID)
         }
         #expect(names(s) == ["hang", "pull"])
         s.conditions = [Condition(id: UUID(), region: .pull, side: .both, pain: Pain(4))]
@@ -630,7 +630,7 @@ struct TodayModelTests {
         var rehab = setup(goals: [care])
         rehab.sets = -1
         #expect(
-            TodayModel.schedule(rehab, [Self.program], calendar: Self.calendar).0.weeks[0].sessions[0].items.allSatisfy
+            PlanBuilder.build(rehab, [Self.program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.allSatisfy
             { $0.sets == 2 })
         #expect(FeedbackFlow.sets(-2) == "2 sets fewer on each exercise" && FeedbackFlow.sets(0).hasPrefix("Back"))
         #expect(FeedbackFlow.sets(1) == "1 set more on each exercise")
@@ -805,12 +805,12 @@ struct TodayModelTests {
         var s = setup()
         s.locationID = gym.id
         #expect(
-            TodayModel.schedule(s, [Self.program], calendar: Self.calendar).0.weeks[0].sessions[0].items.map(
+            PlanBuilder.build(s, [Self.program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(
                 \.exerciseID) == ["hang", "pull"])
         #expect(await model(s).fingerNote == nil)
         s.profile.experience = .new
         #expect(
-            TodayModel.schedule(s, [Self.program], calendar: Self.calendar).0.weeks[0].sessions[0].items.map(
+            PlanBuilder.build(s, [Self.program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(
                 \.exerciseID) == ["pull"])
         let new = await model(s)
         #expect(new.fingerNote?.hasPrefix("Hangboard") == true)
@@ -829,12 +829,12 @@ struct TodayModelTests {
         var s = setup()
         s.locationID = gym.id
         s.profile.detrained = true
-        let plan = TodayModel.schedule(s, [Self.program], calendar: Self.calendar).0
+        let plan = PlanBuilder.build(s, [Self.program], calendar: Self.calendar).plan
         #expect(plan.weeks[0].sessions[0].items.map(\.sets) == [1, 1])
         #expect(plan.weeks[0].sessions[0].items[0].targetRPE == RPE(7))
         var long = Self.program
         long.phases[0].weeks = 5
-        let ramped = TodayModel.schedule(s, [long], calendar: Self.calendar).0
+        let ramped = PlanBuilder.build(s, [long], calendar: Self.calendar).plan
         #expect(ramped.weeks[2].sessions[0].items[0].sets == 1 && ramped.weeks[4].sessions[0].items[0].sets == 2)
     }
 

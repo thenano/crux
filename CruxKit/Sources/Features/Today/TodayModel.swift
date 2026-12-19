@@ -76,46 +76,7 @@ public final class TodayModel {
         self.usage = usage
         self.now = now
         self.calendar = calendar
-        (plan, library, title, tradeoffs) = Self.schedule(setup, programs, calendar: calendar)
-    }
-
-    static func schedule(_ setup: Setup, _ programs: [Program], calendar: Calendar) -> (
-        Plan, [Exercise.ID: Exercise], String, [Tradeoff]
-    ) {
-        let planned = setup.planned.compactMap { goal in
-            programs.first { $0.id == goal.programID }.map {
-                var program = Variety(start: setup.start, goal: goal.id).apply(
-                    to: $0, available: setup.equipment, swaps: setup.swaps)
-                let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
-                for p in program.phases.indices {
-                    program.phases[p].items.removeAll {
-                        setup.removed.contains($0.slot) || gated.contains($0.exerciseID)
-                    }
-                    for i in program.phases[p].items.indices { program.phases[p].items[i].care = goal.role.isHealth }
-                    guard goal.role != .rehab else { continue }
-                    for i in program.phases[p].items.indices {
-                        program.phases[p].items[i].sets = VolumeRule.sets(
-                            program.phases[p].items[i].sets, offset: setup.sets)
-                    }
-                }
-                return PlannedProgram(program: program, role: goal.role)
-            }
-        }
-        let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
-        var planner = Planner(makeID: UUID.init)
-        planner.deloadOn =
-            setup.profile.cycle?.deloadWeeks(
-                planStart: setup.start, weeks: setup.weeks ?? Setup.weekRange.upperBound, calendar: calendar) ?? []
-        let schedule = planner.schedule(
-            planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
-            conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays,
-            places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available },
-            light: setup.profile.light, lightMinutes: setup.profile.lightMinutes ?? Profile.defaultLightMinutes)
-        var plan = schedule.plan
-        if setup.profile.detrained == true {
-            plan = Self.rampIn(plan, library: schedule.library)
-        }
-        return (plan.keyed(), schedule.library, title, schedule.tradeoffs)
+        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, calendar: calendar).parts
     }
 
     /// Keeps the change for the rest of the plan and rebuilds it.
@@ -234,7 +195,9 @@ public final class TodayModel {
     func eased(_ date: Date) -> Bool { setup.profile.cycle?.eases(date, calendar: calendar) ?? false }
 
     /// The plan again after a change it depends on.
-    func reschedule() { (plan, library, title, tradeoffs) = Self.schedule(setup, programs, calendar: calendar) }
+    func reschedule() {
+        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, calendar: calendar).parts
+    }
 
     /// One user change: edit the setup, rebuild the plan unless it can't change, count the control, save (which
     /// refreshes).
@@ -302,35 +265,11 @@ public final class TodayModel {
         }
     }
 
-    /// After time off, the first `rampWeeks` train as a weak day would (⅔ sets, RPE −1 on hard work). Length is our
-    /// assumption; that capacity drops with time off is not (Bosquet 2013).
-    static let rampWeeks = 3
-
-    static func rampIn(_ plan: Plan, library: [Exercise.ID: Exercise]) -> Plan {
-        var plan = plan
-        var left = rampWeeks
-        for b in plan.blocks.indices {
-            for w in plan.blocks[b].weeks.indices where left > 0 {
-                left -= 1
-                for s in plan.blocks[b].weeks[w].sessions.indices {
-                    plan.blocks[b].weeks[w].sessions[s].items = Readiness.weak.adjust(
-                        plan.blocks[b].weeks[w].sessions[s].items, library: library)
-                }
-            }
-        }
-        return plan
-    }
-
-    /// Isolated finger work, when the profile holds it back; else nothing.
-    static func gate(_ setup: Setup) -> Specification<Exercise> {
-        setup.profile.fingerGate == nil ? Specification { _ in false } : .isolatesFingers
-    }
-
     /// Why hangboard and campus work are missing, when the plan would have had some.
     public var fingerNote: String? {
         let planned = Set(setup.planned.compactMap(\.programID))
         let held = programs.filter { planned.contains($0.id) }.contains { program in
-            let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
+            let gated = Set(program.exercises.filter(PlanBuilder.gate(setup).isSatisfied(by:)).map(\.id))
             return program.phases.contains { $0.items.contains { gated.contains($0.exerciseID) } }
         }
         guard held, let gate = setup.profile.fingerGate else { return nil }
@@ -567,10 +506,6 @@ public final class TodayModel {
 
     static func kind(_ exercise: Exercise) -> TodayPlan.Kind {
         exercise.part == .climbing ? .climbing : exercise.demand == .rehab ? .care : .strength
-    }
-
-    static func lead(_ planned: PlannedProgram) -> (Int, Int) {
-        (planned.role == .primary ? 0 : 1, planned.role.rawValue)
     }
 
 }

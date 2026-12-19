@@ -1,0 +1,78 @@
+import Foundation
+
+/// The plan for a setup: each goal's Program with its picks (`Variety`), removals, finger gate, care flags and set
+/// offset, scheduled together (`Planner`), and ramped in after time off.
+public struct PlanBuilder: Sendable {
+    public let plan: Plan
+    public let library: [Exercise.ID: Exercise]
+    /// The lead goal's Program, for Today's heading.
+    public let title: String
+    public let tradeoffs: [Tradeoff]
+
+    public var parts: (Plan, [Exercise.ID: Exercise], String, [Tradeoff]) { (plan, library, title, tradeoffs) }
+
+    public static func build(_ setup: Setup, _ programs: [Program], calendar: Calendar) -> PlanBuilder {
+        let planned = setup.planned.compactMap { goal in
+            programs.first { $0.id == goal.programID }.map {
+                var program = Variety(start: setup.start, goal: goal.id).apply(
+                    to: $0, available: setup.equipment, swaps: setup.swaps)
+                let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
+                for p in program.phases.indices {
+                    program.phases[p].items.removeAll {
+                        setup.removed.contains($0.slot) || gated.contains($0.exerciseID)
+                    }
+                    for i in program.phases[p].items.indices { program.phases[p].items[i].care = goal.role.isHealth }
+                    guard goal.role != .rehab else { continue }
+                    for i in program.phases[p].items.indices {
+                        program.phases[p].items[i].sets = VolumeRule.sets(
+                            program.phases[p].items[i].sets, offset: setup.sets)
+                    }
+                }
+                return PlannedProgram(program: program, role: goal.role)
+            }
+        }
+        let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
+        var planner = Planner(makeID: UUID.init)
+        planner.deloadOn =
+            setup.profile.cycle?.deloadWeeks(
+                planStart: setup.start, weeks: setup.weeks ?? Setup.weekRange.upperBound, calendar: calendar) ?? []
+        let schedule = planner.schedule(
+            planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
+            conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays,
+            places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available },
+            light: setup.profile.light, lightMinutes: setup.profile.lightMinutes ?? Profile.defaultLightMinutes)
+        var plan = schedule.plan
+        if setup.profile.detrained == true {
+            plan = Self.rampIn(plan, library: schedule.library)
+        }
+        return PlanBuilder(plan: plan.keyed(), library: schedule.library, title: title, tradeoffs: schedule.tradeoffs)
+    }
+
+    /// After time off, the first `rampWeeks` train as a weak day would (⅔ sets, RPE −1 on hard work). Length is our
+    /// assumption; that capacity drops with time off is not (Bosquet 2013).
+    static let rampWeeks = 3
+
+    static func rampIn(_ plan: Plan, library: [Exercise.ID: Exercise]) -> Plan {
+        var plan = plan
+        var left = rampWeeks
+        for b in plan.blocks.indices {
+            for w in plan.blocks[b].weeks.indices where left > 0 {
+                left -= 1
+                for s in plan.blocks[b].weeks[w].sessions.indices {
+                    plan.blocks[b].weeks[w].sessions[s].items = Readiness.weak.adjust(
+                        plan.blocks[b].weeks[w].sessions[s].items, library: library)
+                }
+            }
+        }
+        return plan
+    }
+
+    /// Isolated finger work, when the profile holds it back; else nothing.
+    public static func gate(_ setup: Setup) -> Specification<Exercise> {
+        setup.profile.fingerGate == nil ? Specification { _ in false } : .isolatesFingers
+    }
+
+    static func lead(_ planned: PlannedProgram) -> (Int, Int) {
+        (planned.role == .primary ? 0 : 1, planned.role.rawValue)
+    }
+}
