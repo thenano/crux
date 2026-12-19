@@ -50,6 +50,16 @@ public final class ResearchFlow: Identifiable {
     public nonisolated var id: Goal.ID { goal.id }
 
     public var canResearchDirectly: Bool { direct != nil }
+
+    /// Which of the Claude app's two rounds is on screen: 1 writes the program, 2 checks its sources.
+    public var step: Int? {
+        switch stage {
+        case .copy: waiting == nil ? 1 : 2
+        case .pasteResearch: 1
+        case .pasteReview: 2
+        default: nil
+        }
+    }
     /// Research may start: not a pain goal, or the user agreed to share it.
     public var mayShare: Bool { !health || consented }
 

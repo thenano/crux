@@ -18,7 +18,7 @@ public struct OnboardingView: View {
         VStack(alignment: .leading, spacing: Space.l) {
             HStack {
                 if model.page != .goal {
-                    Button("Back", systemImage: "chevron.left", action: model.back).labelStyle(.iconOnly)
+                    Button("Previous page", systemImage: "chevron.left", action: model.back).labelStyle(.iconOnly)
                         .frame(minWidth: Target.standard, minHeight: Target.standard)
                 } else if let cancel {
                     Button("Cancel", systemImage: "xmark", action: cancel).labelStyle(.iconOnly)
@@ -76,9 +76,9 @@ public struct OnboardingView: View {
                 ChoiceRow(
                     options: model.sideChoices.map { ($0, $0.title) }, selected: model.sides, columns: 1,
                     select: model.toggle(side:))
-                ChoiceRow(
-                    options: model.typedSides.map { ($0, $0) }, selected: Set(model.typedSides), columns: 1,
-                    select: model.removeSide)
+                ForEach(model.typedSides, id: \.self) { text in
+                    removable(text, detail: "Researched later", remove: drop(side: text))
+                }
                 TextField("Something else, like surf pop-ups", text: $model.sideText)
                     .onSubmit(model.addSide)
                     .padding(Space.m).frame(minHeight: Target.standard)
@@ -154,18 +154,10 @@ public struct OnboardingView: View {
     @ViewBuilder var conditions: some View {
         VStack(alignment: .leading, spacing: Space.m) {
             ForEach(model.ailments, id: \.goal) { ailment in
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text(ailment.goal).foregroundStyle(Palette.text)
-                        Text(ailment.needsProfessional ? "See a professional first" : ailment.impact.title)
-                            .font(.subheadline)
-                            .foregroundStyle(ailment.needsProfessional ? Palette.alert : Palette.muted)
-                    }
-                    Spacer()
-                    Button("Remove", systemImage: "xmark", action: remove(ailment.goal))
-                        .labelStyle(.iconOnly).frame(minWidth: Target.standard, minHeight: Target.standard)
-                        .foregroundStyle(Palette.muted)
-                }
+                removable(
+                    ailment.goal,
+                    detail: ailment.needsProfessional ? "See a professional first" : Self.detail(ailment),
+                    alert: ailment.needsProfessional, remove: remove(ailment.goal))
             }
             if let area = model.area {
                 HStack {
@@ -181,6 +173,11 @@ public struct OnboardingView: View {
                         select: model.answer)
                 } else if let resolved = model.resolved {
                     Text(resolved).foregroundStyle(Palette.text)
+                    if area.sided {
+                        ChoiceRow(
+                            options: Side.allCases.map { ($0, $0.rawValue.capitalized) }, selected: model.side,
+                            tint: Palette.rehab, columns: 3, select: model.choose(side:))
+                    }
                     Text("Any of these?").foregroundStyle(Palette.muted)
                     ChoiceRow(
                         options: RedFlag.allCases.map { ($0, $0.title) }, selected: model.flags, tint: Palette.alert,
@@ -198,6 +195,29 @@ public struct OnboardingView: View {
                     columns: 3, select: model.pick(area:))
             }
         }
+    }
+
+    /// A picked item with its detail line and an icon button that removes it.
+    func removable(_ title: String, detail: String, alert: Bool = false, remove: @escaping () -> Void) -> some View {
+        HStack {
+            VStack(alignment: .leading) {
+                Text(title).foregroundStyle(Palette.text)
+                Text(detail).font(.subheadline).foregroundStyle(alert ? Palette.alert : Palette.muted)
+            }
+            Spacer()
+            Button("Remove \(title)", systemImage: "xmark", action: remove)
+                .labelStyle(.iconOnly).frame(minWidth: Target.standard, minHeight: Target.standard)
+                .foregroundStyle(Palette.muted)
+        }
+    }
+
+    /// "Left · Long-term, I train around it".
+    static func detail(_ ailment: Ailment) -> String {
+        (ailment.side == .both ? "" : ailment.side.rawValue.capitalized + " · ") + ailment.impact.title
+    }
+
+    func drop(side text: String) -> () -> Void {
+        { model.removeSide(text) }
     }
 
     func remove(_ goal: String) -> () -> Void {

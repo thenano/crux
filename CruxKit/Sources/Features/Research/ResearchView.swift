@@ -17,12 +17,19 @@ public struct ResearchView: View {
             VStack(alignment: .leading, spacing: Space.l) {
                 Text("Research").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
                 Text(flow.goal.text).font(.title.bold()).foregroundStyle(Palette.text)
+                if let step = flow.step {
+                    Text(Self.step(step)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.accent)
+                }
                 stage
             }
             .padding(Space.xl)
             .frame(maxWidth: .infinity, alignment: .topLeading)
         }
         .background(Palette.bg)
+    }
+
+    static func step(_ n: Int) -> String {
+        n == 1 ? "Step 1 of 2 · research" : "Step 2 of 2 · check the sources"
     }
 
     /// What leaves the device. A pain goal's name is health data, so it says so and asks first.
@@ -49,7 +56,10 @@ public struct ResearchView: View {
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)
             note("Reading studies and checking sources. This can take a few minutes.")
         case .copy(let prompt):
-            note("Send this to the Claude app, then copy its whole reply.")
+            note(
+                flow.step == 2
+                    ? "Send this to the Claude app so it checks the sources, then copy its whole reply."
+                    : "Send this to the Claude app, then copy its whole reply.")
             ShareLink(item: prompt) {
                 Label("Send to Claude", systemImage: "square.and.arrow.up")
                     .font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)

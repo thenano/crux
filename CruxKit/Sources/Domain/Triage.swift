@@ -6,6 +6,9 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
 
     public var title: String { rawValue.capitalized }
 
+    /// Has a left and a right; the back doesn't.
+    public var sided: Bool { self != .back }
+
     public var region: Region {
         switch self {
         case .finger: .fingers
@@ -124,12 +127,16 @@ public enum PainImpact: String, CaseIterable, Codable, Sendable {
 public struct Ailment: Hashable, Sendable {
     public var goal: String
     public var region: Region?
+    public var side: Side
     public var impact: PainImpact
     public var redFlags: Set<RedFlag>
 
-    public init(goal: String, region: Region?, impact: PainImpact, redFlags: Set<RedFlag> = []) {
+    public init(
+        goal: String, region: Region?, side: Side = .both, impact: PainImpact, redFlags: Set<RedFlag> = []
+    ) {
         self.goal = goal
         self.region = region
+        self.side = side
         self.impact = impact
         self.redFlags = redFlags
     }
@@ -144,7 +151,7 @@ public struct Ailment: Hashable, Sendable {
             programID: programs.first { $0.goal == self.goal }?.id)
         guard impact != .improve, let region else { return (goal, nil) }
         let condition = Condition(
-            id: makeID(), region: region, side: .both, pain: Pain(0), redFlags: redFlags, goalID: goal.id,
+            id: makeID(), region: region, side: side, pain: Pain(0), redFlags: redFlags, goalID: goal.id,
             chronic: impact == .chronic, since: now)
         return (goal, condition)
     }

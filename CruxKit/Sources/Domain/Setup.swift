@@ -172,7 +172,8 @@ public struct Setup: Hashable, Codable, Sendable {
             let impact: PainImpact =
                 goal.role == .rehab ? .limits : condition?.chronic == true ? .chronic : .improve
             return Ailment(
-                goal: goal.text, region: condition?.region, impact: impact, redFlags: condition?.redFlags ?? [])
+                goal: goal.text, region: condition?.region, side: condition?.side ?? .both, impact: impact,
+                redFlags: condition?.redFlags ?? [])
         }
     }
 

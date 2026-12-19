@@ -206,8 +206,9 @@ struct OnboardingTests {
             locationID: garage.id, start: Date(timeIntervalSinceReferenceDate: -28 * 86_400))
     }
 
+    /// New ids differ from `onboarding()`'s, so a kept id is really kept.
     func editing(_ setup: Setup) -> Onboarding {
-        let pool = ids
+        let pool = Array(ids.reversed())
         nonisolated(unsafe) var k = 0
         return Onboarding(editing: setup, programs: [fingers, power, elbow], usage: usage) {
             defer { k += 1 }
@@ -489,15 +490,51 @@ struct OnboardingTests {
         o.choose(impact: .limits)
         addElbow(o, .improve)
         #expect(render(o))
+        #expect(OnboardingView.detail(o.ailments[1]) == "Fine, I just want it better")
         OnboardingView(model: o, done: { _ in }).remove(elbow.goal)()
         #expect(o.ailments.count == 1)
         o.page = .side
         o.sideText = "surf"
         o.addSide()
         #expect(render(o))
+        OnboardingView(model: o, done: { _ in }).drop(side: "surf")()
+        #expect(o.typedSides.isEmpty)
         let seeded = Onboarding(programs: Self.seeds, usage: usage)
         seeded.page = .side
         seeded.toggle(side: .core)
         #expect(render(seeded))
+    }
+
+    @Test func sidedAreasKeepTheirSideAndTheBackDoesNot() {
+        let o = onboarding()
+        o.pick(goal: fingers.id)
+        o.pick(area: .elbow)
+        guard case .ask(_, let answers) = o.question else { return #expect(Bool(false)) }
+        o.answer(answers[1])
+        o.choose(side: .left)
+        #expect(render(o))
+        o.choose(impact: .chronic)
+        #expect(o.side == .left && o.ailments[0].side == .left)
+        #expect(OnboardingView.detail(o.ailments[0]) == "Left · Long-term, I train around it")
+        o.pick(area: .back)
+        #expect(o.side == .both && !BodyArea.back.sided && BodyArea.knee.sided)
+        o.choose(side: .right)
+        guard case .ask(_, let back) = o.question else { return #expect(Bool(false)) }
+        o.answer(back[0])
+        o.choose(impact: .limits)
+        #expect(o.ailments[1].side == .both)
+        o.toggle(place: "Gym")
+        let setup = o.finish(now: .now)
+        #expect(setup.conditions.map(\.side) == [.left, .both] && setup.ailments.map(\.side) == [.left, .both])
+        let edit = editing(setup)
+        edit.remove(ailment: elbow.goal)
+        edit.pick(area: .elbow)
+        edit.answer(answers[1])
+        edit.choose(side: .right)
+        edit.choose(impact: .chronic)
+        let moved = edit.finish(now: .now)
+        let elbowCondition = moved.conditions.first { $0.region == .elbows }
+        #expect(elbowCondition?.id == setup.conditions[0].id && elbowCondition?.side == .right)
+        #expect(moved.conditions.allSatisfy { c in moved.goals.contains { $0.id == c.goalID } })
     }
 }

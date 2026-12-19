@@ -38,6 +38,7 @@ public final class Onboarding {
     public private(set) var question: Triage?
     public private(set) var resolved: String?
     public private(set) var flags: Set<RedFlag> = []
+    public private(set) var side = Side.both
     public var experience = Experience.intermediate
     public var ageBand = AgeBand.adult
     public private(set) var days: Set<Weekday> = []
@@ -171,6 +172,7 @@ public final class Onboarding {
         question = area.triage
         resolved = nil
         flags = []
+        side = .both
         record(.onboardingTriage)
     }
 
@@ -185,6 +187,8 @@ public final class Onboarding {
         record(.onboardingTriage)
     }
 
+    public func choose(side: Side) { self.side = side }
+
     public func toggle(flag: RedFlag) {
         if flags.remove(flag) == nil { flags.insert(flag) }
     }
@@ -193,7 +197,9 @@ public final class Onboarding {
     public func choose(impact: PainImpact) {
         guard let area, let resolved else { return }
         ailments.removeAll { $0.goal == resolved }
-        ailments.append(Ailment(goal: resolved, region: area.region, impact: impact, redFlags: flags))
+        ailments.append(
+            Ailment(
+                goal: resolved, region: area.region, side: area.sided ? side : .both, impact: impact, redFlags: flags))
         cancelTriage()
         record(.onboardingCondition)
     }
@@ -259,7 +265,7 @@ public final class Onboarding {
             sideChoices.filter(sides.contains).compactMap { s in programs.first { $0.goal == s.seed } }.map {
                 Goal(id: makeID(), text: $0.goal, role: .secondary, programID: $0.id)
             } + typedSides.map { Goal(id: makeID(), text: $0, role: .secondary) }
-        let cares = ailments.map { $0.resolve(in: programs, makeID: makeID, now: now) }
+        let cares = ailments.map { $0.resolve(in: programs, makeID: makeID, now: now) }.map { (reuse($0.0), $0.1) }
         let base = BroadGoal.baseGoals(in: programs, makeID: makeID)
         let kept = saved?.profile.locations ?? []
         let locations = places.map { name in
@@ -324,6 +330,7 @@ public final class Onboarding {
             return condition
         }
         old.region = condition.region
+        old.side = condition.side
         old.redFlags = condition.redFlags
         old.flaring = old.flaring && condition.chronic
         old.chronic = condition.chronic

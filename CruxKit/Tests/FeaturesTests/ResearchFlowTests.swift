@@ -178,6 +178,7 @@ struct ResearchFlowTests {
         g.copied()
         #expect(ImageRenderer(content: ResearchView(flow: g, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         #expect(stages.count == 5)
+        #expect(ResearchView.step(1).hasPrefix("Step 1") && ResearchView.step(2).contains("sources"))
     }
 
     @Test func showsWorkWhileResearching() async {
@@ -224,5 +225,20 @@ struct ResearchFlowTests {
         #expect(ResearchView.sees(health: true).contains("health information"))
         #expect(ResearchView.sees(health: false).contains("Nothing about injuries"))
         #expect(!flow(direct: nil).health && flow(direct: nil).mayShare)
+    }
+
+    @Test func theClaudeAppRoundsAreNumbered() async {
+        let f = flow(direct: nil)
+        #expect(f.step == nil)
+        await f.useClaudeApp()
+        #expect(f.step == 1)
+        f.copied()
+        #expect(f.step == 1)
+        f.pasted = "json"
+        await f.submit()
+        #expect(f.step == 2)
+        #expect(ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
+        f.copied()
+        #expect(f.stage == .pasteReview && f.step == 2)
     }
 }
