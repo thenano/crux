@@ -23,36 +23,34 @@ public struct TodaySession: Equatable, Sendable {
 /// location with the equipment ticked for it in onboarding (or Edit plan); exercises it can't do are left out.
 @MainActor @Observable
 public final class TodayModel {
-    public private(set) var setup: Setup
-    public private(set) var today: TodaySession?
+    public internal(set) var setup: Setup
+    public internal(set) var today: TodaySession?
     /// The Plan tab's week on screen.
-    public private(set) var week: PlanWeek?
+    public internal(set) var week: PlanWeek?
     /// Work the planner couldn't fit, by week.
-    private(set) var tradeoffs: [Tradeoff] = []
+    internal(set) var tradeoffs: [Tradeoff] = []
     /// The Plan tab's week on screen, over the whole plan; nil follows this week.
     var shownWeek: Int?
     var done: Set<Session.ID> { Set(logged.keys) }
     /// Done sessions by plan session, shown as logged.
     var logged: [Session.ID: SessionLog] = [:]
     /// Today's planned session is logged, so today reads as done rather than rest.
-    public private(set) var trainedToday = false
+    public internal(set) var trainedToday = false
     /// Quiet chronic conditions with pain logged since last asked.
-    public private(set) var flareUps: [Condition] = []
+    public internal(set) var flareUps: [Condition] = []
     /// Regions with pain logged and no condition yet: each asks to check it.
-    public private(set) var newPains: [Region] = []
+    public internal(set) var newPains: [Region] = []
     /// Rehab conditions to ask "since last session?" about.
-    public private(set) var followUps: [Condition] = []
+    public internal(set) var followUps: [Condition] = []
     /// Rehab phase suggestions, for the user to confirm.
-    public private(set) var rehab: [RehabSuggestion] = []
+    public internal(set) var rehab: [RehabSuggestion] = []
     /// A set more or less, from two matching post-session amount answers.
-    public private(set) var volume: PlanEdit?
+    public internal(set) var volume: PlanEdit?
     /// Regions this week spikes on, when that's why `volume` offers a set less.
-    public private(set) var spikes: [Region] = []
-    /// Chronic conditions flaring up, until the user says they've settled.
-    public var flaring: [Condition] { setup.conditions.filter { $0.chronic && $0.flaring } }
+    public internal(set) var spikes: [Region] = []
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
-    public private(set) var openDay: Weekday?
-    public private(set) var dayPlan: TodayPlan?
+    public internal(set) var openDay: Weekday?
+    public internal(set) var dayPlan: TodayPlan?
     let programs: [Program]
     /// Session ids come from their place in the plan, so logs survive rebuilds.
     var plan: Plan
@@ -97,102 +95,9 @@ public final class TodayModel {
     /// The plan has pain goals (rehab or care), whose exercises name the pain.
     public var hasHealth: Bool { setup.planned.contains(where: setup.isHealth) }
 
-    /// What the AI may change, for plan feedback, with the swaps the user could pick. Pain goals' slots only when the
-    /// user agreed to share them this time (`health`).
-    public func adviceContext(health: Bool) -> PlanContext {
-        let rehab = health ? [] : Set(setup.planned.filter(setup.isHealth).compactMap(\.programID))
-        let locked = Set(
-            programs.filter { rehab.contains($0.id) }.flatMap(\.phases).flatMap(\.items).map(\.slot))
-        let available = setup.location?.available ?? Equipment.everyday
-        var seen: Set<Exercise.ID> = []
-        let items = plan.weeks.flatMap(\.sessions).flatMap(\.items).filter {
-            !locked.contains($0.slot) && seen.insert($0.slot).inserted
-        }
-        let slots = items.map { item in
-            PlanContext.Slot(
-                id: item.slot, name: Self.name(item.exerciseID, in: programs),
-                alternatives: options(for: item, at: available).map { ($0, Self.name($0, in: programs)) })
-        }
-        let lines = (week?.days ?? []).compactMap { day in
-            // Day and length only: a day's summary can name rehab work, which never leaves.
-            day.focus.map { _ in "\(day.weekday.short): \(day.minutes) min" }
-        }
-        return PlanContext(
-            slots: slots, minuteChoices: Onboarding.minuteChoices, minutes: setup.profile.minutesPerSession,
-            days: setup.profile.days, order: setup.order, place: setup.location?.name ?? "",
-            equipment: setup.location?.equipment ?? [], week: lines, places: setup.profile.locations.map(\.name),
-            dayPlaces: setup.profile.days.reduce(into: [:]) { names, day in
-                names[day] = setup.location(for: Session(id: UUID(), day: day, items: []))?.name
-            },
-            block: week.flatMap { shown in plan.blocks.first { $0.weeks.contains(plan.weeks[shown.index]) }?.type },
-            sets: setup.sets)
-    }
-
-    /// What a slot could swap to: its other options, only those this place can run, or the row would vanish with
-    /// no swap back.
-    func options(for item: Prescription, at available: Set<Equipment>) -> [Exercise.ID] {
-        var seen: Set<Exercise.ID> = [item.exerciseID]
-        return ([item.slot] + item.alternatives).filter {
-            seen.insert($0).inserted && library[$0]?.variant(with: available) != nil
-        }
-    }
-
-    /// Applies edits the user approved from plan feedback, as one save.
-    public func apply(_ edits: [PlanEdit]) async {
-        await commit(.feedbackApplied) { setup in edits.forEach { setup.apply($0) } }
-    }
-
-    /// Whether a chronic condition is flaring up (from a flare-up question) or still is (from a settled question).
-    /// Flaring runs its care as rehab; settled lets it rest again.
-    public func answer(_ condition: Condition.ID, flaring: Bool) async {
-        flareUps.removeAll { $0.id == condition }
-        await commit(flaring ? .flareUp : .notFlaring) { [now] in $0.answer(condition, flaring: flaring, now: now()) }
-    }
-
-    /// The user answered a pain row: checking it (triage follows) or not now. Either way it stops asking until new pain.
-    public func check(pain region: Region, dismissed: Bool) async {
-        newPains.removeAll { $0 == region }
-        await commit(dismissed ? .painDismissed : .painChecked, reschedule: false) { [now] in
-            $0.painChecked[region] = now()
-        }
-    }
-
-    /// Opt-in period tracking is on.
-    public var tracksCycle: Bool { setup.profile.cycle != nil }
-    /// The period logged in the last few days, if any: shown instead of "Period started".
-    public var period: Cycle.Period? { setup.profile.cycle?.recent(now: now(), calendar: calendar) }
-    public var cycleFlags: [CycleFlag] { setup.profile.cycle?.flags(now: now(), calendar: calendar) ?? [] }
     /// Her own weak and strong stretches, from her logs (`Cycle.pattern`).
-    public private(set) var weakStretch: Stretch?
-    public private(set) var strongStretch: Stretch?
-    /// Offer a choice for her weak stretch: once per period, until she picks one.
-    public var cycleSuggested: Bool {
-        setup.profile.cycle?.suggests(weak: weakStretch) ?? false
-    }
-
-    /// Her answer to the weak-stretch card; nil is "not now". Either way, not asked again this cycle.
-    public func choose(_ choice: Cycle.Choice?) async {
-        let event: UsageEvent =
-            switch choice {
-            case .deload: .cycleDeloadChosen
-            case .ease: .cycleEaseApplied
-            case nil: .cycleEaseDismissed
-            }
-        await commit(event) { [now, weakStretch] in
-            $0.profile.cycle?.choice = choice
-            $0.profile.cycle?.weak = weakStretch
-            $0.profile.cycle?.asked = now()
-        }
-    }
-
-    public func stopCycleChoice() async {
-        await commit(.cycleEaseStopped) { [now] in
-            $0.profile.cycle?.choice = nil
-            $0.profile.cycle?.asked = now()
-        }
-    }
-
-    func eased(_ date: Date) -> Bool { setup.profile.cycle?.eases(date, calendar: calendar) ?? false }
+    public internal(set) var weakStretch: Stretch?
+    public internal(set) var strongStretch: Stretch?
 
     /// The plan again after a change it depends on.
     func reschedule() {
@@ -208,41 +113,6 @@ public final class TodayModel {
         await save()
     }
 
-    public func periodStarted() async {
-        guard tracksCycle, period == nil else { return }
-        await commit(.periodLogged) { [now] in $0.profile.cycle?.periods.append(Cycle.Period(start: now())) }
-    }
-
-    public func period(heavy: Bool) async {
-        guard let cycle = setup.profile.cycle, period != nil else { return }
-        await commit(.periodHeavy, reschedule: false) {
-            $0.profile.cycle?.periods[cycle.periods.count - 1].heavy = heavy
-        }
-    }
-
-    public func undoPeriod() async {
-        guard period != nil else { return }
-        await commit(.periodUndone) { _ = $0.profile.cycle?.periods.removeLast() }
-    }
-
-    /// The user read the clinician flags; they show again only for a new reason.
-    public func answerCycleFlags() async {
-        await commit(.cycleFlagAnswered, reschedule: false) { [now] in $0.profile.cycle?.answered = now() }
-    }
-
-    public func followUp(_ condition: Condition.ID, _ trend: Trend) async {
-        await commit(.rehabFollowUp, reschedule: false) { [now] in $0.followUp(condition, trend, now: now()) }
-    }
-
-    /// A phase suggestion: applied moves the phase and rebuilds the plan; not now waits for the next session.
-    public func answer(_ suggestion: RehabSuggestion, apply: Bool) async {
-        rehab.removeAll { $0.id == suggestion.id }
-        let event: UsageEvent =
-            !apply || suggestion.advice == .clinician
-            ? .rehabDismissed : suggestion.advice == .advance ? .rehabAdvanced : .rehabSteppedBack
-        await commit(event) { [now] in $0.answer(suggestion.condition.id, suggestion.advice, apply: apply, now: now()) }
-    }
-
     /// "How do you feel?" for today's session: weak lightens it; any answer is logged with the session.
     public func ready(_ readiness: Readiness) async {
         guard let id = today?.sessionID else { return }
@@ -255,31 +125,6 @@ public final class TodayModel {
         await commit(event, reschedule: false) { $0.readiness[id] = readiness }
     }
 
-    /// The volume suggestion, applied or not now; either way only later answers count.
-    public func answerVolume(apply: Bool) async {
-        let edit = apply ? volume : nil
-        volume = nil
-        await commit(apply ? .volumeApplied : .volumeDismissed) { [now] in
-            if let edit { $0.apply(edit) }
-            $0.volumeAsked = now()
-        }
-    }
-
-    /// Why hangboard and campus work are missing, when the plan would have had some.
-    public var fingerNote: String? {
-        let planned = Set(setup.planned.compactMap(\.programID))
-        let held = programs.filter { planned.contains($0.id) }.contains { program in
-            let gated = Set(program.exercises.filter(PlanBuilder.gate(setup).isSatisfied(by:)).map(\.id))
-            return program.phases.contains { $0.items.contains { gated.contains($0.exerciseID) } }
-        }
-        guard held, let gate = setup.profile.fingerGate else { return nil }
-        return switch gate {
-        case .newClimber:
-            "Hangboard and campus work start after 6–12 months of climbing; climbing builds your fingers first."
-        case .growing: "No hangboard or campus work while fingers are still growing (until about 17)."
-        }
-    }
-
     /// Where a condition is, as the user named it.
     public static func area(_ condition: Condition) -> String {
         area(condition.region)
@@ -287,38 +132,6 @@ public final class TodayModel {
 
     public static func area(_ region: Region) -> String {
         BodyArea(region: region)?.title ?? region.rawValue.capitalized
-    }
-
-    /// What didn't fit the week on screen: each exercise once, with why.
-    public var skipped: [Skipped] {
-        guard let week else { return [] }
-        var seen: Set<Skipped> = []
-        let goals = setup.goals.reduce(into: [Program.ID: String]()) { goals, goal in
-            if let id = goal.programID, goals[id] == nil { goals[id] = goal.text }
-        }
-        return tradeoffs.filter { $0.week == week.index }.compactMap { t in goals[t.programID].map { (t, $0) } }
-            .flatMap { tradeoff, goal in
-                tradeoff.items.map {
-                    Skipped(
-                        goal: goal, name: Self.name($0.exerciseID, in: programs),
-                        reason: Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession))
-                }
-            }
-            .filter { seen.insert($0).inserted }
-    }
-
-    static func reason(_ reason: Tradeoff.Reason, minutes: Int) -> String {
-        switch reason {
-        case .time: "No room in \(minutes) min sessions"
-        case .injury(let region): "Held back for your \(area(region).lowercased())"
-        case .equipment: "Can't be done where its days train"
-        case .days: "More sessions than training days"
-        }
-    }
-
-    /// Removed slots by name, to restore from the Plan tab.
-    public var removed: [(slot: Exercise.ID, name: String)] {
-        setup.removed.sorted().map { ($0, Self.name(setup.swaps[$0] ?? $0, in: programs)) }
     }
 
     static func name(_ id: Exercise.ID, in programs: [Program]) -> String {
@@ -363,36 +176,10 @@ public final class TodayModel {
             } ?? false
     }
 
-    func showWeek() {
-        week = PlanWeek(
-            plan: plan, showing: shownWeek, at: now(), done: done, built: shown, calendar: calendar)
-    }
-
-    /// Steps the Plan tab a week back or on, within the plan.
-    @discardableResult public func step(_ by: Int) -> Task<Void, Never>? {
-        guard let week, (0..<week.total).contains(week.index + by) else { return nil }
-        shownWeek = week.index + by
-        showWeek()
-        return Task { [usage] in await usage.record(.planWeekStepped) }
-    }
-
-    /// Shows a block's first week on the Plan tab.
-    @discardableResult public func show(stage: Int) -> Task<Void, Never>? {
-        guard let first = week?.stages[stage].first else { return nil }
-        shownWeek = first
-        showWeek()
-        return Task { [usage] in await usage.record(.planBlockOpened) }
-    }
-
     /// Starting the next session on a rest day is counted, to see whether rest days hold; after today's is done it
     /// isn't a rest day, so it isn't counted.
     @discardableResult public func trainAnyway() -> Task<Void, Never>? {
         trainedToday ? nil : Task { [usage] in await usage.record(.trainedOnRestDay) }
-    }
-
-    /// The shown week's session on `day`, as the current location can run it.
-    func dayPlan(for day: Weekday) -> TodayPlan? {
-        week.flatMap { plan.weeks[$0.index].sessions.first { $0.day == day } }.flatMap(shown)
     }
 
     /// What a crag day's climbing is for, from the block the session sits in.
@@ -407,22 +194,6 @@ public final class TodayModel {
     func shown(_ session: Session) -> TodayPlan? {
         guard let log = logged[session.id] else { return built(session)?.plan }
         return TodayPlan(logged: log, names: library.mapValues(\.name), kinds: library.mapValues(Self.kind))
-    }
-
-    /// Opens a day of the shown week as a sheet.
-    @discardableResult public func open(_ day: Weekday) -> Task<Void, Never>? {
-        openDay = day
-        dayPlan = dayPlan(for: day)
-        return Task { [usage] in await usage.record(.planDayOpened) }
-    }
-
-    public func closeDay() {
-        openDay = nil
-        dayPlan = nil
-    }
-
-    public func videoOpened() {
-        Task { [usage] in await usage.record(.videoOpened) }
     }
 
     func save() async {
