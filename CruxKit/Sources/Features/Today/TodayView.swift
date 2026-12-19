@@ -93,7 +93,8 @@ public struct TodayView: View {
             Button(action: pick(goal)) {
                 HStack(spacing: Space.m) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Palette.accent)
-                    Text("Research \(goal.text)").foregroundStyle(Palette.text).multilineTextAlignment(.leading)
+                    Text(verbatim: "Research \(goal.text)").foregroundStyle(Palette.text).multilineTextAlignment(
+                        .leading)
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").foregroundStyle(Palette.muted)
                 }

@@ -93,7 +93,8 @@ public struct ResearchView: View {
             ForEach(program.exercises) { Text($0.name).foregroundStyle(Palette.text) }
             Text("Sources").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted).padding(.top, Space.s)
             ForEach(program.sources) { source in
-                Text("\(source.title) (\(String(source.year)))").font(.footnote).foregroundStyle(Palette.muted)
+                // Verbatim: a model-written title must not render Markdown links.
+                Text(verbatim: "\(source.title) (\(source.year))").font(.footnote).foregroundStyle(Palette.muted)
             }
         }
         .padding(Space.l)
