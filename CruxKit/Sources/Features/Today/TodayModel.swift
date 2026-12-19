@@ -109,7 +109,8 @@ public final class TodayModel {
         let schedule = planner.schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
             conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays,
-            places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available })
+            places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available },
+            light: setup.profile.light, lightMinutes: setup.profile.lightMinutes ?? Profile.defaultLightMinutes)
         var plan = schedule.plan
         if setup.profile.detrained == true {
             plan = Self.rampIn(plan, library: schedule.library)
@@ -517,7 +518,7 @@ public final class TodayModel {
             return warm
         }
         guard let whole = built(session, items: session.items) else { return nil }
-        let limit = setup.profile.minutesPerSession
+        let limit = setup.profile.minutes(on: session.day)
         let fit = setup.fits[session.id]
         guard whole.plan.minutes > limit, fit != .keep else { return whole }
         var result = whole
@@ -554,7 +555,7 @@ public final class TodayModel {
             kinds: library.mapValues(Self.kind).merging(items.filter(\.care).map { ($0.exerciseID, .care) }) { $1 })
         plan.session = session.id
         plan.place = location.id
-        plan.limit = setup.profile.minutesPerSession
+        plan.limit = setup.profile.minutes(on: session.day)
         plan.fit = setup.fits[session.id]
         return (built.steps, names, plan)
     }

@@ -2,24 +2,36 @@ import Foundation
 
 /// Puts one plan week's work on its days. Each day runs what its place can: an item swaps to its first alternative
 /// that place can run, else it's left out (`missing`). Crag days only warm up (`CragDay`), so they aren't checked.
+/// Light days take only `isLight` work, at their own length.
 struct Placement {
     let library: [Exercise.ID: Exercise]
     let timing: SessionTiming
-    let limit: Duration
+    let minutes: Int
     let crag: Set<Weekday>
+    let light: Set<Weekday>
+    let lightMinutes: Int
     /// Equipment each day's place has; a day not listed runs anything.
     let places: [Weekday: Set<Equipment>]
     private(set) var missing: [(Program.ID, [Prescription])] = []
 
     init(
-        library: [Exercise.ID: Exercise], timing: SessionTiming, limit: Duration, crag: Set<Weekday>,
-        places: [Weekday: Set<Equipment>]
+        library: [Exercise.ID: Exercise], timing: SessionTiming, minutes: Int, crag: Set<Weekday>,
+        places: [Weekday: Set<Equipment>], light: Set<Weekday> = [], lightMinutes: Int = Profile.defaultLightMinutes
     ) {
         self.library = library
         self.timing = timing
-        self.limit = limit
+        self.minutes = minutes
         self.crag = crag
         self.places = places
+        self.light = light
+        self.lightMinutes = lightMinutes
+    }
+
+    func limit(_ day: Weekday) -> Duration { .seconds((light.contains(day) ? lightMinutes : minutes) * 60) }
+
+    /// Fits a light day: care, or neither climbing nor finger work.
+    func isLight(_ item: Prescription) -> Bool {
+        item.care || library[item.exerciseID].map { $0.part != .climbing && !$0.regions.contains(.fingers) } ?? true
     }
 
     /// `items` as `day`'s place runs them.
@@ -60,24 +72,29 @@ struct Placement {
         _ allotted: [Planner.ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday]
     ) -> (sessions: [(Weekday, [Prescription])], unplaced: [(Program.ID, [Prescription])]) {
         let off = days.filter { !crag.contains($0) }
+        let full = off.filter { !light.contains($0) }
+        let easy = off.filter(light.contains)
         let outside = days.filter { crag.contains($0) }
         let leadItems = allotted.first { $0.id == lead }!.spec.items
         var sessions: [Weekday: [Prescription]] = [:]
         let leadDays =
-            off.count >= leadSessions
-            ? Planner.spread(leadSessions, over: off) : off + Planner.spread(leadSessions - off.count, over: outside)
+            full.count >= leadSessions
+            ? Planner.spread(leadSessions, over: full)
+            : full + Planner.spread(leadSessions - full.count, over: outside.isEmpty ? easy : outside)
         for day in leadDays { sessions[day] = adding(leadItems, of: lead, to: [], on: day) }
         var unplaced: [(Program.ID, [Prescription])] = []
         let others = allotted.filter { $0.id != lead && !$0.spec.items.isEmpty }
         for week in others where week.role != .accessory {
             let spec = week.spec
-            var candidates = Planner.spread(spec.sessions, over: off)
-            candidates += (off + outside).filter { !candidates.contains($0) }
+            // Care goes anywhere; light work tries light days first; the rest stays off them.
+            let first = week.role.isHealth ? off : spec.items.allSatisfy(isLight) ? easy + full : full
+            var candidates = Planner.spread(spec.sessions, over: first)
+            candidates += (first + outside).filter { !candidates.contains($0) }
             var placed = 0
             for day in candidates where placed < spec.sessions {
                 let current = sessions[day, default: []]
                 // Care always lands, over the session length if need be.
-                guard week.role.isHealth || length(of: current + runnable(spec.items, on: day).kept) <= limit
+                guard week.role.isHealth || length(of: current + runnable(spec.items, on: day).kept) <= limit(day)
                 else { continue }
                 sessions[day] = adding(spec.items, of: week.id, to: current, on: day)
                 placed += 1
@@ -85,7 +102,7 @@ struct Placement {
             unplaced += Array(repeating: (week.id, spec.items), count: spec.sessions - placed)
         }
         unplaced += addOns(others.filter { $0.role == .accessory }, into: &sessions, days: off + outside)
-        climbEveryWallDay(off, from: allotted, into: &sessions)
+        climbEveryWallDay(full, from: allotted, into: &sessions)
         for day in outside where sessions[day] == nil && !leadItems.isEmpty { sessions[day] = leadItems }
         return (
             sessions.keys.sorted().compactMap { day in sessions[day]!.isEmpty ? nil : (day, sessions[day]!) }, unplaced
@@ -119,16 +136,20 @@ struct Placement {
         }
         // Crag days only warm up, so add-ons there would never run.
         let trained = sessions.keys.sorted().filter { !crag.contains($0) }
-        let free = days.first { sessions[$0] == nil && !crag.contains($0) }
+        let free = days.filter { sessions[$0] == nil && !crag.contains($0) }
         var short: [Program.ID: [Prescription]] = [:]
         var left: [(Planner.ProgramWeek, Prescription)] = []
         for (week, item) in turns {
-            let roomiest = trained.sorted { length(of: sessions[$0]!) < length(of: sessions[$1]!) }
+            let byRoom = trained.sorted { length(of: sessions[$0]!) < length(of: sessions[$1]!) }
+            let roomiest =
+                isLight(item)
+                ? byRoom.filter(light.contains) + byRoom.filter { !light.contains($0) }
+                : byRoom.filter { !light.contains($0) }
             var placed = 0
             for day in roomiest where placed < week.spec.sessions {
                 guard let fit = runnable([item], on: day).kept.first,
                     !sessions[day]!.contains(where: { $0.exerciseID == fit.exerciseID }),
-                    length(of: sessions[day]! + [fit]) <= limit
+                    length(of: sessions[day]! + [fit]) <= limit(day)
                 else { continue }
                 sessions[day]!.append(fit)
                 placed += 1
@@ -140,8 +161,9 @@ struct Placement {
             }
         }
         for (week, item) in left {
-            if let free, let fit = runnable([item], on: free).kept.first,
-                length(of: sessions[free, default: []] + [fit]) <= limit
+            if let free = free.first(where: { isLight(item) || !light.contains($0) }),
+                let fit = runnable([item], on: free).kept.first,
+                length(of: sessions[free, default: []] + [fit]) <= limit(free)
             {
                 sessions[free, default: []].append(fit)
                 if week.spec.sessions == 1 { continue }

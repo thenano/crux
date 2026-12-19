@@ -14,6 +14,7 @@ public final class Onboarding: Identifiable {
 
     public static let placeChoices = ["Gym", "Home board", "Travel kit", "Crag"]
     public static let minuteChoices = [45, 60, 90, 120, 150, 180]
+    public static let lightMinuteChoices = [20, 30, 45, 60, 90]
     /// A new peak date starts this far out.
     static let defaultPeakWeeks = 12
     /// The earliest peak date offered.
@@ -47,6 +48,9 @@ public final class Onboarding: Identifiable {
     public var ageBand = AgeBand.adult
     public private(set) var days: Set<Weekday> = []
     public var minutes = 60
+    /// Training days for core, mobility and care only, and their length.
+    public private(set) var lightDays: Set<Weekday> = []
+    public var lightMinutes = Profile.defaultLightMinutes
     public var climbFirst = false
     public var detrained = false
     /// Period tracking: nil off; else whether on hormonal contraception.
@@ -109,6 +113,8 @@ public final class Onboarding: Identifiable {
         ageBand = setup.profile.ageBand
         days = setup.profile.days
         minutes = setup.profile.minutesPerSession
+        lightDays = setup.profile.light
+        lightMinutes = setup.profile.lightMinutes ?? Profile.defaultLightMinutes
         climbFirst = setup.order.first == .climbing
         peak = setup.peak
         places = setup.profile.locations.map(\.name)
@@ -281,8 +287,17 @@ public final class Onboarding: Identifiable {
 
     public func toggle(_ day: Weekday) {
         if days.remove(day) == nil { days.insert(day) }
+        lightDays.formIntersection(days)
         record(.onboardingAnswer)
     }
+
+    /// A training day goes light (core, mobility, care) or back to full.
+    public func toggle(light day: Weekday) {
+        if lightDays.remove(day) == nil { lightDays.insert(day) }
+        record(.onboardingAnswer)
+    }
+
+    public func choose(lightMinutes: Int) { answer { $0.lightMinutes = lightMinutes } }
 
     public func toggle(place: String) {
         if let k = places.firstIndex(of: place) {
@@ -342,6 +357,8 @@ public final class Onboarding: Identifiable {
         }
         profile.days = days
         profile.minutesPerSession = minutes
+        profile.lightDays = lightDays.intersection(days)
+        profile.lightMinutes = lightMinutes
         profile.locations = locations
         let place = saved?.locationID.flatMap { id in locations.first { $0.id == id } } ?? locations.first
         record(isEditing ? .planEdited : .onboardingFinished)

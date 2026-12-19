@@ -25,6 +25,10 @@ public struct Profile: Hashable, Codable, Sendable {
     /// Not training regularly in the last 3 months: the plan's first weeks start lighter (losses grow with time off:
     /// Bosquet 2013). Unset: training.
     public var detrained: Bool?
+    /// Training days that only take core, mobility and care (no climbing or finger work), at their own length. Unset:
+    /// none.
+    public var lightDays: Set<Weekday>?
+    public var lightMinutes: Int?
 
     public init(
         ageBand: AgeBand, experience: Experience, grades: [Grade], days: Set<Weekday>,
@@ -42,6 +46,17 @@ public struct Profile: Hashable, Codable, Sendable {
 }
 
 extension Profile {
+    /// A light day's length when none was picked.
+    public static let defaultLightMinutes = 30
+
+    /// Light days that are training days.
+    public var light: Set<Weekday> { (lightDays ?? []).intersection(days) }
+
+    /// How long `day`'s session may run.
+    public func minutes(on day: Weekday) -> Int {
+        light.contains(day) ? lightMinutes ?? Self.defaultLightMinutes : minutesPerSession
+    }
+
     public var fingerGate: FingerGate? {
         ageBand == .under18 ? .growing : experience == .new ? .newClimber : nil
     }

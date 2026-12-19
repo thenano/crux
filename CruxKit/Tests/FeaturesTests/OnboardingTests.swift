@@ -583,4 +583,32 @@ struct OnboardingTests {
         #expect(elbowCondition?.id == setup.conditions[0].id && elbowCondition?.side == .right)
         #expect(moved.conditions.allSatisfy { c in moved.goals.contains { $0.id == c.goalID } })
     }
+
+    @Test func lightDaysHaveTheirOwnLengthAndFollowTheTrainingDays() throws {
+        let o = onboarding()
+        o.pick(goal: fingers.id)
+        let view = OnboardingView(model: o, done: { _ in }, cancel: {})
+        o.toggle(.tuesday)
+        o.toggle(.wednesday)
+        o.toggle(light: .wednesday)
+        o.choose(lightMinutes: 45)
+        for page in [Onboarding.Page.days, .minutes] {
+            o.page = page
+            #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        }
+        o.toggle(place: "Gym")
+        let setup = o.finish(now: .now)
+        #expect(setup.profile.light == [.wednesday] && setup.profile.minutes(on: .wednesday) == 45)
+        #expect(setup.profile.minutes(on: .tuesday) == 60)
+        let edit = Onboarding(editing: setup, programs: [fingers], usage: usage)
+        #expect(edit.lightDays == [.wednesday] && edit.lightMinutes == 45)
+        o.toggle(light: .wednesday)
+        o.toggle(light: .tuesday)
+        o.toggle(.tuesday)
+        #expect(o.lightDays.isEmpty)
+        var plain = setup.profile
+        plain.lightMinutes = nil
+        #expect(plain.minutes(on: .wednesday) == Profile.defaultLightMinutes)
+    }
+
 }

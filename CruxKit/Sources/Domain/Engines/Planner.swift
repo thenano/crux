@@ -54,7 +54,8 @@ public struct Planner: Sendable {
     public func schedule(
         _ goals: [PlannedProgram], days: Set<Weekday>, minutesPerSession: Int, start: Date,
         conditions: Set<Region> = [], weeks: Int? = nil,
-        cragDays: Set<Weekday> = [], places: [Weekday: Set<Equipment>] = [:]
+        cragDays: Set<Weekday> = [], places: [Weekday: Set<Equipment>] = [:], light: Set<Weekday> = [],
+        lightMinutes: Int = Profile.defaultLightMinutes
     ) -> Schedule {
         let byRole = goals.enumerated().sorted { ($0.element.role, $0.offset) < ($1.element.role, $1.offset) }
         let (library, programs) = Self.merge(byRole.map(\.element))
@@ -77,8 +78,8 @@ public struct Planner: Sendable {
                 Tradeoff(week: index, programID: $0.program, items: $0.items, reason: .injury($0.region))
             }
             var placer = Placement(
-                library: library, timing: timing, limit: .seconds(minutesPerSession * 60), crag: cragDays,
-                places: places)
+                library: library, timing: timing, minutes: minutesPerSession, crag: cragDays, places: places,
+                light: light.subtracting(cragDays), lightMinutes: lightMinutes)
             let placed = placer.place(
                 allotted.kept, lead: lead.program.id, leadSessions: leadSpec.sessions, days: days.sorted())
             tradeoffs += placed.unplaced.map { Tradeoff(week: index, programID: $0.0, items: $0.1, reason: .time) }

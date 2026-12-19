@@ -115,9 +115,19 @@ public struct OnboardingView: View {
                     .font(.footnote).foregroundStyle(Palette.muted)
             }
         case .days:
-            ChoiceRow(
-                options: Weekday.allCases.map { ($0, $0.short) }, selected: model.days, columns: 4,
-                select: model.toggle)
+            VStack(alignment: .leading, spacing: Space.m) {
+                ChoiceRow(
+                    options: Weekday.allCases.map { ($0, $0.short) }, selected: model.days, columns: 4,
+                    select: model.toggle(_:))
+                if !model.days.isEmpty {
+                    Text("Light days").font(.headline).foregroundStyle(Palette.muted)
+                    ChoiceRow(
+                        options: model.days.sorted().map { ($0, $0.short) }, selected: model.lightDays,
+                        tint: Palette.rest, columns: 4, select: model.toggle(light:))
+                    Text("Core, mobility and care only: no climbing or finger work.")
+                        .font(.footnote).foregroundStyle(Palette.muted)
+                }
+            }
         case .minutes:
             VStack(alignment: .leading, spacing: Space.m) {
                 ChoiceRow(
@@ -128,6 +138,13 @@ public struct OnboardingView: View {
                 ChoiceRow(
                     options: [(false, "Strength first"), (true, "Climbing first")], selected: model.climbFirst,
                     columns: 2, select: model.choose(climbFirst:))
+                if !model.lightDays.isEmpty {
+                    Text("Light days").font(.headline).foregroundStyle(Palette.muted)
+                    ChoiceRow(
+                        options: Onboarding.lightMinuteChoices.map { ($0, Onboarding.label(minutes: $0)) },
+                        selected: model.lightMinutes, tint: Palette.rest, columns: 3,
+                        select: model.choose(lightMinutes:))
+                }
             }
         case .peak:
             VStack(alignment: .leading, spacing: Space.m) {

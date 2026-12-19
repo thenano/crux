@@ -92,6 +92,29 @@ struct PlannerTests {
         #expect(Equipment.implied(by: ["rope"]) == ["rope"])
     }
 
+    @Test func lightDaysTakeOnlyCoreMobilityAndCareAtTheirOwnLength() {
+        let hang = exercise("hang", regions: [.fingers])
+        let lead = program(
+            [phase("send", weeks: 1, sessions: 2, items: [item("hang")])], exercises: [hang])
+        let core = program([phase("plank", weeks: 1)], exercises: [exercise("plank")])
+        let pinch = exercise("pinch", regions: [.fingers])
+        let extra = program(
+            [phase("x", weeks: 1, items: [item("pinch"), item("bridge", sets: 40)])],
+            exercises: [pinch, exercise("bridge")])
+        let s = planner.schedule(
+            [
+                PlannedProgram(program: lead, role: .primary), PlannedProgram(program: core, role: .secondary),
+                PlannedProgram(program: extra, role: .accessory),
+            ], days: [.monday, .tuesday, .wednesday], minutesPerSession: 60, start: .distantPast,
+            light: [.tuesday], lightMinutes: 20)
+        #expect(s.plan.weeks[0].sessions.map(\.day) == [.monday, .tuesday, .wednesday])
+        #expect(ids(s) == [["hang", "pinch"], ["plank"], ["hang", "bridge"]])
+        let onlyLight = planner.schedule(
+            [PlannedProgram(program: lead, role: .primary)], days: [.monday], minutesPerSession: 60,
+            start: .distantPast, light: [.monday])
+        #expect(ids(onlyLight) == [["hang"]])
+    }
+
     @Test func aDayAtAWallAlwaysClimbs() {
         let wall = Exercise(
             id: "boulder", name: "boulder", regions: [.fingers], demand: .power, mode: .timed,
