@@ -75,7 +75,9 @@ public struct PlanView: View {
                             Button(action: select(stage: k)) { Self.tile(stage) }
                         }
                     }
+                    .scrollTargetLayout()
                 }
+                .scrollPosition(id: .constant(Self.shown(week)), anchor: .center)
                 header(week)
                 if let note {
                     Label(note, systemImage: "hand.raised").font(.subheadline).foregroundStyle(Palette.muted)
@@ -161,12 +163,18 @@ public struct PlanView: View {
         .padding(.horizontal, Space.m).padding(.vertical, Space.s)
         .frame(minWidth: 72, minHeight: Target.standard, alignment: .leading)
         .background(stage.shown ? Palette.surface2 : Palette.surface, in: RoundedRectangle(cornerRadius: Radius.s))
-        .overlay(
-            RoundedRectangle(cornerRadius: Radius.s).stroke(stage.current ? Palette.accent : .clear, lineWidth: 1.5)
-        )
+        .overlay(RoundedRectangle(cornerRadius: Radius.s).stroke(border(stage), lineWidth: 1.5))
         .accessibilityElement(children: .combine)
         .accessibilityValue(stage.current ? "Current" : "")
+        .accessibilityAddTraits(stage.shown ? .isSelected : [])
     }
+
+    /// The tile of the week on screen is outlined, in accent when it's also this week's.
+    static func border(_ stage: PlanWeek.Stage) -> Color {
+        stage.shown ? (stage.current ? Palette.accent : Palette.text) : .clear
+    }
+
+    static func shown(_ week: PlanWeek) -> Int? { week.stages.firstIndex(where: \.shown) }
 
     /// "Tue  Limit bouldering + max hangs, mobility  105m ›"; rest days ghosted.
     static func row(_ day: PlanWeek.Day) -> some View {

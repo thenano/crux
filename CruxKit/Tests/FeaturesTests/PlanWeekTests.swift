@@ -127,6 +127,11 @@ struct PlanWeekTests {
         #expect(stages.map(\.weeks) == [5, 1, 2, 1] && stages.map(\.current) == [true, false, false, false])
         #expect(stages.map(\.first) == [0, 5, 6, 8])
         #expect(stages.map(\.deloads) == [[4], [], [], []])
+        let shownWeek = PlanWeek(
+            plan: split, showing: 6, at: fifth, done: [], built: { _ in nil }, calendar: Self.calendar)!
+        #expect(PlanView.shown(shownWeek) == 2 && shownWeek.stages[2].shown && !shownWeek.stages[0].shown)
+        #expect(shownWeek.stages.map(PlanView.border) == [.clear, .clear, Palette.text, .clear])
+        #expect(stages.map(PlanView.border)[0] == Palette.accent)
         #expect(stages.map(PlanView.weeks) == ["wk 1–5 · deload 4", "wk 6", "wk 7–8", "wk 9"])
     }
 
