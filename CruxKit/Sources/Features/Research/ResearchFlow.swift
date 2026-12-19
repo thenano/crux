@@ -29,7 +29,6 @@ public final class ResearchFlow: Identifiable {
     /// Saves the Program and attaches it to the goal; false if it couldn't.
     let approved: (Goal, Program) async -> Bool
     public private(set) var stage = Stage.choose
-    public var pasted = ""
     var waiting: (any PastedResearch)?
 
     public init(
@@ -67,7 +66,6 @@ public final class ResearchFlow: Identifiable {
         consented = true
         await usage.record(.healthShared)
     }
-    public var canSubmit: Bool { !pasted.isEmpty }
 
     public func researchDirectly() async {
         guard let direct, mayShare else { return }
@@ -93,13 +91,7 @@ public final class ResearchFlow: Identifiable {
     }
 
     public func paste(_ strings: [String]) async {
-        pasted = strings.joined(separator: "\n")
-        await submit()
-    }
-
-    public func submit() async {
-        let reply = pasted
-        pasted = ""
+        let reply = strings.joined(separator: "\n")
         guard let waiting else {
             do {
                 let next = try await handoff.paste(reply)
@@ -135,7 +127,6 @@ public final class ResearchFlow: Identifiable {
     public func discard() async {
         if case .approve = stage { await usage.record(.researchDiscarded) }
         waiting = nil
-        pasted = ""
         stage = .choose
     }
 
