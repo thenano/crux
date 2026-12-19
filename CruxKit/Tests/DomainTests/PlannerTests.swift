@@ -126,6 +126,18 @@ struct PlannerTests {
             days: [.monday, .tuesday], minutesPerSession: 60, start: .distantPast,
             places: [.monday: ["bouldering-wall"], .tuesday: ["band"]])
         #expect(ids(s) == [["lift", "boulder"]])
+        let placement = Placement(
+            library: ["boulder": wall], timing: SessionTiming(), minutes: 60, crag: [], places: [.tuesday: ["band"]])
+        var sessions: [Weekday: [Prescription]] = [.tuesday: []]
+        placement.climbEveryWallDay(
+            [.monday, .tuesday],
+            from: [
+                Planner.ProgramWeek(
+                    PlannedProgram(program: climbs, role: .secondary),
+                    Planner.WeekSpec(name: "c", type: .base, deload: false, sessions: 1, items: [item("boulder")]))
+            ],
+            into: &sessions)
+        #expect(sessions == [.tuesday: []])
     }
 
     @Test func noProgramsIsEmpty() {
