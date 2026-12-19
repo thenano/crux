@@ -74,10 +74,12 @@ public final class TodayModel {
         self.usage = usage
         self.now = now
         self.calendar = calendar
-        (plan, library, title) = Self.schedule(setup, programs)
+        (plan, library, title) = Self.schedule(setup, programs, calendar: calendar)
     }
 
-    static func schedule(_ setup: Setup, _ programs: [Program]) -> (Plan, [Exercise.ID: Exercise], String) {
+    static func schedule(_ setup: Setup, _ programs: [Program], calendar: Calendar) -> (
+        Plan, [Exercise.ID: Exercise], String
+    ) {
         let planned = setup.planned.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
                 var program = Variety(start: setup.start, goal: goal.id).apply(
@@ -100,7 +102,7 @@ public final class TodayModel {
         var planner = Planner(makeID: UUID.init)
         planner.deloadOn =
             setup.profile.cycle?.deloadWeeks(
-                planStart: setup.start, weeks: setup.weeks ?? 52, calendar: Calendar(identifier: .gregorian)) ?? []
+                planStart: setup.start, weeks: setup.weeks ?? Setup.weekRange.upperBound, calendar: calendar) ?? []
         let schedule = planner.schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
             conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays)
@@ -114,33 +116,16 @@ public final class TodayModel {
     /// Keeps the change for the rest of the plan and rebuilds it.
     public func change(_ change: TodayPlan.Change) async {
         switch change {
-        case .swap(let swap):
-            setup.swaps[swap.slot] = swap.to
-            await usage.record(.exerciseSwapped)
-        case .remove(let slot):
-            setup.removed.insert(slot)
-            await usage.record(.exerciseRemoved)
-        case .restore(let slot):
-            setup.removed.remove(slot)
-            await usage.record(.exerciseRestored)
-        case .lacks(let item, let place):
-            setup.lacks(item, at: place)
-            await usage.record(.equipmentLacking)
-        case .placeOnce(let session, let place):
-            setup.sessionPlaces[session] = place
-            await usage.record(.locationChanged)
-        case .placeEvery(let day, let place):
-            setup.places[day] = place
-            await usage.record(.locationChanged)
-        case .placeMain(let place):
-            setup.use(place)
-            await usage.record(.locationChanged)
+        case .swap(let swap): await commit(.exerciseSwapped) { $0.swaps[swap.slot] = swap.to }
+        case .remove(let slot): await commit(.exerciseRemoved) { $0.removed.insert(slot) }
+        case .restore(let slot): await commit(.exerciseRestored) { $0.removed.remove(slot) }
+        case .lacks(let item, let place): await commit(.equipmentLacking) { $0.lacks(item, at: place) }
+        case .placeOnce(let session, let place): await commit(.locationChanged) { $0.sessionPlaces[session] = place }
+        case .placeEvery(let day, let place): await commit(.locationChanged) { $0.places[day] = place }
+        case .placeMain(let place): await commit(.locationChanged) { $0.use(place) }
         case .fit(let session, let fit):
-            setup.fits[session] = fit
-            await usage.record(fit == .trim ? .sessionTrimmed : .sessionKeptLong)
+            await commit(fit == .trim ? .sessionTrimmed : .sessionKeptLong) { $0.fits[session] = fit }
         }
-        (plan, library, title) = Self.schedule(setup, programs)
-        await save()
     }
 
     /// The plan has pain goals (rehab or care), whose exercises name the pain.
@@ -188,28 +173,22 @@ public final class TodayModel {
 
     /// Applies edits the user approved from plan feedback, as one save.
     public func apply(_ edits: [PlanEdit]) async {
-        for edit in edits { setup.apply(edit) }
-        (plan, library, title) = Self.schedule(setup, programs)
-        await usage.record(.feedbackApplied)
-        await save()
+        await commit(.feedbackApplied) { setup in edits.forEach { setup.apply($0) } }
     }
 
     /// Whether a chronic condition is flaring up (from a flare-up question) or still is (from a settled question).
     /// Flaring runs its care as rehab; settled lets it rest again.
     public func answer(_ condition: Condition.ID, flaring: Bool) async {
-        setup.answer(condition, flaring: flaring, now: now())
         flareUps.removeAll { $0.id == condition }
-        (plan, library, title) = Self.schedule(setup, programs)
-        await usage.record(flaring ? .flareUp : .notFlaring)
-        await save()
+        await commit(flaring ? .flareUp : .notFlaring) { [now] in $0.answer(condition, flaring: flaring, now: now()) }
     }
 
     /// The user answered a pain row: checking it (triage follows) or not now. Either way it stops asking until new pain.
     public func check(pain region: Region, dismissed: Bool) async {
-        setup.painChecked[region] = now()
         newPains.removeAll { $0 == region }
-        await usage.record(dismissed ? .painDismissed : .painChecked)
-        await save()
+        await commit(dismissed ? .painDismissed : .painChecked, reschedule: false) { [now] in
+            $0.painChecked[region] = now()
+        }
     }
 
     /// Opt-in period tracking is on.
@@ -227,106 +206,95 @@ public final class TodayModel {
 
     /// Her answer to the weak-stretch card; nil is "not now". Either way, not asked again this cycle.
     public func choose(_ choice: Cycle.Choice?) async {
-        setup.profile.cycle?.choice = choice
-        setup.profile.cycle?.weak = weakStretch
-        setup.profile.cycle?.asked = now()
-        reschedule()
         let event: UsageEvent =
             switch choice {
             case .deload: .cycleDeloadChosen
             case .ease: .cycleEaseApplied
             case nil: .cycleEaseDismissed
             }
-        await usage.record(event)
-        await save()
+        await commit(event) { [now, weakStretch] in
+            $0.profile.cycle?.choice = choice
+            $0.profile.cycle?.weak = weakStretch
+            $0.profile.cycle?.asked = now()
+        }
     }
 
     public func stopCycleChoice() async {
-        setup.profile.cycle?.choice = nil
-        setup.profile.cycle?.asked = now()
-        reschedule()
-        await usage.record(.cycleEaseStopped)
-        await save()
+        await commit(.cycleEaseStopped) { [now] in
+            $0.profile.cycle?.choice = nil
+            $0.profile.cycle?.asked = now()
+        }
     }
 
     func eased(_ date: Date) -> Bool { setup.profile.cycle?.eases(date, calendar: calendar) ?? false }
 
     /// The plan again after a change it depends on.
-    func reschedule() { (plan, library, title) = Self.schedule(setup, programs) }
+    func reschedule() { (plan, library, title) = Self.schedule(setup, programs, calendar: calendar) }
+
+    /// One user change: edit the setup, rebuild the plan unless it can't change, count the control, save (which
+    /// refreshes).
+    func commit(_ event: UsageEvent, reschedule: Bool = true, _ edit: (inout Setup) -> Void) async {
+        edit(&setup)
+        if reschedule { self.reschedule() }
+        await usage.record(event)
+        await save()
+    }
 
     public func periodStarted() async {
         guard tracksCycle, period == nil else { return }
-        setup.profile.cycle?.periods.append(Cycle.Period(start: now()))
-        reschedule()
-        await usage.record(.periodLogged)
-        await save()
+        await commit(.periodLogged) { [now] in $0.profile.cycle?.periods.append(Cycle.Period(start: now())) }
     }
 
     public func period(heavy: Bool) async {
         guard let cycle = setup.profile.cycle, period != nil else { return }
-        setup.profile.cycle?.periods[cycle.periods.count - 1].heavy = heavy
-        await usage.record(.periodHeavy)
-        await save()
+        await commit(.periodHeavy, reschedule: false) {
+            $0.profile.cycle?.periods[cycle.periods.count - 1].heavy = heavy
+        }
     }
 
     public func undoPeriod() async {
         guard period != nil else { return }
-        setup.profile.cycle?.periods.removeLast()
-        reschedule()
-        await usage.record(.periodUndone)
-        await save()
+        await commit(.periodUndone) { _ = $0.profile.cycle?.periods.removeLast() }
     }
 
     /// The user read the clinician flags; they show again only for a new reason.
     public func answerCycleFlags() async {
-        setup.profile.cycle?.answered = now()
-        await usage.record(.cycleFlagAnswered)
-        await save()
+        await commit(.cycleFlagAnswered, reschedule: false) { [now] in $0.profile.cycle?.answered = now() }
     }
 
     public func followUp(_ condition: Condition.ID, _ trend: Trend) async {
-        setup.followUp(condition, trend, now: now())
-        await usage.record(.rehabFollowUp)
-        await save()
-        await refresh()
+        await commit(.rehabFollowUp, reschedule: false) { [now] in $0.followUp(condition, trend, now: now()) }
     }
 
     /// A phase suggestion: applied moves the phase and rebuilds the plan; not now waits for the next session.
     public func answer(_ suggestion: RehabSuggestion, apply: Bool) async {
-        setup.answer(suggestion.condition.id, suggestion.advice, apply: apply, now: now())
         rehab.removeAll { $0.id == suggestion.id }
-        (plan, library, title) = Self.schedule(setup, programs)
         let event: UsageEvent =
             !apply || suggestion.advice == .clinician
             ? .rehabDismissed : suggestion.advice == .advance ? .rehabAdvanced : .rehabSteppedBack
-        await usage.record(event)
-        await save()
-        today = build(skipping: done)
+        await commit(event) { [now] in $0.answer(suggestion.condition.id, suggestion.advice, apply: apply, now: now()) }
     }
 
     /// "How do you feel?" for today's session: weak lightens it; any answer is logged with the session.
     public func ready(_ readiness: Readiness) async {
         guard let id = today?.sessionID else { return }
-        setup.readiness[id] = readiness
-        today = build(skipping: done)
         let event: UsageEvent =
             switch readiness {
             case .weak: .readinessWeak
             case .normal: .readinessNormal
             case .strong: .readinessStrong
             }
-        await usage.record(event)
-        await save()
+        await commit(event, reschedule: false) { $0.readiness[id] = readiness }
     }
 
     /// The volume suggestion, applied or not now; either way only later answers count.
     public func answerVolume(apply: Bool) async {
-        if apply, let volume { setup.apply(volume) }
-        setup.volumeAsked = now()
+        let edit = apply ? volume : nil
         volume = nil
-        (plan, library, title) = Self.schedule(setup, programs)
-        await usage.record(apply ? .volumeApplied : .volumeDismissed)
-        await save()
+        await commit(apply ? .volumeApplied : .volumeDismissed) { [now] in
+            if let edit { $0.apply(edit) }
+            $0.volumeAsked = now()
+        }
     }
 
     /// After time off, the first `rampWeeks` train as a weak day would (⅔ sets, RPE −1 on hard work). Length is our
@@ -401,7 +369,7 @@ public final class TodayModel {
         if let cycle = setup.profile.cycle, cycle.choice != nil, cycle.weak != weakStretch {
             setup.profile.cycle?.weak = weakStretch
             reschedule()
-            try? await store.save(setup)
+            try? await store.save(setup)  // not `save()`: that refreshes, and this is the refresh
         }
         followUps = setup.followUpsDue(in: all, exercises: library, now: now())
         rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
