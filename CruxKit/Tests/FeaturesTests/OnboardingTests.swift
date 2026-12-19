@@ -66,6 +66,17 @@ struct OnboardingTests {
         #expect(await usage.events.contains(.onboardingGoal))
     }
 
+    @Test func timeOffIsAskedAndKept() {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.endurance)
+        o.page = .you
+        _ = ImageRenderer(content: OnboardingView(model: o) { _ in }.frame(width: 390, height: 844)).cgImage
+        o.choose(detrained: true)
+        let s = o.finish(now: .now)
+        #expect(s.profile.detrained == true)
+        #expect(Onboarding(editing: s, programs: Self.seeds, usage: usage).detrained)
+    }
+
     @Test func aPainRowOpensThePainPageOnItsArea() throws {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)

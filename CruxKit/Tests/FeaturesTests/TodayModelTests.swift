@@ -726,6 +726,35 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
     }
 
+    @Test func afterTimeOffTheFirstWeeksStartLighter() {
+        var s = setup()
+        s.profile.detrained = true
+        let plan = TodayModel.schedule(s, [Self.program]).0
+        #expect(plan.weeks[0].sessions[0].items.map(\.sets) == [1, 1])
+        #expect(plan.weeks[0].sessions[0].items[0].targetRPE == RPE(7))
+        var long = Self.program
+        long.phases[0].weeks = 5
+        let ramped = TodayModel.schedule(s, [long]).0
+        #expect(ramped.weeks[2].sessions[0].items[0].sets == 1 && ramped.weeks[4].sessions[0].items[0].sets == 2)
+    }
+
+    @Test func aSpikeOnTheWeekOffersASetLess() async {
+        let m = await model(setup())
+        for k in 1...4 {
+            await logs.save(
+                SessionLog(
+                    id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(Double(-k * 7) * 86_400),
+                    sets: [SetLog(exerciseID: "hang", load: .edge(mm: 20, kg: 0), dose: .reps(1))]))
+        }
+        await m.refresh()
+        #expect(m.spikes == [.fingers, .pull] && m.volume == .sets(-1))
+        #expect(TodayView.why(-1, m).contains("finger"))
+        _ = render(m)
+        await m.answerVolume(apply: false)
+        await m.refresh()
+        #expect(m.spikes.isEmpty && m.volume == nil)
+    }
+
     @Test func wantingMoreTwiceOffersASetMore() async {
         var s = setup()
         s.sets = -1

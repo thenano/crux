@@ -97,6 +97,10 @@ public struct OnboardingView: View {
                 ChoiceRow(
                     options: AgeBand.allCases.map { ($0, Self.label($0)) }, selected: model.ageBand, columns: 4,
                     select: model.choose)
+                Text("Trained regularly in the last 3 months?").font(.headline).foregroundStyle(Palette.muted)
+                ChoiceRow(
+                    options: [(false, "Yes"), (true, "No")], selected: model.detrained, columns: 2,
+                    select: model.choose(detrained:))
             }
         case .days:
             ChoiceRow(

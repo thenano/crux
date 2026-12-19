@@ -21,6 +21,9 @@ public struct Profile: Hashable, Codable, Sendable {
     public var locations: [Location]
     public var weightKg: Double?
     public var tracksCycle: Bool
+    /// Not training regularly in the last 3 months: the plan's first weeks start lighter (losses grow with time off:
+    /// Bosquet 2013). Unset: training.
+    public var detrained: Bool?
 
     public init(
         ageBand: AgeBand, experience: Experience, grades: [Grade], days: Set<Weekday>,

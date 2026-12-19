@@ -42,6 +42,8 @@ public final class TodayModel {
     public private(set) var rehab: [RehabSuggestion] = []
     /// A set more or less, from two matching post-session amount answers.
     public private(set) var volume: PlanEdit?
+    /// Regions this week spikes on, when that's why `volume` offers a set less.
+    public private(set) var spikes: [Region] = []
     /// Chronic conditions flaring up, until the user says they've settled.
     public var flaring: [Condition] { setup.conditions.filter { $0.chronic && $0.flaring } }
     /// The Plan tab's opened day of the week on screen, and its session as built for the current location.
@@ -96,7 +98,11 @@ public final class TodayModel {
         let schedule = Planner(makeID: UUID.init).schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
             conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays)
-        return (schedule.plan.keyed(), schedule.library, title)
+        var plan = schedule.plan
+        if setup.profile.detrained == true {
+            plan = Self.rampIn(plan, library: schedule.library)
+        }
+        return (plan.keyed(), schedule.library, title)
     }
 
     /// Keeps the change for the rest of the plan and rebuilds it.
@@ -244,6 +250,25 @@ public final class TodayModel {
         await save()
     }
 
+    /// After time off, the first `rampWeeks` train as a weak day would (⅔ sets, RPE −1 on hard work). Length is our
+    /// assumption; that capacity drops with time off is not (Bosquet 2013).
+    static let rampWeeks = 3
+
+    static func rampIn(_ plan: Plan, library: [Exercise.ID: Exercise]) -> Plan {
+        var plan = plan
+        var left = rampWeeks
+        for b in plan.blocks.indices {
+            for w in plan.blocks[b].weeks.indices where left > 0 {
+                left -= 1
+                for s in plan.blocks[b].weeks[w].sessions.indices {
+                    plan.blocks[b].weeks[w].sessions[s].items = Readiness.weak.adjust(
+                        plan.blocks[b].weeks[w].sessions[s].items, library: library)
+                }
+            }
+        }
+        return plan
+    }
+
     /// Isolated finger work, when the profile holds it back; else nothing.
     static func gate(_ setup: Setup) -> Specification<Exercise> {
         setup.profile.fingerGate == nil ? Specification { _ in false } : .isolatesFingers
@@ -295,6 +320,14 @@ public final class TodayModel {
         followUps = setup.followUpsDue(in: all, exercises: library, now: now())
         rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
+        spikes = []
+        if volume == nil, setup.sets > -VolumeRule.limit, let at = plan.position(at: now(), calendar: calendar) {
+            let start = calendar.date(byAdding: .day, value: at.index * 7, to: calendar.startOfDay(for: plan.start))!
+            if setup.volumeAsked < start {
+                spikes = RegionBudget().spikes(plan.weeks[at.index], logs: all, library: library, start: start)
+                volume = spikes.isEmpty ? nil : .sets(setup.sets - 1)
+            }
+        }
         today = build(skipping: done)
         showWeek()
         dayPlan = openDay.flatMap(dayPlan(for:))

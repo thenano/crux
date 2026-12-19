@@ -44,6 +44,7 @@ public final class Onboarding {
     public private(set) var days: Set<Weekday> = []
     public var minutes = 60
     public var climbFirst = false
+    public var detrained = false
     /// The date to peak by, if any; it sets the plan's length.
     public private(set) var peak: Date?
     /// In the order picked; the first is where sessions are built for.
@@ -91,6 +92,7 @@ public final class Onboarding {
         typedSides = secondary.map(\.text).filter { text in !SideGoal.allCases.contains { $0.seed == text } }
         ailments = setup.ailments
         experience = setup.profile.experience
+        detrained = setup.profile.detrained ?? false
         ageBand = setup.profile.ageBand
         days = setup.profile.days
         minutes = setup.profile.minutesPerSession
@@ -223,6 +225,7 @@ public final class Onboarding {
     public func choose(_ ageBand: AgeBand) { self.ageBand = ageBand }
     public func choose(minutes: Int) { self.minutes = minutes }
     public func choose(climbFirst: Bool) { self.climbFirst = climbFirst }
+    public func choose(detrained: Bool) { self.detrained = detrained }
 
     /// A peak date starts 12 weeks out.
     public func choose(peaking: Bool) {
@@ -288,6 +291,7 @@ public final class Onboarding {
                 locations: locations)
         profile.ageBand = ageBand
         profile.experience = experience
+        profile.detrained = detrained
         profile.days = days
         profile.minutesPerSession = minutes
         profile.locations = locations

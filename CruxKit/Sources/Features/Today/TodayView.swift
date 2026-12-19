@@ -95,7 +95,7 @@ public struct TodayView: View {
     @ViewBuilder var researchRows: some View {
         if case .sets(let n) = model.volume {
             VStack(alignment: .leading, spacing: Space.s) {
-                Text(n < model.setup.sets ? "Two sessions felt like too much." : "Two sessions left you wanting more.")
+                Text(Self.why(n, model))
                     .foregroundStyle(Palette.muted)
                 Text(FeedbackFlow.sets(n)).foregroundStyle(Palette.text)
                 HStack(spacing: Space.s) {
@@ -228,6 +228,13 @@ public struct TodayView: View {
 
     func rehab(_ suggestion: RehabSuggestion, apply: Bool) -> () -> Void {
         { Task { await model.answer(suggestion, apply: apply) } }
+    }
+
+    static func why(_ n: Int, _ model: TodayModel) -> String {
+        if let region = model.spikes.first {
+            return "This week has a lot more \(TodayModel.area(region).lowercased()) work than your last few weeks."
+        }
+        return n < model.setup.sets ? "Two sessions felt like too much." : "Two sessions left you wanting more."
     }
 
     func volume(apply: Bool) -> () -> Void {
