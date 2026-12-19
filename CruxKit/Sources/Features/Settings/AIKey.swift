@@ -1,7 +1,6 @@
 import Domain
 import Foundation
 import Observation
-import Platform
 
 /// The AI provider step (Settings): an Anthropic key, kept only in this phone's Keychain, lets research run in the app.
 /// Without one, research goes through the Claude app. The key is never shown again once saved.

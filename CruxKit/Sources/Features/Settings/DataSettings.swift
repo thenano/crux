@@ -1,7 +1,6 @@
 import Domain
 import Foundation
 import Observation
-import Platform
 
 /// Everything the app stores, as one JSON file the user shares themselves.
 public struct Export: Codable, Sendable {
