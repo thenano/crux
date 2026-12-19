@@ -35,20 +35,18 @@ public struct Schedule: Hashable, Sendable {
     public let library: [Exercise.ID: Exercise]
 }
 
-/// Lays any number of Programs onto the user's week by goal role. The primary (else highest role) sets blocks and
-/// deloads; the rest follow its deloads. Same movements merge across Programs, the higher role's dose winning. Each
+/// Lays any number of Programs onto the user's week by goal role. The primary (else highest role) sets the blocks; all
+/// Programs share one 3:1 deload grid (`deloadOn` can shift a deload a week). Same movements merge across Programs, the higher role's dose winning. Each
 /// region has a weekly hard-set limit shared by all Programs. What doesn't fit comes back as `tradeoffs`.
 public struct Planner: Sendable {
-    public var deloadEvery: Int
+    /// Hard weeks between shared deloads.
+    public static let deloadEvery = 3
     /// Plan weeks a deload should land on when it can: one hard week early or late (her weak stretch, `Cycle`).
     public var deloadOn: Set<Int> = []
     public var timing: SessionTiming
     let makeID: @Sendable () -> UUID
 
-    public init(
-        deloadEvery: Int = 3, timing: SessionTiming = SessionTiming(), makeID: @escaping @Sendable () -> UUID
-    ) {
-        self.deloadEvery = deloadEvery
+    public init(timing: SessionTiming = SessionTiming(), makeID: @escaping @Sendable () -> UUID) {
         self.timing = timing
         self.makeID = makeID
     }
@@ -62,7 +60,7 @@ public struct Planner: Sendable {
         let (library, programs) = Self.merge(byRole.map(\.element))
         guard let lead = programs.first(where: { $0.role == .primary }) ?? programs.min(by: { $0.role < $1.role })
         else { return Schedule(plan: Plan(start: start, blocks: []), tradeoffs: [], library: [:]) }
-        let slots = primaryWeeks(weeks.map { fitted(lead.program, to: $0) } ?? lead.program)
+        let slots = leadWeeks(weeks.map { fitted(lead.program, to: $0) } ?? lead.program)
 
         var tradeoffs: [Tradeoff] = []
         var built: [Week] = []
@@ -273,8 +271,8 @@ public struct Planner: Sendable {
         }
         var best = p
         for _ in 0..<(2 * weeks) {
-            let diff = weeks - primaryWeeks(p).count
-            if abs(diff) < abs(weeks - primaryWeeks(best).count) { best = p }
+            let diff = weeks - leadWeeks(p).count
+            if abs(diff) < abs(weeks - leadWeeks(best).count) { best = p }
             guard diff != 0,
                 let k = hard.filter({ diff > 0 || p.phases[$0].weeks > 1 }).max(by: {
                     p.phases[$0].weeks < p.phases[$1].weeks
@@ -287,23 +285,23 @@ public struct Planner: Sendable {
 
     /// A plan week: what the lead Program does, and which of its weeks (`step`) every Program is on. A shared
     /// deload repeats the step before it, lighter, so every Program pauses rather than losing a week.
-    struct Slot {
+    struct GridWeek {
         var spec: WeekSpec
         var step: Int
     }
 
     /// The lead's weeks on the shared grid: a deload after every `deloadEvery` hard weeks, for all Programs.
-    func primaryWeeks(_ program: Program) -> [Slot] {
-        var result: [Slot] = []
+    func leadWeeks(_ program: Program) -> [GridWeek] {
+        var result: [GridWeek] = []
         var hard = 0
         for (step, week) in Self.weeks(of: program).enumerated() {
-            if week.deload {
+            if week.deload {  // only a Program's final deload or taper is left (`weeks(of:)`)
                 hard = 0
             } else if due(hard: hard, at: result.count), let last = result.last {
-                result.append(Slot(spec: Self.deload(of: last.spec), step: last.step))
+                result.append(GridWeek(spec: Self.deload(of: last.spec), step: last.step))
                 hard = 0
             }
-            result.append(Slot(spec: week, step: step))
+            result.append(GridWeek(spec: week, step: step))
             hard += week.deload ? 0 : 1
         }
         return result
@@ -311,9 +309,9 @@ public struct Planner: Sendable {
 
     /// Every `deloadEvery` hard weeks; with `deloadOn`, one early to land on it, or one late when the next week is it.
     func due(hard: Int, at index: Int) -> Bool {
-        guard !deloadOn.isEmpty else { return hard == deloadEvery }
-        if deloadOn.contains(index) { return hard >= deloadEvery - 1 }
-        return hard == deloadEvery + 1 || (hard == deloadEvery && !deloadOn.contains(index + 1))
+        guard !deloadOn.isEmpty else { return hard == Self.deloadEvery }
+        if deloadOn.contains(index) { return hard >= Self.deloadEvery - 1 }
+        return hard == Self.deloadEvery + 1 || (hard == Self.deloadEvery && !deloadOn.contains(index + 1))
     }
 
     /// A Program's weeks in order. Its own deloads give way to the shared grid (one rhythm across Programs, and one

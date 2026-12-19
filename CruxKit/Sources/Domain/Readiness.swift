@@ -11,7 +11,7 @@ public enum Readiness: String, CaseIterable, Codable, Sendable {
     public func adjust(_ items: [Prescription], library: [Exercise.ID: Exercise]) -> [Prescription] {
         guard self == .weak else { return items }
         return items.map { item in
-            guard let demand = library[item.exerciseID]?.demand, ![.rehab, .mobility].contains(demand) else {
+            guard let demand = library[item.exerciseID]?.demand, !demand.isTissueDosed else {
                 return item
             }
             var item = item

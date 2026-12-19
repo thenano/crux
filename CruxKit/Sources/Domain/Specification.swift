@@ -14,13 +14,6 @@ public struct Specification<Candidate>: Sendable {
         Self { lhs.isSatisfied(by: $0) && rhs.isSatisfied(by: $0) }
     }
 
-    public static func || (lhs: Self, rhs: Self) -> Self {
-        Self { lhs.isSatisfied(by: $0) || rhs.isSatisfied(by: $0) }
-    }
-
-    public static prefix func ! (spec: Self) -> Self {
-        Self { !spec.isSatisfied(by: $0) }
-    }
 }
 
 extension Specification where Candidate == Exercise {
@@ -30,7 +23,7 @@ extension Specification where Candidate == Exercise {
     public static var isolatesFingers: Self {
         let tools: Set<Equipment> = ["hangboard", "portable-hangboard", "lifting-edge", "campus-board", "campus-rung"]
         return Self { exercise in
-            exercise.regions.contains(.fingers) && [.strength, .power, .neural, .hypertrophy].contains(exercise.demand)
+            exercise.regions.contains(.fingers) && exercise.demand.isIntense
                 && exercise.variants.contains { !$0.equipment.isDisjoint(with: tools) }
         }
     }
@@ -40,17 +33,9 @@ extension Specification where Candidate == Exercise {
         Self { $0.variant(with: equipment) != nil }
     }
 
-    public static func loads(_ region: Region) -> Self {
-        Self { $0.regions.contains(region) }
-    }
-
-    public static func demand(_ demand: Demand) -> Self {
-        Self { $0.demand == demand }
-    }
-
     /// Loads no injured region, unless it is rehab or mobility work. Doesn't rely on the model's contraindications.
     public static func spares(_ injured: Set<Region>) -> Self {
-        Self { $0.regions.isDisjoint(with: injured) || $0.demand == .rehab || $0.demand == .mobility }
+        Self { $0.regions.isDisjoint(with: injured) || $0.demand.isTissueDosed }
     }
 
     /// Not contraindicated by any of these injured regions.

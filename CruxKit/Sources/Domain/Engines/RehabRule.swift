@@ -54,7 +54,7 @@ public struct RehabRule: Sendable {
         case .tendon:
             if recentWorse >= 3 { return .clinician }
             if last >= 6 || worseTwice { return condition.phase > .acute ? .stepBack : .clinician }
-            guard clean, recent.allSatisfy({ $0 <= 3 }),
+            guard clean, recent.allSatisfy({ $0 <= Pain.okLine }),
                 followUps.contains(.better) || recent.allSatisfy({ $0 <= 2 })
             else { return nil }
         case .pulley:

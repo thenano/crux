@@ -63,19 +63,13 @@ struct SpecificationTests {
         #expect(all.filter(.available(with: ["hangboard", "mat"])).count == 2)
     }
 
-    @Test func loadsAndDemand() {
-        #expect(all.filter(.loads(.core)).map(\.id) == ["push-up"])
-        #expect(all.filter(.demand(.neural)).map(\.id) == ["max-hang"])
-    }
-
     @Test func safeDropsContraindicated() {
         #expect(all.filter(.safe(with: [.fingers])).map(\.id) == ["push-up"])
         #expect(all.filter(.safe(with: [.legs])).count == 2)
     }
 
     @Test func composes() {
-        #expect(all.filter(.loads(.fingers) && .demand(.strength)).isEmpty)
-        #expect(all.filter(.loads(.fingers) || .loads(.push)).count == 2)
-        #expect(all.filter(!.loads(.fingers)).map(\.id) == ["push-up"])
+        #expect(all.filter(.safe(with: [.fingers]) && .available(with: [])).map(\.id) == ["push-up"])
+        #expect(all.filter(.safe(with: []) && .available(with: [])).count == 1)
     }
 }

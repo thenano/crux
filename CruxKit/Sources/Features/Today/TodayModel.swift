@@ -222,8 +222,7 @@ public final class TodayModel {
     public private(set) var strongStretch: Stretch?
     /// Offer a choice for her weak stretch: once per period, until she picks one.
     public var cycleSuggested: Bool {
-        guard weakStretch != nil, let cycle = setup.profile.cycle, cycle.choice == nil else { return false }
-        return cycle.asked < cycle.periods.last!.start
+        setup.profile.cycle?.suggests(weak: weakStretch) ?? false
     }
 
     /// Her answer to the weak-stretch card; nil is "not now". Either way, not asked again this cycle.
@@ -411,7 +410,8 @@ public final class TodayModel {
         if volume == nil, setup.sets > -VolumeRule.limit, let at = plan.position(at: now(), calendar: calendar) {
             let start = calendar.date(byAdding: .day, value: at.index * 7, to: calendar.startOfDay(for: plan.start))!
             if setup.volumeAsked < start {
-                spikes = RegionBudget().spikes(plan.weeks[at.index], logs: all, library: library, start: start)
+                spikes = RegionBudget().spikes(
+                    plan.weeks[at.index], logs: all, library: library, start: start, calendar: calendar)
                 volume = spikes.isEmpty ? nil : .sets(setup.sets - 1)
             }
         }

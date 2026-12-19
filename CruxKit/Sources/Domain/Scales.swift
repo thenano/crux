@@ -19,7 +19,8 @@ public struct Pain: Hashable, Comparable, Codable, Sendable {
     }
 
     /// Pain rule: ≤ 3/10 is OK to train through (if settled next morning).
-    public var isAcceptable: Bool { value <= 3 }
+    public static let okLine = 3
+    public var isAcceptable: Bool { value <= Self.okLine }
 
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
 }

@@ -3,6 +3,11 @@ import Foundation
 /// What a set mainly trains. `neural` work goes first in a session and pairs only with mobility or antagonists.
 public enum Demand: String, CaseIterable, Codable, Sendable {
     case neural, strength, power, endurance, hypertrophy, mobility, rehab
+
+    /// Full hard sets for load budgets, and what a weak day or the finger gate lightens.
+    public var isIntense: Bool { [.neural, .strength, .power, .hypertrophy].contains(self) }
+    /// Dosed for the tissue, not the day: readiness and load rules leave it alone.
+    public var isTissueDosed: Bool { [.rehab, .mobility].contains(self) }
 }
 
 /// Timed steps run an interval timer; reps steps show a target and wait for one tap.

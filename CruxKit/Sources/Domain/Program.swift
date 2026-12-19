@@ -22,7 +22,7 @@ public struct ProgramPhase: Hashable, Codable, Sendable {
     public var items: [Prescription]
     /// When to move on ("pain ≤ 2/10 at full load").
     public var exitCriteria: String?
-    /// The Program's own deload; the Planner then won't add one before it.
+    /// A recovery week. Mid-Program ones give way to the Planner's shared grid; a final deload or taper stays.
     public var deload: Bool
 
     public init(

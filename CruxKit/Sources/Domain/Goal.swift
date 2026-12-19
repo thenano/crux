@@ -2,6 +2,9 @@ import Foundation
 
 /// How a goal competes for time and load. Lower raw value wins: rehab first, accessory last.
 public enum GoalRole: Int, CaseIterable, Codable, Comparable, Sendable {
+    /// Rehab and maintenance: pain and health goals, kept from AI unless shared.
+    public var isHealth: Bool { [.rehab, .maintenance].contains(self) }
+
     /// Pain-guided; claims time and load first and its exercise wins over the same movement elsewhere.
     case rehab
     /// Sets the blocks and deloads.

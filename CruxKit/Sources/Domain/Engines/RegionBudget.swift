@@ -27,24 +27,26 @@ public struct RegionBudget: Hashable, Sendable {
     }
 
     public static func weight(_ demand: Demand) -> Double {
-        switch demand {
-        case .neural, .strength, .power, .hypertrophy: 1
-        case .endurance, .rehab: 0.5
-        case .mobility: 0
-        }
+        demand.isIntense ? 1 : demand == .mobility ? 0 : 0.5
     }
 
     /// Regions where `week` plans over `spike` times the weekly hard sets logged in the 4 weeks before `start` (2+ weeks
     /// of history needed). Spikes, not totals, are what the evidence warns about; the 30% is our assumption from Nielsen
     /// 2014 (novice runners, not significant). See design/load-research.md.
     public static let spike = 1.3
+    /// Logs compared against: the 4 weeks before, needing at least 2 of them.
+    static let historyDays = 28
+    static let minHistoryDays = 14
 
     public func spikes(
-        _ week: Week, logs: [SessionLog], library: [Exercise.ID: Exercise], start: Date
+        _ week: Week, logs: [SessionLog], library: [Exercise.ID: Exercise], start: Date, calendar: Calendar
     ) -> [Region] {
-        let window = logs.filter { $0.date < start && $0.date >= start.addingTimeInterval(-28 * 86_400) }
-        guard let first = window.map(\.date).min(), start.timeIntervalSince(first) >= 14 * 86_400 else { return [] }
-        let weeks = min(4, (start.timeIntervalSince(first) / (7 * 86_400)).rounded(.up))
+        let from = calendar.adding(days: -Self.historyDays, to: start)
+        let window = logs.filter { $0.date < start && $0.date >= from }
+        guard let first = window.map(\.date).min() else { return [] }
+        let days = calendar.days(from: first, to: start)
+        guard days >= Self.minHistoryDays else { return [] }
+        let weeks = (Double(days) / 7).rounded(.up)
         var logged: [Region: Double] = [:]
         for set in window.flatMap(\.sets) where !set.skipped {
             guard let exercise = library[set.exerciseID] else { continue }

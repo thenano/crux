@@ -5,6 +5,11 @@ import Testing
 
 struct LoadSpikeTests {
     let start = Date(timeIntervalSinceReferenceDate: 100 * 86_400)
+    let calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = .gmt
+        return c
+    }()
     let library = [
         "hang": Exercise(id: "hang", name: "Hang", regions: [.fingers], demand: .strength, mode: .timed),
         "stretch": Exercise(id: "stretch", name: "Stretch", regions: [.hips], demand: .mobility, mode: .timed),
@@ -36,12 +41,18 @@ struct LoadSpikeTests {
 
     @Test func flagsRegionsPlannedWellAboveRecentLoad() {
         let budget = RegionBudget()
-        #expect(budget.spikes(week(10), logs: logs(weeks: 1, setsPerWeek: 2), library: library, start: start).isEmpty)
-        let history = logs(weeks: 4, setsPerWeek: 10)
-        #expect(budget.spikes(week(13), logs: history, library: library, start: start).isEmpty)
-        #expect(budget.spikes(week(14), logs: history, library: library, start: start) == [.fingers])
         #expect(
-            budget.spikes(week(14), logs: logs(weeks: 2, setsPerWeek: 10), library: library, start: start) == [.fingers]
+            budget.spikes(
+                week(10), logs: logs(weeks: 1, setsPerWeek: 2), library: library, start: start, calendar: calendar
+            ).isEmpty)
+        let history = logs(weeks: 4, setsPerWeek: 10)
+        #expect(budget.spikes(week(13), logs: history, library: library, start: start, calendar: calendar).isEmpty)
+        #expect(
+            budget.spikes(week(14), logs: history, library: library, start: start, calendar: calendar) == [.fingers])
+        #expect(
+            budget.spikes(
+                week(14), logs: logs(weeks: 2, setsPerWeek: 10), library: library, start: start, calendar: calendar)
+                == [.fingers]
         )
         #expect(RegionBudget.weight(.mobility) == 0 && RegionBudget.weight(.rehab) == 0.5)
     }

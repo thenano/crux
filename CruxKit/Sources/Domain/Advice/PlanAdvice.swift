@@ -1,19 +1,5 @@
 import Foundation
 
-/// A change the AI proposes. Untrusted: `PlanAdvice.decode` keeps only what `PlanContext` allows, and the user applies.
-public enum PlanEdit: Hashable, Sendable {
-    case remove(slot: Exercise.ID)
-    case swap(slot: Exercise.ID, to: Exercise.ID)
-    case minutes(Int)
-    case days(Set<Weekday>)
-    case order([SessionPart])
-    case lacks(Equipment)
-    /// Every such weekday trains at the named place.
-    case place(Weekday, String)
-    /// Sets added to (or taken from) every exercise outside rehab; absolute, within ±`VolumeRule.limit`.
-    case sets(Int)
-}
-
 /// What the AI may change: the plan's slots outside rehab, with their alternatives; lengths; the place's equipment.
 public struct PlanContext: Sendable {
     public struct Slot: Sendable {
@@ -65,6 +51,13 @@ public struct PlanContext: Sendable {
     }
 
     /// The safety gate: an edit survives only if it names what the user could pick by hand.
+    /// The allowed edits, each once, in order.
+    public func gate(_ edits: [PlanEdit]) -> [PlanEdit] {
+        edits.reduce(into: []) { kept, edit in
+            if allows(edit) && !kept.contains(edit) { kept.append(edit) }
+        }
+    }
+
     public func allows(_ edit: PlanEdit) -> Bool {
         switch edit {
         case .remove(let slot): slots.contains { $0.id == slot }
@@ -83,6 +76,9 @@ public struct PlanContext: Sendable {
 public struct PlanAdvice: Equatable, Sendable {
     public static let maxEdits = 10
     public static let maxCharacters = 20_000
+    /// Notes kept from "unsupported", and their length.
+    static let maxNotes = 5
+    static let maxNoteLength = 200
 
     public let edits: [PlanEdit]
     public let rejected: Int
@@ -116,9 +112,8 @@ public struct PlanAdvice: Equatable, Sendable {
             let raw = try? JSONDecoder().decode(Raw.self, from: Data(text[start...end].utf8))
         else { throw .unreadable }
         let parsed = raw.edits.prefix(maxEdits).map(edit)
-        var kept: [PlanEdit] = []
-        for case let edit? in parsed where context.allows(edit) && !kept.contains(edit) { kept.append(edit) }
-        let notes = (raw.unsupported ?? []).prefix(5).map { String($0.prefix(200)) }
+        let kept = context.gate(parsed.compactMap(\.self))
+        let notes = (raw.unsupported ?? []).prefix(maxNotes).map { String($0.prefix(maxNoteLength)) }
         return PlanAdvice(edits: kept, rejected: raw.edits.count - kept.count, unsupported: notes)
     }
 
@@ -183,21 +178,35 @@ public struct PlanAdvice: Equatable, Sendable {
     }
 }
 
-extension Setup {
-    /// Applies an edit that passed the gate.
-    public mutating func apply(_ edit: PlanEdit) {
-        switch edit {
-        case .remove(let slot): removed.insert(slot)
-        case .swap(let slot, let to): swaps[slot] = to
-        case .minutes(let n): profile.minutesPerSession = n
-        case .days(let days): profile.days = days
-        case .order(let parts): order = parts
-        case .lacks(let item): lacks(item)
-        case .sets(let n): sets = n
-        case .place(let day, let name):
-            if let place = profile.locations.first(where: { $0.name == name }) {
-                places[day] = place.id == locationID ? nil : place.id
+extension PlanAdvice {
+    /// Feedback as matched: lowercased, curly apostrophes straightened.
+    static func plain(_ feedback: String) -> String {
+        feedback.lowercased().replacingOccurrences(of: "’", with: "'")
+    }
+
+    /// Keeps only edits about something the feedback mentions: a small model proposes valid but unrelated changes
+    /// (seen: "block pulls feel stale" → longer sessions, strength first). Dropped ones count as rejected.
+    public func relevant(to feedback: String, context: PlanContext) -> PlanAdvice {
+        let text = Self.plain(feedback)
+        func says(_ words: [String]) -> Bool { words.contains { text.contains($0) } }
+        func named(_ name: String) -> Bool {
+            text.contains(name.components(separatedBy: "(")[0].trimmingCharacters(in: .whitespaces).lowercased())
+        }
+        func day(_ d: Weekday) -> Bool { text.contains(d.name.lowercased()) }
+        let slot = { (id: Exercise.ID) in context.slots.first { $0.id == id } }
+        let kept = edits.filter { edit in
+            switch edit {
+            case .minutes: says(["long", "short", "time", "min", "hour"])
+            case .order: says(["first", "order", "before", "after"])
+            case .days(let days): says(["days", "day off", "rest"]) || days.contains(where: day)
+            case .place(let d, let name): day(d) || text.contains(name.lowercased())
+            case .lacks(let item): text.contains(Equipment.label(item).lowercased())
+            case .sets: says(["much", "easy", "hard", "volume", "sets", "tired", "more", "less"])
+            case .remove(let id): slot(id).map { named($0.name) } ?? false
+            case .swap(let id, let to):
+                slot(id).map { named($0.name) || $0.alternatives.contains { $0.id == to && named($0.name) } } ?? false
             }
         }
+        return PlanAdvice(edits: kept, rejected: rejected + edits.count - kept.count, unsupported: unsupported)
     }
 }

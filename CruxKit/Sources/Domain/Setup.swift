@@ -67,23 +67,29 @@ public struct Setup: Hashable, Codable, Sendable {
         goals = try c.decode([Goal].self, forKey: .goals)
         locationID = try c.decodeIfPresent(Location.ID.self, forKey: .locationID)
         start = try c.decode(Date.self, forKey: .start)
-        swaps = try c.decodeIfPresent([Exercise.ID: Exercise.ID].self, forKey: .swaps) ?? [:]
-        removed = try c.decodeIfPresent(Set<Exercise.ID>.self, forKey: .removed) ?? []
-        order = try c.decodeIfPresent([SessionPart].self, forKey: .order) ?? SessionPart.allCases
-        fits = try c.decodeIfPresent([Session.ID: Fit].self, forKey: .fits) ?? [:]
+        swaps = try c.decode([Exercise.ID: Exercise.ID].self, forKey: .swaps, default: [:])
+        removed = try c.decode(Set<Exercise.ID>.self, forKey: .removed, default: [])
+        order = try c.decode([SessionPart].self, forKey: .order, default: SessionPart.allCases)
+        fits = try c.decode([Session.ID: Fit].self, forKey: .fits, default: [:])
         peak = try c.decodeIfPresent(Date.self, forKey: .peak)
-        places = try c.decodeIfPresent([Weekday: Location.ID].self, forKey: .places) ?? [:]
-        sessionPlaces = try c.decodeIfPresent([Session.ID: Location.ID].self, forKey: .sessionPlaces) ?? [:]
-        conditions = try c.decodeIfPresent([Condition].self, forKey: .conditions) ?? []
-        painChecked = try c.decodeIfPresent([Region: Date].self, forKey: .painChecked) ?? [:]
-        sets = try c.decodeIfPresent(Int.self, forKey: .sets) ?? 0
-        volumeAsked = try c.decodeIfPresent(Date.self, forKey: .volumeAsked) ?? .distantPast
-        readiness = try c.decodeIfPresent([Session.ID: Readiness].self, forKey: .readiness) ?? [:]
+        places = try c.decode([Weekday: Location.ID].self, forKey: .places, default: [:])
+        sessionPlaces = try c.decode([Session.ID: Location.ID].self, forKey: .sessionPlaces, default: [:])
+        conditions = try c.decode([Condition].self, forKey: .conditions, default: [])
+        painChecked = try c.decode([Region: Date].self, forKey: .painChecked, default: [:])
+        sets = try c.decode(Int.self, forKey: .sets, default: 0)
+        volumeAsked = try c.decode(Date.self, forKey: .volumeAsked, default: .distantPast)
+        readiness = try c.decode([Session.ID: Readiness].self, forKey: .readiness, default: [:])
     }
 
-    /// Whole weeks from the start to the peak, 4 to 52; nil without a peak.
+    /// Plan length bounds, in weeks.
+    public static let weekRange = 4...52
+
+    /// Whole weeks from the start to the peak, within `weekRange`; nil without a peak.
     public var weeks: Int? {
-        peak.map { min(52, max(4, Int((($0.timeIntervalSince(start)) / (7 * 86_400)).rounded(.up)))) }
+        peak.map {
+            let n = Int(($0.timeIntervalSince(start) / (7 * 86_400)).rounded(.up))
+            return min(Self.weekRange.upperBound, max(Self.weekRange.lowerBound, n))
+        }
     }
 
     public var location: Location? {
@@ -92,14 +98,16 @@ public struct Setup: Hashable, Codable, Sendable {
 
     /// Where `session` trains: its one-off place, else its weekday's, else the main place.
     public func location(for session: Session) -> Location? {
-        let id = sessionPlaces[session.id] ?? places[session.day]
-        return profile.locations.first { $0.id == id } ?? location
+        sessionPlaces[session.id].flatMap { id in profile.locations.first { $0.id == id } } ?? location(on: session.day)
+    }
+
+    /// Where a weekday trains when no one session was moved.
+    public func location(on day: Weekday) -> Location? {
+        profile.locations.first { $0.id == places[day] } ?? location
     }
 
     /// Training days whose place is a crag: they warm up, then climb outside.
-    public var cragDays: Set<Weekday> {
-        profile.days.filter { location(for: Session(id: UUID(), day: $0, items: []))?.isCrag == true }
-    }
+    public var cragDays: Set<Weekday> { profile.days.filter { location(on: $0)?.isCrag == true } }
 
     /// Weekends at the crag: adds a Crag place if there's none and puts Saturday and Sunday there.
     public mutating func weekendsAtTheCrag(makeID: () -> UUID) {
@@ -141,7 +149,7 @@ public struct Setup: Hashable, Codable, Sendable {
 
     /// A pain goal (rehab or care): its text is health data, so it leaves only with the user's consent and never
     /// in AI plan feedback.
-    public func isHealth(_ goal: Goal) -> Bool { [.rehab, .maintenance].contains(goal.role) }
+    public func isHealth(_ goal: Goal) -> Bool { goal.role.isHealth }
 
     /// Goals as the plan runs them: care for a chronic condition that's flaring up runs as rehab until it settles.
     public var planned: [Goal] {
@@ -166,100 +174,9 @@ public struct Setup: Hashable, Codable, Sendable {
         ).union(conditions.filter(\.isActive).map(\.region))
     }
 
-    /// Regions with pain past the OK line (> 3/10) logged since last checked, where no condition is: each asks to
-    /// go through triage. Quiet chronic conditions ask about a flare-up instead.
-    public func newPains(in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [Region] {
-        let covered = Set(conditions.map(\.region))
-        let regions = logs.flatMap { log in
-            log.sets.filter { ($0.pain?.value ?? 0) > 3 }.flatMap { set in
-                (exercises[set.exerciseID]?.regions ?? []).filter { log.date > painChecked[$0] ?? .distantPast }
-            }
-        }
-        return Set(regions).subtracting(covered).sorted()
-    }
-
-    /// In rehab: tendon and pulley conditions that progress through phases.
-    var rehabbing: [Condition] { conditions.filter { $0.isActive && !$0.chronic } }
-
-    /// Sessions since `condition`'s phase began that trained its region: date and highest pain there.
-    func sessions(for condition: Condition, in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [(
-        date: Date, pain: Int
-    )] {
-        logs.filter { $0.date > condition.phaseStart }.sorted { $0.date < $1.date }.compactMap { log in
-            let sets = log.sets.filter { exercises[$0.exerciseID]?.regions.contains(condition.region) == true }
-            return sets.isEmpty ? nil : (log.date, sets.map { $0.pain?.value ?? 0 }.max()!)
-        }
-    }
-
-    /// Conditions to ask "since last session?" about: a session trained the region at least 12 h ago (the pain model's
-    /// "settled by next morning") and hasn't been answered for.
-    public func followUpsDue(in logs: [SessionLog], exercises: [Exercise.ID: Exercise], now: Date) -> [Condition] {
-        rehabbing.filter { condition in
-            let answered = condition.followUps?.last?.date ?? condition.phaseStart
-            return sessions(for: condition, in: logs, exercises: exercises).contains {
-                $0.date > answered && now.timeIntervalSince($0.date) >= 12 * 3_600
-            }
-        }
-    }
-
-    /// Phase suggestions, each once per new session after the last answer.
-    public func rehabAdvice(in logs: [SessionLog], exercises: [Exercise.ID: Exercise], now: Date) -> [(
-        condition: Condition, advice: RehabAdvice
-    )] {
-        rehabbing.compactMap { condition in
-            let sessions = sessions(for: condition, in: logs, exercises: exercises)
-            guard let last = sessions.last, last.date > condition.advised ?? .distantPast else { return nil }
-            let followUps = condition.followUps ?? []
-            let worse = followUps.filter { $0.trend == .worse && now.timeIntervalSince($0.date) <= 14 * 86_400 }
-            let days = Int(now.timeIntervalSince(condition.phaseStart) / 86_400)
-            return RehabRule().advise(
-                condition, sessions: sessions.map(\.pain), followUps: followUps.map(\.trend), days: days,
-                recentWorse: worse.count
-            ).map { (condition, $0) }
-        }
-    }
-
-    public mutating func followUp(_ id: Condition.ID, _ trend: Trend, now: Date) {
-        guard let k = conditions.firstIndex(where: { $0.id == id }) else { return }
-        conditions[k].followUps = (conditions[k].followUps ?? []) + [FollowUp(date: now, trend: trend)]
-    }
-
-    /// A phase suggestion answered: applied moves the phase (a new one starts its own count), either way it waits for
-    /// the next session.
-    public mutating func answer(_ id: Condition.ID, _ advice: RehabAdvice, apply: Bool, now: Date) {
-        guard let k = conditions.firstIndex(where: { $0.id == id }) else { return }
-        conditions[k].advised = now
-        guard apply, advice != .clinician else { return }
-        let phase = conditions[k].phase
-        conditions[k].phase = advice == .advance ? phase.next : phase.previous
-        conditions[k].phaseSince = now
-        conditions[k].followUps = []
-    }
-
-    /// Quiet chronic conditions with pain logged on their region since last asked: is it flaring up?
-    public func flareUps(in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [Condition] {
-        conditions.filter { condition in
-            condition.isDormant
-                && logs.contains { log in
-                    log.date > condition.since
-                        && log.sets.contains {
-                            $0.pain.map { $0.value > 0 } == true
-                                && exercises[$0.exerciseID]?.regions.contains(condition.region) == true
-                        }
-                }
-        }
-    }
-
-    /// The user's answer about a chronic condition: flaring (or not), or settled again.
-    public mutating func answer(_ id: Condition.ID, flaring: Bool, now: Date) {
-        guard let k = conditions.firstIndex(where: { $0.id == id }) else { return }
-        conditions[k].flaring = flaring
-        conditions[k].since = now
-    }
-
     /// Each pain answer as onboarding shows it: care goals and rehab goals, with their conditions.
     public var ailments: [Ailment] {
-        goals.filter { [.rehab, .maintenance].contains($0.role) }.map { goal in
+        goals.filter(\.role.isHealth).map { goal in
             let condition = conditions.first { $0.goalID == goal.id }
             let impact: PainImpact =
                 goal.role == .rehab ? .limits : condition?.chronic == true ? .chronic : .improve

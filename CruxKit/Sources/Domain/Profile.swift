@@ -41,13 +41,6 @@ public struct Profile: Hashable, Codable, Sendable {
     }
 }
 
-/// ISO weekday, Monday = 1.
-public enum Weekday: Int, CaseIterable, Codable, Sendable, Comparable {
-    case monday = 1, tuesday, wednesday, thursday, friday, saturday, sunday
-
-    public static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
-}
-
 extension Profile {
     public var fingerGate: FingerGate? {
         ageBand == .under18 ? .growing : experience == .new ? .newClimber : nil

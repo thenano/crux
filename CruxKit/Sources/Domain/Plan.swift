@@ -84,9 +84,7 @@ public struct Plan: Hashable, Codable, Sendable {
     }
 
     func weekIndex(of date: Date, _ calendar: Calendar) -> Int {
-        let first = calendar.startOfDay(for: start)
-        let day = max(calendar.startOfDay(for: date), first)
-        return calendar.dateComponents([.day], from: first, to: day).day! / 7
+        max(0, calendar.days(from: start, to: date)) / 7
     }
 
     /// The first session on or after `date`'s day, with the day it falls on; nil once the plan is over.
@@ -95,8 +93,8 @@ public struct Plan: Hashable, Codable, Sendable {
         let today = max(calendar.startOfDay(for: date), first)
         for (w, week) in weeks.enumerated().dropFirst(weekIndex(of: date, calendar)) {
             for session in week.sessions.sorted(by: { $0.day < $1.day }) {
-                let offset = w * 7 + session.day.rawValue - Self.weekday(first, calendar).rawValue
-                let day = calendar.date(byAdding: .day, value: offset, to: first)!
+                let offset = w * 7 + session.day.rawValue - Weekday(first, calendar: calendar).rawValue
+                let day = calendar.adding(days: offset, to: first)
                 if day >= today { return (session, day) }
             }
         }
@@ -106,10 +104,6 @@ public struct Plan: Hashable, Codable, Sendable {
     /// Start of the Monday of `date`'s week; plans start there so their weeks are Mon–Sun.
     public static func monday(of date: Date, calendar: Calendar) -> Date {
         let day = calendar.startOfDay(for: date)
-        return calendar.date(byAdding: .day, value: 1 - weekday(day, calendar).rawValue, to: day)!
-    }
-
-    public static func weekday(_ date: Date, _ calendar: Calendar) -> Weekday {
-        Weekday(rawValue: (calendar.component(.weekday, from: date) + 5) % 7 + 1)!
+        return calendar.date(byAdding: .day, value: 1 - Weekday(day, calendar: calendar).rawValue, to: day)!
     }
 }

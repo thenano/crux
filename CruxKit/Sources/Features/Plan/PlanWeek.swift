@@ -50,9 +50,9 @@ public struct PlanWeek: Equatable, Sendable {
         let weeks = plan.blocks.flatMap { b in b.weeks.map { (b, $0) } }
         let index = min(showing ?? now.index, weeks.count - 1)
         let (block, week) = weeks[index]
-        let today = Plan.weekday(date, calendar)
+        let today = Weekday(date, calendar: calendar)
         let start = calendar.startOfDay(for: plan.start)
-        let offset = index * 7 - Plan.weekday(start, calendar).rawValue
+        let offset = index * 7 - Weekday(start, calendar: calendar).rawValue
         self.block = block.name
         deload = block.deload
         self.index = index

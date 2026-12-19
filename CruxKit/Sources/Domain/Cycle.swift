@@ -50,7 +50,7 @@ public struct Cycle: Hashable, Codable, Sendable {
         answered = try c.decode(Date.self, forKey: .answered)
         choice = try c.decodeIfPresent(Choice.self, forKey: .choice)
         weak = try c.decodeIfPresent(Stretch.self, forKey: .weak)
-        asked = try c.decodeIfPresent(Date.self, forKey: .asked) ?? .distantPast
+        asked = try c.decode(Date.self, forKey: .asked, default: .distantPast)
     }
 }
 
@@ -71,7 +71,7 @@ extension Cycle {
     public func flags(now: Date, calendar: Calendar) -> [CycleFlag] {
         guard let last = periods.last else { return [] }
         var flags: [CycleFlag] = []
-        let missedAt = calendar.date(byAdding: .day, value: Self.missedDays, to: last.start)!
+        let missedAt = calendar.adding(days: Self.missedDays, to: last.start)
         if !hormonal, now >= missedAt, answered < missedAt { flags.append(.missed) }
         if last.heavy, answered < last.start { flags.append(.heavy) }
         return flags
@@ -79,7 +79,7 @@ extension Cycle {
 
     /// The period logged in the last `sameDays` days, if any.
     public func recent(now: Date, calendar: Calendar) -> Period? {
-        periods.last.flatMap { days(from: $0.start, to: now, calendar: calendar) < Self.sameDays ? $0 : nil }
+        periods.last.flatMap { calendar.days(from: $0.start, to: now) < Self.sameDays ? $0 : nil }
     }
 
     /// Stretch length: a week, from her report and Lattice's advice (practitioner); our assumption.
@@ -90,12 +90,14 @@ extension Cycle {
     /// ~3 sessions a week: 3 of 4 rather than 2 of 3 (our assumption).
     public static let cycles = 4
     public static let agree = 3
+    /// How far past the asked date predictions reach, so the stretch of the cycle running then is found.
+    static let lookaheadDays = 60
 
     /// The last `cycles` whole cycles' starts plus the current one, when regular; never on hormonal contraception.
     func regularStarts(calendar: Calendar) -> [Date]? {
         guard !hormonal, periods.count > Self.cycles else { return nil }
         let starts = periods.suffix(Self.cycles + 1).map { calendar.startOfDay(for: $0.start) }
-        let lengths = zip(starts, starts.dropFirst()).map { days(from: $0, to: $1, calendar: calendar) }
+        let lengths = zip(starts, starts.dropFirst()).map { calendar.days(from: $0, to: $1) }
         let mean = Double(lengths.reduce(0, +)) / Double(lengths.count)
         return lengths.allSatisfy { abs(Double($0) - mean) <= Double(Self.drift) } ? starts : nil
     }
@@ -128,13 +130,19 @@ extension Cycle {
     public func deloadWeeks(planStart: Date, weeks: Int, calendar: Calendar) -> Set<Int> {
         guard choice == .deload, let weak else { return [] }
         let start = calendar.startOfDay(for: planStart)
-        let end = calendar.date(byAdding: .day, value: weeks * 7, to: start)!
+        let end = calendar.adding(days: weeks * 7, to: start)
         return Set(
             ranges(weak, until: end, calendar: calendar).compactMap { range in
-                let middle = calendar.date(byAdding: .day, value: Self.stretchDays / 2, to: range.lowerBound)!
-                let day = days(from: start, to: middle, calendar: calendar)
+                let middle = calendar.adding(days: Self.stretchDays / 2, to: range.lowerBound)
+                let day = calendar.days(from: start, to: middle)
                 return day >= 0 ? day / 7 : nil
             })
+    }
+
+    /// Offer a choice for her weak stretch: once per period, until she picks one.
+    public func suggests(weak: Stretch?) -> Bool {
+        guard weak != nil, choice == nil, let last = periods.last else { return false }
+        return asked < last.start
     }
 
     /// Whether `date` is in a predicted weak stretch she chose to ease.
@@ -144,25 +152,21 @@ extension Cycle {
     }
 
     /// Predicted starts after the last one (mean length), up to `until`.
-    public func predicted(until: Date, calendar: Calendar) -> [Date] {
+    func predicted(until: Date, calendar: Calendar) -> [Date] {
         guard let starts = regularStarts(calendar: calendar) else { return [] }
         let mean = Int(
-            (Double(days(from: starts[0], to: starts.last!, calendar: calendar)) / Double(Self.cycles))
+            (Double(calendar.days(from: starts[0], to: starts.last!)) / Double(Self.cycles))
                 .rounded())
         return Array(
-            sequence(first: starts.last!) { calendar.date(byAdding: .day, value: mean, to: $0)! }
+            sequence(first: starts.last!) { calendar.adding(days: mean, to: $0) }
                 .prefix { $0 <= until })
     }
 
     /// The days `stretch` covers in each cycle from the current one up to `until`, by prediction.
-    public func ranges(_ stretch: Stretch, until: Date, calendar: Calendar) -> [Range<Date>] {
-        let starts = predicted(until: calendar.date(byAdding: .day, value: 60, to: until)!, calendar: calendar)
+    func ranges(_ stretch: Stretch, until: Date, calendar: Calendar) -> [Range<Date>] {
+        let starts = predicted(until: calendar.adding(days: Self.lookaheadDays, to: until), calendar: calendar)
         return zip(starts, starts.dropFirst()).map { stretch.range(start: $0, next: $1, calendar: calendar) }
             .filter { $0.lowerBound <= until }
-    }
-
-    func days(from: Date, to: Date, calendar: Calendar) -> Int {
-        calendar.dateComponents([.day], from: calendar.startOfDay(for: from), to: calendar.startOfDay(for: to)).day!
     }
 }
 
@@ -183,8 +187,8 @@ public enum Stretch: Hashable, Codable, Sendable {
             case .after(let n): (start, n)
             case .before(let n): (next, -n - Cycle.stretchDays)
             }
-        let lower = calendar.date(byAdding: .day, value: offset, to: from)!
-        return lower..<calendar.date(byAdding: .day, value: Cycle.stretchDays, to: lower)!
+        let lower = calendar.adding(days: offset, to: from)
+        return lower..<calendar.adding(days: Cycle.stretchDays, to: lower)
     }
 
     /// "days 1–7 of your cycle", "the week before your period".

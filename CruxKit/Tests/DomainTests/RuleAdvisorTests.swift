@@ -58,6 +58,6 @@ struct RuleAdvisorTests {
         #expect(
             PlanAdvice(edits: [.swap(slot: "pulls", to: "hangs")], rejected: 0, unsupported: [])
                 .relevant(to: "more max hangs please", context: context).edits.count == 1)
-        #expect(DayName.long(.sunday) == "Sunday" && DayName.long(.monday) == "Monday")
+        #expect(Weekday.sunday.name == "Sunday" && Weekday.monday.short == "Mon")
     }
 }
