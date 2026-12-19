@@ -1624,6 +1624,7 @@
       ],
       "name" : "Phase 1 – Settle and isometric loading",
       "sessionsPerWeek" : 5,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1821,6 +1822,7 @@
       ],
       "name" : "Phase 2 – Eccentric biceps loading and shoulder control",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 4
     },
     {
@@ -1990,6 +1992,7 @@
       ],
       "name" : "Phase 3 – Heavy-slow strength and gradual return to easy climbing",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 4
     },
     {
@@ -2106,6 +2109,7 @@
       ],
       "name" : "Deload week",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -2299,6 +2303,7 @@
       ],
       "name" : "Phase 4 – Return to full climbing and maintenance",
       "sessionsPerWeek" : 2,
+      "type" : "rehab",
       "weeks" : 6
     }
   ],

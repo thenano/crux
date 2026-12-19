@@ -1066,6 +1066,7 @@
       ],
       "name" : "Phase 1 - Settle and start loading",
       "sessionsPerWeek" : 7,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1184,6 +1185,7 @@
       ],
       "name" : "Phase 2 - Progressive eccentric loading",
       "sessionsPerWeek" : 6,
+      "type" : "rehab",
       "weeks" : 6
     },
     {
@@ -1355,6 +1357,7 @@
       ],
       "name" : "Phase 3 - Strength and return to climbing",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 6
     }
   ],

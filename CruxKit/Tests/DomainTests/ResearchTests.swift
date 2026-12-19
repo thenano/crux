@@ -25,8 +25,10 @@ enum ResearchFixture {
         Program(
             id: Fixture.id, goal: "Tennis elbow", exercises: [wristCurl, crystals],
             phases: [
-                ProgramPhase(name: "Loading", weeks: 6, sessionsPerWeek: 7, items: [rx("wrist-curl"), rx("crystals")]),
-                ProgramPhase(name: "Woo", weeks: 2, sessionsPerWeek: 1, items: [rx("crystals")]),
+                ProgramPhase(
+                    name: "Loading", type: .base, weeks: 6, sessionsPerWeek: 7,
+                    items: [rx("wrist-curl"), rx("crystals")]),
+                ProgramPhase(name: "Woo", type: .base, weeks: 2, sessionsPerWeek: 1, items: [rx("crystals")]),
             ],
             claims: [
                 Claim(
@@ -349,7 +351,7 @@ struct GateSlotTests {
         let item = VarietyTests.item("a", or: alternatives)
         return Program(
             id: UUID(), goal: "g", exercises: ["a", "b", "c"].map { VarietyTests.exercise($0) },
-            phases: [ProgramPhase(name: "A", weeks: 1, sessionsPerWeek: 1, items: [item])],
+            phases: [ProgramPhase(name: "A", type: .base, weeks: 1, sessionsPerWeek: 1, items: [item])],
             claims: [Claim(statement: "b and c work", exerciseIDs: ["b", "c"], sourceIDs: ["s"], grade: .moderate)],
             sources: [Self.source])
     }

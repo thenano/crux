@@ -23,11 +23,13 @@ public struct Week: Hashable, Codable, Sendable {
 /// Mesocycle: a phase of the lead Program (the primary goal, else the highest role), or a deload week.
 public struct Block: Hashable, Codable, Sendable {
     public var name: String
+    public var type: PhaseType
     public var deload: Bool
     public var weeks: [Week]
 
-    public init(name: String, deload: Bool = false, weeks: [Week]) {
+    public init(name: String, type: PhaseType, deload: Bool = false, weeks: [Week]) {
         self.name = name
+        self.type = type
         self.deload = deload
         self.weeks = weeks
     }

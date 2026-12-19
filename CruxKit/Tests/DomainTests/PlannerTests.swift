@@ -24,7 +24,9 @@ struct PlannerTests {
     func phase(_ name: String, weeks: Int, sessions: Int = 1, items: [Prescription]? = nil, deload: Bool = false)
         -> ProgramPhase
     {
-        ProgramPhase(name: name, weeks: weeks, sessionsPerWeek: sessions, items: items ?? [item(name)], deload: deload)
+        ProgramPhase(
+            name: name, type: .base, weeks: weeks, sessionsPerWeek: sessions, items: items ?? [item(name)],
+            deload: deload)
     }
 
     func plan(
@@ -77,10 +79,20 @@ struct PlannerTests {
         #expect(blocks(plan([(p, .primary)])) == ["A×3", "Rest×1", "B×3"])
     }
 
+    @Test func blocksCarryTheirPhaseType() {
+        var hard = phase("A", weeks: 4)
+        hard.type = .strength
+        var also = phase("A", weeks: 1)
+        also.type = .power
+        let schedule = plan([(program([hard, also]), .primary)])
+        #expect(schedule.plan.blocks.map(\.type) == [.strength, .deload, .strength, .power])
+    }
+
     @Test func deloadHalvesSetsRoundingUp() {
-        let week = Planner.WeekSpec(name: "A", deload: false, sessions: 2, items: [item("a", sets: 5), item("b")])
+        let week = Planner.WeekSpec(
+            name: "A", type: .strength, deload: false, sessions: 2, items: [item("a", sets: 5), item("b")])
         let deload = Planner.deload(of: week)
-        #expect(deload.items.map(\.sets) == [3, 1] && deload.deload && deload.sessions == 2)
+        #expect(deload.items.map(\.sets) == [3, 1] && deload.deload && deload.sessions == 2 && deload.type == .deload)
     }
 
     @Test func spreadsSessionsAcrossDays() {

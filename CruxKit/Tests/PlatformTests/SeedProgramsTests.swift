@@ -28,4 +28,12 @@ struct SeedProgramsTests {
         #expect(!programs.isEmpty && Set(programs.map(\.id)).count == programs.count)
         #expect(programs.allSatisfy { p in p.exercises.contains { p.grade(of: $0.id) > .unsupported } })
     }
+
+    /// A deload phase is a deload, except a taper, which is for sends; rehab seeds keep to rehab and deloads.
+    @Test func everySeedPhaseSaysWhatItTrains() throws {
+        let phases = try SeedPrograms.load().flatMap(\.phases)
+        #expect(phases.filter { $0.type == .deload }.allSatisfy { $0.deload })
+        #expect(phases.filter { $0.deload }.allSatisfy { [.deload, .performance].contains($0.type) })
+        #expect(Set(phases.map(\.type)) == Set(PhaseType.allCases))
+    }
 }

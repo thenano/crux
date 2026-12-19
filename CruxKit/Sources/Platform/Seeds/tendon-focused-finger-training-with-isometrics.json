@@ -709,6 +709,7 @@
       ],
       "name" : "Tendon base",
       "sessionsPerWeek" : 3,
+      "type" : "base",
       "weeks" : 4
     },
     {
@@ -842,6 +843,7 @@
       ],
       "name" : "Build: max hangs and recruitment pulls",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     },
     {
@@ -945,6 +947,7 @@
       ],
       "name" : "Deload",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -1078,6 +1081,7 @@
       ],
       "name" : "Intensify",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     }
   ],

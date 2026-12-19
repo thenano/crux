@@ -1352,6 +1352,7 @@
       ],
       "name" : "Base: submaximal holds and curls",
       "sessionsPerWeek" : 2,
+      "type" : "base",
       "weeks" : 3
     },
     {
@@ -1535,6 +1536,7 @@
       ],
       "name" : "Max strength: heavy short holds",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     },
     {
@@ -1734,6 +1736,7 @@
       ],
       "name" : "Strength-endurance and transfer to the wall",
       "sessionsPerWeek" : 2,
+      "type" : "powerEndurance",
       "weeks" : 3
     },
     {
@@ -1859,6 +1862,7 @@
       ],
       "name" : "Deload",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     }
   ],

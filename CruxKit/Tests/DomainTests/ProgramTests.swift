@@ -10,7 +10,8 @@ struct ProgramTests {
     }
 
     func program(sources: [Source], claims: [Claim]) -> Program {
-        let phase = ProgramPhase(name: "Loading", weeks: 4, sessionsPerWeek: 3, items: [Fixture.prescription])
+        let phase = ProgramPhase(
+            name: "Loading", type: .base, weeks: 4, sessionsPerWeek: 3, items: [Fixture.prescription])
         return Program(
             id: Fixture.id, goal: "Tennis elbow", exercises: [Fixture.maxHang], phases: [phase], claims: claims,
             sources: sources

@@ -1486,6 +1486,7 @@
       ],
       "name" : "Block 1: Max finger strength and limit bouldering",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     },
     {
@@ -1579,6 +1580,7 @@
       ],
       "name" : "Deload 1",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -1730,6 +1732,7 @@
       ],
       "name" : "Block 2: Strength-endurance with repeaters and interval bouldering",
       "sessionsPerWeek" : 2,
+      "type" : "powerEndurance",
       "weeks" : 4
     },
     {
@@ -1827,6 +1830,7 @@
       ],
       "name" : "Deload 2",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -1970,6 +1974,7 @@
       ],
       "name" : "Block 3: Performance, with route-specific work and a strength top-up",
       "sessionsPerWeek" : 2,
+      "type" : "performance",
       "weeks" : 4
     },
     {
@@ -2060,6 +2065,7 @@
       ],
       "name" : "Taper and send",
       "sessionsPerWeek" : 2,
+      "type" : "performance",
       "weeks" : 1
     }
   ],

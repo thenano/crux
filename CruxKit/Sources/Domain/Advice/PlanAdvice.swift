@@ -38,11 +38,15 @@ public struct PlanContext: Sendable {
     /// The user's places by name, and where each training day goes.
     public let places: [String]
     public let dayPlaces: [Weekday: String]
+    /// What this week's block trains.
+    public let block: PhaseType?
 
     public init(
         slots: [Slot], minuteChoices: [Int], minutes: Int, days: Set<Weekday>, order: [SessionPart], place: String,
-        equipment: Set<Equipment>, week: [String], places: [String] = [], dayPlaces: [Weekday: String] = [:]
+        equipment: Set<Equipment>, week: [String], places: [String] = [], dayPlaces: [Weekday: String] = [:],
+        block: PhaseType? = nil
     ) {
+        self.block = block
         self.places = places
         self.dayPlaces = dayPlaces
         self.slots = slots
@@ -144,7 +148,7 @@ public struct PlanAdvice: Equatable, Sendable {
             Athlete's feedback:
             \(feedback)
 
-            This week:
+            This week\(context.block.map { " (a \($0.title) block)" } ?? ""):
             \(context.week.joined(separator: "\n"))
 
             Settings: \(context.minutes) min per session (choices: \(context.minuteChoices.map(String.init).joined(separator: ", "))); \
@@ -154,7 +158,7 @@ public struct PlanAdvice: Equatable, Sendable {
                 context.dayPlaces.sorted { $0.key < $1.key }.map { "\($0.key.rawValue): \($0.value)" }
                     .joined(separator: ", ")). Crag days are a warm-up, then climbing outside.
 
-            Exercises by slot (rehab work is not listed and can't be changed):
+            Exercises by slot (pain work is listed only when the athlete chose to include it):
             \(slots.joined(separator: "\n"))
 
             Reply with only a JSON object:

@@ -25,7 +25,9 @@ struct VarietyTests {
         let slot = Self.item("dumbbell-press", or: ["arnold-press", "pike-push-up", "landmine-press"])
         return Program(
             id: UUID(uuidString: "00000000-0000-0000-0000-0000000000AA")!, goal: "Shoulders", exercises: press,
-            phases: (0..<blocks).map { ProgramPhase(name: "B\($0)", weeks: 2, sessionsPerWeek: 2, items: [slot]) },
+            phases: (0..<blocks).map {
+                ProgramPhase(name: "B\($0)", type: .base, weeks: 2, sessionsPerWeek: 2, items: [slot])
+            },
             claims: [], sources: [])
     }
 
@@ -83,7 +85,7 @@ struct VarietyTests {
             id: UUID(), goal: "x", exercises: press + pull,
             phases: (0..<4).map {
                 ProgramPhase(
-                    name: "B\($0)", weeks: 2, sessionsPerWeek: 2,
+                    name: "B\($0)", type: .base, weeks: 2, sessionsPerWeek: 2,
                     items: [
                         Self.item("pull-up", or: ["ring-row"]),
                         Self.item("dumbbell-press", or: ["arnold-press", "pike-push-up", "landmine-press"]),
@@ -107,7 +109,10 @@ struct VarietyTests {
     @Test func withNothingThatFitsTheSlotIsLeftAsWritten() {
         let only = Program(
             id: UUID(), goal: "x", exercises: [Self.exercise("ring-dip", needs: ["rings"])],
-            phases: [ProgramPhase(name: "A", weeks: 1, sessionsPerWeek: 1, items: [Self.item("ring-dip", or: [])])],
+            phases: [
+                ProgramPhase(
+                    name: "A", type: .base, weeks: 1, sessionsPerWeek: 1, items: [Self.item("ring-dip", or: [])])
+            ],
             claims: [], sources: [])
         #expect(picks(Variety(seed: 1).apply(to: only, available: [])) == ["ring-dip"])
     }

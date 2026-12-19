@@ -205,14 +205,14 @@ public struct Planner: Sendable {
         items.reduce(Duration.zero) { $0 + timing.length(of: $1, exercise: library[$1.exerciseID]) }
     }
 
-    /// Consecutive weeks with the same phase name and deload flag form one block.
+    /// Consecutive weeks with the same phase name, type and deload flag form one block.
     static func blocks(_ specs: [WeekSpec], _ weeks: [Week]) -> [Block] {
         var blocks: [Block] = []
         for (spec, week) in zip(specs, weeks) {
-            if let last = blocks.last, last.name == spec.name, last.deload == spec.deload {
+            if let last = blocks.last, last.name == spec.name, last.type == spec.type, last.deload == spec.deload {
                 blocks[blocks.count - 1].weeks.append(week)
             } else {
-                blocks.append(Block(name: spec.name, deload: spec.deload, weeks: [week]))
+                blocks.append(Block(name: spec.name, type: spec.type, deload: spec.deload, weeks: [week]))
             }
         }
         return blocks
@@ -220,6 +220,7 @@ public struct Planner: Sendable {
 
     struct WeekSpec: Equatable {
         var name: String
+        var type: PhaseType
         var deload: Bool
         var sessions: Int
         var items: [Prescription]
@@ -276,7 +277,8 @@ public struct Planner: Sendable {
         program.phases.flatMap { phase in
             Array(
                 repeating: WeekSpec(
-                    name: phase.name, deload: phase.deload, sessions: phase.sessionsPerWeek, items: phase.items
+                    name: phase.name, type: phase.type, deload: phase.deload, sessions: phase.sessionsPerWeek,
+                    items: phase.items
                 ),
                 count: phase.weeks
             )
@@ -287,7 +289,7 @@ public struct Planner: Sendable {
     static func deload(of week: WeekSpec) -> WeekSpec {
         var items = week.items
         for i in items.indices { items[i].sets = (items[i].sets + 1) / 2 }
-        return WeekSpec(name: "Deload", deload: true, sessions: week.sessions, items: items)
+        return WeekSpec(name: "Deload", type: .deload, deload: true, sessions: week.sessions, items: items)
     }
 
     /// `count` days spread evenly across `days` (sorted).

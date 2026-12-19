@@ -26,7 +26,8 @@ struct PlanWeekTests {
         let plan = Plan(
             start: monday,
             blocks: [
-                Block(name: "Strength", weeks: [week, week, week]), Block(name: "Deload", deload: true, weeks: [week]),
+                Block(name: "Strength", type: .base, weeks: [week, week, week]),
+                Block(name: "Deload", type: .base, deload: true, weeks: [week]),
             ])
         return (plan, a, b)
     }
@@ -72,7 +73,7 @@ struct PlanWeekTests {
         let hips = Prescription(
             exerciseID: "hips", sets: 1, dose: .reps(1), load: .bodyweight, rest: .zero, targetRPE: RPE(8))
         let s = Session(id: UUID(), day: .tuesday, items: [hang, hips, pull, limit])
-        let plan = Plan(start: monday, blocks: [Block(name: "Power", weeks: [Week(sessions: [s])])])
+        let plan = Plan(start: monday, blocks: [Block(name: "Power", type: .base, weeks: [Week(sessions: [s])])])
         let built = Self.built(["limit": .climbing, "hips": .care])
         let day = PlanWeek(plan: plan, at: monday, done: [], built: built, calendar: Self.calendar)!.days[1]
         #expect(day.focus == "Limit bouldering" && day.extra == "max hangs, pull-up, mobility" && day.minutes == 40)
@@ -113,9 +114,12 @@ struct PlanWeekTests {
         let split = Plan(
             start: monday,
             blocks: [
-                Block(name: "Base", weeks: [week, week, week]), Block(name: "Deload", deload: true, weeks: [week]),
-                Block(name: "Base", weeks: [week]), Block(name: "Deload 1", deload: true, weeks: [week]),
-                Block(name: "Peak", weeks: [week, week]), Block(name: "Deload", deload: true, weeks: [week]),
+                Block(name: "Base", type: .base, weeks: [week, week, week]),
+                Block(name: "Deload", type: .base, deload: true, weeks: [week]),
+                Block(name: "Base", type: .base, weeks: [week]),
+                Block(name: "Deload 1", type: .base, deload: true, weeks: [week]),
+                Block(name: "Peak", type: .base, weeks: [week, week]),
+                Block(name: "Deload", type: .base, deload: true, weeks: [week]),
             ])
         let fifth = monday.addingTimeInterval(4 * 7 * 86_400)
         let stages = PlanWeek(plan: split, at: fifth, done: [], built: { _ in nil }, calendar: Self.calendar)!.stages

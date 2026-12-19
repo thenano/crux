@@ -1420,6 +1420,7 @@
       ],
       "name" : "Phase 1 - Settle and restore motion",
       "sessionsPerWeek" : 7,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1579,6 +1580,7 @@
       ],
       "name" : "Phase 2 - Isometric and light isotonic loading",
       "sessionsPerWeek" : 5,
+      "type" : "rehab",
       "weeks" : 3
     },
     {
@@ -1733,6 +1735,7 @@
       ],
       "name" : "Phase 3 - Progressive loading and easy climbing",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 3
     },
     {
@@ -1892,6 +1895,7 @@
       ],
       "name" : "Phase 4 - Strength, pockets and moderate climbing",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 3
     },
     {
@@ -2009,6 +2013,7 @@
       ],
       "name" : "Phase 5 - Return to full climbing",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 3
     }
   ],

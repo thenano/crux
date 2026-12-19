@@ -22,6 +22,7 @@ struct ProgramDraft: Codable, Sendable {
 
     struct PhaseDraft: Codable, Sendable {
         let name: String
+        let type: PhaseType
         let weeks, sessionsPerWeek: Int
         let exitCriteria: String?
         let deload: Bool
@@ -73,7 +74,7 @@ struct ProgramDraft: Codable, Sendable {
             for item in p.items { items.append(try item.prescription()) }
             mapped.append(
                 ProgramPhase(
-                    name: p.name, weeks: p.weeks, sessionsPerWeek: p.sessionsPerWeek, items: items,
+                    name: p.name, type: p.type, weeks: p.weeks, sessionsPerWeek: p.sessionsPerWeek, items: items,
                     exitCriteria: p.exitCriteria.flatMap { $0.isEmpty ? nil : $0 }, deload: p.deload
                 )
             )

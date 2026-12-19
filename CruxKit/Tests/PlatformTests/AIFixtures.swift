@@ -8,7 +8,7 @@ enum AIFixture {
         {"equipment":["Resistance band"],"load":"band"}]},{"id":"hang","name":"Hang","regions":["fingers"],
         "demand":"strength","mode":"timed","sided":false,"contraindications":["fingers"],"cues":[],"media_url":"javascript:x",
         "variants":[{"equipment":["hangboard"],"load":"edge"}]}],
-        "phases":[{"name":"Loading","weeks":6,"sessions_per_week":7,"exit_criteria":"Pain ≤ 2/10","deload":false,
+        "phases":[{"name":"Loading","type":"rehab","weeks":6,"sessions_per_week":7,"exit_criteria":"Pain ≤ 2/10","deload":false,
         "items":[{"exercise_id":"wrist-ext","sets":3,"dose_kind":"reps","dose":15,"load_kind":"weight","load_kg":2,
         "edge_mm":null,"rest_seconds":60,"target_rpe":6},
         {"exercise_id":"hang","sets":2,"dose_kind":"seconds","dose":10,"load_kind":"edge","load_kg":null,"edge_mm":null,

@@ -4,21 +4,16 @@
 public enum CragFocus: CaseIterable, Sendable {
     case mileage, limit, burns, send, easy
 
-    /// Reads the block's name; deloads are easy, and rehab keeps the day to easy mileage at most.
-    public init(block name: String, deload: Bool, rehab: Bool) {
-        let n = name.lowercased()
-        let has = { (words: [String]) in words.contains { n.contains($0) } }
+    /// From the block's type; deloads are easy, and a limit (rehab) keeps the day to easy mileage at most.
+    public init(type: PhaseType, rehab: Bool) {
         self =
-            if deload || has(["deload", "retest", "rest week"]) { .easy } else if rehab {
-                .mileage
-            } else if has(["perform", "send", "taper", "redpoint"]) {
-                .send
-            } else if has(["endurance build", "power-endurance", "power endurance", "strength-endurance", "interval"]) {
-                .burns
-            } else if has(["base", "foundation", "aerobic"]) {
-                .mileage
-            } else if has(["max", "strength", "power", "limit", "campus", "intensif", "recruit"]) { .limit } else {
-                .mileage
+            switch type {
+            case .deload: .easy
+            case _ where rehab: .mileage
+            case .performance: .send
+            case .powerEndurance: .burns
+            case .strength, .power: .limit
+            case .base, .rehab: .mileage
             }
     }
 

@@ -789,6 +789,7 @@
       ],
       "name" : "Aerobic base",
       "sessionsPerWeek" : 3,
+      "type" : "base",
       "weeks" : 4
     },
     {
@@ -952,6 +953,7 @@
       ],
       "name" : "Aerobic capacity build",
       "sessionsPerWeek" : 3,
+      "type" : "base",
       "weeks" : 4
     },
     {
@@ -1055,6 +1057,7 @@
       ],
       "name" : "Deload",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -1218,6 +1221,7 @@
       ],
       "name" : "Route endurance",
       "sessionsPerWeek" : 3,
+      "type" : "powerEndurance",
       "weeks" : 3
     }
   ],

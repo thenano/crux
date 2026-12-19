@@ -893,6 +893,7 @@
       ],
       "name" : "Foundation: low-resistance repeaters + low-intensity hangs",
       "sessionsPerWeek" : 3,
+      "type" : "base",
       "weeks" : 3
     },
     {
@@ -988,6 +989,7 @@
       ],
       "name" : "Max hangs block 1",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     },
     {
@@ -1061,6 +1063,7 @@
       ],
       "name" : "Deload",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -1156,6 +1159,7 @@
       ],
       "name" : "Max hangs block 2 (heavier)",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     },
     {
@@ -1199,6 +1203,7 @@
       ],
       "name" : "Deload and retest",
       "sessionsPerWeek" : 3,
+      "type" : "deload",
       "weeks" : 1
     }
   ],

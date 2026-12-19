@@ -45,7 +45,8 @@ struct ModelTests {
         let plan = Plan(
             start: .distantPast,
             blocks: [
-                Block(name: "Strength", weeks: [week, week, week]), Block(name: "Deload", deload: true, weeks: [week]),
+                Block(name: "Strength", type: .base, weeks: [week, week, week]),
+                Block(name: "Deload", type: .base, deload: true, weeks: [week]),
             ]
         )
         #expect(plan.weeks.count == 4)

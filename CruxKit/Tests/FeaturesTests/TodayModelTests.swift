@@ -18,7 +18,7 @@ struct TodayModelTests {
         id: UUID(), goal: "Finger strength", exercises: [hang, pull],
         phases: [
             ProgramPhase(
-                name: "Base", weeks: 2, sessionsPerWeek: 2,
+                name: "Base", type: .base, weeks: 2, sessionsPerWeek: 2,
                 items: [
                     Prescription(
                         exerciseID: "hang", sets: 2, dose: .time(.seconds(10)), load: .edge(mm: 20, kg: 0),
@@ -283,6 +283,7 @@ struct TodayModelTests {
         #expect(context.place == "Home" && context.equipment == ["hangboard"] && context.minutes == 60)
         #expect(context.week.first?.hasPrefix("Mon: ") == true && context.week.first?.contains("Max") == false)
         #expect(context.places == ["Home", "Gym"] && context.dayPlaces[.monday] == "Home")
+        #expect(context.block == .base)
         await m.apply([.minutes(90), .remove(slot: "pull")])
         #expect(await store.stored?.profile.minutesPerSession == 90 && m.setup.removed == ["pull"])
         #expect(await usage.events.contains(.feedbackApplied))
@@ -328,7 +329,7 @@ struct TodayModelTests {
         let boulder = await model(outside)
         #expect(boulder.today?.plan.parts.last?.rows.first?.detail.contains("problems") == true)
         var program = Self.program
-        program.phases[0].name = "Max strength"
+        program.phases[0].type = .strength
         var hard = outside
         hard.goals = [Goal(id: UUID(), text: "Send", role: .primary, programID: program.id)]
         let limit = TodayModel(

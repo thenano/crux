@@ -956,6 +956,7 @@
       ],
       "name" : "Phase 1 - Protect and mobilise (weeks 1-2, no climbing)",
       "sessionsPerWeek" : 7,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1111,6 +1112,7 @@
       ],
       "name" : "Phase 2 - Early progressive loading (weeks 3-4)",
       "sessionsPerWeek" : 4,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1238,6 +1240,7 @@
       ],
       "name" : "Phase 3 - Half-crimp loading and easy climbing (weeks 5-6)",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1366,6 +1369,7 @@
       ],
       "name" : "Phase 4 - Rebuild strength and moderate climbing (weeks 7-9)",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 3
     },
     {
@@ -1485,6 +1489,7 @@
       ],
       "name" : "Phase 5 - Return to hard climbing (weeks 10-12)",
       "sessionsPerWeek" : 3,
+      "type" : "rehab",
       "weeks" : 3
     }
   ],

@@ -1121,6 +1121,7 @@
       ],
       "name" : "Finger base: repeaters + limit bouldering",
       "sessionsPerWeek" : 2,
+      "type" : "base",
       "weeks" : 4
     },
     {
@@ -1263,6 +1264,7 @@
       ],
       "name" : "Max finger strength: max hangs + limit bouldering",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 4
     },
     {
@@ -1408,6 +1410,7 @@
       ],
       "name" : "Power: campus + limit bouldering",
       "sessionsPerWeek" : 2,
+      "type" : "power",
       "weeks" : 5
     },
     {
@@ -1533,6 +1536,7 @@
       ],
       "name" : "Deload and retest",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     }
   ],

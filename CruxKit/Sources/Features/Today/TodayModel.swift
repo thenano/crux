@@ -143,7 +143,8 @@ public final class TodayModel {
             equipment: setup.location?.equipment ?? [], week: lines, places: setup.profile.locations.map(\.name),
             dayPlaces: setup.profile.days.reduce(into: [:]) { names, day in
                 names[day] = setup.location(for: Session(id: UUID(), day: day, items: []))?.name
-            })
+            },
+            block: week.flatMap { shown in plan.blocks.first { $0.weeks.contains(plan.weeks[shown.index]) }?.type })
     }
 
     /// What a slot could swap to: its other options, only those this place can run, or the row would vanish with
@@ -240,9 +241,7 @@ public final class TodayModel {
     /// What a crag day's climbing is for, from the block the session sits in.
     func cragFocus(for session: Session) -> (title: String, detail: String) {
         let block = plan.blocks.first { $0.weeks.contains { $0.sessions.contains { $0.id == session.id } } }
-        let focus = CragFocus(
-            block: block?.name ?? "", deload: block?.deload ?? false,
-            rehab: setup.limited)
+        let focus = CragFocus(type: block?.type ?? .base, rehab: setup.limited)
         let lead = setup.goals.first { $0.role == .primary }?.text.lowercased() ?? ""
         return focus.describe(bouldering: lead.contains("boulder"))
     }

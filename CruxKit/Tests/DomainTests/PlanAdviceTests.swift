@@ -62,6 +62,11 @@ struct PlanAdviceTests {
             slots: [.init(id: "pull", name: "Pull-up", alternatives: [])], minuteChoices: [], minutes: 60, days: [],
             order: [], place: "", equipment: [], week: [])
         #expect(PlanAdvice.prompt(feedback: "", context: bare).contains("- pull: Pull-up\n"))
+        #expect(PlanAdvice.prompt(feedback: "", context: bare).contains("This week:\n"))
+        let typed = PlanContext(
+            slots: [], minuteChoices: [], minutes: 60, days: [], order: [], place: "", equipment: [], week: [],
+            block: .powerEndurance)
+        #expect(PlanAdvice.prompt(feedback: "", context: typed).contains("This week (a power endurance block):"))
     }
 
     @Test func appliesEachEditToTheSetup() {

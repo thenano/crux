@@ -1114,6 +1114,7 @@
       ],
       "name" : "Base",
       "sessionsPerWeek" : 2,
+      "type" : "base",
       "weeks" : 6
     },
     {
@@ -1255,6 +1256,7 @@
       ],
       "name" : "Strength",
       "sessionsPerWeek" : 2,
+      "type" : "strength",
       "weeks" : 6
     },
     {
@@ -1367,6 +1369,7 @@
       ],
       "name" : "Deload",
       "sessionsPerWeek" : 2,
+      "type" : "deload",
       "weeks" : 1
     },
     {
@@ -1507,6 +1510,7 @@
       ],
       "name" : "Power",
       "sessionsPerWeek" : 2,
+      "type" : "power",
       "weeks" : 4
     },
     {
@@ -1645,6 +1649,7 @@
       ],
       "name" : "Maintenance",
       "sessionsPerWeek" : 1,
+      "type" : "base",
       "weeks" : 12
     }
   ],

@@ -1,8 +1,22 @@
 import Foundation
 
 /// A stage of a Program, e.g. a rehab phase or a strength block.
+/// What a phase trains (Anderson & Anderson: base, strength/power, power endurance, performance), plus rehab and
+/// recovery. Crag days and plan feedback read it; names are for people only.
+public enum PhaseType: String, CaseIterable, Codable, Sendable {
+    case base, strength, power, powerEndurance, performance, deload, rehab
+
+    public var title: String {
+        switch self {
+        case .powerEndurance: "power endurance"
+        default: rawValue
+        }
+    }
+}
+
 public struct ProgramPhase: Hashable, Codable, Sendable {
     public var name: String
+    public var type: PhaseType
     public var weeks: Int
     public var sessionsPerWeek: Int
     public var items: [Prescription]
@@ -12,10 +26,11 @@ public struct ProgramPhase: Hashable, Codable, Sendable {
     public var deload: Bool
 
     public init(
-        name: String, weeks: Int, sessionsPerWeek: Int, items: [Prescription], exitCriteria: String? = nil,
-        deload: Bool = false
+        name: String, type: PhaseType, weeks: Int, sessionsPerWeek: Int, items: [Prescription],
+        exitCriteria: String? = nil, deload: Bool = false
     ) {
         self.name = name
+        self.type = type
         self.weeks = weeks
         self.sessionsPerWeek = sessionsPerWeek
         self.items = items

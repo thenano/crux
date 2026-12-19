@@ -1040,6 +1040,7 @@
       ],
       "name" : "Phase 1 – Calm and isometric loading",
       "sessionsPerWeek" : 7,
+      "type" : "rehab",
       "weeks" : 2
     },
     {
@@ -1183,6 +1184,7 @@
       ],
       "name" : "Phase 2 – Daily eccentric flexor-pronator loading",
       "sessionsPerWeek" : 7,
+      "type" : "rehab",
       "weeks" : 6
     },
     {
@@ -1354,6 +1356,7 @@
       ],
       "name" : "Phase 3 – Graded return to climbing",
       "sessionsPerWeek" : 4,
+      "type" : "rehab",
       "weeks" : 4
     }
   ],

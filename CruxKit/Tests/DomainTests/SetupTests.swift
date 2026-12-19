@@ -192,7 +192,8 @@ struct SetupTests {
         let s = { (day: Weekday) in Session(id: UUID(), day: day, items: []) }
         let w1 = [s(.monday), s(.thursday)]
         let w2 = [s(.tuesday)]
-        let plan = Plan(start: monday, blocks: [Block(name: "A", weeks: [Week(sessions: w1), Week(sessions: w2)])])
+        let plan = Plan(
+            start: monday, blocks: [Block(name: "A", type: .base, weeks: [Week(sessions: w1), Week(sessions: w2)])])
         let day = { (n: Double) in monday.addingTimeInterval(n * 86_400 + 3_600) }
         #expect(plan.next(from: day(0), calendar: calendar)?.session == w1[0])
         #expect(plan.next(from: day(1), calendar: calendar)?.session == w1[1])
@@ -211,7 +212,10 @@ struct PlanWeekTests {
         let week = Week(sessions: [])
         let plan = Plan(
             start: monday,
-            blocks: [Block(name: "Base", weeks: [week, week]), Block(name: "Deload", deload: true, weeks: [week])])
+            blocks: [
+                Block(name: "Base", type: .base, weeks: [week, week]),
+                Block(name: "Deload", type: .base, deload: true, weeks: [week]),
+            ])
         let at = { (days: Double) in plan.position(at: monday.addingTimeInterval(days * 86_400), calendar: calendar) }
         #expect(at(0) == Plan.Position(block: 0, week: 0, index: 0))
         #expect(at(13) == Plan.Position(block: 0, week: 1, index: 1))
@@ -226,10 +230,13 @@ struct PlanWeekTests {
         let plan = Plan(
             start: start,
             blocks: [
-                Block(name: "A", weeks: [Week(sessions: [s(.monday), s(.friday)]), Week(sessions: [s(.monday)])])
+                Block(
+                    name: "A", type: .base,
+                    weeks: [Week(sessions: [s(.monday), s(.friday)]), Week(sessions: [s(.monday)])])
             ])
         let keyed = plan.keyed()
-        let again = Plan(start: start, blocks: [Block(name: "B", weeks: [Week(sessions: [s(.friday)])])]).keyed()
+        let again = Plan(start: start, blocks: [Block(name: "B", type: .base, weeks: [Week(sessions: [s(.friday)])])])
+            .keyed()
         #expect(keyed.weeks[0].sessions[1].id == again.weeks[0].sessions[0].id)
         #expect(Set(keyed.weeks.flatMap(\.sessions).map(\.id)).count == 3)
         let later = Plan(start: start.addingTimeInterval(7 * 86_400), blocks: plan.blocks).keyed()
