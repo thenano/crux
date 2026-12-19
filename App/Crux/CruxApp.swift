@@ -168,7 +168,7 @@ struct CruxApp: App {
         runner = WorkoutRunner(
             sessionID: session.sessionID, steps: session.steps, names: session.names, logs: logs, usage: usage,
             now: Date.init, cues: ToneCues(), live: LiveActivities(), leadIn: .seconds(5),
-            place: session.plan.location)
+            place: session.plan.location, readiness: session.readiness)
     }
 }
 

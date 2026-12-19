@@ -75,6 +75,10 @@ public struct TodayView: View {
             Pill(text: "\(today.plan.minutes) min", tint: Palette.accent)
             PlaceMenu(plan: today.plan, day: today.day, places: model.setup.profile.locations, change: change)
         }
+        Text("How do you feel?").font(.subheadline).foregroundStyle(Palette.muted)
+        ChoiceRow(
+            options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
+            select: ready)
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, played: model.videoOpened, change: change)
         researchRows
@@ -172,6 +176,18 @@ public struct TodayView: View {
 
     func volume(apply: Bool) -> () -> Void {
         { Task { await model.answerVolume(apply: apply) } }
+    }
+
+    func ready(_ readiness: Readiness) {
+        Task { await model.ready(readiness) }
+    }
+
+    static func label(_ readiness: Readiness) -> String {
+        switch readiness {
+        case .weak: "Weak"
+        case .normal: "Normal"
+        case .strong: "Strong"
+        }
     }
 
     func pick(_ goal: Goal) -> () -> Void {

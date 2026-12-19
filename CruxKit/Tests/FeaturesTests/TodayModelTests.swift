@@ -621,6 +621,34 @@ struct TodayModelTests {
         #expect(FeedbackFlow.sets(1) == "1 set more on each exercise")
     }
 
+    @Test func feelingWeakLightensTodaysSession() async throws {
+        let m = await model(setup())
+        let before = try #require(m.today)
+        #expect(before.readiness == nil)
+        let view = render(m)
+        view.ready(.weak)
+        for _ in 0..<100 where m.today?.readiness == nil { await Task.yield() }
+        let weak = try #require(m.today)
+        #expect(weak.readiness == .weak && weak.steps.count < before.steps.count)
+        var saved = await store.stored?.readiness[weak.sessionID]
+        for _ in 0..<100 where saved == nil {
+            await Task.yield()
+            saved = await store.stored?.readiness[weak.sessionID]
+        }
+        #expect(saved == .weak)
+        await m.ready(.strong)
+        #expect(m.today?.steps.count == before.steps.count && m.today?.readiness == .strong)
+        await m.ready(.normal)
+        _ = render(m)
+        #expect(Readiness.allCases.map(TodayView.label) == ["Weak", "Normal", "Strong"])
+        let events = await usage.events
+        #expect(
+            events.contains(.readinessWeak) && events.contains(.readinessStrong) && events.contains(.readinessNormal))
+        let rest = await model(setup(), at: monday.addingTimeInterval(86_400))
+        await rest.ready(.weak)
+        #expect(rest.setup.readiness.isEmpty == (rest.today == nil))
+    }
+
     @Test func wantingMoreTwiceOffersASetMore() async {
         var s = setup()
         s.sets = -1

@@ -43,7 +43,8 @@ struct VolumeRuleTests {
         var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(s)) as? [String: Any])
         json["sets"] = nil
         json["volumeAsked"] = nil
+        json["readiness"] = nil
         let old = try JSONDecoder().decode(Setup.self, from: JSONSerialization.data(withJSONObject: json))
-        #expect(old.sets == 0 && old.volumeAsked == .distantPast)
+        #expect(old.sets == 0 && old.volumeAsked == .distantPast && old.readiness.isEmpty)
     }
 }

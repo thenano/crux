@@ -11,6 +11,7 @@ public struct TodaySession: Equatable, Sendable {
     public let steps: [Step]
     public let names: [Exercise.ID: String]
     public let plan: TodayPlan
+    public var readiness: Readiness?
 
     /// Nothing to run until the location can do at least one exercise.
     public var canStart: Bool { !steps.isEmpty }
@@ -191,6 +192,21 @@ public final class TodayModel {
         await save()
     }
 
+    /// "How do you feel?" for today's session: weak lightens it; any answer is logged with the session.
+    public func ready(_ readiness: Readiness) async {
+        guard let id = today?.sessionID else { return }
+        setup.readiness[id] = readiness
+        today = build(skipping: done)
+        let event: UsageEvent =
+            switch readiness {
+            case .weak: .readinessWeak
+            case .normal: .readinessNormal
+            case .strong: .readinessStrong
+            }
+        await usage.record(event)
+        await save()
+    }
+
     /// The volume suggestion, applied or not now; either way only later answers count.
     public func answerVolume(apply: Bool) async {
         if apply, let volume { setup.apply(volume) }
@@ -320,11 +336,13 @@ public final class TodayModel {
         return TodaySession(
             sessionID: session.id, day: session.day, date: date, isToday: calendar.isDate(date, inSameDayAs: now()),
             steps: built.steps,
-            names: built.names, plan: built.plan)
+            names: built.names, plan: built.plan, readiness: setup.readiness[session.id])
     }
 
     /// A session as the current location can run it.
     func built(_ session: Session) -> (steps: [Step], names: [Exercise.ID: String], plan: TodayPlan)? {
+        var session = session
+        session.items = setup.readiness[session.id]?.adjust(session.items, library: library) ?? session.items
         if setup.location(for: session)?.isCrag == true {
             guard var warm = built(session, items: CragDay.warmUp(session.items, library: library)) else { return nil }
             warm.plan.climbOutside(cragFocus(for: session))

@@ -62,6 +62,7 @@ public final class WorkoutRunner {
     public private(set) var pending: Task<Void, Never>?
     let sessionID: Session.ID
     let place: String?
+    let readiness: Readiness?
     let names: [Exercise.ID: String]
     let logs: any SessionLogRepository
     let usage: any UsageCounter
@@ -83,8 +84,9 @@ public final class WorkoutRunner {
         sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
         makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil,
-        live: (any LivePresenter)? = nil, leadIn: Duration = .zero, place: String? = nil
+        live: (any LivePresenter)? = nil, leadIn: Duration = .zero, place: String? = nil, readiness: Readiness? = nil
     ) {
+        self.readiness = readiness
         self.place = place
         self.cues = cues
         self.live = live
@@ -237,7 +239,7 @@ public final class WorkoutRunner {
         guard workout.state == .finished, session == nil else { return }
         let log = SessionLog(
             id: makeID(), sessionID: sessionID, date: date, sets: workout.logs, place: place,
-            minutes: Int(date.timeIntervalSince(started) / 60))
+            minutes: Int(date.timeIntervalSince(started) / 60), readiness: readiness)
         session = log
         live?.show(nil)
         chain { [logs] in try? await logs.save(log) }
