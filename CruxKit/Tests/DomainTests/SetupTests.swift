@@ -10,7 +10,7 @@ struct SetupTests {
     func setup(_ locationID: Location.ID?) -> Setup {
         Setup(
             profile: Profile(
-                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday, .thursday],
+                ageBand: .adult, experience: .intermediate, days: [.monday, .thursday],
                 minutesPerSession: 60, locations: [home, gym]),
             goals: [], locationID: locationID, start: Date(timeIntervalSince1970: 0))
     }

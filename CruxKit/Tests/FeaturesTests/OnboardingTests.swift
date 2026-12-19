@@ -259,8 +259,7 @@ struct OnboardingTests {
         #expect(setup.profile.days == [.tuesday] && setup.profile.minutesPerSession == 45)
         #expect(setup.profile.locations.map(\.name) == ["Home board", "Crag"])
         #expect(
-            setup.location?.name == "Home board" && setup.start == Date(timeIntervalSinceReferenceDate: 0)
-                && setup.profile.grades.isEmpty)
+            setup.location?.name == "Home board" && setup.start == Date(timeIntervalSinceReferenceDate: 0))
         await o.pending?.value
         #expect(await usage.events.contains(.onboardingFinished))
     }
@@ -270,7 +269,7 @@ struct OnboardingTests {
         let garage = Location(id: UUID(), name: "Garage", equipment: [])
         return Setup(
             profile: Profile(
-                ageBand: .over40, experience: .advanced, grades: [], days: [.monday, .friday], minutesPerSession: 45,
+                ageBand: .over40, experience: .advanced, days: [.monday, .friday], minutesPerSession: 45,
                 locations: [home, garage]),
             goals: [
                 Goal(id: UUID(), text: fingers.goal, role: .primary, programID: fingers.id),

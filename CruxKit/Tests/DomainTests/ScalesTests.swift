@@ -22,14 +22,6 @@ struct ScalesTests {
         #expect(Pain(2) < Pain(5))
     }
 
-    @Test func gradesRankWithinScale() throws {
-        let a = try #require(Grade("7B+", .boulder))
-        let b = try #require(Grade("7b+", .sport))
-        #expect(a.rank == 12 && b.rank == 12)
-        #expect(Grade("7b+", .boulder) == nil)
-        #expect(try Fixture.roundTrip(a) == a)
-    }
-
     @Test func weekdaysOrder() {
         #expect(Weekday.monday < .sunday)
     }

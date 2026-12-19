@@ -75,7 +75,7 @@ struct RehabRuleTests {
         c.since = start
         var s = Setup(
             profile: Profile(
-                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday], minutesPerSession: 60,
+                ageBand: .adult, experience: .intermediate, days: [.monday], minutesPerSession: 60,
                 locations: []),
             goals: [], locationID: nil, start: start, conditions: [c])
         let curl = Exercise(id: "curl", name: "Curl", regions: [.elbows], demand: .rehab, mode: .reps)

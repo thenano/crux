@@ -268,7 +268,7 @@ struct FakeVerifier: SourceVerifier {
 struct ResearchRequestTests {
     @Test func deidentifiedRequestSendsHealthOnlyWhenOptedIn() {
         let profile = Profile(
-            ageBand: .over40, experience: .advanced, grades: [], days: [], minutesPerSession: 60, locations: [],
+            ageBand: .over40, experience: .advanced, days: [], minutesPerSession: 60, locations: [],
             weightKg: 70
         )
         var old = Condition(id: Fixture.id, region: .legs, side: .left, pain: Pain(2))
@@ -286,7 +286,7 @@ struct ResearchRequestTests {
     }
 
     @Test func requestKeepsOnlyConditionSummary() throws {
-        let condition = Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4), mechanism: "tennis")
+        let condition = Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4))
         let request = ResearchRequest(
             goal: "g", experience: .advanced, ageBand: .over40, conditions: [ConditionSummary(condition)]
         )

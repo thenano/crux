@@ -22,7 +22,7 @@ Climbing-first training planner + workout runner. iPhone. Each user = own instal
 Free (unpaid) team works for early dev on your own phone but lacks TestFlight, CloudKit and 7-day expiry → enroll before M3.
 
 ## Domain
-- **Profile:** age band, experience, grades, days/hours, locations; opt-in sex/cycle, weight.
+- **Profile:** age band, experience, days/hours, locations; optional weight and max test; opt-in cycle.
 - **Goal:** one primary (e.g. 7b+ by Oct 2027) + any side goals ("six-pack", "surf pop-up", "knee OA range", "low back"). Each resolves to a Program. Date, metric, priority. Side goals only add work; a body-area side goal (care) never removes any.
 - **Condition:** limits training — region, side, mechanism, pain 0–10, red flags, phase (acute → protected → loading → return → healed). Only active conditions feed the safety filter and region caps. Chronic issues (OA, back pain) = care goal + **dormant** condition: pain logged on that region asks "flare-up?" → yes activates it; settled (pain rule) → dormant again.
 - **Triage:** region → 2–3 tap questions (on-device decision tree, offline, no AI) → specific condition (elbow: inside/outside → golfer's/tennis; finger: which, crimp pain, pop; shoulder: front/top/back). Unclear → general "<region> care" seed, optional AI research refines. Red-flag answers → see a professional.

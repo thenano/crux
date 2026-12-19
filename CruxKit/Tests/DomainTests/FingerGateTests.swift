@@ -22,7 +22,7 @@ struct FingerGateTests {
 
     @Test func newClimbersAndUnder18sAreGated() {
         var p = Profile(
-            ageBand: .adult, experience: .intermediate, grades: [], days: [], minutesPerSession: 60, locations: [])
+            ageBand: .adult, experience: .intermediate, days: [], minutesPerSession: 60, locations: [])
         #expect(p.fingerGate == nil)
         p.experience = .new
         #expect(p.fingerGate == .newClimber)

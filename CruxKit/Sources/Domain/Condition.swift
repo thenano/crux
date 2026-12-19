@@ -29,7 +29,6 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public var pain: Pain
     public var redFlags: Set<RedFlag>
     public var phase: RehabPhase
-    public var mechanism: String?
     /// The goal whose Program treats it.
     public var goalID: Goal.ID?
     public var chronic: Bool
@@ -47,7 +46,7 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
 
     public init(
         id: UUID, region: Region, side: Side, pain: Pain, redFlags: Set<RedFlag> = [],
-        phase: RehabPhase = .acute, mechanism: String? = nil, goalID: Goal.ID? = nil, chronic: Bool = false,
+        phase: RehabPhase = .acute, goalID: Goal.ID? = nil, chronic: Bool = false,
         flaring: Bool = false, since: Date = .distantPast
     ) {
         self.id = id
@@ -56,7 +55,6 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
         self.pain = pain
         self.redFlags = redFlags
         self.phase = phase
-        self.mechanism = mechanism
         self.goalID = goalID
         self.chronic = chronic
         self.flaring = flaring

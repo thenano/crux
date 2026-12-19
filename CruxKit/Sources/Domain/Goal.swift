@@ -24,13 +24,11 @@ public struct Goal: Identifiable, Hashable, Codable, Sendable {
     public var text: String
     public var role: GoalRole
     public var programID: Program.ID?
-    public var targetDate: Date?
 
-    public init(id: UUID, text: String, role: GoalRole, programID: Program.ID? = nil, targetDate: Date? = nil) {
+    public init(id: UUID, text: String, role: GoalRole, programID: Program.ID? = nil) {
         self.id = id
         self.text = text
         self.role = role
         self.programID = programID
-        self.targetDate = targetDate
     }
 }

@@ -12,7 +12,7 @@ struct ModelTests {
 
     @Test func conditionFlags() throws {
         var c = Condition(id: Fixture.id, region: .fingers, side: .left, pain: Pain(4))
-        #expect(!c.needsProfessional && c.isActive && c.mechanism == nil)
+        #expect(!c.needsProfessional && c.isActive)
         c.redFlags = [.popHeard]
         c.phase = .healed
         #expect(c.needsProfessional && !c.isActive)
@@ -21,7 +21,7 @@ struct ModelTests {
 
     @Test func profileDefaultsOptInsOff() throws {
         let p = Profile(
-            ageBand: .adult, experience: .intermediate, grades: [], days: [.monday], minutesPerSession: 90,
+            ageBand: .adult, experience: .intermediate, days: [.monday], minutesPerSession: 90,
             locations: []
         )
         #expect(p.weightKg == nil && p.cycle == nil)
@@ -30,7 +30,7 @@ struct ModelTests {
 
     @Test func goalRoundTrips() throws {
         let g = Goal(id: Fixture.id, text: "Send 7b+", role: .primary)
-        #expect(g.targetDate == nil && g.programID == nil)
+        #expect(g.programID == nil)
         #expect(GoalRole.allCases.sorted() == [.rehab, .primary, .secondary, .maintenance, .accessory])
         #expect(try Fixture.roundTrip(g) == g)
     }

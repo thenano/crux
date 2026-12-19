@@ -8,7 +8,7 @@ import Testing
 struct SwiftDataSetupStoreTests {
     let setup = Setup(
         profile: Profile(
-            ageBand: .adult, experience: .new, grades: [], days: [.tuesday], minutesPerSession: 45,
+            ageBand: .adult, experience: .new, days: [.tuesday], minutesPerSession: 45,
             locations: [Location(id: UUID(), name: "Home", equipment: ["hangboard"])]),
         goals: [Goal(id: UUID(), text: "tennis elbow", role: .rehab, programID: UUID())], locationID: nil,
         start: Date(timeIntervalSinceReferenceDate: 0))

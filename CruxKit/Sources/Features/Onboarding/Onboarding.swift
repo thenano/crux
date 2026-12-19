@@ -365,7 +365,7 @@ public final class Onboarding: Identifiable {
         var profile =
             saved?.profile
             ?? Profile(
-                ageBand: ageBand, experience: experience, grades: [], days: days, minutesPerSession: minutes,
+                ageBand: ageBand, experience: experience, days: days, minutesPerSession: minutes,
                 locations: locations)
         profile.ageBand = ageBand
         profile.experience = experience

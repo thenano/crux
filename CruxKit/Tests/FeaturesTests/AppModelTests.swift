@@ -51,7 +51,7 @@ struct AppModelTests {
         if typed { goals.append(Goal(id: UUID(), text: "Shoulder stability", role: .secondary)) }
         return Setup(
             profile: Profile(
-                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday, .wednesday],
+                ageBand: .adult, experience: .intermediate, days: [.monday, .wednesday],
                 minutesPerSession: 60, locations: [Location(id: UUID(), name: "Home", equipment: ["hangboard"])]),
             goals: goals, locationID: nil, start: Date(timeIntervalSinceReferenceDate: 9 * 3_600))
     }

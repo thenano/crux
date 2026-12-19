@@ -15,7 +15,6 @@ public enum FingerGate: Sendable {
 public struct Profile: Hashable, Codable, Sendable {
     public var ageBand: AgeBand
     public var experience: Experience
-    public var grades: [Grade]
     public var days: Set<Weekday>
     public var minutesPerSession: Int
     public var locations: [Location]
@@ -37,12 +36,11 @@ public struct Profile: Hashable, Codable, Sendable {
     public var starts: [Weekday: Int]?
 
     public init(
-        ageBand: AgeBand, experience: Experience, grades: [Grade], days: Set<Weekday>,
+        ageBand: AgeBand, experience: Experience, days: Set<Weekday>,
         minutesPerSession: Int, locations: [Location], weightKg: Double? = nil, cycle: Cycle? = nil
     ) {
         self.ageBand = ageBand
         self.experience = experience
-        self.grades = grades
         self.days = days
         self.minutesPerSession = minutesPerSession
         self.locations = locations

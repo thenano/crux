@@ -21,7 +21,7 @@ struct AgendaTests {
     func setup() -> Setup {
         var s = Setup(
             profile: Profile(
-                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday, .wednesday, .saturday],
+                ageBand: .adult, experience: .intermediate, days: [.monday, .wednesday, .saturday],
                 minutesPerSession: 90, locations: [gym, crag]),
             goals: [], locationID: gym.id, start: monday)
         s.places[.saturday] = crag.id

@@ -74,7 +74,7 @@ struct PlanAdviceTests {
         let home = Location(id: UUID(), name: "Home", equipment: ["dumbbell"])
         var s = Setup(
             profile: Profile(
-                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday], minutesPerSession: 60,
+                ageBand: .adult, experience: .intermediate, days: [.monday], minutesPerSession: 60,
                 locations: [home]),
             goals: [], locationID: home.id, start: .now)
         for edit in [

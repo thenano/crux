@@ -45,7 +45,7 @@ struct TodayModelTests {
     func setup(goals: [Goal]? = nil) -> Setup {
         Setup(
             profile: Profile(
-                ageBand: .adult, experience: .intermediate, grades: [], days: [.monday, .wednesday],
+                ageBand: .adult, experience: .intermediate, days: [.monday, .wednesday],
                 minutesPerSession: 60, locations: [home, gym]),
             goals: goals ?? [Goal(id: UUID(), text: "fingers", role: .primary, programID: Self.program.id)],
             locationID: home.id, start: monday)

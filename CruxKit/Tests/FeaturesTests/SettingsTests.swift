@@ -14,7 +14,7 @@ struct SettingsTests {
     let programs = FakePrograms()
     let setup = Setup(
         profile: Profile(
-            ageBand: .adult, experience: .new, grades: [], days: [.monday], minutesPerSession: 30, locations: []),
+            ageBand: .adult, experience: .new, days: [.monday], minutesPerSession: 30, locations: []),
         goals: [], locationID: nil, start: Date(timeIntervalSinceReferenceDate: 0))
 
     func settings(erased: @escaping () -> Void = {}) -> DataSettings {
