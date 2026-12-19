@@ -25,16 +25,25 @@ public struct ResearchView: View {
         .background(Palette.bg)
     }
 
+    /// What leaves the device. A pain goal's name is health data, so it says so and asks first.
+    static func sees(health: Bool) -> String {
+        health
+            ? "This is health information: Claude sees this goal's name, your experience, age band and equipment. "
+                + "Nothing else about your health. Crux asks every time."
+            : "Claude sees this goal, your experience, age band and equipment. Nothing about injuries."
+    }
+
     @ViewBuilder var stage: some View {
         switch flow.stage {
         case .choose:
             note("No bundled program fits this goal. Crux can research one from cited studies.")
-            note("Claude sees this goal, your experience, age band and equipment. Nothing about injuries.")
-                .font(.footnote)
-            if flow.canResearchDirectly {
+            note(Self.sees(health: flow.health)).font(.footnote)
+            if !flow.mayShare {
+                primary("Share with Claude", run: run(flow.consent))
+            } else if flow.canResearchDirectly {
                 primary("Research now", run: run(flow.researchDirectly))
             }
-            secondary("Ask in the Claude app", run: run(flow.useClaudeApp))
+            if flow.mayShare { secondary("Ask in the Claude app", run: run(flow.useClaudeApp)) }
             secondary("Later", run: later)
         case .working:
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)

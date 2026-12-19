@@ -117,6 +117,10 @@ public struct Setup: Hashable, Codable, Sendable {
             equipment: Set(profile.locations.flatMap(\.equipment)), shareHealth: false)
     }
 
+    /// A pain goal (rehab or care): its text is health data, so it leaves only with the user's consent and never
+    /// in AI plan feedback.
+    public func isHealth(_ goal: Goal) -> Bool { [.rehab, .maintenance].contains(goal.role) }
+
     /// Goals as the plan runs them: care for a chronic condition that's flaring up runs as rehab until it settles.
     public var planned: [Goal] {
         let flaring = Set(conditions.filter { $0.chronic && $0.isActive }.compactMap(\.goalID))

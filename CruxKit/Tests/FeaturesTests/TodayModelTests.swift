@@ -89,7 +89,7 @@ struct TodayModelTests {
         #expect(await usage.events.contains(.exerciseSwapped))
         let hang = try #require(m.today?.plan.rows.first { $0.name == "Max hang" })
         #expect(hang.slot == "hang" && m.removed.isEmpty)
-        let pullSlot = try #require(m.adviceContext.slots.first { $0.id == "pull" })
+        let pullSlot = try #require(m.adviceContext(health: false).slots.first { $0.id == "pull" })
         #expect(pullSlot.alternatives.map(\.id) == [first.to == "row" ? "pull" : "row"])
         let mobility = Exercise(id: "m", name: "m", regions: [.hips], demand: .mobility, mode: .timed)
         #expect(TodayModel.kind(mobility) == .care && TodayModel.kind(row) == .strength)
@@ -278,7 +278,7 @@ struct TodayModelTests {
 
     @Test func feedbackSeesTheEditableSlotsAndAppliesEditsInOneSave() async {
         let m = await model(setup())
-        let context = m.adviceContext
+        let context = m.adviceContext(health: false)
         #expect(context.slots.map(\.id) == ["hang", "pull"] && context.slots[0].name == "Max hang")
         #expect(context.place == "Home" && context.equipment == ["hangboard"] && context.minutes == 60)
         #expect(context.week.first?.hasPrefix("Mon: ") == true && context.week.first?.contains("Max") == false)
@@ -290,7 +290,9 @@ struct TodayModelTests {
         bare.profile.locations = []
         bare.goals.append(Goal(id: UUID(), text: "knee", role: .rehab, programID: Self.program.id))
         let none = await model(bare, at: monday.addingTimeInterval(400 * 86_400))
-        #expect(none.adviceContext.place.isEmpty && none.adviceContext.slots.isEmpty && none.adviceContext.week.isEmpty)
+        #expect(
+            none.adviceContext(health: false).place.isEmpty && none.adviceContext(health: false).slots.isEmpty
+                && none.adviceContext(health: false).week.isEmpty)
     }
 
     @Test func eachDayIsBuiltForItsOwnPlace() async throws {
@@ -548,5 +550,14 @@ struct TodayModelTests {
         #expect(TodayModel.area(back) == "Back")
         let other = Condition(id: UUID(), region: .pull, side: .both, pain: Pain(0))
         #expect(TodayModel.area(other) == "Pull")
+    }
+
+    @Test func feedbackSendsPainExercisesOnlyWhenIncluded() async {
+        let m = await model(setup())
+        #expect(!m.hasHealth && m.adviceContext(health: false).slots.count == 2)
+        let care = await model(
+            setup(goals: [Goal(id: UUID(), text: "Finger care", role: .maintenance, programID: Self.program.id)]))
+        #expect(care.hasHealth && care.adviceContext(health: false).slots.isEmpty)
+        #expect(care.adviceContext(health: true).slots.map(\.id) == ["hang", "pull"])
     }
 }

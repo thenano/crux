@@ -26,13 +26,24 @@ public struct FeedbackView: View {
         .presentationDragIndicator(.visible)
     }
 
+    /// What leaves the device. Pain exercises' names are health data: only when included, this time.
+    static func sees(_ health: Bool) -> String {
+        health
+            ? "Claude sees this, your week and your exercises, pain ones included by name. Nothing else about your health."
+            : "Claude sees this, your week and your exercises. Nothing about pain or rehab."
+    }
+
     @ViewBuilder var stage: some View {
         switch flow.stage {
         case .write:
             TextField("Tuesday is too long. No limit bouldering while I travel.", text: $flow.text, axis: .vertical)
                 .lineLimit(3...8).padding(Space.m).foregroundStyle(Palette.text)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m))
-            note("Claude sees this, your week and your exercises. Nothing about injuries or rehab.").font(.footnote)
+            if flow.health {
+                Toggle("Include pain exercises", isOn: $flow.includeHealth).tint(Palette.accent)
+                    .foregroundStyle(Palette.text).frame(minHeight: Target.standard)
+            }
+            note(Self.sees(flow.health && flow.includeHealth)).font(.footnote)
             primary("Suggest changes", run: run(flow.ask)).disabled(!flow.canAsk).opacity(flow.canAsk ? 1 : 0.4)
         case .copy(let prompt):
             note("Send this to the Claude app, then copy its whole reply.")
@@ -61,7 +72,7 @@ public struct FeedbackView: View {
     }
 
     @ViewBuilder func review(_ advice: PlanAdvice) -> some View {
-        let context = flow.context()
+        let context = flow.context(flow.sent ?? false)
         Text(advice.edits.count == 1 ? "1 change · checked" : "\(advice.edits.count) changes · checked")
             .font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
         VStack(alignment: .leading, spacing: 0) {

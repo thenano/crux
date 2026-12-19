@@ -56,7 +56,8 @@ struct CruxApp: App {
                                 change: { change in Task { await today.change(change) } }, removed: today.removed,
                                 places: today.setup.profile.locations,
                                 feedback: { feedback = FeedbackFlow(
-                                    context: { today.adviceContext }, apply: today.apply, usage: usage) },
+                                    health: today.hasHealth, context: today.adviceContext(health:),
+                                    apply: today.apply, usage: usage) },
                                 edit: edit) }
                         if let settings {
                             Tab("Settings", systemImage: "gearshape") { SettingsView(settings: settings) }
@@ -162,14 +163,15 @@ struct CruxApp: App {
 }
 
 extension CruxApp {
-    /// Research a typed goal: with the stored key when there is one, otherwise through the Claude app. Health data
-    /// is never sent (no opt-in yet); an approved Program is stored on device and joins the plan.
+    /// Research a typed goal: with the stored key when there is one, otherwise through the Claude app. A pain goal's
+    /// name goes out only after the user agrees on that screen; conditions never do. An approved Program is stored on
+    /// device and joins the plan.
     func open(_ goal: Goal) {
         guard let setup = today?.setup else { return }
         let http = URLSessionHTTPClient()
         let direct = try? ResearchFactory.pipeline(keys: KeychainKeyStore(account: "anthropic"), http: http)
         research = ResearchFlow(
-            goal: goal, request: setup.researchRequest(for: goal),
+            goal: goal, health: setup.isHealth(goal), request: setup.researchRequest(for: goal),
             injured: setup.injuredRegions(in: programs + researched), direct: direct ?? nil,
             handoff: ClaudeAppHandoff(verifier: CrossrefVerifier(http: http)), usage: usage, approved: adopt)
     }

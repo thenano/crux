@@ -204,4 +204,25 @@ struct ResearchFlowTests {
         #expect(left)
         #expect(await usage.events.contains(.researchLater))
     }
+
+    @Test func aPainGoalSendsNothingUntilTheUserAgrees() async {
+        let f = ResearchFlow(
+            goal: goal, health: true, request: request, injured: [], direct: StubResearcher(program: program),
+            handoff: StubHandoff(program: program), usage: usage, approved: { _, _ in true })
+        #expect(f.health && !f.mayShare)
+        #expect(ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
+        await f.researchDirectly()
+        await f.useClaudeApp()
+        let before = await usage.events
+        #expect(f.stage == .choose && !before.contains(.researchDirect))
+        await f.consent()
+        #expect(f.mayShare && f.consented)
+        #expect(ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
+        await f.researchDirectly()
+        let after = await usage.events
+        #expect(f.stage == .approve(program) && after.contains(.healthShared))
+        #expect(ResearchView.sees(health: true).contains("health information"))
+        #expect(ResearchView.sees(health: false).contains("Nothing about injuries"))
+        #expect(!flow(direct: nil).health && flow(direct: nil).mayShare)
+    }
 }

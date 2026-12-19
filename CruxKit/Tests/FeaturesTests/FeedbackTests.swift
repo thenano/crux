@@ -19,7 +19,7 @@ struct FeedbackTests {
 
     @Test func wordsGoOutAndCheckedEditsComeBackToApply() async {
         var applied: [[PlanEdit]] = []
-        let flow = FeedbackFlow(context: { context }, apply: { applied.append($0) }, usage: usage)
+        let flow = FeedbackFlow(context: { _ in context }, apply: { applied.append($0) }, usage: usage)
         #expect(render(flow) && !flow.canAsk)
         await flow.ask()
         #expect(flow.stage == .write)
@@ -47,7 +47,7 @@ struct FeedbackTests {
     }
 
     @Test func unusableRepliesCanStartAgain() async {
-        let flow = FeedbackFlow(context: { context }, apply: { _ in }, usage: usage)
+        let flow = FeedbackFlow(context: { _ in context }, apply: { _ in }, usage: usage)
         flow.paste(["nothing useful"])
         #expect(flow.stage == .failed("That reply couldn't be used. Copy the whole reply and paste it again."))
         #expect(render(flow))
@@ -72,6 +72,38 @@ struct FeedbackTests {
         #expect(d(.order([.climbing, .strength])) == "Climbing first" && d(.order([.strength])) == "Strength first")
         #expect(d(.lacks("dumbbell")) == "No dumbbell at Gym" && d(.place(.saturday, "Crag")) == "Saturdays at Crag")
     }
+
+    @Test func painExercisesGoOnlyWhenIncludedThisTime() async {
+        var asked: [Bool] = []
+        let flow = FeedbackFlow(
+            health: true,
+            context: {
+                asked.append($0); return context
+            }, apply: { _ in }, usage: usage)
+        flow.text = "less knee work"
+        #expect(!flow.includeHealth && render(flow))
+        await flow.ask()
+        flow.paste(["{\"edits\": []}"])
+        #expect(asked == [false, false])
+        await flow.discard()
+        flow.includeHealth = true
+        #expect(render(flow))
+        await flow.ask()
+        flow.paste(["{\"edits\": []}"])
+        let events = await usage.events
+        #expect(asked.suffix(2) == [true, true] && events.contains(.healthShared))
+        let plain = FeedbackFlow(
+            context: {
+                asked.append($0); return context
+            }, apply: { _ in }, usage: usage)
+        plain.text = "x"
+        plain.includeHealth = true
+        await plain.ask()
+        #expect(asked.last == false)
+        #expect(
+            FeedbackView.sees(true).contains("pain ones") && FeedbackView.sees(false).contains("Nothing about pain"))
+    }
+
 }
 
 extension PlanAdvice {

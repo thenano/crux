@@ -54,7 +54,7 @@ Free (unpaid) team works for early dev on your own phone but lacks TestFlight, C
 - **Verify (deterministic):** DOI → Crossref title/authors/year match; retraction → reject. Sends only DOIs. The device never fetches model-supplied URLs; link-only practitioner sources count only once the reviewer confirms them.
 - **Review (separate model call):** per source — type (systematic review, RCT, cohort, case, expert/practitioner, opinion), peer review, sample size, conflicts, whether it supports the claim. Grades each claim; unsupported or bogus → dropped.
 - **Gate:** no source or only rejected sources → Program rejected. Grade capped by source kind, and by how many exercises a claim covers (2 → moderate, 3+ → low). Load/dose bounds; exercises contraindicated by active conditions dropped. Evidence grade shown per exercise.
-- **Privacy:** request is de-identified; conditions sent only with per-provider health opt-in. Review prompt marks model/web text as untrusted data.
+- **Privacy:** request is de-identified; conditions never sent. A pain goal's name (rehab or care) is health data: research and plan feedback send it only after the user agrees on that screen, every time. Review prompt marks model/web text as untrusted data.
 - **Seed:** bundled Programs (climbing core, common rehab) made by the same pipeline at dev time, for offline use. A goal matches a seed first; research runs only when none fits.
 
 ## AI
@@ -128,7 +128,7 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
   3. `/security-review` for AI feedback and per-day places.
   4. Simulator pass: place menu, crag day, done day, swap submenu.
   5. M4 left: opt-ins, AI provider step (key entry; see AI › Cost).
-  6. **Side goals vs limits:** split care goals from conditions (dormant + flare-up), side-goal page, pain triage tree, impact question. Before M5: its pain → rehab loop uses flare-up. *Done: `SideGoal` chips + typed (research), `BodyArea` triage → `Ailment` → goal (rehab or maintenance) + `Condition` (active or chronic), `Setup.planned` runs flaring care as rehab, Today asks "flaring up?" after pain on a quiet area and "settled?" while flaring. Left: side question in triage, `/security-review` (conditions now stored), simulator pass.*
+  6. **Side goals vs limits:** split care goals from conditions (dormant + flare-up), side-goal page, pain triage tree, impact question. Before M5: its pain → rehab loop uses flare-up. *Done: `SideGoal` chips + typed (research), `BodyArea` triage → `Ailment` → goal (rehab or maintenance) + `Condition` (active or chronic), `Setup.planned` runs flaring care as rehab, Today asks "flaring up?" after pain on a quiet area and "settled?" while flaring. Simulator pass done. Security review: pain goals' names and exercises now leave only with per-screen consent. Left: side question in triage, step labels for the two-paste research.*
 - **M5** Feedback loop: Rules + on-device AI, PlanEdit, pain → rehab.
 - **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
 - **M7** Progress, motivation, voice/photo, sync, TestFlight. Setup sync (holds conditions, free-text goals) is opt-in, never default.

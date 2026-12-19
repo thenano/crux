@@ -3,7 +3,8 @@ import Foundation
 import Observation
 
 /// Plan feedback (design D): the user's words go to the Claude app with the plan in brief; its reply comes back by
-/// paste, through the gate, as edits the user applies or discards. Rehab and health details never leave.
+/// paste, through the gate, as edits the user applies or discards. Pain goals' exercises leave only when the user
+/// includes them, each time; conditions never do.
 @MainActor @Observable
 public final class FeedbackFlow {
     public enum Stage: Equatable {
@@ -15,13 +16,21 @@ public final class FeedbackFlow {
 
     public var text = ""
     public private(set) var stage = Stage.write
-    let context: () -> PlanContext
+    /// The plan has pain exercises the user may include.
+    public let health: Bool
+    /// Off by default, every time.
+    public var includeHealth = false
+    /// What was sent, so the reply is read against the same slots.
+    var sent: Bool?
+    let context: (Bool) -> PlanContext
     let apply: ([PlanEdit]) async -> Void
     let usage: any UsageCounter
 
     public init(
-        context: @escaping () -> PlanContext, apply: @escaping ([PlanEdit]) async -> Void, usage: any UsageCounter
+        health: Bool = false, context: @escaping (Bool) -> PlanContext, apply: @escaping ([PlanEdit]) async -> Void,
+        usage: any UsageCounter
     ) {
+        self.health = health
         self.context = context
         self.apply = apply
         self.usage = usage
@@ -31,15 +40,19 @@ public final class FeedbackFlow {
 
     public func ask() async {
         guard canAsk else { return }
-        stage = .copy(PlanAdvice.prompt(feedback: String(text.prefix(2_000)), context: context()))
+        let shared = health && includeHealth
+        sent = shared
+        stage = .copy(PlanAdvice.prompt(feedback: String(text.prefix(2_000)), context: context(shared)))
         await usage.record(.feedbackAsked)
+        if shared { await usage.record(.healthShared) }
     }
 
     public func copied() { stage = .paste }
 
     public func paste(_ strings: [String]) {
         do {
-            stage = .review(try PlanAdvice.decode(strings.joined(separator: "\n"), context: context()))
+            stage = .review(
+                try PlanAdvice.decode(strings.joined(separator: "\n"), context: context(sent ?? false)))
         } catch .tooLong {
             stage = .failed("That reply is too long. Copy only Claude's reply.")
         } catch {

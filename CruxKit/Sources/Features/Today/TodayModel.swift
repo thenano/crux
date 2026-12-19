@@ -114,9 +114,13 @@ public final class TodayModel {
         await save()
     }
 
-    /// What the AI may change, for plan feedback: every slot outside rehab, with the swaps the user could pick.
-    public var adviceContext: PlanContext {
-        let rehab = Set(setup.planned.filter { $0.role == .rehab }.compactMap(\.programID))
+    /// The plan has pain goals (rehab or care), whose exercises name the pain.
+    public var hasHealth: Bool { setup.planned.contains(where: setup.isHealth) }
+
+    /// What the AI may change, for plan feedback, with the swaps the user could pick. Pain goals' slots only when the
+    /// user agreed to share them this time (`health`).
+    public func adviceContext(health: Bool) -> PlanContext {
+        let rehab = health ? [] : Set(setup.planned.filter(setup.isHealth).compactMap(\.programID))
         let locked = Set(
             programs.filter { rehab.contains($0.id) }.flatMap(\.phases).flatMap(\.items).map(\.slot))
         let available = setup.location?.available ?? Equipment.everyday

@@ -17,6 +17,9 @@ public final class ResearchFlow: Identifiable {
     }
 
     public let goal: Goal
+    /// A pain goal: its text is health data, so nothing is sent until the user agrees, each time.
+    public let health: Bool
+    public private(set) var consented = false
     let request: ResearchRequest
     /// Never sent: results are checked against it here.
     let injured: Set<Region>
@@ -30,10 +33,11 @@ public final class ResearchFlow: Identifiable {
     var waiting: (any PastedResearch)?
 
     public init(
-        goal: Goal, request: ResearchRequest, injured: Set<Region>, direct: (any Researcher)?,
+        goal: Goal, health: Bool = false, request: ResearchRequest, injured: Set<Region>, direct: (any Researcher)?,
         handoff: any ResearchHandoff, usage: any UsageCounter, approved: @escaping (Goal, Program) async -> Bool
     ) {
         self.goal = goal
+        self.health = health
         self.request = request
         self.injured = injured
         self.direct = direct
@@ -46,10 +50,17 @@ public final class ResearchFlow: Identifiable {
     public nonisolated var id: Goal.ID { goal.id }
 
     public var canResearchDirectly: Bool { direct != nil }
+    /// Research may start: not a pain goal, or the user agreed to share it.
+    public var mayShare: Bool { !health || consented }
+
+    public func consent() async {
+        consented = true
+        await usage.record(.healthShared)
+    }
     public var canSubmit: Bool { !pasted.isEmpty }
 
     public func researchDirectly() async {
-        guard let direct else { return }
+        guard let direct, mayShare else { return }
         await usage.record(.researchDirect)
         stage = .working
         do {
@@ -60,6 +71,7 @@ public final class ResearchFlow: Identifiable {
     }
 
     public func useClaudeApp() async {
+        guard mayShare else { return }
         await usage.record(.researchHandoff)
         waiting = nil
         stage = (try? handoff.prompt(for: request)).map(Stage.copy) ?? Self.unusable
