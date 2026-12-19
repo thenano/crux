@@ -27,7 +27,7 @@ public struct SessionBuilder: Sendable {
                 throw InterleaverError.unknownExercise(item.exerciseID)
             }
             guard let variant = exercise.variant(with: location.available) else { continue }
-            ready.append(loading.load(item, variant: variant, location: location))
+            ready.append(loading.load(item, exercise: exercise, variant: variant, location: location))
         }
         // Each part is interleaved on its own, so a part runs whole before the next.
         return try order.flatMap { part in

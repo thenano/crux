@@ -4,13 +4,16 @@ public struct Step: Hashable, Sendable {
     public let set: Int
     public let side: Side
     public let dose: Dose
-    public let load: Load
+    /// Corrected in the workout for this and later sets.
+    public internal(set) var load: Load
     public let recovery: Duration?
     public let fills: Exercise.ID?
+    /// The Program's dose and load, before progression.
+    public let planned: Planned?
 
     public init(
         exerciseID: Exercise.ID, set: Int, side: Side, dose: Dose, load: Load, recovery: Duration?,
-        fills: Exercise.ID?
+        fills: Exercise.ID?, planned: Planned? = nil
     ) {
         self.exerciseID = exerciseID
         self.set = set
@@ -19,6 +22,7 @@ public struct Step: Hashable, Sendable {
         self.load = load
         self.recovery = recovery
         self.fills = fills
+        self.planned = planned
     }
 }
 
@@ -96,7 +100,7 @@ public struct Interleaver: Sendable {
             return sides.enumerated().map { i, side in
                 Step(
                     exerciseID: item.exerciseID, set: set, side: side, dose: item.dose, load: item.load,
-                    recovery: i == sides.count - 1 ? recovery : sideSwitch, fills: fills
+                    recovery: i == sides.count - 1 ? recovery : sideSwitch, fills: fills, planned: item.planned
                 )
             }
         }

@@ -157,9 +157,6 @@ public final class TodayModel {
     public func refresh() async {
         let all = (try? await logs.logs()) ?? []
         logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
-        last = Loading.last(in: all) { [plan, setup, calendar] in
-            Loading.mayIncrease(after: $0, in: plan, detrained: setup.profile.detrained == true, calendar: calendar)
-        }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
         weakStretch = setup.profile.cycle?.pattern(.weak, in: all, calendar: calendar)
@@ -168,6 +165,10 @@ public final class TodayModel {
             setup.profile.cycle?.weak = weakStretch
             reschedule()
             try? await store.save(setup)  // not `save()`: that refreshes, and this is the refresh
+        }
+        // After the cycle may have moved deloads, so eased weeks are this plan's.
+        last = Loading.last(in: all) { [plan, setup, calendar] in
+            Loading.mayIncrease(after: $0, in: plan, detrained: setup.profile.detrained == true, calendar: calendar)
         }
         followUps = setup.followUpsDue(in: all, exercises: library, now: now())
         followUpDue = setup.followUpDue(in: all, exercises: library)
@@ -264,7 +265,8 @@ public final class TodayModel {
         let location = setup.location(for: session) ?? Location(id: UUID(), name: "No equipment", equipment: [])
         guard
             let steps = try? SessionBuilder(
-                library: library, location: location, loading: Loading(profile: setup.profile, last: last),
+                library: library, location: location,
+                loading: Loading(bodyweightKg: setup.profile.weightKg, last: last),
                 order: setup.order
             ).build(items)
         else { return nil }

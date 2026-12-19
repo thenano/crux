@@ -36,3 +36,16 @@ struct TrackTests {
         #expect(path.boundingRect == CGRect(x: 3, y: 3, width: 94, height: 0))
     }
 }
+
+@MainActor
+struct AdjusterTests {
+    @Test func buttonsAndVoiceOverSwipesStepTheValue() {
+        var value = 0
+        let adjuster = Adjuster(title: "Load", value: "\(value)", down: { value -= 1 }, up: { value += 1 })
+        #expect(ImageRenderer(content: adjuster.frame(width: 390)).cgImage != nil)
+        adjuster.adjust(.increment)
+        adjuster.adjust(.increment)
+        adjuster.adjust(.decrement)
+        #expect(value == 1)
+    }
+}

@@ -1,5 +1,6 @@
 import Domain
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import Features
@@ -180,6 +181,31 @@ struct WorkoutRunnerTests {
         let saved = await logs.saved
         #expect(saved.count == 2 && saved[1].id == saved[0].id && saved[1].enjoyment == 4 && saved[1].volume == .more)
         #expect(await usage.events.suffix(3) == [.sessionFeel, .sessionAmount, .sessionSaved])
+    }
+
+    @Test func theRestCorrectsTheLoadForThisAndLaterSets() async {
+        let r = runner([
+            step("hang", load: .weight(16), recovery: 30), step("hang", set: 2, load: .weight(16), recovery: 30),
+            step("hang", set: 3, load: .weight(16)),
+        ])
+        r.heavier()
+        #expect(r.workout.logs.isEmpty)
+        advance(10, r)
+        #expect(r.screen.rating?.load == .weight(16))
+        r.heavier()
+        r.heavier()
+        r.lighter()
+        #expect(
+            r.workout.logs[0].load == .weight(18.5)
+                && r.workout.steps.map(\.load) == [.weight(16), .weight(18.5), .weight(18.5)])
+        let view = RatingView(rating: r.screen.rating!, askingPain: false, runner: r)
+        #expect(ImageRenderer(content: view.frame(width: 390)).cgImage != nil)
+        await r.pending?.value
+        #expect(await usage.events.filter { $0 == .loadCorrected }.count == 3)
+        let bare = runner([step("hang", recovery: 30), step("hang", set: 2)])
+        advance(10, bare)
+        bare.heavier()
+        #expect(bare.screen.rating?.load == nil && bare.workout.logs[0].load == .bodyweight)
     }
 
     @Test func theRestAsksAboutTheSetJustDone() async {

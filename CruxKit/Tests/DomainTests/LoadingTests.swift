@@ -4,112 +4,139 @@ import Testing
 @testable import Domain
 
 struct LoadingTests {
-    let board = Location(id: Fixture.id, name: "Gym", equipment: ["hangboard"])
-    let weighted = Variant(equipment: ["hangboard"], load: .weightedEdge)
+    let gym = Location(id: Fixture.id, name: "Gym", equipment: ["hangboard", "weight-belt", "dumbbells"])
+    let press = Exercise(
+        id: "press", name: "Press", regions: [.push], demand: .strength, mode: .reps,
+        variants: [Variant(equipment: ["dumbbells"], load: .weight)])
+    let hang = Exercise(
+        id: "hang", name: "Hang", regions: [.fingers], demand: .neural, mode: .timed,
+        variants: [
+            Variant(equipment: ["hangboard", "weight-belt"], load: .weightedEdge),
+            Variant(equipment: ["hangboard"], load: .edge),
+        ])
 
-    func hang(_ dose: Dose = .time(.seconds(10)), kg: Double = 0, rpe: Double = 8) -> Prescription {
-        Prescription(
-            exerciseID: "hang", sets: 3, dose: dose, load: .edge(mm: 20, kg: kg), rest: .seconds(180),
-            targetRPE: RPE(rpe))
+    func rx(_ id: String = "press", _ load: Load = .weight(16), dose: Dose = .reps(10)) -> Prescription {
+        Prescription(exerciseID: id, sets: 3, dose: dose, load: load, rest: .seconds(90), targetRPE: RPE(8))
     }
 
-    func set(_ load: Load, rpe: Double?, done: Dose = .time(.seconds(10)), target: Dose? = .time(.seconds(10)))
-        -> SetLog
+    func set(
+        _ load: Load, rpe: Double? = 6, dose: Dose = .reps(10), planned: Planned? = nil, skipped: Bool = false,
+        id: String = "press"
+    ) -> SetLog {
+        SetLog(
+            exerciseID: id, load: load, dose: dose, rpe: rpe.map(RPE.init), skipped: skipped, target: dose,
+            planned: planned ?? Planned(dose: .reps(10), load: .weight(16)))
+    }
+
+    func loading(_ sets: [SetLog], mayIncrease: Bool = true, id: String = "press") -> Loading {
+        Loading(bodyweightKg: 70, last: [id: Loading.Last(sets: sets, mayIncrease: mayIncrease)])
+    }
+
+    func load(_ loading: Loading, _ item: Prescription? = nil, exercise: Exercise? = nil, at: Location? = nil)
+        -> Prescription
     {
-        SetLog(exerciseID: "hang", load: load, dose: done, rpe: rpe.map(RPE.init), target: target)
+        let exercise = exercise ?? press
+        let place = at ?? gym
+        return loading.load(
+            item ?? rx(), exercise: exercise, variant: exercise.variant(with: place.available)!, location: place)
     }
 
-    @Test func shareFollowsTargetRPEWithinBounds() {
-        #expect(Loading.share(RPE(10)) == 1)
-        #expect(abs(Loading.share(RPE(8)) - 0.9) < 0.0001)
-        #expect(Loading.share(RPE(2)) == 0.7)
+    @Test func theFirstTimeIsTheProgramsLoadAndItIsRecordedAsPlanned() {
+        let first = load(Loading())
+        #expect(first.load == .weight(16) && first.planned == Planned(dose: .reps(10), load: .weight(16)))
     }
 
-    @Test func firstHangScalesTheMaxTestOnSystemMass() {
-        let loading = Loading(bodyweightKg: 70, hangMaxKg: 20)
-        #expect(loading.load(hang(), variant: weighted, location: board).load == .edge(mm: 20, kg: 11))
-        let light = Loading(bodyweightKg: 70, hangMaxKg: -10)
-        #expect(light.load(hang(), variant: weighted, location: board).load == .edge(mm: 20, kg: 0))
+    @Test func easySetsRaiseTheLoggedLoadAndKeepRaisingIt() {
+        #expect(load(loading([set(.weight(20))])).load == .weight(20.5))
+        #expect(load(loading([set(.weight(20.5))])).load == .weight(21))
     }
 
-    @Test func withoutTheTestOrWeightsTheProgramLoadStays() {
-        let plain = Variant(equipment: ["hangboard"], load: .edge)
-        #expect(
-            Loading(hangMaxKg: 20).load(hang(kg: 2), variant: weighted, location: board).load == .edge(mm: 20, kg: 2))
-        #expect(
-            Loading(bodyweightKg: 70, hangMaxKg: 20).load(hang(kg: 2), variant: plain, location: board).load
-                == .edge(mm: 20, kg: 2))
-        #expect(
-            Loading(bodyweightKg: 70, hangMaxKg: 20).load(
-                hang(.time(.seconds(30)), kg: 2), variant: weighted, location: board
-            )
-            .load == .edge(mm: 20, kg: 2))
+    @Test func doseProgressionKeepsClimbing() {
+        let pushUp = Exercise(id: "push", name: "Push-up", regions: [.push], demand: .strength, mode: .reps)
+        let item = rx("push", .bodyweight, dose: .reps(8))
+        let planned = Planned(dose: .reps(8), load: .bodyweight)
+        let first = load(
+            loading([set(.bodyweight, dose: .reps(8), planned: planned, id: "push")], id: "push"), item,
+            exercise: pushUp)
+        #expect(first.dose == .reps(9))
+        let second = load(
+            loading([set(.bodyweight, dose: .reps(9), planned: planned, id: "push")], id: "push"), item,
+            exercise: pushUp)
+        #expect(second.dose == .reps(10))
     }
 
-    @Test func liftsScaleTheLiftTest() {
-        let lift = Variant(equipment: ["lifting-edge"], load: .edgeLift)
-        let edge = Location(id: Fixture.id, name: "Home", equipment: ["lifting-edge"])
-        #expect(
-            Loading(liftMaxKg: 40).load(hang(.reps(5)), variant: lift, location: edge).load == .edgeLift(mm: 20, kg: 36)
-        )
-        #expect(Loading().load(hang(.reps(5)), variant: lift, location: edge).load == .edgeLift(mm: 20, kg: 0))
+    @Test func skippedSetsCountAsMissed() {
+        let sets = [set(.weight(20)), set(.weight(20), rpe: nil, skipped: true)]
+        #expect(load(loading(sets)).load == .weight(18.5))
+        #expect(load(loading([set(.weight(20), rpe: nil, skipped: true)])).load == .weight(18.5))
     }
 
-    @Test func onlyShortHoldsAndFewRepsScaleFromTheTest() {
-        #expect(Loading.tested(.time(.seconds(15))) && Loading.tested(.reps(5)))
-        #expect(!Loading.tested(.time(.seconds(16))) && !Loading.tested(.reps(6)))
-        #expect(!Loading.tested(.intervals(reps: 6, on: .seconds(7), off: .seconds(3))))
-    }
-
-    @Test func easySetsRaiseTheLastLoad() {
-        let last = Loading.Last(sets: [set(.edge(mm: 20, kg: 11), rpe: 6)], mayIncrease: true)
-        let loading = Loading(bodyweightKg: 70, last: ["hang": last])
-        #expect(loading.load(hang(), variant: weighted, location: board).load == .edge(mm: 20, kg: 13))
+    @Test func theLastDoneSetsLoadCountsAfterACorrection() {
+        #expect(load(loading([set(.weight(16), rpe: 8), set(.weight(20), rpe: 8)])).load == .weight(20))
     }
 
     @Test func easedSessionsHoldButCanStillLower() {
-        let easy = Loading(
-            bodyweightKg: 70,
-            last: ["hang": Loading.Last(sets: [set(.edge(mm: 20, kg: 11), rpe: 6)], mayIncrease: false)])
-        #expect(easy.load(hang(), variant: weighted, location: board).load == .edge(mm: 20, kg: 11))
-        let hard = Loading(
-            bodyweightKg: 70,
-            last: ["hang": Loading.Last(sets: [set(.edge(mm: 20, kg: 11), rpe: 10)], mayIncrease: false)])
-        #expect(hard.load(hang(), variant: weighted, location: board).load == .edge(mm: 20, kg: 5))
+        #expect(load(loading([set(.weight(20))], mayIncrease: false)).load == .weight(20))
+        #expect(load(loading([set(.weight(20), rpe: 10)], mayIncrease: false)).load == .weight(18.5))
     }
 
-    @Test func doseProgressionCarriesOnlyWhileTheDoseIsUnchanged() {
-        let plain = Variant(equipment: ["hangboard"], load: .edge)
-        let last = Loading.Last(sets: [set(.edge(mm: 20, kg: 0), rpe: 6)], mayIncrease: true)
-        let loading = Loading(last: ["hang": last])
-        #expect(loading.load(hang(), variant: plain, location: board).dose == .time(.seconds(11)))
-        #expect(loading.load(hang(.time(.seconds(7))), variant: plain, location: board).dose == .time(.seconds(7)))
-        let old = Loading(last: [
-            "hang": Loading.Last(sets: [set(.edge(mm: 20, kg: 0), rpe: 6, target: nil)], mayIncrease: true)
-        ])
-        #expect(old.load(hang(), variant: plain, location: board).dose == .time(.seconds(11)))
+    @Test func aNewBlockCarriesTheUsersOffsetFromTheProgram() {
+        let block = rx(dose: .reps(4))
+        let heavier = load(
+            loading([set(.weight(20))]),
+            Prescription(
+                exerciseID: "press", sets: 3, dose: .reps(4), load: .weight(24), rest: .seconds(90), targetRPE: RPE(8)))
+        #expect(heavier.load == .weight(30) && heavier.dose == .reps(4))
+        #expect(load(loading([set(.weight(20))]), block).load == .weight(20))
+        let old = SetLog(exerciseID: "press", load: .weight(20), dose: .reps(10), rpe: RPE(6), target: .reps(10))
+        #expect(load(loading([old]), block).load == .weight(20))
+        #expect(load(loading([old])).load == .weight(20.5))
     }
 
-    @Test func anotherKindOfLoadStartsAgain() {
-        let last = Loading.Last(sets: [set(.edgeLift(mm: 20, kg: 30), rpe: 6)], mayIncrease: true)
-        let loading = Loading(bodyweightKg: 70, hangMaxKg: 20, last: ["hang": last])
-        #expect(loading.load(hang(), variant: weighted, location: board).load == .edge(mm: 20, kg: 11))
+    @Test func carryMovesByRatioForWeightsAndByKgForAddedWeight() {
+        #expect(Loading.carry(.weight(10), from: .weight(0), to: .weight(4)) == .weight(14))
+        #expect(
+            Loading.carry(.edgeLift(mm: 20, kg: 30), from: .edgeLift(mm: 20, kg: 20), to: .edgeLift(mm: 20, kg: 25))
+                == .edgeLift(mm: 20, kg: 37.5))
+        #expect(Loading.carry(.addedKg(5), from: .addedKg(0), to: .addedKg(3)) == .addedKg(8))
+        #expect(
+            Loading.carry(.edge(mm: 15, kg: 0), from: .edge(mm: 20, kg: 0), to: .edge(mm: 20, kg: -5))
+                == .edge(mm: 15, kg: -5))
+        #expect(Loading.carry(.band, from: .band, to: .band) == .band)
+    }
+
+    @Test func noAddedKgWhereThereAreNoWeights() {
+        let board = Location(id: Fixture.id, name: "Home", equipment: ["hangboard"])
+        let planned = Planned(dose: .time(.seconds(10)), load: .edge(mm: 20, kg: 0))
+        let sets = [set(.edge(mm: 20, kg: 10), rpe: 8, dose: .time(.seconds(10)), planned: planned, id: "hang")]
+        let item = rx("hang", .edge(mm: 20, kg: 0), dose: .time(.seconds(10)))
+        #expect(load(loading(sets, id: "hang"), item, exercise: hang, at: board).load == .edge(mm: 20, kg: 0))
+        #expect(load(loading(sets, id: "hang"), item, exercise: hang).load == .edge(mm: 20, kg: 10))
+        #expect(Loading.held(.edge(mm: 20, kg: -5), by: hang.variants[1]) == .edge(mm: 20, kg: -5))
+    }
+
+    @Test func rehabAndMobilityKeepTheProgramsDose() {
+        let rehab = Exercise(
+            id: "press", name: "Rehab press", regions: [.push], demand: .rehab, mode: .reps,
+            variants: [Variant(equipment: ["dumbbells"], load: .weight)])
+        #expect(load(loading([set(.weight(20))]), exercise: rehab).load == .weight(16))
+    }
+
+    @Test func anotherKindOfLoadStartsFromTheProgram() {
+        #expect(load(loading([set(.band)])).load == .weight(16))
         #expect(Loading.same(.band, .band) && !Loading.same(.band, .bodyweight))
     }
 
-    @Test func lastKeepsTheNewestSessionsDoneSets() {
-        let old = SessionLog(
-            id: UUID(), sessionID: UUID(), date: .distantPast, sets: [set(.edge(mm: 20, kg: 5), rpe: 7)])
-        var skipped = set(.edge(mm: 20, kg: 9), rpe: nil)
-        skipped.skipped = true
+    @Test func lastKeepsTheNewestSessionsSetsSkippedIncluded() {
+        let old = SessionLog(id: UUID(), sessionID: UUID(), date: .distantPast, sets: [set(.weight(5))])
+        let skipped = set(.weight(20), rpe: nil, skipped: true)
         let new = SessionLog(
-            id: UUID(), sessionID: UUID(), date: .now, sets: [set(.edge(mm: 20, kg: 8), rpe: 7), skipped],
-            readiness: .weak)
+            id: UUID(), sessionID: UUID(), date: .now, sets: [set(.weight(20)), skipped], readiness: .weak)
         let last = Loading.last(in: [new, old]) { $0.readiness != .weak }
-        #expect(last["hang"] == Loading.Last(sets: [set(.edge(mm: 20, kg: 8), rpe: 7)], mayIncrease: false))
+        #expect(last["press"] == Loading.Last(sets: [set(.weight(20)), skipped], mayIncrease: false))
     }
 
-    @Test func weakDeloadAndRampInSessionsMayNotRaise() {
+    @Test func weakDeloadRampInAndEarlierPlanSessionsMayNotRaise() {
         let calendar = Calendar(identifier: .gregorian)
         let start = Date(timeIntervalSinceReferenceDate: 0)
         let week = Week(sessions: [])
@@ -119,18 +146,19 @@ struct LoadingTests {
                 Block(name: "Base", type: .base, weeks: [week, week, week, week]),
                 Block(name: "Deload", type: .deload, deload: true, weeks: [week]),
             ])
-        let log = { (weeks: Int, readiness: Readiness?) in
+        let log = { (days: Int, readiness: Readiness?) in
             SessionLog(
-                id: UUID(), sessionID: UUID(), date: calendar.adding(days: weeks * 7, to: start), sets: [],
+                id: UUID(), sessionID: UUID(), date: calendar.adding(days: days, to: start), sets: [],
                 readiness: readiness)
         }
         let may = { (log: SessionLog, detrained: Bool) in
             Loading.mayIncrease(after: log, in: plan, detrained: detrained, calendar: calendar)
         }
-        #expect(may(log(3, nil), false) && may(log(3, nil), true))
-        #expect(!may(log(3, .weak), false))
-        #expect(!may(log(4, nil), false))
+        #expect(may(log(21, nil), false) && may(log(21, nil), true))
+        #expect(!may(log(21, .weak), false))
+        #expect(!may(log(28, nil), false))
         #expect(!may(log(0, .normal), true) && may(log(0, .normal), false))
-        #expect(may(log(9, nil), false))
+        #expect(!may(log(-3, nil), false))
+        #expect(may(log(63, nil), false))
     }
 }

@@ -14,7 +14,7 @@ public struct Workout: Equatable, Sendable {
         case finished
     }
 
-    public let steps: [Step]
+    public private(set) var steps: [Step]
     public private(set) var index = 0
     public private(set) var state: State
     /// End of the current main step's recovery, while its fillers run.
@@ -116,6 +116,12 @@ public struct Workout: Equatable, Sendable {
         for k in logs.indices where steps[k].exerciseID == exerciseID && steps[k].set == set { change(&logs[k]) }
     }
 
+    /// The load a finished set was really done with: its log, and every set of the exercise still to come.
+    public mutating func correct(load: Load, set: Int, of exerciseID: Exercise.ID) {
+        amend(set: set, of: exerciseID) { $0.load = load }
+        for k in steps.indices where k >= index && steps[k].exerciseID == exerciseID { steps[k].load = load }
+    }
+
     /// The first finished log of a set.
     public func log(set: Int, of exerciseID: Exercise.ID) -> SetLog? {
         logs.indices.first { steps[$0].exerciseID == exerciseID && steps[$0].set == set }.map { logs[$0] }
@@ -132,7 +138,7 @@ public struct Workout: Equatable, Sendable {
         logs.append(
             SetLog(
                 exerciseID: step.exerciseID, side: step.side, load: step.load, dose: dose, skipped: skipped,
-                target: step.dose))
+                target: step.dose, planned: step.planned))
         index += 1
         guard let next = current else {
             state = .finished

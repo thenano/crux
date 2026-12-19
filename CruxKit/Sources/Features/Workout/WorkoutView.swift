@@ -108,6 +108,11 @@ struct RatingView: View {
                     tint: Palette.accent,
                     columns: 6, select: runner.rate(level:))
             }
+            if let load = rating.load {
+                Adjuster(
+                    title: "Set \(rating.set) load", value: Format.describe(load), size: Target.workout,
+                    down: runner.lighter, up: runner.heavier)
+            }
         }
         .padding(Space.m)
         .surface()

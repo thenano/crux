@@ -30,3 +30,13 @@ struct FoundationTests {
         #expect([3, 1, 3, 2, 1].uniqued() == [3, 1, 2])
     }
 }
+
+struct LoadStepTests {
+    @Test func stepsByKindNeverBelowZeroForWeights() {
+        #expect(Load.weight(1).stepped(up: false) == .weight(0) && Load.weight(10).stepped(up: true) == .weight(12.5))
+        #expect(Load.edgeLift(mm: 20, kg: 20).stepped(up: false) == .edgeLift(mm: 20, kg: 17.5))
+        #expect(Load.addedKg(0).stepped(up: false) == .addedKg(-1))
+        #expect(Load.edge(mm: 20, kg: 0).stepped(up: true) == .edge(mm: 20, kg: 1))
+        #expect(Load.bodyweight.stepped(up: true) == nil && Load.band.stepped(up: false) == nil)
+    }
+}

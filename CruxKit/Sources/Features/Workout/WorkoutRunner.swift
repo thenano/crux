@@ -47,6 +47,8 @@ public struct SetRating: Equatable, Sendable {
     public var set: Int
     public var rpe: RPE?
     public var pain: Pain?
+    /// The set's load, when it can be corrected (not bodyweight or band).
+    public var load: Load? = nil
 }
 
 /// The next different exercise, and whether it runs inside the current rest.
@@ -227,6 +229,17 @@ public final class WorkoutRunner: Identifiable {
         record(.painReported)
     }
 
+    /// The load the set whose rest is running was really done with, one step up or down; later sets follow.
+    public func correct(heavier: Bool) {
+        guard let set = rateable, let load = workout.log(set: set.set, of: set.exerciseID)?.load.stepped(up: heavier)
+        else { return }
+        workout.correct(load: load, set: set.set, of: set.exerciseID)
+        record(.loadCorrected)
+    }
+
+    public func heavier() { correct(heavier: true) }
+    public func lighter() { correct(heavier: false) }
+
     /// The pain scale replaces the effort row until a level is picked.
     public private(set) var askingPain = false
 
@@ -315,7 +328,9 @@ public final class WorkoutRunner: Identifiable {
             screen.recovery = recoveryBar(for: step, at: t)
             screen.rating = rateable.flatMap { set in
                 workout.log(set: set.set, of: set.exerciseID).map {
-                    SetRating(set: set.set, rpe: $0.rpe, pain: $0.pain)
+                    SetRating(
+                        set: set.set, rpe: $0.rpe, pain: $0.pain, load: $0.load.stepped(up: true) == nil ? nil : $0.load
+                    )
                 }
             }
             return screen

@@ -99,6 +99,32 @@ public enum Load: Hashable, Codable, Sendable {
     }
 }
 
+/// What the Program set out for a set, before progression changed it.
+public struct Planned: Hashable, Codable, Sendable {
+    public var dose: Dose
+    public var load: Load
+
+    public init(dose: Dose, load: Load) {
+        self.dose = dose
+        self.load = load
+    }
+}
+
+extension Load {
+    /// One correction step: 2.5 kg for weights and lifts (never below 0), 1 kg added or assisted; nil for
+    /// bodyweight and bands, which progress by dose.
+    public func stepped(up: Bool) -> Load? {
+        let sign = up ? 1.0 : -1.0
+        return switch self {
+        case .weight(let kg): .weight(max(0, kg + 2.5 * sign))
+        case .edgeLift(let mm, let kg): .edgeLift(mm: mm, kg: max(0, kg + 2.5 * sign))
+        case .addedKg(let kg): .addedKg(kg + sign)
+        case .edge(let mm, let kg): .edge(mm: mm, kg: kg + sign)
+        case .bodyweight, .band: nil
+        }
+    }
+}
+
 /// One exercise in a session.
 public struct Prescription: Hashable, Codable, Sendable {
     public var exerciseID: Exercise.ID
@@ -119,6 +145,8 @@ public struct Prescription: Hashable, Codable, Sendable {
     var picked: Exercise.ID? = nil
     /// From a rehab or care goal: it always lands, at full dose, crag days included. Set by the plan, never stored.
     public var care = false
+    /// The Program's dose and load before progression. Set by `Loading`, never stored.
+    public var planned: Planned? = nil
 
     public init(
         exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,

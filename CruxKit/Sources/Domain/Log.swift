@@ -10,10 +10,12 @@ public struct SetLog: Hashable, Codable, Sendable {
     public var skipped: Bool
     /// The dose set out, when `dose` is what was done; nil in logs from before it was kept.
     public var target: Dose?
+    /// The Program's dose and load before progression; nil in older logs.
+    public var planned: Planned?
 
     public init(
         exerciseID: Exercise.ID, side: Side = .both, load: Load, dose: Dose, rpe: RPE? = nil, pain: Pain? = nil,
-        skipped: Bool = false, target: Dose? = nil
+        skipped: Bool = false, target: Dose? = nil, planned: Planned? = nil
     ) {
         self.exerciseID = exerciseID
         self.side = side
@@ -23,6 +25,7 @@ public struct SetLog: Hashable, Codable, Sendable {
         self.pain = pain
         self.skipped = skipped
         self.target = target
+        self.planned = planned
     }
 }
 

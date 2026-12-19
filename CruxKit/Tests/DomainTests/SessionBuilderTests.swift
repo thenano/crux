@@ -60,11 +60,11 @@ struct SessionBuilderTests {
     }
 
     @Test func liftingEdgeTurnsHangsIntoOneHandedLifts() throws {
-        let loading = Loading(liftMaxKg: 40)
-        let built = try SessionBuilder(library: Self.library, location: location(["lifting-edge"]), loading: loading)
+        let built = try SessionBuilder(library: Self.library, location: location(["lifting-edge"]))
             .build([rx("hang", .edge(mm: 20, kg: 5), dose: .time(.seconds(10)))])
         #expect(built.map(\.side) == [.left, .right])
-        #expect(built[0].load == .edgeLift(mm: 20, kg: 36))
+        #expect(built[0].load == .edgeLift(mm: 20, kg: 0))
+        #expect(built[0].planned == Planned(dose: .time(.seconds(10)), load: .edgeLift(mm: 20, kg: 0)))
     }
 
     @Test func otherVariantsTakeTheirOwnLoad() throws {
