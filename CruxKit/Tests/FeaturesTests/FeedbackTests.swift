@@ -132,7 +132,7 @@ struct FeedbackTests {
             context: { _ in context }, apply: { _ in }, usage: usage, claude: Advisor(isAvailable: true, reply: nil))
         broken.text = "x"
         await broken.ask()
-        #expect(broken.stage == .failed("Claude couldn't answer. Check your key in Settings, or try again."))
+        #expect(broken.stage == .failed("Claude couldn't answer. Try again."))
     }
 
     @Test func thinkingShowsWhileAModelReads() async {

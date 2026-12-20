@@ -46,7 +46,7 @@ extension TodayModel {
         var days: [Weekday: Day] = [:]
         for session in plan.weeks[index].sessions {
             if let shown = shown(session) {
-                let crag = setup.location(for: session)?.isCrag == true
+                let crag = setup.atCrag(session)
                 days[session.day] = Day(
                     title: session.day.name + (crag ? " · crag warm-up" : ""), names: shown.rows.map(\.name),
                     minutes: shown.minutes)

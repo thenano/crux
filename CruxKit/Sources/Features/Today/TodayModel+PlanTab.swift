@@ -39,7 +39,7 @@ extension TodayModel {
         guard let index = week?.index, plan.weeks.indices.contains(index) else { return [] }
         return plan.weeks[index].sessions.map { session in
             let day = "\(session.day.rawValue) \(session.day.short)"
-            if setup.location(for: session)?.isCrag == true { return day + " crag: fixed warm-up, not editable" }
+            if setup.atCrag(session) { return day + " crag: fixed warm-up, not editable" }
             let parts = SessionPart.allCases.compactMap { part -> String? in
                 let slots = session.items.filter { !locked.contains($0.slot) && library[$0.exerciseID]?.part == part }
                     .map(\.slot)

@@ -1,7 +1,6 @@
 import Domain
 import Foundation
 import Observation
-import os
 
 /// Research for a typed goal no seed fits (design 15): straight through the user's key, or by two pastes through the
 /// Claude app. Either way the result waits for the user's approval before it is saved.
@@ -75,30 +74,17 @@ public final class ResearchFlow: Identifiable {
         do {
             stage = spared(try await direct.research(request))
         } catch {
-            Self.log.error("Research failed: \(String(describing: error), privacy: .private)")
             stage = .failed(Self.reason(for: error))
         }
     }
 
-    static let log = Logger(subsystem: "Crux", category: "research")
-
     /// What to tell the user about a failed direct run.
     static func reason(for error: any Error) -> String {
         let retry = "Try again, or use the Claude app."
-        switch error {
-        case AIError.badKey: return "Claude didn't accept your key. Check it in Settings."
-        case AIError.http(let status, _) where status == 429 || status >= 500:
-            return "Claude is busy. Try again in a minute."
-        case AIError.http(let status, let message) where !message.isEmpty: return "Claude said: \(message) (\(status))"
-        case AIError.http(let status, _): return "Claude returned error \(status). \(retry)"
-        case AIError.refused: return "Claude declined this goal. Reword it, or use the Claude app."
-        case AIError.truncated, AIError.tooManyPauses: return "Claude's answer ran too long. \(retry)"
-        case AIError.noAnswer: return "Claude sent no answer. \(retry)"
-        case is GateError: return "Nothing passed the safety checks, so nothing was kept. \(retry)"
-        case is URLError: return "The connection dropped. Keep Crux open and online until it's done, then try again."
-        case is DecodingError: return "Claude's answer couldn't be read. \(retry)"
-        default: return "Research didn't finish. \(retry)"
-        }
+        if error is GateError { return "Nothing passed the safety checks, so nothing was kept. \(retry)" }
+        return AIFailure.reason(
+            for: error, retry: retry, refused: "Claude declined this goal. Reword it, or use the Claude app.",
+            otherwise: "Research didn't finish.")
     }
 
     public func useClaudeApp() async {

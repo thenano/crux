@@ -49,14 +49,14 @@ struct PlannerTests {
             [(primary, .primary), (knee, .rehab), (abs, .accessory)], days: week, minutes: 3,
             crag: [.saturday, .sunday])
         #expect(days(s) == [.monday, .wednesday, .saturday, .sunday])
-        #expect(ids(s) == [["Climb", "Knee"], ["Climb", "Abs"], ["Climb"], ["Climb"]])
+        #expect(ids(s) == [["Climb", "Knee"], ["Climb", "Abs"], [], []])
         let busy = plan(
             [(program([phase("Climb", weeks: 1, sessions: 3)]), .primary)], days: week, crag: [.saturday, .sunday])
         #expect(days(busy) == [.monday, .wednesday, .saturday, .sunday])
         let allOut = plan(
             [(primary, .primary), (abs, .accessory)], days: [.saturday, .sunday], minutes: 3,
             crag: [.saturday, .sunday])
-        #expect(ids(allOut) == [["Climb"], ["Climb"]] && allOut.tradeoffs.map(\.items) == [[item("Abs")]])
+        #expect(ids(allOut) == [[], []] && allOut.tradeoffs.map(\.reason) == [.days, .days, .time])
         let empty = plan([(program([phase("Climb", weeks: 1, items: [])]), .primary)], days: week, crag: [.sunday])
         #expect(empty.plan.weeks[0].sessions.isEmpty)
     }
@@ -75,7 +75,7 @@ struct PlannerTests {
         }
         #expect(ids(knee(["band"])) == [["Climb", "Knee"], ["Knee"]] && knee(["band"]).tradeoffs.isEmpty)
         #expect(
-            ids(knee(["box"])) == [["Climb", "Knee"], ["Climb"]] && knee(["box"]).tradeoffs.map(\.reason) == [.days])
+            ids(knee(["box"])) == [["Climb", "Knee"], []] && knee(["box"]).tradeoffs.map(\.reason) == [.days])
     }
 
     func blocks(_ s: Schedule) -> [String] {

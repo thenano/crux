@@ -72,10 +72,10 @@ struct Placement {
         return day + kept.filter { seen.insert($0.exerciseID).inserted }
     }
 
-    /// The lead's sessions spread over `days`, off crag days when enough others are free; the rest, in priority order,
-    /// join a session with room, else take a free day, else come back unplaced, crag days last. Accessories go last as
-    /// add-ons (`addOns`). A crag day only warms up (`CragDay`), so hard work goes elsewhere when the week allows; a
-    /// crag day left empty still gets the lead's session to warm up from. Empty days are left out.
+    /// The lead's sessions spread over `days`; the rest, in priority order, join a session with room, else take a free
+    /// day, else come back unplaced. Accessories go last as add-ons (`addOns`). A crag day runs its own warm-up
+    /// (`CragDay`), so it takes only care work its kit runs; work with no other day comes back unplaced, never lost
+    /// on a crag. Empty days are left out, crag days excepted.
     mutating func place(
         _ allotted: [Planner.ProgramWeek], lead: Program.ID, leadSessions: Int, days: [Weekday]
     ) -> (sessions: [(Weekday, [Prescription])], unplaced: [(Program.ID, [Prescription], Tradeoff.Reason)]) {
@@ -88,9 +88,9 @@ struct Placement {
         let leadDays =
             full.count >= leadSessions
             ? Planner.spread(leadSessions, over: full)
-            : full + Planner.spread(leadSessions - full.count, over: outside.isEmpty ? easy : outside)
+            : full + Planner.spread(leadSessions - full.count, over: easy)
         for day in leadDays { sessions[day] = adding(leadItems, of: lead, to: [], on: day) }
-        var unplaced: [(Program.ID, [Prescription], Tradeoff.Reason)] = []
+        var unplaced = Array(repeating: (lead, leadItems, Tradeoff.Reason.days), count: leadSessions - leadDays.count)
         let others = allotted.filter { $0.id != lead && !$0.spec.items.isEmpty }
         for week in others where week.role != .accessory {
             let spec = week.spec
@@ -98,7 +98,7 @@ struct Placement {
             let first = week.role.isHealth ? off : spec.items.allSatisfy(isLight) ? easy + full : full
             var candidates = Planner.spread(spec.sessions, over: first)
             // Care goes to a crag day only when the crag's kit runs it.
-            let crags = week.role.isHealth ? outside.filter { portable(spec.items, on: $0) } : outside
+            let crags = week.role.isHealth ? outside.filter { portable(spec.items, on: $0) } : []
             candidates += (first + crags).filter { !candidates.contains($0) }
             var placed = 0
             var full = false
@@ -115,13 +115,15 @@ struct Placement {
             }
             unplaced += Array(repeating: (week.id, spec.items, full ? .time : .days), count: spec.sessions - placed)
         }
-        unplaced += addOns(others.filter { $0.role == .accessory }, into: &sessions, days: off + outside).map {
+        unplaced += addOns(others.filter { $0.role == .accessory }, into: &sessions, days: off).map {
             ($0.0, $0.1, .time)
         }
         climbEveryWallDay(full, from: allotted, into: &sessions)
-        for day in outside where sessions[day] == nil && !leadItems.isEmpty { sessions[day] = leadItems }
+        for day in outside where sessions[day] == nil && !leadItems.isEmpty { sessions[day] = [] }
         return (
-            sessions.keys.sorted().compactMap { day in sessions[day]!.isEmpty ? nil : (day, sessions[day]!) }, unplaced
+            sessions.keys.sorted().compactMap { day in
+                sessions[day]!.isEmpty && !crag.contains(day) ? nil : (day, sessions[day]!)
+            }, unplaced
         )
     }
 

@@ -118,6 +118,9 @@ public struct Setup: Hashable, Codable, Sendable {
     }
 
     /// Training days whose place is a crag: they warm up, then climb outside.
+    /// `session` runs at the crag: its own warm-up, then climbing outside.
+    public func atCrag(_ session: Session) -> Bool { location(for: session)?.isCrag == true }
+
     public var cragDays: Set<Weekday> { profile.days.filter { location(on: $0)?.isCrag == true } }
 
     /// Weekends at the crag: adds a Crag place if there's none and puts Saturday and Sunday there.

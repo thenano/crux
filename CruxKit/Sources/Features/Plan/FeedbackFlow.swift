@@ -85,7 +85,10 @@ public final class FeedbackFlow: Identifiable {
             do {
                 review(try await claude.advise(words, context: context(shared)), by: .claude)
             } catch {
-                stage = .failed("Claude couldn't answer. Check your key in Settings, or try again.")
+                stage = .failed(
+                    AIFailure.reason(
+                        for: error, retry: "Try again.", refused: "Claude declined this. Reword it and try again.",
+                        otherwise: "Claude couldn't answer."))
             }
         } else {
             handoff()
