@@ -19,9 +19,11 @@ public struct Variety: Sendable {
     }
 
     /// `swaps` maps a slot to the exercise the user picked for it; it wins wherever the equipment allows it. Each pick
-    /// keeps the slot's other fitting options as `alternatives`, to swap to.
+    /// keeps the slot's other fitting options as `alternatives`, to swap to. A pick runs at the dose a Program gives it
+    /// (this one first, then `others`), else at the slot's; one of another kind of dose (reps vs timed) needs its own.
     public func apply(
-        to program: Program, available: Set<Equipment>, swaps: [Exercise.ID: Exercise.ID] = [:]
+        to program: Program, available: Set<Equipment>, swaps: [Exercise.ID: Exercise.ID] = [:],
+        others: [Program] = []
     ) -> Program {
         var rng = SplitMix64(state: seed)
         var previous: [Set<Exercise.ID>: Exercise.ID] = [:]
@@ -32,6 +34,7 @@ public struct Variety: Sendable {
                     [item.exerciseID]
                     + item.alternatives.filter { id in
                         program.exercises.first { $0.id == id }?.mode == item.dose.mode
+                            || Self.dose(of: id, near: p, in: program, others: others) != nil
                     }
                 let fitting = options.filter { id in
                     program.exercises.contains {
@@ -50,7 +53,9 @@ public struct Variety: Sendable {
                 var chosen = item
                 chosen.slot = item.exerciseID
                 chosen.exerciseID = picked
-                if picked != item.exerciseID { chosen.dose = Self.dose(of: picked, near: p, in: program) ?? item.dose }
+                if picked != item.exerciseID {
+                    chosen.dose = Self.dose(of: picked, near: p, in: program, others: others) ?? item.dose
+                }
                 // Next options first, so swapping again cycles through the slot. `picked` is always from `pool`.
                 let k = pool.firstIndex(of: picked)!
                 chosen.alternatives = Array(pool[(k + 1)...] + pool[..<k])
@@ -60,10 +65,14 @@ public struct Variety: Sendable {
         return result
     }
 
-    /// The dose the Program gives `id` as a slot's first option, from the block nearest `phase` (earlier on a tie).
-    static func dose(of id: Exercise.ID, near phase: Int, in program: Program) -> Dose? {
-        program.phases.indices.sorted { (abs($0 - phase), $0) < (abs($1 - phase), $1) }.lazy
-            .compactMap { program.phases[$0].items.first { $0.exerciseID == id }?.dose }.first
+    /// The dose a Program gives `id` as a slot's first option: this one's block nearest `phase` (earlier on a tie),
+    /// else the first of `others` that doses it.
+    static func dose(of id: Exercise.ID, near phase: Int, in program: Program, others: [Program] = []) -> Dose? {
+        let near = program.phases.indices.sorted { (abs($0 - phase), $0) < (abs($1 - phase), $1) }.map {
+            program.phases[$0]
+        }
+        return (near + others.flatMap(\.phases)).lazy.compactMap { $0.items.first { $0.exerciseID == id }?.dose }
+            .first
     }
 }
 

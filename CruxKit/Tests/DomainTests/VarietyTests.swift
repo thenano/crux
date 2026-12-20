@@ -159,7 +159,16 @@ struct VarietyDoseTests {
             alternatives: alternatives)
     }
 
-    @Test func aRepsSlotNeverSwapsToATimedExercise() {
+    @Test func aSlotSwapsToAnotherKindOfDoseOnlyAtThatExercisesOwnDose() {
+        let slot = rx("wall-foot-lift", .reps(8), or: ["plank"])
+        let other = program([[rx("plank", .time(.seconds(30)))]])
+        let item = Variety(seed: 0).apply(
+            to: program([[slot]]), available: [], swaps: ["wall-foot-lift": "plank"], others: [other]
+        ).phases[0].items[0]
+        #expect(item.exerciseID == "plank" && item.dose == .time(.seconds(30)))
+    }
+
+    @Test func aRepsSlotNeverSwapsToATimedExerciseWithNoDose() {
         let slot = rx("wall-foot-lift", .reps(8), or: ["plank", "crunch"])
         for seed in 0..<20 {
             let item = Variety(seed: UInt64(seed)).apply(to: program([[slot]]), available: []).phases[0].items[0]

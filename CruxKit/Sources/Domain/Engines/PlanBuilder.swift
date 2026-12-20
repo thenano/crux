@@ -15,7 +15,7 @@ public struct PlanBuilder: Sendable {
         let planned = setup.planned.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
                 var program = Variety(start: setup.start, goal: goal.id).apply(
-                    to: $0, available: setup.equipment, swaps: setup.swaps)
+                    to: $0, available: setup.equipment, swaps: setup.swaps, others: programs)
                 let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
                 for p in program.phases.indices {
                     program.phases[p].items.removeAll {
