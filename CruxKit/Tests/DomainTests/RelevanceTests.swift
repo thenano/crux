@@ -25,7 +25,7 @@ struct RelevanceTests {
             to: "too long, climb first, crag on friday, only monday days, no dumbbell, too much, "
                 + "drop inverted row, swap block pulls",
             context: context)
-        #expect(all.edits.count == 8)
+        #expect(all.edits.count == 5)  // crag, friday: whole-plan length, order and sets drop
         #expect(
             PlanAdvice(edits: [.swap(slot: "row", to: "hangs")], rejected: 0, unsupported: [])
                 .relevant(to: "more max hangs please", context: context).edits.isEmpty)

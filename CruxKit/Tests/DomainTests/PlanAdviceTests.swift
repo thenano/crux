@@ -90,7 +90,7 @@ struct PlanAdviceTests {
     @Test func scopedEditsKeepTrainingDaysOnly() throws {
         let advice = try PlanAdvice.decode(
             """
-            {"edits": [{"op": "remove", "slot": "hang", "on": [4], "part": "strength"},
+            {"edits": [{"op": "remove", "slot": "hang", "on": [4]},
             {"op": "swap", "slot": "hang", "to": "repeaters", "on": [2, 4]},
             {"op": "remove", "slot": "hang", "on": [6]}, {"op": "remove", "slot": "hang", "on": []},
             {"op": "swap", "slot": "hang", "to": "campus", "on": [2]}, {"op": "remove", "on": [2]},
@@ -98,7 +98,7 @@ struct PlanAdviceTests {
             """, context: context)
         #expect(
             advice.edits == [
-                .removeOn(slot: "hang", Scope(days: [.thursday], part: .strength)),
+                .removeOn(slot: "hang", Scope(days: [.thursday])),
                 .swapOn(slot: "hang", to: "repeaters", Scope(days: [.tuesday, .thursday])),
             ])
         #expect(advice.rejected == 5)
@@ -108,8 +108,22 @@ struct PlanAdviceTests {
                 .swapOn(slot: "hang", to: "repeaters", Scope(days: [.tuesday])),
             ],
             rejected: 0, unsupported: [])
-        #expect(scoped.relevant(to: "max hangs on tuesday", context: context).edits.count == 2)
+        #expect(scoped.relevant(to: "max hangs on tuesday", context: context).edits == scoped.edits)
+        #expect(
+            scoped.relevant(to: "I don't like max hangs", context: context).edits == [
+                .remove(slot: "hang"), .swap(slot: "hang", to: "repeaters"),
+            ])
         #expect(scoped.relevant(to: "something else", context: context).edits.isEmpty)
+        let whole = PlanAdvice(
+            edits: [.minutes(90), .order([.climbing, .strength]), .sets(1)], rejected: 0, unsupported: [])
+        #expect(whole.relevant(to: "crag days too long, climb first, too much", context: context).edits.isEmpty)
+        #expect(whole.relevant(to: "too long, climb first, too much", context: context).edits.count == 3)
+        #expect(PlanAdvice.needsJudgement("Crag warm-ups are too long", context: context))
+        #expect(PlanAdvice.needsJudgement("my weekend sessions drag", context: context))
+        #expect(PlanAdvice.needsJudgement("Gym days are long", context: context))
+        #expect(!PlanAdvice.needsJudgement("no max hangs on crag days", context: context))
+        #expect(!PlanAdvice.needsJudgement("Repeaters on Tuesday please", context: context))
+        #expect(!PlanAdvice.needsJudgement("sessions are too long", context: context))
         let sessions = PlanContext(
             slots: [], minuteChoices: [60], minutes: 60, days: [.saturday], order: [.strength], place: "Crag",
             equipment: [], week: [], sessions: ["6 Sat (crag: warm-up only) strength: hips"])

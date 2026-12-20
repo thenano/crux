@@ -18,6 +18,8 @@ struct DraftEdits: Encodable {
         var day: Int?
         var place: String?
         var sets: Int?
+        @Guide(description: "remove or swap only: the day numbers it applies to, when the feedback names days")
+        var on: [Int]?
     }
 
     @Guide(description: "Only edits that answer the feedback, with ids from the prompt; often none", .maximumCount(5))

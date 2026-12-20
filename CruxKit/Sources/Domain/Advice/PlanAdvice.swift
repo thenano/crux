@@ -104,9 +104,8 @@ public struct PlanAdvice: Equatable, Sendable {
             let day: Int?
             let place: String?
             let sets: Int?
-            /// Scope of a remove or swap: ISO weekdays, and a part.
+            /// Scope of a remove or swap: ISO weekdays.
             let on: [Int]?
-            let part: SessionPart?
         }
         let edits: [Edit]
         let unsupported: [String]?
@@ -128,7 +127,7 @@ public struct PlanAdvice: Equatable, Sendable {
     }
 
     static func edit(_ e: Raw.Edit) -> PlanEdit? {
-        let scope = e.on.map { Scope(days: Set($0.compactMap(Weekday.init(rawValue:))), part: e.part) }
+        let scope = e.on.map { Scope(days: Set($0.compactMap(Weekday.init(rawValue:)))) }
         switch (e.op, scope) {
         case ("remove", let scope?): return e.slot.map { .removeOn(slot: $0, scope) }
         case ("swap", let scope?): return e.slot.flatMap { slot in e.to.map { .swapOn(slot: slot, to: $0, scope) } }
@@ -186,15 +185,15 @@ public struct PlanAdvice: Equatable, Sendable {
 
             Reply with only a JSON object:
             {"edits": [{"op": "remove", "slot": "<slot>"} | {"op": "swap", "slot": "<slot>", "to": "<one of its swaps>"} \
-            | either of those two with "on": [<1-7>] and optionally "part": "strength" or "climbing", to change only \
-            those days (and that part; a crag day's warm-up is its strength part) \
+            | either of those two with "on": [<1-7>], to change only those days (a crag day's warm-up is its \
+            strength part) \
             | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
             | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"} \
             | {"op": "sets", "sets": <\(-VolumeRule.limit) to \(VolumeRule.limit)>}], \
             "unsupported": ["<anything asked that these edits can't do>"]}
             Use only the ids above. Only make edits that answer the feedback; none is fine. Keep edits few. \
-            When the athlete names days, a part or a kind of session (e.g. crag days, warm-ups), scope edits to it \
+            When the athlete names days or a kind of session (e.g. crag days, warm-ups), scope edits to it \
             with "on" instead of changing every session. \
             Put anything else in "unsupported".
             """
@@ -207,24 +206,46 @@ extension PlanAdvice {
         feedback.lowercased().replacingOccurrences(of: "’", with: "'")
     }
 
+    /// Whether `name` (before any bracket) is in the matched `text`.
+    static func names(_ name: String, in text: String) -> Bool {
+        text.contains(name.components(separatedBy: "(")[0].trimmingCharacters(in: .whitespaces).lowercased())
+    }
+
+    /// The words name some days or a kind of session: a day, the weekend, a place, crag or a warm-up. Assumption:
+    /// these words, from the feedback that went wrong ("crag warmups are too long").
+    static func namesSessions(_ text: String, context: PlanContext) -> Bool {
+        let kinds =
+            ["weekend", "crag", "outdoor", "warm-up", "warmup", "warm up"] + context.places.map { $0.lowercased() }
+        return Weekday.allCases.contains { text.contains($0.name.lowercased()) } || kinds.contains { text.contains($0) }
+    }
+
+    /// Feedback for Claude, not the phone: it names days or a kind of session but no exercise, so what to change
+    /// there is a judgement the small model gets wrong (seen: shorter sessions everywhere, made-up slot ids).
+    public static func needsJudgement(_ feedback: String, context: PlanContext) -> Bool {
+        let text = plain(feedback)
+        let exercises = context.slots.flatMap { [$0.name] + $0.alternatives.map(\.name) }
+        return namesSessions(text, context: context) && !exercises.contains { names($0, in: text) }
+    }
+
     /// Keeps only edits about something the feedback mentions: a small model proposes valid but unrelated changes
-    /// (seen: "block pulls feel stale" → longer sessions, strength first). Dropped ones count as rejected.
+    /// (seen: "block pulls feel stale" → longer sessions, strength first). Words about some sessions keep whole-plan
+    /// edits out; words about none make day edits whole-plan (seen: "I don't like ring rows" → made-up days). Dropped
+    /// ones count as rejected.
     public func relevant(to feedback: String, context: PlanContext) -> PlanAdvice {
         let text = Self.plain(feedback)
+        let whole = !Self.namesSessions(text, context: context)
         func says(_ words: [String]) -> Bool { words.contains { text.contains($0) } }
-        func named(_ name: String) -> Bool {
-            text.contains(name.components(separatedBy: "(")[0].trimmingCharacters(in: .whitespaces).lowercased())
-        }
+        func named(_ name: String) -> Bool { Self.names(name, in: text) }
         func day(_ d: Weekday) -> Bool { text.contains(d.name.lowercased()) }
         let slot = { (id: Exercise.ID) in context.slots.first { $0.id == id } }
-        let kept = edits.filter { edit in
+        let kept = edits.map { whole ? $0.everywhere : $0 }.filter { edit in
             switch edit {
-            case .minutes: says(["long", "short", "time", "min", "hour"])
-            case .order: says(["first", "order", "before", "after"])
+            case .minutes: whole && says(["long", "short", "time", "min", "hour"])
+            case .order: whole && says(["first", "order", "before", "after"])
             case .days(let days): says(["days", "day off", "rest"]) || days.contains(where: day)
             case .place(let d, let name): day(d) || text.contains(name.lowercased())
             case .lacks(let item): text.contains(Equipment.label(item).lowercased())
-            case .sets: says(["much", "easy", "hard", "volume", "sets", "tired", "more", "less"])
+            case .sets: whole && says(["much", "easy", "hard", "volume", "sets", "tired", "more", "less"])
             case .remove(let id), .removeOn(let id, _): slot(id).map { named($0.name) } ?? false
             case .swap(let id, let to), .swapOn(let id, let to, _):
                 slot(id).map { named($0.name) || $0.alternatives.contains { $0.id == to && named($0.name) } } ?? false

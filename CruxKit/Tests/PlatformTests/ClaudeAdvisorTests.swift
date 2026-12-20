@@ -10,14 +10,14 @@ struct ClaudeAdvisorTests {
         days: [.saturday], order: [.strength, .climbing], place: "Crag", equipment: [], week: [])
 
     @Test func asksTheSmallModelWithNoToolsAndGatesTheReply() async throws {
-        let reply = #"{"edits":[{"op":"remove","slot":"hang","on":[6],"part":"strength"},{"op":"remove","slot":"x"}]}"#
+        let reply = #"{"edits":[{"op":"remove","slot":"hang","on":[6]},{"op":"remove","slot":"x"}]}"#
         let http = FakeHTTP([(200, AIFixture.response(reply))])
         let recorded = Recorded()
         let advisor = try #require(
             try ClaudeAdvisor.make(keys: MemoryKeys(key: "k"), http: http, onUsage: recorded.add))
         #expect(advisor.isAvailable)
         let advice = try await advisor.advise("crag warm-ups too long", context: context)
-        #expect(advice.edits == [.removeOn(slot: "hang", Scope(days: [.saturday], part: .strength))])
+        #expect(advice.edits == [.removeOn(slot: "hang", Scope(days: [.saturday]))])
         #expect(advice.rejected == 1 && recorded.all.count == 1)
         let body = try JSONValue.parse(String(decoding: try #require(http.requests[0].httpBody), as: UTF8.self))
         #expect(body["model"]?.string == "claude-haiku-5-5" && body["tools"] == nil)

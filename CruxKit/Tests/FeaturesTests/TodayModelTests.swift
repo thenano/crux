@@ -329,13 +329,13 @@ struct TodayModelTests {
         let lines = m.adviceContext(health: false).sessions
         #expect(lines.first?.hasPrefix("1 Mon (crag: warm-up only) strength: hang") == true)
         let edits: [PlanEdit] = [
-            .removeOn(slot: "hang", Scope(days: [.monday], part: .strength)), .remove(slot: "pull"),
+            .removeOn(slot: "hang", Scope(days: [.monday])), .remove(slot: "pull"),
             .remove(slot: "ghost"),
         ]
         let all = m.preview(edits, picked: [0, 1, 2])
         #expect(all.map(\.title) == ["Monday · crag warm-up", "Wednesday", "Rest of the plan"])
         #expect(
-            all[0].lines.map(\.text) == ["Remove Max hang from the strength part"] && all[0].after! < all[0].before!)
+            all[0].lines.map(\.text) == ["Remove Max hang"] && all[0].after! < all[0].before!)
         #expect(all[1].lines.map(\.edit) == [1] && all[2].before == nil)
         #expect(m.preview(edits, picked: [])[0].after == all[0].before)
         #expect(

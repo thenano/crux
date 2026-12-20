@@ -23,24 +23,25 @@ struct DayEditTests {
         edit.apply(to: items, on: day, library: Self.library).map(\.exerciseID)
     }
 
-    @Test func removesOrSwapsOnlyOnItsDaysAndPart() {
-        let sat = Scope(days: [.saturday], part: .strength)
+    @Test func removesOrSwapsOnlyOnItsDays() {
+        let sat = Scope(days: [.saturday])
         #expect(apply(DayEdit(slot: "hips", scope: sat)) == ["laps"])
         #expect(apply(DayEdit(slot: "hips", scope: sat), on: .tuesday) == ["hips", "laps"])
-        #expect(apply(DayEdit(slot: "laps", scope: sat)) == ["hips", "laps"])
-        #expect(apply(DayEdit(slot: "laps", scope: Scope(days: [.saturday]))) == ["hips"])
+        #expect(apply(DayEdit(slot: "laps", scope: sat)) == ["hips"])
         #expect(apply(DayEdit(slot: "hips", to: "circles", scope: sat)) == ["circles", "laps"])
         #expect(apply(DayEdit(slot: "hips", to: "hold", scope: sat)) == ["hips", "laps"])
         #expect(apply(DayEdit(slot: "ghost", scope: sat)) == ["hips", "laps"])
     }
 
     @Test func scopedEditsSplitByDay() {
-        let both = Scope(days: [.sunday, .saturday], part: .strength)
+        let both = Scope(days: [.sunday, .saturday])
         #expect(
             PlanEdit.removeOn(slot: "hips", both).perDay == [
-                .removeOn(slot: "hips", Scope(days: [.saturday], part: .strength)),
-                .removeOn(slot: "hips", Scope(days: [.sunday], part: .strength)),
+                .removeOn(slot: "hips", Scope(days: [.saturday])), .removeOn(slot: "hips", Scope(days: [.sunday])),
             ])
+        #expect(PlanEdit.swapOn(slot: "hips", to: "circles", both).everywhere == .swap(slot: "hips", to: "circles"))
+        #expect(PlanEdit.removeOn(slot: "hips", both).everywhere == .remove(slot: "hips"))
+        #expect(PlanEdit.minutes(60).everywhere == .minutes(60))
         #expect(PlanEdit.swapOn(slot: "hips", to: "circles", both).perDay.count == 2)
         #expect(PlanEdit.minutes(60).perDay == [.minutes(60)])
     }

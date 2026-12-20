@@ -37,6 +37,8 @@ public final class FeedbackFlow: Identifiable {
     /// The changes on review, one day each; the ticked ones by index.
     public private(set) var edits: [PlanEdit] = []
     public private(set) var picked: Set<Int> = []
+    /// What the phone model reads, pain work included (it never leaves); nil without one.
+    let here: PlanContext?
 
     public init(
         health: Bool = false, context: @escaping (Bool) -> PlanContext, apply: @escaping ([PlanEdit]) async -> Void,
@@ -50,21 +52,22 @@ public final class FeedbackFlow: Identifiable {
         self.apply = apply
         self.preview = preview
         self.usage = usage
+        here = local?.isAvailable == true ? context(true) : nil
     }
 
     public var canAsk: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// The phone reads it when it can; else Claude does.
-    public var readsHere: Bool { local?.isAvailable == true }
+    /// The phone reads it when it can and the words name what to change; else Claude does.
+    public var readsHere: Bool { here.map { !PlanAdvice.needsJudgement(words, context: $0) } ?? false }
 
     var words: String { String(text.prefix(PlanAdvice.maxFeedback)) }
 
     public func ask() async {
         guard canAsk else { return }
-        guard let local, local.isAvailable else { return await askClaude() }
+        guard readsHere, let local, let here else { return await askClaude() }
         stage = .thinking(.phone)
         let advice =
-            (try? await local.advise(words, context: context(true)))
+            (try? await local.advise(words, context: here))
             ?? PlanAdvice(
                 edits: [], rejected: 0, unsupported: [])
         sent = true
@@ -152,18 +155,8 @@ public final class FeedbackFlow: Identifiable {
         case .lacks(let item): return "No \(Equipment.label(item).lowercased()) at \(context.place)"
         case .place(let day, let name): return "\(day.name)s at \(name)"
         case .sets(let n): return Self.sets(n)
-        case .removeOn(let slot, let scope): return "Remove \(name(slot))" + Self.part(scope)
-        case .swapOn(let slot, let to, let scope):
-            return describe(.swap(slot: slot, to: to), in: context) + Self.part(scope)
-        }
-    }
-
-    /// " from the warm-up" when a scoped edit names a part; days show as the group it sits in.
-    static func part(_ scope: Scope) -> String {
-        switch scope.part {
-        case .strength: " from the strength part"
-        case .climbing: " from the climbing"
-        case nil: ""
+        case .removeOn(let slot, _): return "Remove \(name(slot))"
+        case .swapOn(let slot, let to, _): return describe(.swap(slot: slot, to: to), in: context)
         }
     }
 

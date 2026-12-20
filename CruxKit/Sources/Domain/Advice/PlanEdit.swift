@@ -12,10 +12,19 @@ public enum PlanEdit: Hashable, Sendable {
     case place(Weekday, String)
     /// Sets added to (or taken from) every exercise outside rehab; absolute, within ±`VolumeRule.limit`.
     case sets(Int)
-    /// A slot left out on some days (and one part of their sessions), kept elsewhere.
+    /// A slot left out on some days, kept elsewhere.
     case removeOn(slot: Exercise.ID, Scope)
     /// A slot swapped on some days only.
     case swapOn(slot: Exercise.ID, to: Exercise.ID, Scope)
+
+    /// The same edit on every day.
+    var everywhere: PlanEdit {
+        switch self {
+        case .removeOn(let slot, _): .remove(slot: slot)
+        case .swapOn(let slot, let to, _): .swap(slot: slot, to: to)
+        default: self
+        }
+    }
 
     /// Scoped edits one day each, so each day's change can be picked on its own; others as they are.
     public var perDay: [PlanEdit] {
@@ -27,20 +36,16 @@ public enum PlanEdit: Hashable, Sendable {
     }
 }
 
-/// Where a scoped edit applies: these weekdays, and one part of their sessions (nil: all of it).
+/// Where a scoped edit applies: these weekdays. No part: an exercise sits in one part only, so its own says which.
 public struct Scope: Hashable, Codable, Sendable {
     public var days: Set<Weekday>
-    public var part: SessionPart?
 
-    public init(days: Set<Weekday>, part: SessionPart? = nil) {
+    public init(days: Set<Weekday>) {
         self.days = days
-        self.part = part
     }
 
     /// One scope per day, in week order.
-    var single: [Scope] { days.sorted().map { Scope(days: [$0], part: part) } }
-
-    func covers(_ day: Weekday, _ part: SessionPart) -> Bool { days.contains(day) && (self.part ?? part) == part }
+    var single: [Scope] { days.sorted().map { Scope(days: [$0]) } }
 }
 
 /// A slot removed (`to` nil) or swapped on some days only.
@@ -59,9 +64,7 @@ public struct DayEdit: Hashable, Codable, Sendable {
     /// so it only takes an exercise of the same mode.
     func apply(to items: [Prescription], on day: Weekday, library: [Exercise.ID: Exercise]) -> [Prescription] {
         items.compactMap { item in
-            guard item.slot == slot, let part = library[item.exerciseID]?.part, scope.covers(day, part) else {
-                return item
-            }
+            guard item.slot == slot, scope.days.contains(day) else { return item }
             guard let to else { return nil }
             guard library[to]?.mode == item.dose.mode else { return item }
             var swapped = item
@@ -91,7 +94,7 @@ extension Setup {
         }
     }
 
-    /// Adds a day edit; one already on the same slot, days and part gives way.
+    /// Adds a day edit; one already on the same slot and days gives way.
     mutating func dayEdit(_ edit: DayEdit) {
         dayEdits.removeAll { $0.slot == edit.slot && $0.scope == edit.scope }
         dayEdits.append(edit)
