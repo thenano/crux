@@ -18,6 +18,13 @@ public enum Tissue: String, Codable, Sendable {
 /// Signs that need a professional before any loading.
 public enum RedFlag: String, CaseIterable, Codable, Sendable {
     case popHeard, numbness, swelling, deformity, nightPain, cannotBear
+    /// Wrist: a missed scaphoid fracture (AAFP 2004) or a tendon rupture over a plate (EPL/FPL).
+    case thumbTenderAfterFall, thumbWontMove
+    /// Neck: signs of cord compression, an urgent referral (BJGP 2018).
+    case clumsyHands
+
+    /// Asked about every area.
+    public static let shared: [RedFlag] = [.popHeard, .numbness, .swelling, .deformity, .nightPain, .cannotBear]
 }
 
 /// Something that limits training: the safety filter, region caps and rehab act on it while it's active. A chronic

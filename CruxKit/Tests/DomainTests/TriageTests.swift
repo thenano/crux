@@ -23,8 +23,12 @@ struct TriageTests {
                 .fingers, .wrists, .elbows, .shoulders, .neck, .core, .hips, .legs, .legs, nil,
             ])
         #expect(goals(BodyArea.elbow.triage).contains("Lateral elbow tendinopathy (tennis elbow)"))
-        #expect(goals(BodyArea.wrist.triage).contains("Wrist pain after a healed fracture or surgery"))
+        #expect(goals(BodyArea.wrist.triage).contains("Wrist pain after a healed distal radius fracture or plate"))
         #expect(!BodyArea.neck.sided && BodyArea.ankle.sided && BodyArea.other.title == "Somewhere else")
+        #expect(BodyArea.ankle.title == "Foot and ankle" && BodyArea.knee.title == "Knee")
+        #expect(BodyArea.allCases.allSatisfy { Array($0.redFlags.prefix(6)) == RedFlag.shared })
+        #expect(BodyArea.wrist.redFlags.suffix(2) == [.thumbTenderAfterFall, .thumbWontMove])
+        #expect(BodyArea.neck.redFlags.last == .clumsyHands && BodyArea.knee.redFlags.count == 6)
         #expect(BodyArea.other.triage == .describe("What is it, in a few words?"))
         #expect(BodyArea(region: .legs) == .knee && BodyArea(region: .wrists) == .wrist)
     }
@@ -33,8 +37,10 @@ struct TriageTests {
         #expect(BodyArea(painIn: "My partner's old wrist fracture, it has a plate") == .wrist)
         #expect(BodyArea(painIn: "Knees ache on stairs") == .knee)
         #expect(BodyArea(painIn: "Sore jaw") == .other)
+        #expect(BodyArea(painIn: "Toes hurt in tight shoes") == .ankle)
         #expect(BodyArea(painIn: "Stronger wrists for slopers") == nil)
         #expect(BodyArea(painIn: "surf pop-ups") == nil)
+        #expect(BodyArea(painIn: "Wide pinch with plates") == nil)
     }
 
     @Test func labelsReadAsPeopleSayThem() {

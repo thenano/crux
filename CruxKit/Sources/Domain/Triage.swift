@@ -4,20 +4,34 @@ import Foundation
 public enum BodyArea: String, CaseIterable, Codable, Sendable {
     case finger, wrist, elbow, shoulder, neck, back, hip, knee, ankle, other
 
-    public var title: String { self == .other ? "Somewhere else" : rawValue.capitalized }
+    public var title: String {
+        switch self {
+        case .ankle: "Foot and ankle"
+        case .other: "Somewhere else"
+        default: rawValue.capitalized
+        }
+    }
 
     /// The area typed words read as a pain in ("old wrist fracture"): the one they name, else `other`. Nil when they
     /// don't read as a pain.
     public init?(painIn text: String) {
         let words = text.words(stemmed: true)
         guard !words.isDisjoint(with: Self.painWords) else { return nil }
-        self = Self.allCases.first { words.contains($0.rawValue) } ?? .other
+        self = Self.allCases.first { !words.isDisjoint(with: $0.names) } ?? .other
+    }
+
+    /// Words that name the area, stemmed.
+    var names: Set<String> {
+        switch self {
+        case .ankle: ["ankle", "foot", "feet", "toe", "heel"]
+        default: [rawValue]
+        }
     }
 
     /// Stemmed: a trailing "s" is dropped from longer words.
     static let painWords: Set<String> = [
         "pain", "painful", "hurt", "sore", "ache", "achy", "injury", "injured", "fracture", "fractured", "broke",
-        "broken", "plate", "surgery", "sprain", "sprained", "strain", "strained", "tear", "torn", "tendinitis",
+        "broken", "surgery", "sprain", "sprained", "strain", "strained", "tear", "torn", "tendinitis",
         "tendonitis", "tendinopathy", "arthritis",
     ]
 
@@ -25,6 +39,15 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
     public init?(region: Region) {
         guard let area = Self.allCases.first(where: { $0.region == region }) else { return nil }
         self = area
+    }
+
+    /// The red flags asked about here: the shared ones plus this area's own.
+    public var redFlags: [RedFlag] {
+        switch self {
+        case .wrist: RedFlag.shared + [.thumbTenderAfterFall, .thumbWontMove]
+        case .neck: RedFlag.shared + [.clumsyHands]
+        default: RedFlag.shared
+        }
     }
 
     /// Has a left and a right; the back and neck don't.
@@ -78,15 +101,18 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
                 "What's it like?",
                 [
                     (
-                        "Old fracture or surgery, plate or screws",
-                        .goal("Wrist pain after a healed fracture or surgery")
-                    ),
-                    (
-                        "Little-finger side, worse on slopers or underclings",
-                        .goal("Ulnar-sided wrist pain in climbers")
+                        "Pinky side, worse on slopers, underclings or twisting",
+                        .goal("Ulnar-sided (pinky-side) wrist pain in climbers")
                     ),
                     ("Thumb side, worse pinching", .goal("Thumb-side wrist pain in climbers")),
-                    ("Back of the wrist, pressing up", .goal("Back-of-wrist pain when pressing up")),
+                    (
+                        "Back of the wrist, worse mantling or pressing up",
+                        .goal("Back-of-wrist pain when loading the wrist bent back")
+                    ),
+                    (
+                        "Old fracture or surgery, plate or screws",
+                        .goal("Wrist pain after a healed distal radius fracture or plate")
+                    ),
                     ("Not sure", .goal("Wrist pain in climbers")),
                 ])
         case .neck:
@@ -94,7 +120,7 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
                 "What's it like?",
                 [
                     ("Stiff or sore from belaying, looking up", .goal("Belayer's neck: neck pain from looking up")),
-                    ("Pain or tingling into the arm", .goal("Neck pain with arm symptoms")),
+                    ("Pain or tingling into the arm", .goal("Neck pain with arm tingling or pain")),
                     ("Not sure", .goal("Neck pain in climbers")),
                 ])
         case .back:
@@ -126,8 +152,12 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
                 "What's it like?",
                 [
                     ("Rolled it, a sprain", .goal("Ankle sprain rehab and return to climbing")),
-                    ("Sore after falls or landings", .goal("Ankle pain after bouldering falls")),
-                    ("Not sure", .goal("Ankle pain in climbers")),
+                    ("Sore after falls or landings", .goal("Ankle and heel pain after bouldering falls")),
+                    (
+                        "Toes or forefoot sore from tight shoes",
+                        .goal("Toe and forefoot pain from tight climbing shoes")
+                    ),
+                    ("Not sure", .goal("Foot and ankle pain in climbers")),
                 ])
         case .other:
             .describe("What is it, in a few words?")

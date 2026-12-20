@@ -37,6 +37,9 @@ extension RedFlag {
         case .deformity: "Looks out of shape"
         case .nightPain: "Wakes me at night"
         case .cannotBear: "Can't grip or bear weight"
+        case .thumbTenderAfterFall: "Fell on my hand, base of the thumb is tender"
+        case .thumbWontMove: "Thumb suddenly can't bend or lift"
+        case .clumsyHands: "Weak or clumsy hands, or unsteady walking"
         }
     }
 }

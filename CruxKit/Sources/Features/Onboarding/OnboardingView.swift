@@ -246,7 +246,7 @@ public struct OnboardingView: View {
                     }
                     Text("Any of these?").foregroundStyle(Palette.muted)
                     ChoiceRow(
-                        options: RedFlag.allCases.map { ($0, $0.title) }, selected: model.flags, tint: Palette.alert,
+                        options: area.redFlags.map { ($0, $0.title) }, selected: model.flags, tint: Palette.alert,
                         columns: 2, select: model.toggle(flag:))
                     Text("How does it affect training?").foregroundStyle(Palette.muted)
                     ChoiceRow(
