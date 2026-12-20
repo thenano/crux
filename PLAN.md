@@ -14,7 +14,7 @@ Climbing-first training planner + workout runner. iPhone. Each user = own instal
 1. Create a new personal Apple Account (personal email).
 2. Enroll it in the Apple Developer Program as **Individual** ($99/yr; seller name = your legal name).
 3. Xcode → Settings → Accounts: add it alongside the work account; select the personal team in the project. Mac/iCloud login can stay as-is.
-4. Bundle ID `com.<personal>.crux`, CloudKit container and App Store Connect app all under the personal team.
+4. Bundle ID `it.crux.app`, CloudKit container and App Store Connect app all under the personal team.
 5. Testers join via TestFlight with their own Apple Accounts.
 
 6. Xcode Cloud: in Xcode → Integrate → Create Workflow (personal team). Start condition: push to any branch → Test; merge to `main` → Archive → TestFlight. `ci_scripts/ci_post_clone.sh` runs the same gate.
@@ -108,7 +108,7 @@ Modes:
 No fixed library: exercises arrive inside Programs. Bundled seed Programs ship offline. Media links from sources; separate CI link check.
 
 ## Milestones
-- **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. App project (`App/Crux.xcodeproj`, runs in simulator). Left: personal team (`App/Config/Signing.local.xcconfig`).*
+- **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. App project (`App/Crux.xcodeproj`, runs in simulator). Personal team + `it.crux.app` in `App/Config/Signing.xcconfig`.*
 - **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Outdoor days: crag days, M4.*
 - **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs. *Done, including 13 bundled seed Programs. Security review done and fixed.*
 - **M3** Workout runner + logging. *Done: state machine (recovery windows, pause, skip, back, left/right), session builder (variant per location, load adapt, edge snap), runner screen, SwiftData session logs + usage counts, app wiring (seed → first session), set rating in rest (RPE, pain), post-session (feel, amount), tone + haptic cues, Live Activity (lock screen + Dynamic Island).*
