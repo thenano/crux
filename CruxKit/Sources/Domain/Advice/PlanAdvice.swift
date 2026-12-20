@@ -30,12 +30,15 @@ public struct PlanContext: Sendable {
     public let block: PhaseType?
     /// Sets added to every exercise outside rehab now.
     public let sets: Int
+    /// Each training day's slots by part, shareable ones only: "Sat (crag: warm-up only) strength: a, b".
+    public let sessions: [String]
 
     public init(
         slots: [Slot], minuteChoices: [Int], minutes: Int, days: Set<Weekday>, order: [SessionPart], place: String,
         equipment: Set<Equipment>, week: [String], places: [String] = [], dayPlaces: [Weekday: String] = [:],
-        block: PhaseType? = nil, sets: Int = 0
+        block: PhaseType? = nil, sets: Int = 0, sessions: [String] = []
     ) {
+        self.sessions = sessions
         self.sets = sets
         self.block = block
         self.places = places
@@ -66,8 +69,13 @@ public struct PlanContext: Sendable {
         case .lacks(let item): equipment.contains(item)
         case .place(let day, let name): days.contains(day) && places.contains(name)
         case .sets(let n): (-VolumeRule.limit...VolumeRule.limit).contains(n)
+        case .removeOn(let slot, let scope): allows(.remove(slot: slot)) && fits(scope)
+        case .swapOn(let slot, let to, let scope): allows(.swap(slot: slot, to: to)) && fits(scope)
         }
     }
+
+    /// Some of the training days, none other.
+    func fits(_ scope: Scope) -> Bool { !scope.days.isEmpty && scope.days.isSubset(of: days) }
 }
 
 /// The AI's reply: edits that passed the gate, how many didn't, and asks the app can't do yet.
@@ -96,6 +104,9 @@ public struct PlanAdvice: Equatable, Sendable {
             let day: Int?
             let place: String?
             let sets: Int?
+            /// Scope of a remove or swap: ISO weekdays, and a part.
+            let on: [Int]?
+            let part: SessionPart?
         }
         let edits: [Edit]
         let unsupported: [String]?
@@ -117,7 +128,13 @@ public struct PlanAdvice: Equatable, Sendable {
     }
 
     static func edit(_ e: Raw.Edit) -> PlanEdit? {
-        switch e.op {
+        let scope = e.on.map { Scope(days: Set($0.compactMap(Weekday.init(rawValue:))), part: e.part) }
+        switch (e.op, scope) {
+        case ("remove", let scope?): return e.slot.map { .removeOn(slot: $0, scope) }
+        case ("swap", let scope?): return e.slot.flatMap { slot in e.to.map { .swapOn(slot: slot, to: $0, scope) } }
+        default: break
+        }
+        return switch e.op {
         case "remove": e.slot.map { .remove(slot: $0) }
         case "swap": e.slot.flatMap { slot in e.to.map { .swap(slot: slot, to: $0) } }
         case "minutes": e.minutes.map(PlanEdit.minutes)
@@ -164,14 +181,21 @@ public struct PlanAdvice: Equatable, Sendable {
             Exercises by slot (pain work is listed only when the athlete chose to include it):
             \(slots.joined(separator: "\n"))
 
+            Each training day's slots, by part:
+            \(context.sessions.joined(separator: "\n"))
+
             Reply with only a JSON object:
             {"edits": [{"op": "remove", "slot": "<slot>"} | {"op": "swap", "slot": "<slot>", "to": "<one of its swaps>"} \
+            | either of those two with "on": [<1-7>] and optionally "part": "strength" or "climbing", to change only \
+            those days (and that part; a crag day's warm-up is its strength part) \
             | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
             | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"} \
             | {"op": "sets", "sets": <\(-VolumeRule.limit) to \(VolumeRule.limit)>}], \
             "unsupported": ["<anything asked that these edits can't do>"]}
             Use only the ids above. Only make edits that answer the feedback; none is fine. Keep edits few. \
+            When the athlete names days, a part or a kind of session (e.g. crag days, warm-ups), scope edits to it \
+            with "on" instead of changing every session. \
             Put anything else in "unsupported".
             """
     }
@@ -201,11 +225,17 @@ extension PlanAdvice {
             case .place(let d, let name): day(d) || text.contains(name.lowercased())
             case .lacks(let item): text.contains(Equipment.label(item).lowercased())
             case .sets: says(["much", "easy", "hard", "volume", "sets", "tired", "more", "less"])
-            case .remove(let id): slot(id).map { named($0.name) } ?? false
-            case .swap(let id, let to):
+            case .remove(let id), .removeOn(let id, _): slot(id).map { named($0.name) } ?? false
+            case .swap(let id, let to), .swapOn(let id, let to, _):
                 slot(id).map { named($0.name) || $0.alternatives.contains { $0.id == to && named($0.name) } } ?? false
             }
         }
         return PlanAdvice(edits: kept, rejected: rejected + edits.count - kept.count, unsupported: unsupported)
     }
+}
+
+/// Turns the user's words into gated edits (Strategy: on-device model, Claude).
+public protocol PlanAdvisor: Sendable {
+    var isAvailable: Bool { get }
+    func advise(_ feedback: String, context: PlanContext) async throws -> PlanAdvice
 }

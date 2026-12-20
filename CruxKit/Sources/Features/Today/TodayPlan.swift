@@ -22,6 +22,8 @@ public struct TodayPlan: Equatable, Sendable {
         case swap(Swap)
         case remove(slot: Exercise.ID)
         case restore(slot: Exercise.ID)
+        /// Takes back a removal or swap made for some days only.
+        case restoreDay(DayEdit)
         /// The current place doesn't have this after all.
         case lacks(Equipment, at: Location.ID?)
         /// Train this session somewhere else, this time only.

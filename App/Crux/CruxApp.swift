@@ -24,7 +24,9 @@ struct CruxApp: App {
                 calendars: SystemCalendar(),
                 researcher: { (try? ResearchFactory.pipeline(keys: keys, http: http)) ?? nil },
                 handoff: { ClaudeAppHandoff(verifier: CrossrefVerifier(http: http)) },
-                advisor: OnDeviceAdvisor.system, cues: { ToneCues() }, live: { LiveActivities() },
+                advisor: OnDeviceAdvisor.system,
+                claude: { (try? ClaudeAdvisor.make(keys: keys, http: http)) ?? nil },
+                cues: { ToneCues() }, live: { LiveActivities() },
                 leadIn: .seconds(5), now: Date.init, calendar: .current)
             _app = State(initialValue: AppModel(services: services))
         } catch {

@@ -35,6 +35,8 @@ public struct PlanView: View {
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
+    /// Removed or swapped on some days only.
+    let dayRemoved: [(edit: DayEdit, name: String)]
     let skipped: [SkippedGoal]
     /// The user has what a skipped exercise needs.
     let have: (Skipped) -> Void
@@ -54,7 +56,8 @@ public struct PlanView: View {
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
-        removed: [(slot: Exercise.ID, name: String)] = [], skipped: [SkippedGoal] = [],
+        removed: [(slot: Exercise.ID, name: String)] = [], dayRemoved: [(edit: DayEdit, name: String)] = [],
+        skipped: [SkippedGoal] = [],
         have: @escaping (Skipped) -> Void = { _ in }, toggled: @escaping () -> Void = {}, places: [Location] = [],
         feedback: @escaping () -> Void,
         edit: @escaping () -> Void, calendar: (() -> Void)? = nil, note: String? = nil
@@ -73,6 +76,7 @@ public struct PlanView: View {
         self.played = played
         self.change = change
         self.removed = removed
+        self.dayRemoved = dayRemoved
         self.skipped = skipped
         self.have = have
         self.toggled = toggled
@@ -88,7 +92,8 @@ public struct PlanView: View {
             week: model.week, openDay: model.openDay, dayPlan: model.dayPlan, open: { model.open($0) },
             close: model.closeDay, step: { model.step($0) }, showStage: { model.show(stage: $0) },
             played: model.videoOpened, change: { change in Task { await model.change(change) } },
-            removed: model.removed, skipped: model.skippedGoals, have: { item in Task { await model.have(item) } },
+            removed: model.removed, dayRemoved: model.dayRemoved, skipped: model.skippedGoals,
+            have: { item in Task { await model.have(item) } },
             toggled: model.skippedToggled, places: model.setup.profile.locations,
             feedback: feedback, edit: edit, calendar: calendar, note: model.fingerNote)
     }
@@ -200,16 +205,13 @@ public struct PlanView: View {
     }
 
     @ViewBuilder var removedRows: some View {
-        if !removed.isEmpty {
+        if !removed.isEmpty || !dayRemoved.isEmpty {
             Eyebrow(text: "Removed", tint: Palette.muted)
             ForEach(removed, id: \.slot) { item in
-                HStack {
-                    Text(item.name).foregroundStyle(Palette.muted)
-                    Spacer(minLength: 0)
-                    Button("Restore \(item.name)", systemImage: "arrow.uturn.backward", action: restore(item.slot))
-                        .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
-                        .target()
-                }
+                restoreRow(item.name, action: restore(item.slot))
+            }
+            ForEach(dayRemoved, id: \.edit) { item in
+                restoreRow(item.name, action: restore(item.edit))
             }
         }
     }
@@ -341,6 +343,20 @@ public struct PlanView: View {
 
     func select(stage: Int) -> () -> Void {
         { showStage(stage) }
+    }
+
+    func restoreRow(_ name: String, action: @escaping () -> Void) -> some View {
+        HStack {
+            Text(name).foregroundStyle(Palette.muted)
+            Spacer(minLength: 0)
+            Button("Restore \(name)", systemImage: "arrow.uturn.backward", action: action)
+                .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
+                .target()
+        }
+    }
+
+    func restore(_ edit: DayEdit) -> () -> Void {
+        { change(.restoreDay(edit)) }
     }
 
     func restore(_ slot: Exercise.ID) -> () -> Void {

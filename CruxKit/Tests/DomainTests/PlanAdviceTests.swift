@@ -86,4 +86,34 @@ struct PlanAdviceTests {
         #expect(s.removed == ["a"] && s.swaps == ["b": "c"] && s.profile.minutesPerSession == 90)
         #expect(s.profile.days == [.friday] && s.order == [.climbing, .strength] && s.location?.equipment == [])
     }
+
+    @Test func scopedEditsKeepTrainingDaysOnly() throws {
+        let advice = try PlanAdvice.decode(
+            """
+            {"edits": [{"op": "remove", "slot": "hang", "on": [4], "part": "strength"},
+            {"op": "swap", "slot": "hang", "to": "repeaters", "on": [2, 4]},
+            {"op": "remove", "slot": "hang", "on": [6]}, {"op": "remove", "slot": "hang", "on": []},
+            {"op": "swap", "slot": "hang", "to": "campus", "on": [2]}, {"op": "remove", "on": [2]},
+            {"op": "swap", "slot": "hang", "on": [2]}]}
+            """, context: context)
+        #expect(
+            advice.edits == [
+                .removeOn(slot: "hang", Scope(days: [.thursday], part: .strength)),
+                .swapOn(slot: "hang", to: "repeaters", Scope(days: [.tuesday, .thursday])),
+            ])
+        #expect(advice.rejected == 5)
+        let scoped = PlanAdvice(
+            edits: [
+                .removeOn(slot: "hang", Scope(days: [.tuesday])),
+                .swapOn(slot: "hang", to: "repeaters", Scope(days: [.tuesday])),
+            ],
+            rejected: 0, unsupported: [])
+        #expect(scoped.relevant(to: "max hangs on tuesday", context: context).edits.count == 2)
+        #expect(scoped.relevant(to: "something else", context: context).edits.isEmpty)
+        let sessions = PlanContext(
+            slots: [], minuteChoices: [60], minutes: 60, days: [.saturday], order: [.strength], place: "Crag",
+            equipment: [], week: [], sessions: ["6 Sat (crag: warm-up only) strength: hips"])
+        let prompt = PlanAdvice.prompt(feedback: "crag warm-ups too long", context: sessions)
+        #expect(prompt.contains("6 Sat (crag: warm-up only) strength: hips") && prompt.contains("\"on\""))
+    }
 }

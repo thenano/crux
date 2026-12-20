@@ -26,11 +26,11 @@ public struct FeedbackView: View {
     }
 
     /// What leaves the device. Pain exercises' names are health data: only when included, this time.
-    static func sees(_ health: Bool) -> String {
-        "Read on this phone first. If it needs Claude, Claude sees this, your week and your exercises"
+    static func sees(_ health: Bool, here: Bool) -> String {
+        if here { return "Read on this phone; nothing leaves it. You can ask Claude after." }
+        return "Claude sees this, your week and your exercises"
             + (health
-                ? ", pain ones included by name. Nothing else about your health."
-                : ". Nothing about pain or rehab.")
+                ? ", pain ones included by name. Nothing else about your health." : ". Nothing about pain or rehab.")
     }
 
     @ViewBuilder var stage: some View {
@@ -43,21 +43,21 @@ public struct FeedbackView: View {
                 Toggle("Include pain exercises", isOn: $flow.includeHealth).tint(Palette.accent)
                     .foregroundStyle(Palette.text).frame(minHeight: Target.standard)
             }
-            note(Self.sees(flow.health && flow.includeHealth)).font(.footnote)
-            primaryButton("Suggest changes", run: run(flow.ask)).disabled(!flow.canAsk).opacity(flow.canAsk ? 1 : 0.4)
-        case .thinking:
+            note(Self.sees(flow.health && flow.includeHealth, here: flow.readsHere)).font(.footnote)
+            primaryButton(flow.readsHere ? "Suggest changes" : "Ask Claude", run: run(flow.ask))
+                .disabled(!flow.canAsk).opacity(Self.dim(flow.canAsk))
+        case .thinking(let source):
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: Target.standard)
-            note("Reading it on this phone…")
+            note(source == .phone ? "Reading it on this phone…" : "Asking Claude…")
         case .copy(let prompt):
-            if flow.triedHere { note("This phone couldn't turn that into changes.") }
             note("Send this to the Claude app, then copy its whole reply.")
             ClaudeApp.send(prompt)
             secondaryButton("I have the reply", run: flow.copied)
         case .paste:
             note("Paste Claude's reply.")
             ClaudeApp.paste(flow.paste)
-        case .review(let advice):
-            review(advice)
+        case .review(let advice, let source):
+            review(advice, from: source)
         case .failed(let reason):
             Text(reason).foregroundStyle(Palette.alert)
             secondaryButton("Start again", run: run(flow.discard))
@@ -67,22 +67,27 @@ public struct FeedbackView: View {
         }
     }
 
-    @ViewBuilder func review(_ advice: PlanAdvice) -> some View {
-        let context = flow.context(flow.sent ?? false)
-        Text(advice.edits.count == 1 ? "1 change · checked" : "\(advice.edits.count) changes · checked")
-            .font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(advice.edits.enumerated()), id: \.offset) { _, edit in
-                HStack(spacing: Space.m) {
-                    Image(systemName: "checkmark.circle").foregroundStyle(Palette.accent)
-                    Text(FeedbackFlow.describe(edit, in: context)).foregroundStyle(Palette.text)
-                    Spacer(minLength: 0)
+    /// Changes by the day they touch, each ticked to apply; Ask Claude when the phone read it.
+    @ViewBuilder func review(_ advice: PlanAdvice, from source: FeedbackFlow.Source) -> some View {
+        if flow.edits.isEmpty {
+            note(source == .phone ? "This phone couldn't turn that into changes." : "No changes to suggest.")
+        }
+        ForEach(Array(flow.changes.enumerated()), id: \.offset) { _, day in
+            VStack(alignment: .leading, spacing: Space.s) {
+                Eyebrow(text: day.title, tint: Palette.muted)
+                VStack(alignment: .leading, spacing: 0) {
+                    if let before = day.before, let after = day.after, before != after {
+                        Text("\(before) → \(after) min").font(.caption).foregroundStyle(Palette.muted)
+                            .padding(.top, Space.s)
+                    }
+                    ForEach(day.lines, id: \.edit) { line in
+                        tick(line)
+                    }
                 }
-                .frame(minHeight: Target.standard)
+                .padding(.horizontal, Space.l)
+                .surface()
             }
         }
-        .padding(.horizontal, Space.l)
-        .surface()
         ForEach(advice.unsupported, id: \.self) { note in
             Label(note, systemImage: "info.circle").font(.subheadline).foregroundStyle(Palette.muted)
         }
@@ -92,10 +97,34 @@ public struct FeedbackView: View {
             )
             .font(.footnote)
         }
-        if !advice.edits.isEmpty {
-            primaryButton("Apply", run: run(flow.approve))
+        if !flow.picked.isEmpty {
+            primaryButton(Self.apply(flow.picked.count), run: run(flow.approve))
+        }
+        if source == .phone {
+            secondaryButton("Ask Claude instead", run: run(flow.askClaude))
         }
         secondaryButton("Discard", run: run(flow.discard))
     }
 
+    func tick(_ line: DayChange.Line) -> some View {
+        let on = flow.picked.contains(line.edit)
+        return Button(action: toggle(line.edit)) {
+            HStack(spacing: Space.m) {
+                Image(systemName: on ? "checkmark.square.fill" : "square")
+                    .foregroundStyle(on ? Palette.accent : Palette.muted)
+                Text(line.text).foregroundStyle(Palette.text).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+            }
+            .frame(minHeight: Target.standard)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    func toggle(_ edit: Int) -> () -> Void { run { await flow.toggle(edit) } }
+
+    /// Full strength when it can be tapped.
+    static func dim(_ ready: Bool) -> Double { ready ? 1 : 0.4 }
+
+    static func apply(_ n: Int) -> String { n == 1 ? "Apply 1 change" : "Apply \(n) changes" }
 }

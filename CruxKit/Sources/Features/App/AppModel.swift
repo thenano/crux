@@ -15,6 +15,8 @@ public struct AppServices {
     public var researcher: () -> (any Researcher)?
     public var handoff: () -> any ResearchHandoff
     public var advisor: (any PlanAdvisor)?
+    /// Plan feedback with the stored key; nil without one (the Claude app handoff is offered instead).
+    public var claude: () -> (any PlanAdvisor)?
     public var cues: @MainActor () -> (any CuePlayer)?
     public var live: @MainActor () -> (any LivePresenter)?
     public var leadIn: Duration
@@ -26,7 +28,8 @@ public struct AppServices {
         researched: any ProgramRepository, usage: any UsageCounter, keys: any KeyStore, notifier: any Notifier,
         calendars: any CalendarStore,
         researcher: @escaping () -> (any Researcher)?, handoff: @escaping () -> any ResearchHandoff,
-        advisor: (any PlanAdvisor)?, cues: @escaping @MainActor () -> (any CuePlayer)?,
+        advisor: (any PlanAdvisor)?, claude: @escaping () -> (any PlanAdvisor)? = { nil },
+        cues: @escaping @MainActor () -> (any CuePlayer)?,
         live: @escaping @MainActor () -> (any LivePresenter)?, leadIn: Duration,
         now: @escaping @Sendable () -> Date, calendar: Calendar
     ) {
@@ -41,6 +44,7 @@ public struct AppServices {
         self.researcher = researcher
         self.handoff = handoff
         self.advisor = advisor
+        self.claude = claude
         self.cues = cues
         self.live = live
         self.leadIn = leadIn
@@ -165,7 +169,7 @@ public final class AppModel {
         guard let today else { return }
         feedback = FeedbackFlow(
             health: today.hasHealth, context: today.adviceContext(health:), apply: today.apply,
-            usage: services.usage, local: services.advisor)
+            preview: today.preview, usage: services.usage, local: services.advisor, claude: services.claude())
     }
 
     public func start(_ session: TodaySession) {

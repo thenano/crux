@@ -39,7 +39,7 @@ public struct PlanBuilder: Sendable {
             conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays,
             places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available },
             light: setup.profile.light, lightMinutes: setup.profile.lightMinutes ?? Profile.defaultLightMinutes)
-        var plan = schedule.plan
+        var plan = Self.dayEdits(schedule.plan, setup.dayEdits, library: schedule.library)
         if setup.profile.detrained == true {
             plan = Self.rampIn(plan, library: schedule.library)
         }
@@ -56,6 +56,21 @@ public struct PlanBuilder: Sendable {
             guard index < rampWeeks else { return }
             for s in week.sessions.indices {
                 week.sessions[s].items = Readiness.weak.adjust(week.sessions[s].items, library: library)
+            }
+        }
+        return plan
+    }
+
+    /// Each session with the user's day edits, in the order they were made.
+    static func dayEdits(_ plan: Plan, _ edits: [DayEdit], library: [Exercise.ID: Exercise]) -> Plan {
+        guard !edits.isEmpty else { return plan }
+        var plan = plan
+        plan.editWeeks { _, week in
+            for s in week.sessions.indices {
+                let day = week.sessions[s].day
+                week.sessions[s].items = edits.reduce(week.sessions[s].items) {
+                    $1.apply(to: $0, on: day, library: library)
+                }
             }
         }
         return plan

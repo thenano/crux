@@ -11,6 +11,8 @@ public struct Setup: Hashable, Codable, Sendable {
     public var swaps: [Exercise.ID: Exercise.ID]
     /// Slots the user removed from the plan, until restored.
     public var removed: Set<Exercise.ID>
+    /// Slots removed or swapped on some days only, until restored.
+    public var dayEdits: [DayEdit] = []
     /// Which session part runs first; strength by default.
     public var order: [SessionPart]
     /// Sessions that ran over the user's length, kept whole or trimmed to fit.
@@ -63,7 +65,7 @@ public struct Setup: Hashable, Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions,
-            painChecked, sets, volumeAsked, readiness, sessionStarts, alerts
+            painChecked, sets, volumeAsked, readiness, sessionStarts, alerts, dayEdits
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -87,6 +89,7 @@ public struct Setup: Hashable, Codable, Sendable {
         readiness = try c.decode([Session.ID: Readiness].self, forKey: .readiness, default: [:])
         sessionStarts = try c.decode([Session.ID: Int].self, forKey: .sessionStarts, default: [:])
         alerts = try c.decode(Alerts.self, forKey: .alerts, default: Alerts())
+        dayEdits = try c.decode([DayEdit].self, forKey: .dayEdits, default: [])
     }
 
     /// Plan length bounds, in weeks.

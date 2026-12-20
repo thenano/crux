@@ -90,6 +90,18 @@ public struct AnthropicClient: Sendable {
         throw AIError.tooManyPauses
     }
 
+    /// One short answer with no tools: the reply's text.
+    public func reply(system: String, prompt: String, maxTokens: Int = 2_000) async throws -> String {
+        let response = try await send(
+            .object([
+                "model": .string(model), "max_tokens": .number(Double(maxTokens)), "system": .string(system),
+                "messages": .array([.object(["role": .string("user"), "content": .string(prompt)])]),
+            ]))
+        onUsage(Self.usage(response, fallbackModel: model))
+        if response["stop_reason"]?.string == "refusal" { throw AIError.refused }
+        return String(decoding: try Self.finalText(response), as: UTF8.self)
+    }
+
     func send(_ body: JSONValue) async throws -> JSONValue {
         var request = URLRequest(url: Self.endpoint, timeoutInterval: 600)
         request.httpMethod = "POST"

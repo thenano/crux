@@ -2,17 +2,22 @@ import Domain
 import Foundation
 import Observation
 
-/// Plan feedback (design D): the user's words are read on the phone first (rules, then the on-device model); only
-/// if neither finds an edit do they go to the Claude app with the plan in brief, its reply coming back by paste. Every
-/// path goes through the gate as edits the user applies or discards. Pain goals' exercises leave the phone only when
-/// the user includes them, each time; conditions never do.
+/// Plan feedback: the user's words go to the on-device model when the phone has one, else to Claude (the API with the
+/// user's key, or the Claude app by copy and paste). After the phone's answer the user can still ask Claude. Every path
+/// goes through the gate; the user sees each change under the day it touches and ticks the ones to apply. Pain goals'
+/// exercises leave the phone only when the user includes them, each time; conditions never do.
 @MainActor @Observable
 public final class FeedbackFlow: Identifiable {
     public enum Stage: Equatable {
-        case write, thinking, copy(String), paste
-        case review(PlanAdvice)
+        case write, thinking(Source), copy(String), paste
+        case review(PlanAdvice, Source)
         case failed(String)
         case applied
+    }
+
+    /// Who read the words.
+    public enum Source: Equatable, Sendable {
+        case phone, claude
     }
 
     public var text = ""
@@ -25,47 +30,71 @@ public final class FeedbackFlow: Identifiable {
     var sent: Bool?
     let context: (Bool) -> PlanContext
     let apply: ([PlanEdit]) async -> Void
+    let preview: ([PlanEdit], Set<Int>) -> [DayChange]
     let usage: any UsageCounter
     let local: (any PlanAdvisor)?
-    /// The phone read it and found nothing it could change.
-    public private(set) var triedHere = false
+    let claude: (any PlanAdvisor)?
+    /// The changes on review, one day each; the ticked ones by index.
+    public private(set) var edits: [PlanEdit] = []
+    public private(set) var picked: Set<Int> = []
 
     public init(
         health: Bool = false, context: @escaping (Bool) -> PlanContext, apply: @escaping ([PlanEdit]) async -> Void,
-        usage: any UsageCounter, local: (any PlanAdvisor)? = nil
+        preview: @escaping ([PlanEdit], Set<Int>) -> [DayChange] = { _, _ in [] }, usage: any UsageCounter,
+        local: (any PlanAdvisor)? = nil, claude: (any PlanAdvisor)? = nil
     ) {
         self.local = local
+        self.claude = claude
         self.health = health
         self.context = context
         self.apply = apply
+        self.preview = preview
         self.usage = usage
     }
 
     public var canAsk: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
+    /// The phone reads it when it can; else Claude does.
+    public var readsHere: Bool { local?.isAvailable == true }
+
+    var words: String { String(text.prefix(PlanAdvice.maxFeedback)) }
+
     public func ask() async {
         guard canAsk else { return }
-        let words = String(text.prefix(PlanAdvice.maxFeedback))
-        let rules = RuleAdvisor().advise(words, context: context(true))
-        if !rules.isEmpty {
-            sent = true
-            stage = .review(PlanAdvice(edits: rules, rejected: 0, unsupported: []))
-            await usage.record(.feedbackRules)
-            return
-        }
-        if let local, local.isAvailable {
-            stage = .thinking
-            if let advice = try? await local.advise(words, context: context(true)), !advice.edits.isEmpty {
-                sent = true
-                stage = .review(advice)
-                await usage.record(.feedbackOnDevice)
-                return
+        guard let local, local.isAvailable else { return await askClaude() }
+        stage = .thinking(.phone)
+        let advice =
+            (try? await local.advise(words, context: context(true)))
+            ?? PlanAdvice(
+                edits: [], rejected: 0, unsupported: [])
+        sent = true
+        review(advice, by: .phone)
+        await usage.record(.feedbackOnDevice)
+    }
+
+    /// Claude: with the user's key, straight away; without one, the Claude app.
+    public func askClaude() async {
+        guard canAsk else { return }
+        let shared = health && includeHealth
+        if let claude, claude.isAvailable {
+            stage = .thinking(.claude)
+            sent = shared
+            do {
+                review(try await claude.advise(words, context: context(shared)), by: .claude)
+            } catch {
+                stage = .failed("Claude couldn't answer. Check your key in Settings, or try again.")
             }
+        } else {
+            handoff()
         }
-        triedHere = true
-        handoff()
         await usage.record(.feedbackAsked)
-        if sent == true { await usage.record(.healthShared) }
+        if shared { await usage.record(.healthShared) }
+    }
+
+    func review(_ advice: PlanAdvice, by source: Source) {
+        edits = advice.edits.flatMap(\.perDay).uniqued()
+        picked = Set(edits.indices)
+        stage = .review(advice, source)
     }
 
     /// The Claude app: the prompt to send, with pain work only when included.
@@ -79,8 +108,8 @@ public final class FeedbackFlow: Identifiable {
 
     public func paste(_ strings: [String]) {
         do {
-            stage = .review(
-                try PlanAdvice.decode(strings.joined(separator: "\n"), context: context(sent ?? false)))
+            review(
+                try PlanAdvice.decode(strings.joined(separator: "\n"), context: context(sent ?? false)), by: .claude)
         } catch .tooLong {
             stage = .failed("That reply is too long. Copy only Claude's reply.")
         } catch {
@@ -88,14 +117,24 @@ public final class FeedbackFlow: Identifiable {
         }
     }
 
+    /// The days the changes touch, with the ticked ones applied to the minutes.
+    public var changes: [DayChange] { preview(edits, picked) }
+
+    public func toggle(_ index: Int) async {
+        if !picked.insert(index).inserted { picked.remove(index) }
+        await usage.record(.feedbackChangeToggled)
+    }
+
     public func approve() async {
-        guard case .review(let advice) = stage else { return }
-        await apply(advice.edits)
+        guard case .review = stage else { return }
+        await apply(edits.indices.filter(picked.contains).map { edits[$0] })
         stage = .applied
     }
 
     public func discard() async {
         stage = .write
+        edits = []
+        picked = []
         await usage.record(.feedbackDiscarded)
     }
 
@@ -113,6 +152,18 @@ public final class FeedbackFlow: Identifiable {
         case .lacks(let item): return "No \(Equipment.label(item).lowercased()) at \(context.place)"
         case .place(let day, let name): return "\(day.name)s at \(name)"
         case .sets(let n): return Self.sets(n)
+        case .removeOn(let slot, let scope): return "Remove \(name(slot))" + Self.part(scope)
+        case .swapOn(let slot, let to, let scope):
+            return describe(.swap(slot: slot, to: to), in: context) + Self.part(scope)
+        }
+    }
+
+    /// " from the warm-up" when a scoped edit names a part; days show as the group it sits in.
+    static func part(_ scope: Scope) -> String {
+        switch scope.part {
+        case .strength: " from the strength part"
+        case .climbing: " from the climbing"
+        case nil: ""
         }
     }
 
@@ -122,5 +173,31 @@ public final class FeedbackFlow: Identifiable {
         case 0: "Back to the planned sets"
         default: "\(n) set\(n == 1 ? "" : "s") more on each exercise"
         }
+    }
+}
+
+/// One day a set of changes touches: its name, its minutes before and with the ticked changes, and each change by
+/// its index in `FeedbackFlow.edits`.
+public struct DayChange: Equatable, Sendable {
+    public struct Line: Equatable, Sendable {
+        public let edit: Int
+        public let text: String
+
+        public init(edit: Int, text: String) {
+            self.edit = edit
+            self.text = text
+        }
+    }
+
+    public let title: String
+    public let before: Int?
+    public let after: Int?
+    public let lines: [Line]
+
+    public init(title: String, before: Int?, after: Int?, lines: [Line]) {
+        self.title = title
+        self.before = before
+        self.after = after
+        self.lines = lines
     }
 }

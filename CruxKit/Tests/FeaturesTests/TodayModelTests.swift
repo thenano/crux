@@ -319,6 +319,47 @@ struct TodayModelTests {
                 && none.adviceContext(health: false).week.isEmpty)
     }
 
+    @Test func feedbackPreviewShowsEachChangeUnderTheDayItTouches() async throws {
+        let crag = Location(id: UUID(), name: "Crag", equipment: ["rope", "hangboard"])
+        var s = setup()
+        s.profile.locations.append(crag)
+        s.places[.monday] = crag.id
+        s.places[.wednesday] = gym.id
+        let m = await model(s)
+        let lines = m.adviceContext(health: false).sessions
+        #expect(lines.first?.hasPrefix("1 Mon (crag: warm-up only) strength: hang") == true)
+        let edits: [PlanEdit] = [
+            .removeOn(slot: "hang", Scope(days: [.monday], part: .strength)), .remove(slot: "pull"),
+            .remove(slot: "ghost"),
+        ]
+        let all = m.preview(edits, picked: [0, 1, 2])
+        #expect(all.map(\.title) == ["Monday · crag warm-up", "Wednesday", "Rest of the plan"])
+        #expect(
+            all[0].lines.map(\.text) == ["Remove Max hang from the strength part"] && all[0].after! < all[0].before!)
+        #expect(all[1].lines.map(\.edit) == [1] && all[2].before == nil)
+        #expect(m.preview(edits, picked: [])[0].after == all[0].before)
+        #expect(
+            m.preview([edits[0], .days([.monday, .wednesday, .friday])], picked: []).map(\.title).last == "Friday")
+        #expect(m.setup.dayEdits.isEmpty && m.dayPlan(for: .monday) != nil)
+        await m.apply([edits[0], .swapOn(slot: "pull", to: "pull", Scope(days: [.wednesday]))])
+        #expect(m.dayRemoved.map(\.name) == ["Max hang · Mon", "Pull-up → Pull-up · Wed"])
+        await m.change(.restoreDay(m.setup.dayEdits[0]))
+        let events = await usage.events
+        #expect(m.setup.dayEdits.count == 1 && events.contains(.exerciseRestored))
+        var changes: [TodayPlan.Change] = []
+        let view = PlanView(
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            change: { changes.append($0) }, dayRemoved: m.dayRemoved, feedback: {}, edit: {})
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 1600)).cgImage != nil)
+        view.restore(m.setup.dayEdits[0])()
+        #expect(changes == [.restoreDay(m.setup.dayEdits[0])])
+        var empty = m.setup
+        empty.profile.days = []
+        let none = await model(empty)
+        #expect(none.preview([.minutes(90)], picked: [0]).map(\.title) == ["Rest of the plan"])
+        #expect(none.adviceContext(health: false).sessions.isEmpty)
+    }
+
     @Test func eachDayIsBuiltForItsOwnPlace() async throws {
         var s = setup()
         s.places[.wednesday] = gym.id
