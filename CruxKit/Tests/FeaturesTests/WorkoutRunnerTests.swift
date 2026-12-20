@@ -286,6 +286,22 @@ struct WorkoutRunnerTests {
         #expect(finished.cueKey == "")
     }
 
+    @Test func correctingTheLoadInARestPlaysNoTone() {
+        let cues = Cues()
+        let r = WorkoutRunner(
+            sessionID: id,
+            steps: [step("hang", load: .weight(16), recovery: 30), step("hang", set: 2, load: .weight(16))],
+            names: [:], logs: logs, usage: usage, now: { [clock] in clock.now }, cues: cues)
+        r.tick()
+        advance(10, r)
+        #expect(cues.played == [.go, .stop])
+        r.heavier()
+        advance(1, r)
+        r.lighter()
+        advance(1, r)
+        #expect(cues.played == [.go, .stop])
+    }
+
     @Test func getReadyCountsInWithoutAStopTone() {
         let cues = Cues()
         let r = WorkoutRunner(

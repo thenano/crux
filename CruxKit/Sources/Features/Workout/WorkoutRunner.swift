@@ -30,6 +30,8 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var rating: SetRating?
     /// Time left on what `big` counts down; nil for reps.
     public var left: Duration?
+    /// The interval rep running, so each hold and pause gets its own tone.
+    public var rep: Int?
     /// Form cues for the exercise in `title`: read before a set or during reps, never mid-hold.
     public var howTo: [String] = []
 
@@ -178,7 +180,8 @@ public final class WorkoutRunner: Identifiable {
     func cueEvent(at t: Date) -> (String, Cue)? {
         let screen = screen(at: t)
         guard screen.phase != .finished else { return nil }
-        let base = "\(workout.index)|\(screen.label)|\(screen.detail)"
+        // Not the detail line: a load corrected in a rest changes it, and must not replay the tone.
+        let base = "\(workout.index)|\(screen.label)|\(screen.rep ?? 0)"
         if screen.resting, let n = Int(screen.big), (1...3).contains(n) { return ("\(base)|\(n)", .count(n)) }
         if case .ready = workout.state { return nil }
         return (base, screen.resting ? .stop : .go)
@@ -356,6 +359,7 @@ public final class WorkoutRunner: Identifiable {
                 screen.big = Format.countdown(interval.left)
                 screen.left = interval.left
                 screen.detail = "Rep \(interval.rep) of \(reps) · " + screen.detail
+                screen.rep = interval.rep
                 screen.progress = Self.fraction(1 - interval.left / interval.length)
                 screen.resting = !interval.on
             }
