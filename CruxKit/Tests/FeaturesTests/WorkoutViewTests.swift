@@ -37,6 +37,19 @@ struct WorkoutViewTests {
         #expect(render([], after: []) != nil)
     }
 
+    @Test func rendersTheHowToCard() {
+        #expect(ImageRenderer(content: HowToCard(cues: ["Half-crimp", "[link](https://x.test)"])).cgImage != nil)
+        let runner = WorkoutRunner(
+            sessionID: UUID(),
+            steps: [
+                Step(
+                    exerciseID: "pull", set: 1, side: .both, dose: .reps(5), load: .bodyweight, recovery: nil,
+                    fills: nil)
+            ],
+            names: [:], howTo: ["pull": ["Brace"]], logs: FakeLogs(), usage: FakeUsage(), now: { [clock] in clock.now })
+        #expect(ImageRenderer(content: WorkoutView(runner: runner).frame(width: 390, height: 844)).cgImage != nil)
+    }
+
     @Test func rendersTheRatingRowsAndChipsSelect() {
         let runner = WorkoutRunner(
             sessionID: UUID(), steps: [], names: [:], logs: FakeLogs(), usage: FakeUsage(),

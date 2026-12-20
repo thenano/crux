@@ -10,6 +10,8 @@ public struct TodaySession: Equatable, Sendable {
     public let isToday: Bool
     public let steps: [Step]
     public let names: [Exercise.ID: String]
+    /// Each exercise's form cues, for the workout.
+    public let howTo: [Exercise.ID: [String]]
     public let plan: TodayPlan
     public var readiness: Readiness?
     /// Weak by her own cycle pattern, not her answer today.
@@ -235,7 +237,7 @@ public final class TodayModel {
         return TodaySession(
             sessionID: session.id, day: session.day, date: date, isToday: calendar.isDate(date, inSameDayAs: now()),
             steps: built.steps,
-            names: built.names, plan: built.plan, readiness: readiness, eased: eased)
+            names: built.names, howTo: library.mapValues(\.cues), plan: built.plan, readiness: readiness, eased: eased)
     }
 
     /// A session as the current location can run it.
@@ -285,7 +287,8 @@ public final class TodayModel {
         }
         var plan = TodayPlan(
             title: title, location: location.name, steps: steps, names: names,
-            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil }, swaps: swaps,
+            media: library.compactMapValues { $0.media?.scheme == "https" ? $0.media : nil },
+            howTo: library.mapValues(\.cues), swaps: swaps,
             slots: slots, needs: needs, order: items.map(\.exerciseID),
             kinds: library.mapValues(Self.kind).merging(items.filter(\.care).map { ($0.exerciseID, .care) }) { $1 })
         plan.session = session.id

@@ -85,7 +85,7 @@ public struct TodayView: View {
             cycleNotes
         }
         FitNote(plan: today.plan, change: change)
-        PartsList(plan: today.plan, played: model.videoOpened, change: change)
+        PartsList(plan: today.plan, opened: model.opened, change: change)
         questionRows
         Button(today.plan.outside ? "Start warm-up" : "Start", action: begin(today))
             .buttonStyle(.large(enabled: today.canStart))
@@ -402,7 +402,7 @@ struct FitNote: View {
 /// A session's parts, one after the other, each with its minutes. Swipe a row to remove it; long-press for the rest.
 struct PartsList: View {
     let plan: TodayPlan
-    let played: () -> Void
+    let opened: (UsageEvent) -> Void
     let change: (TodayPlan.Change) -> Void
 
     var body: some View {
@@ -410,7 +410,7 @@ struct PartsList: View {
             ForEach(Array(plan.parts.enumerated()), id: \.offset) { k, part in
                 Section {
                     ForEach(Array(part.rows.enumerated()), id: \.offset) { _, row in
-                        TodayRow(row: row, played: played, change: change, place: plan.place).listRowBackground(
+                        TodayRow(row: row, opened: opened, change: change, place: plan.place).listRowBackground(
                             Palette.surface)
                     }
                 } header: {
@@ -433,14 +433,16 @@ struct PartsList: View {
     }
 }
 
-/// One exercise: a dot for what it trains, its name, its dose. Every action is in the long-press menu; swipe removes.
+/// One exercise: a dot for what it trains, its name, its dose. Tap for how to do it; every other action is in the
+/// long-press menu; swipe removes.
 struct TodayRow: View {
     let row: TodayPlan.Row
-    let played: () -> Void
+    let opened: (UsageEvent) -> Void
     let change: (TodayPlan.Change) -> Void
     /// The place the row is built for, so "No X here" changes that place.
     var place: Location.ID? = nil
     @State var playing = false
+    @State var showing = false
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
@@ -465,7 +467,11 @@ struct TodayRow: View {
         .accessibilityActions(menu)
         .padding(.vertical, Space.s)
         .frame(minHeight: Target.standard)
+        .contentShape(Rectangle())
+        .onTapGesture(perform: show)
+        .accessibilityAddTraits(tappable ? .isButton : [])
         .sheet(isPresented: $playing, content: player)
+        .sheet(isPresented: $showing, content: sheet)
         .contextMenu(menuItems: menu)
         .swipeActions(edge: .trailing, allowsFullSwipe: true, content: swipe)
     }
@@ -485,9 +491,18 @@ struct TodayRow: View {
         }
     }
 
+    /// Cues or a video to show.
+    var tappable: Bool { !row.cues.isEmpty || row.video != nil }
+
     func play() {
         playing = true
-        played()
+        opened(.videoOpened)
+    }
+
+    func show() {
+        guard tappable else { return }
+        showing = true
+        opened(.cuesOpened)
     }
 
     func options() -> some View {
@@ -509,6 +524,9 @@ struct TodayRow: View {
     }
 
     @ViewBuilder func menu() -> some View {
+        if !row.cues.isEmpty {
+            Button("How to", systemImage: "list.bullet", action: show)
+        }
         if row.video != nil {
             Button("Watch video", systemImage: "play.circle", action: play)
         }
@@ -524,4 +542,6 @@ struct TodayRow: View {
     }
 
     func player() -> VideoSheet { VideoSheet(url: row.video) }
+
+    func sheet() -> ExerciseSheet { ExerciseSheet(row: row, opened: opened) }
 }

@@ -30,6 +30,8 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var rating: SetRating?
     /// Time left on what `big` counts down; nil for reps.
     public var left: Duration?
+    /// Form cues for the exercise in `title`: read before a set or during reps, never mid-hold.
+    public var howTo: [String] = []
 
     /// A skippable rest counting down `left` of `length`.
     mutating func count(down label: String, left: Duration, of length: Duration) {
@@ -77,6 +79,8 @@ public final class WorkoutRunner: Identifiable {
     let place: String?
     let readiness: Readiness?
     let names: [Exercise.ID: String]
+    /// Each exercise's form cues.
+    let howTo: [Exercise.ID: [String]]
     let logs: any SessionLogRepository
     let usage: any UsageCounter
     let now: @Sendable () -> Date
@@ -94,7 +98,8 @@ public final class WorkoutRunner: Identifiable {
     public private(set) var closed = false
 
     public init(
-        sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], logs: any SessionLogRepository,
+        sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], howTo: [Exercise.ID: [String]] = [:],
+        logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
         makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil,
         live: (any LivePresenter)? = nil, leadIn: Duration = .zero, place: String? = nil, readiness: Readiness? = nil
@@ -105,6 +110,7 @@ public final class WorkoutRunner: Identifiable {
         self.live = live
         self.sessionID = sessionID
         self.names = names
+        self.howTo = howTo
         self.logs = logs
         self.usage = usage
         self.now = now
@@ -317,7 +323,8 @@ public final class WorkoutRunner: Identifiable {
             phase: step.fills == nil ? .work : .filler, eyebrow: "Set \(step.set) of \(total)",
             title: name(of: step.exerciseID), label: "Reps", big: "", detail: Format.describe(step.load),
             side: step.side,
-            primary: .done, progress: 0, resting: false, next: upcoming(after: step))
+            primary: .done, progress: 0, resting: false, next: upcoming(after: step),
+            howTo: Array(howTo[step.exerciseID, default: []].prefix(2)))
         if case .ready = workout.state {
             screen.count(down: "Get ready", left: workout.remaining(at: t)!, of: leadIn)
             return screen
@@ -338,6 +345,7 @@ public final class WorkoutRunner: Identifiable {
         }
         if case .reps(let n) = step.dose { screen.big = "\(n)" }
         if let length = step.dose.length, let elapsed = workout.elapsed(at: t) {
+            screen.howTo = []
             if case .paused = workout.state { screen.primary = .resume } else { screen.primary = .pause }
             screen.label = "Go"
             screen.big = Format.countdown(length - elapsed)

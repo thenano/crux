@@ -4,7 +4,7 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case workoutPause, workoutResume, workoutDone, workoutSkip, workoutBack, setRated, painReported
     case sessionFeel, sessionAmount, sessionSaved
     case onboardingNext, onboardingBack, onboardingGoal, onboardingCondition, onboardingEquipment, onboardingFinished
-    case locationChanged, trainedOnRestDay, planDayOpened, planBlockOpened, planWeekStepped, videoOpened,
+    case locationChanged, trainedOnRestDay, planDayOpened, planBlockOpened, planWeekStepped, videoOpened, cuesOpened,
         exerciseSwapped,
         exerciseRemoved, exerciseRestored, equipmentLacking, sessionTrimmed, sessionKeptLong
     case dataExported

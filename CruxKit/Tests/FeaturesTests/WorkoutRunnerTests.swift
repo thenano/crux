@@ -32,6 +32,21 @@ struct WorkoutRunnerTests {
         r.tick()
     }
 
+    @Test func showsHowToOnRepsAndRestsButNotMidHold() {
+        let r = WorkoutRunner(
+            sessionID: id,
+            steps: [step("pull", dose: .reps(5), recovery: 60), step("hang"), step("row", dose: .reps(5))],
+            names: [:], howTo: ["pull": ["Brace", "Pull to the hip", "Lower slowly"], "hang": ["Half-crimp"]],
+            logs: logs, usage: usage, now: { [clock] in clock.now })
+        #expect(r.screen.howTo == ["Brace", "Pull to the hip"])
+        r.primary()
+        #expect(r.screen.phase == .rest && r.screen.howTo == ["Half-crimp"])
+        r.primary()
+        #expect(r.screen.phase == .work && r.screen.howTo.isEmpty)
+        advance(10, r)
+        #expect(r.screen.title == "row" && r.screen.howTo.isEmpty)
+    }
+
     @Test func showsTheCurrentTimedStep() {
         let r = runner([
             step("hang", load: .edge(mm: 20, kg: 12), recovery: 60), step("hang", set: 2, load: .edge(mm: 20, kg: 12)),

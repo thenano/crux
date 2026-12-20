@@ -155,7 +155,7 @@ struct PlanWeekTests {
         #expect(
             ImageRenderer(
                 content: PlanView(
-                    week: week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+                    week: week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
                     change: { _ in }, feedback: {}, edit: {}
                 )
                 .frame(
@@ -165,7 +165,7 @@ struct PlanWeekTests {
         #expect(
             ImageRenderer(
                 content: PlanView(
-                    week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+                    week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
                     change: { _ in }, feedback: {}, edit: {}
                 )
                 .frame(

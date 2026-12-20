@@ -32,7 +32,7 @@ public struct PlanView: View {
     let close: () -> Void
     let step: (Int) -> Void
     let showStage: (Int) -> Void
-    let played: () -> Void
+    let opened: (UsageEvent) -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
     /// Removed or swapped on some days only.
@@ -55,7 +55,7 @@ public struct PlanView: View {
     public init(
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
-        played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
+        opened: @escaping (UsageEvent) -> Void, change: @escaping (TodayPlan.Change) -> Void,
         removed: [(slot: Exercise.ID, name: String)] = [], dayRemoved: [(edit: DayEdit, name: String)] = [],
         skipped: [SkippedGoal] = [],
         have: @escaping (Skipped) -> Void = { _ in }, toggled: @escaping () -> Void = {}, places: [Location] = [],
@@ -73,7 +73,7 @@ public struct PlanView: View {
         self.close = close
         self.step = step
         self.showStage = showStage
-        self.played = played
+        self.opened = opened
         self.change = change
         self.removed = removed
         self.dayRemoved = dayRemoved
@@ -91,7 +91,7 @@ public struct PlanView: View {
         self.init(
             week: model.week, openDay: model.openDay, dayPlan: model.dayPlan, open: { model.open($0) },
             close: model.closeDay, step: { model.step($0) }, showStage: { model.show(stage: $0) },
-            played: model.videoOpened, change: { change in Task { await model.change(change) } },
+            opened: model.opened, change: { change in Task { await model.change(change) } },
             removed: model.removed, dayRemoved: model.dayRemoved, skipped: model.skippedGoals,
             have: { item in Task { await model.have(item) } },
             toggled: model.skippedToggled, places: model.setup.profile.locations,
@@ -315,7 +315,7 @@ public struct PlanView: View {
             }
             if let dayPlan, !dayPlan.rows.isEmpty {
                 FitNote(plan: dayPlan, change: change)
-                PartsList(plan: dayPlan, played: played, change: change)
+                PartsList(plan: dayPlan, opened: opened, change: change)
             } else {
                 Text("Nothing here can be done with the equipment ticked for this place.")
                     .foregroundStyle(Palette.muted)

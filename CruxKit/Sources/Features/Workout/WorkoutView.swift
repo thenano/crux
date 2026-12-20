@@ -42,6 +42,9 @@ public struct WorkoutView: View {
             if let rating = screen.rating {
                 RatingView(rating: rating, askingPain: runner.askingPain, runner: runner)
             }
+            if !screen.howTo.isEmpty {
+                HowToCard(cues: screen.howTo)
+            }
             if let next = screen.next {
                 Card(label: next.label, value: next.name)
             }
@@ -131,6 +134,23 @@ struct Card: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.m)
         .surface()
+    }
+}
+
+/// Read-only form cues (design 3b): nothing to tap.
+struct HowToCard: View {
+    let cues: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text("HOW TO").font(.caption2.weight(.semibold)).foregroundStyle(Palette.muted)
+            // Verbatim: cues can be model-written and must not render Markdown links.
+            ForEach(cues, id: \.self) { Text(verbatim: $0).font(.headline).foregroundStyle(Palette.text) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Space.m)
+        .surface()
+        .accessibilityElement(children: .combine)
     }
 }
 

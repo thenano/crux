@@ -37,6 +37,12 @@ struct TodayTests {
             ])
     }
 
+    @Test func rowsCarryTheirHowTo() {
+        let plan = TodayPlan(
+            title: "Fingers", location: "Home", steps: Self.steps, names: Self.names, howTo: ["hang": ["Half-crimp"]])
+        #expect(plan.rows.map(\.cues) == [["Half-crimp"], [], [], []])
+    }
+
     @Test func splitsIntoPartsInPlanOrderWithTheirMinutes() {
         let climb = Self.step("limit", dose: .time(.seconds(240)), recovery: 180)
         let plan = TodayPlan(

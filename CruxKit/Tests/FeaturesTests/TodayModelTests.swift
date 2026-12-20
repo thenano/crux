@@ -108,7 +108,7 @@ struct TodayModelTests {
         #expect(await store.stored?.removed == ["hang"] && TodayModel.name("gone", in: []) == "gone")
         var changes: [TodayPlan.Change] = []
         let plan = PlanView(
-            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
             change: { changes.append($0) }, removed: m.removed, feedback: {}, edit: {})
         #expect(ImageRenderer(content: plan.frame(width: 390, height: 1400)).cgImage != nil)
         plan.restore("hang")()
@@ -122,7 +122,7 @@ struct TodayModelTests {
         #expect(m.today?.plan.rows.contains { $0.name == "Pull-up" } == false)
         #expect(await store.stored?.location?.equipment == ["hangboard"])
         let lacking = TodayRow(
-            row: .init(name: "Max hang", dose: "", load: "", inRest: false, needs: ["hangboard"]), played: {},
+            row: .init(name: "Max hang", dose: "", load: "", inRest: false, needs: ["hangboard"]), opened: { _ in },
             change: { changes.append($0) })
         #expect(ImageRenderer(content: lacking.menu()).cgImage != nil)
         lacking.lack("hangboard")()
@@ -134,7 +134,7 @@ struct TodayModelTests {
         var swapped: [TodayPlan.Change] = []
         let view = TodayRow(
             row: .init(name: "Pull-up", dose: "", load: "", inRest: false, swaps: [first], slot: "pull"),
-            played: {}, change: { swapped.append($0) })
+            opened: { _ in }, change: { swapped.append($0) })
         #expect(ImageRenderer(content: view.frame(width: 390)).cgImage != nil)
         #expect(ImageRenderer(content: view.menu()).cgImage != nil)
         #expect(ImageRenderer(content: view.swipe()).cgImage != nil)
@@ -142,7 +142,8 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: VStack(content: view.options)).cgImage != nil)
         view.remove()
         let bare = TodayRow(
-            row: .init(name: "Pull-up", dose: "", load: "", inRest: false), played: {}, change: { swapped.append($0) })
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false), opened: { _ in },
+            change: { swapped.append($0) })
         bare.remove()
         #expect(ImageRenderer(content: bare.menu()).cgImage == nil)
         #expect(ImageRenderer(content: bare.swipe()).cgImage == nil)
@@ -219,7 +220,7 @@ struct TodayModelTests {
         #expect(m.dayPlan?.done == true && m.dayPlan?.rows.map(\.dose) == ["1 × 10s"])
         let view = PlanView(
             week: m.week, openDay: .monday, dayPlan: m.dayPlan, open: { _ in }, close: {}, step: { _ in },
-            showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
+            showStage: { _ in }, opened: { _ in }, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.sheet().frame(width: 390, height: 844)).cgImage != nil)
     }
 
@@ -245,7 +246,7 @@ struct TodayModelTests {
         var closed = 0
         let view = PlanView(
             week: m.week, openDay: m.openDay, dayPlan: m.dayPlan, open: { opened.append($0) }, close: { closed += 1 },
-            step: { _ in }, showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
+            step: { _ in }, showStage: { _ in }, opened: { _ in }, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         #expect(ImageRenderer(content: view.sheet().frame(width: 390, height: 844)).cgImage != nil)
         #expect(view.isOpen())
@@ -259,7 +260,7 @@ struct TodayModelTests {
         #expect(m.openDay == .tuesday && m.dayPlan == nil)
         let empty = PlanView(
             week: m.week, openDay: .tuesday, dayPlan: nil, open: { _ in }, close: {}, step: { _ in },
-            showStage: { _ in }, played: {}, change: { _ in }, feedback: {}, edit: {})
+            showStage: { _ in }, opened: { _ in }, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: empty.sheet().frame(width: 390, height: 844)).cgImage != nil)
         await m.open(.wednesday)?.value
         await m.change(.placeMain(gym.id))
@@ -347,7 +348,7 @@ struct TodayModelTests {
         #expect(m.setup.dayEdits.count == 1 && events.contains(.exerciseRestored))
         var changes: [TodayPlan.Change] = []
         let view = PlanView(
-            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
             change: { changes.append($0) }, dayRemoved: m.dayRemoved, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1600)).cgImage != nil)
         view.restore(m.setup.dayEdits[0])()
@@ -372,7 +373,8 @@ struct TodayModelTests {
         #expect(m.setup.profile.locations[0].equipment == ["hangboard"])
         var changes: [TodayPlan.Change] = []
         let row = TodayRow(
-            row: .init(name: "Pull-up", dose: "", load: "", inRest: false), played: {}, change: { changes.append($0) },
+            row: .init(name: "Pull-up", dose: "", load: "", inRest: false), opened: { _ in },
+            change: { changes.append($0) },
             place: gym.id)
         row.lack("pull-up-bar")()
         #expect(changes == [.lacks("pull-up-bar", at: gym.id)])
@@ -431,7 +433,7 @@ struct TodayModelTests {
         var stages: [Int] = []
         let view = PlanView(
             week: m.week, open: { _ in }, close: {}, step: { steps.append($0) }, showStage: { stages.append($0) },
-            played: {}, change: { _ in }, feedback: {}, edit: {})
+            opened: { _ in }, change: { _ in }, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         view.back()
         view.on()
@@ -561,23 +563,33 @@ struct TodayModelTests {
         #expect(m.today?.plan.location == "Home" && m.today?.day == .monday)
         #expect(Weekday.sunday.name == "Sunday")
         let row = TodayRow(
-            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), played: {}, change: { _ in })
+            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: true), opened: { _ in }, change: { _ in })
         #expect(ImageRenderer(content: row.frame(width: 390)).cgImage != nil)
-        var plays = 0
+        #expect(!row.tappable)
+        var plays: [UsageEvent] = []
         let video = URL(string: "https://example.com/hips")!
         let demo = TodayRow(
-            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: false, video: video), played: { plays += 1 },
-            change: { _ in })
+            row: .init(name: "Hips", dose: "1 × 8", load: "", inRest: false, video: video, cues: ["Hips only"]),
+            opened: { plays.append($0) }, change: { _ in })
+        #expect(demo.tappable)
         #expect(ImageRenderer(content: demo.frame(width: 390)).cgImage != nil)
         #expect(ImageRenderer(content: demo.menu()).cgImage != nil)
         demo.play()
-        #expect(plays == 1 && demo.player().url == video)
+        demo.show()
+        let sheet = demo.sheet()
+        #expect(sheet.row.cues == ["Hips only"])
+        #expect(ImageRenderer(content: sheet.frame(width: 390, height: 600)).cgImage != nil)
+        sheet.play()
+        #expect(plays == [.videoOpened, .cuesOpened, .videoOpened] && demo.player().url == video)
+        #expect(sheet.player().url == video)
+        let bare = ExerciseSheet(row: .init(name: "Hips", dose: "", load: "", inRest: false), opened: { _ in })
+        #expect(ImageRenderer(content: bare.frame(width: 390, height: 600)).cgImage != nil)
         demo.player().load()
         #expect(VideoSheet.allows(video) && VideoSheet.allows(URL(string: "about:blank")))
         #expect(!VideoSheet.allows(URL(string: "http://example.com")) && !VideoSheet.allows(nil))
         #expect(!VideoSheet.allows(URL(string: "itms-apps://x")) && !VideoSheet.allows(URL(string: "youtube://x")))
         #expect(ImageRenderer(content: demo.player().frame(width: 390, height: 600)).cgImage != nil)
-        m.videoOpened()
+        m.opened(.videoOpened)
         await wait { await usage.events.count < 2 }
         #expect(await usage.events.last == .videoOpened)
     }
@@ -879,7 +891,7 @@ struct TodayModelTests {
         s.goals = []
         #expect(await model(s).fingerNote == nil)
         let view = PlanView(
-            week: new.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            week: new.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
             change: { _ in },
             feedback: {}, edit: {}, note: new.fingerNote)
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
@@ -972,7 +984,7 @@ struct TodayModelTests {
             ])
         #expect(skipped[0].spoken == "pulls, 0 of 1 exercises this week, 1 didn't fit" && skipped[0].coverage == 0)
         let view = PlanView(
-            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
             change: { _ in }, skipped: skipped, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         #expect(TodayModel.reason(.injury(.fingers), minutes: 60) == "Held back for your finger")
@@ -997,7 +1009,7 @@ struct TodayModelTests {
         var tapped: Skipped?
         var toggles = 0
         let view = PlanView(
-            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
+            week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
             change: { _ in }, skipped: m.skippedGoals, have: { tapped = $0 }, toggled: { toggles += 1 },
             feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
@@ -1010,7 +1022,8 @@ struct TodayModelTests {
         SkippedCard(goal: goal, expanded: true, toggle: {}, have: { tapped = $0 }).has(pull)()
         #expect(tapped == pull)
         let bare = PlanView(
-            week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {}, change: { _ in },
+            week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, opened: { _ in },
+            change: { _ in },
             feedback: {}, edit: {})
         bare.have(pull)
         bare.toggled()
@@ -1044,7 +1057,7 @@ struct TodayModelTests {
         view.close()
         view.step(1)
         view.showStage(0)
-        view.played()
+        view.opened(.videoOpened)
         view.change(.restore(slot: "hang"))
         await wait { await !usage.events.contains(.exerciseRestored) }
         #expect(await usage.events.contains(.planWeekStepped))

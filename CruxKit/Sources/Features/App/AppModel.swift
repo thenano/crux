@@ -180,7 +180,8 @@ public final class AppModel {
 
     public func start(_ session: TodaySession) {
         runner = WorkoutRunner(
-            sessionID: session.sessionID, steps: session.steps, names: session.names, logs: services.logs,
+            sessionID: session.sessionID, steps: session.steps, names: session.names, howTo: session.howTo,
+            logs: services.logs,
             usage: services.usage, now: services.now, cues: services.cues(), live: services.live(),
             leadIn: services.leadIn, place: session.plan.location, readiness: session.readiness)
     }

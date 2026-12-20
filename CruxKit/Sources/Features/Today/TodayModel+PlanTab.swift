@@ -229,7 +229,8 @@ extension TodayModel {
         Task { [usage] in await usage.record(.planSkippedToggled) }
     }
 
-    public func videoOpened() {
-        Task { [usage] in await usage.record(.videoOpened) }
+    /// A row's video or exercise sheet opened.
+    public func opened(_ event: UsageEvent) {
+        Task { [usage] in await usage.record(event) }
     }
 }
