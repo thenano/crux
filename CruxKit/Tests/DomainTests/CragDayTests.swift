@@ -25,5 +25,7 @@ struct CragDayTests {
         #expect(ids(["lifting-edge"], false) == ["knee", "crag-arm-circles", "crag-leg-swings"])
         #expect(ids(["lifting-edge"], true).last == "crag-warm-up-hangs")
         #expect(CragDay.template.allSatisfy { CragDay.library[$0.exerciseID] != nil && $0.targetRPE <= RPE(6) })
+        // Warm-up, not rehab: no exercise is marked as care work.
+        #expect(CragDay.exercises.allSatisfy { $0.demand != .rehab })
     }
 }

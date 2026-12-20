@@ -11,11 +11,11 @@ public enum CragDay {
             id: "crag-leg-swings", name: "Leg swings", regions: [.hips], demand: .mobility, mode: .reps, sided: true,
             cues: ["Hold the rock or a tree", "Front to back, then side to side"]),
         Exercise(
-            id: "crag-band-pull-apart", name: "Band pull-apart", regions: [.shoulders, .pull], demand: .rehab,
+            id: "crag-band-pull-apart", name: "Band pull-apart", regions: [.shoulders, .pull], demand: .strength,
             mode: .reps, variants: [Variant(equipment: ["band"], load: .band)],
             cues: ["Arms straight at shoulder height", "Squeeze shoulder blades together"]),
         Exercise(
-            id: "crag-band-external-rotation", name: "Band external rotation", regions: [.shoulders], demand: .rehab,
+            id: "crag-band-external-rotation", name: "Band external rotation", regions: [.shoulders], demand: .strength,
             mode: .reps, variants: [Variant(equipment: ["band"], load: .band)], sided: true,
             cues: ["Elbow at your side, bent 90°", "Rotate out slowly"]),
         Exercise(
