@@ -135,12 +135,12 @@ No fixed library: exercises arrive inside Programs. Bundled seed Programs ship o
   5. **On-device AI:** *Done; see AI › Plan feedback routing. Research stays with Claude (needs web search, verified sources; on-device model too small).*
   6. Simulator pass: place menu, crag day, done day, swap submenu, research consent, feedback "Include pain exercises", AI key in Settings. *Done: readiness chips, feedback (on-device model live via the Mac), AI key, time-off question, pain list checked. Fixed: key buttons and pain remove buttons under 44 pt; keyboard on Settings now dismisses on scroll or Return (Return saves). Pain/rehab/volume rows only covered by tests (need logged sessions).*
   - Cycle (Engines › 6) comes after M5 as symptom inputs on this loop.
-- **M6** Safety/rehab, cycle, nutrition, notifications, calendar.
+- **M6** Safety/rehab, cycle, nutrition, notifications, calendar. *Done: safety/rehab (M5), cycle (Engines › 6), notifications and the Crux calendar (Integrations). Left: nutrition (Engines › 7, opt-in) and its timed nudges.*
 - **M7** Progress, motivation, voice/photo, sync, TestFlight. Setup sync (holds conditions, free-text goals) is opt-in, never default.
 - **Every milestone** Ship usage counters with each new control; prune by usage.
 
 ## Status (start here)
-M0–M5 done; next is M6. Open todos, most useful first:
+M0–M5 done; M6 left: nutrition. Open todos, most useful first:
 - Feedback asks one question back when ambiguous (AI › Plan feedback routing).
 - Reps done in the rest card (Engines › Progression).
 - AI spend: record `AIUsage` per key-path call, show in Settings (AI › Cost).
