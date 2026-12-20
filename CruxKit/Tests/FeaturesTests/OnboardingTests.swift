@@ -466,6 +466,18 @@ struct OnboardingTests {
         #expect(Onboarding(editing: finished[0], programs: [fingers], usage: usage).climbFirst)
     }
 
+    @Test func aTypedSideGoalIsKeptWithoutPressingReturn() {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.fingers)
+        while o.page != .side { o.next() }
+        o.sideText = "wrist plate pain"
+        o.next()
+        #expect(o.typedSides == ["wrist plate pain"] && o.sideText.isEmpty)
+        o.sideText = "handstands"
+        o.toggle(place: "Gym")
+        #expect(o.finish(now: .now).goals.contains { $0.text == "handstands" && $0.role == .secondary })
+    }
+
     @Test func sideGoalsAddSecondaryWorkAndTypedOnesWaitForResearch() async {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.fingers)

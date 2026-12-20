@@ -154,6 +154,7 @@ public final class Onboarding: Identifiable {
 
     public func next() {
         guard canAdvance, let following = Page(rawValue: page.rawValue + 1) else { return }
+        addSide()
         page = following
         record(.onboardingNext)
     }
@@ -182,7 +183,7 @@ public final class Onboarding: Identifiable {
         record(.onboardingSideGoal)
     }
 
-    /// Adds the typed side goal; it's researched later.
+    /// Adds the typed side goal, on Return or when leaving the page; it's researched later.
     public func addSide() {
         let text = sideText.trimmingCharacters(in: .whitespaces)
         sideText = ""
@@ -332,6 +333,7 @@ public final class Onboarding: Identifiable {
     }
 
     public func finish(now: Date, calendar: Calendar = .current) -> Setup {
+        addSide()
         let picked = [goalID].compactMap { id in programs.first { $0.id == id } }
         let typed = goalText.trimmingCharacters(in: .whitespaces)
         let main =

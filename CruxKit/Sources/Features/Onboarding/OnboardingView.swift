@@ -74,9 +74,13 @@ public struct OnboardingView: View {
                 ForEach(model.typedSides, id: \.self) { text in
                     removable(text, detail: "Researched later", remove: drop(side: text))
                 }
-                TextField("Something else, like surf pop-ups", text: $model.sideText)
-                    .onSubmit(model.addSide)
-                    .field()
+                HStack(spacing: Space.s) {
+                    TextField("Something else, like surf pop-ups", text: $model.sideText)
+                        .onSubmit(model.addSide)
+                        .field()
+                    Button("Add side goal", systemImage: "plus.circle.fill", action: model.addSide)
+                        .labelStyle(.iconOnly).font(.title2).foregroundStyle(Palette.accent).target()
+                }
             }
         case .conditions:
             conditions
