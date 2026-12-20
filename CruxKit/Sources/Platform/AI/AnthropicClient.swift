@@ -1,16 +1,6 @@
 import Domain
 import Foundation
 
-public enum AIError: Error, Equatable, Sendable {
-    case badKey
-    /// Status and the API's error message (never contains the key).
-    case http(Int, String)
-    case refused
-    case truncated
-    case tooManyPauses
-    case noAnswer
-}
-
 /// API key (BYO, from Keychain) or short-lived OAuth token (dev: `ant auth print-credentials --access-token`).
 public enum Credential: Sendable {
     case apiKey(String)

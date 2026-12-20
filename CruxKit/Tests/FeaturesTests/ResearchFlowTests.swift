@@ -15,6 +15,11 @@ struct StubResearcher: Researcher {
     }
 }
 
+struct ThrowingResearcher: Researcher {
+    let error: any Error
+    func research(_ request: ResearchRequest) async throws -> Program { throw error }
+}
+
 struct StubPasted: PastedResearch {
     let program: Program?
     func reviewPrompt() throws -> String { "review this" }
@@ -104,6 +109,40 @@ struct ResearchFlowTests {
         await f.discard()
         #expect(f.stage == .choose)
         #expect(await usage.events == [.researchHandoff, .researchDiscarded])
+    }
+
+    @Test func directFailureSaysWhy() async {
+        let f = flow(direct: ThrowingResearcher(error: AIError.badKey))
+        await f.researchDirectly()
+        #expect(f.stage == .failed("Claude didn't accept your key. Check it in Settings."))
+    }
+
+    @Test(arguments: [
+        (AIError.badKey as any Error, "Claude didn't accept your key. Check it in Settings."),
+        (AIError.http(429, "rate"), "Claude is busy. Try again in a minute."),
+        (AIError.http(529, ""), "Claude is busy. Try again in a minute."),
+        (AIError.http(400, "Your credit balance is too low."), "Claude said: Your credit balance is too low. (400)"),
+        (AIError.http(404, ""), "Claude returned error 404. Try again, or use the Claude app."),
+        (AIError.refused, "Claude declined this goal. Reword it, or use the Claude app."),
+        (AIError.truncated, "Claude's answer ran too long. Try again, or use the Claude app."),
+        (AIError.tooManyPauses, "Claude's answer ran too long. Try again, or use the Claude app."),
+        (AIError.noAnswer, "Claude sent no answer. Try again, or use the Claude app."),
+        (
+            GateError.noSupportedExercises,
+            "Nothing passed the safety checks, so nothing was kept. Try again, or use the Claude app."
+        ),
+        (
+            URLError(.networkConnectionLost),
+            "The connection dropped. Keep Crux open and online until it's done, then try again."
+        ),
+        (
+            DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "")),
+            "Claude's answer couldn't be read. Try again, or use the Claude app."
+        ),
+        (Failure(), "Research didn't finish. Try again, or use the Claude app."),
+    ])
+    func failureReasons(error: any Error, reason: String) {
+        #expect(ResearchFlow.reason(for: error) == reason)
     }
 
     @Test func failuresSayWhatWentWrongAndCanRestart() async {
