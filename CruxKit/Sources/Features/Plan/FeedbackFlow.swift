@@ -37,6 +37,8 @@ public final class FeedbackFlow: Identifiable {
     /// The changes on review, one day each; the ticked ones by index.
     public private(set) var edits: [PlanEdit] = []
     public private(set) var picked: Set<Int> = []
+    /// The days the changes touch, with the ticked ones applied to the minutes; kept, as each costs plan rebuilds.
+    public private(set) var changes: [DayChange] = []
     /// What the phone model reads, pain work included (it never leaves); nil without one.
     let here: PlanContext?
 
@@ -67,9 +69,7 @@ public final class FeedbackFlow: Identifiable {
         guard readsHere, let local, let here else { return await askClaude() }
         stage = .thinking(.phone)
         let advice =
-            (try? await local.advise(words, context: here))
-            ?? PlanAdvice(
-                edits: [], rejected: 0, unsupported: [])
+            (try? await local.advise(words, context: here)) ?? .none
         sent = true
         review(advice, by: .phone)
         await usage.record(.feedbackOnDevice)
@@ -97,6 +97,7 @@ public final class FeedbackFlow: Identifiable {
     func review(_ advice: PlanAdvice, by source: Source) {
         edits = advice.edits.flatMap(\.perDay).uniqued()
         picked = Set(edits.indices)
+        changes = preview(edits, picked)
         stage = .review(advice, source)
     }
 
@@ -120,11 +121,9 @@ public final class FeedbackFlow: Identifiable {
         }
     }
 
-    /// The days the changes touch, with the ticked ones applied to the minutes.
-    public var changes: [DayChange] { preview(edits, picked) }
-
     public func toggle(_ index: Int) async {
         if !picked.insert(index).inserted { picked.remove(index) }
+        changes = preview(edits, picked)
         await usage.record(.feedbackChangeToggled)
     }
 
@@ -138,6 +137,7 @@ public final class FeedbackFlow: Identifiable {
         stage = .write
         edits = []
         picked = []
+        changes = []
         await usage.record(.feedbackDiscarded)
     }
 

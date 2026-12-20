@@ -98,14 +98,14 @@ struct PlanAdviceTests {
             """, context: context)
         #expect(
             advice.edits == [
-                .removeOn(slot: "hang", Scope(days: [.thursday])),
-                .swapOn(slot: "hang", to: "repeaters", Scope(days: [.tuesday, .thursday])),
+                .removeOn(slot: "hang", [.thursday]),
+                .swapOn(slot: "hang", to: "repeaters", [.tuesday, .thursday]),
             ])
         #expect(advice.rejected == 5)
         let scoped = PlanAdvice(
             edits: [
-                .removeOn(slot: "hang", Scope(days: [.tuesday])),
-                .swapOn(slot: "hang", to: "repeaters", Scope(days: [.tuesday])),
+                .removeOn(slot: "hang", [.tuesday]),
+                .swapOn(slot: "hang", to: "repeaters", [.tuesday]),
             ],
             rejected: 0, unsupported: [])
         #expect(scoped.relevant(to: "max hangs on tuesday", context: context).edits == scoped.edits)

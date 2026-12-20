@@ -79,11 +79,10 @@ public struct AnthropicClient: Sendable {
             let response = try await send(.object(body))
             onUsage(Self.usage(response, fallbackModel: model))
             if let id = response["container"]?["id"] { container = id }
+            try Self.check(response)
             switch response["stop_reason"]?.string {
             case "pause_turn":
                 messages.append(.object(["role": .string("assistant"), "content": response["content"] ?? .array([])]))
-            case "refusal": throw AIError.refused
-            case "max_tokens": throw AIError.truncated
             default: return try Self.finalText(response)
             }
         }
@@ -98,8 +97,17 @@ public struct AnthropicClient: Sendable {
                 "messages": .array([.object(["role": .string("user"), "content": .string(prompt)])]),
             ]))
         onUsage(Self.usage(response, fallbackModel: model))
-        if response["stop_reason"]?.string == "refusal" { throw AIError.refused }
+        try Self.check(response)
         return String(decoding: try Self.finalText(response), as: UTF8.self)
+    }
+
+    /// A refused or cut-off reply has no usable answer.
+    static func check(_ response: JSONValue) throws {
+        switch response["stop_reason"]?.string {
+        case "refusal": throw AIError.refused
+        case "max_tokens": throw AIError.truncated
+        default: break
+        }
     }
 
     func send(_ body: JSONValue) async throws -> JSONValue {

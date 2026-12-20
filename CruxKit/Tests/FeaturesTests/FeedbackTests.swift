@@ -166,8 +166,8 @@ struct FeedbackTests {
         #expect(d(.minutes(90)) == "Sessions 1 h 30" && d(.days([.saturday, .tuesday])) == "Train Tue, Sat")
         #expect(d(.order([.climbing, .strength])) == "Climbing first" && d(.order([.strength])) == "Strength first")
         #expect(d(.lacks("dumbbell")) == "No dumbbell at Gym" && d(.place(.saturday, "Crag")) == "Saturdays at Crag")
-        #expect(d(.removeOn(slot: "hang", Scope(days: [.saturday]))) == "Remove Max hangs")
-        #expect(d(.swapOn(slot: "hang", to: "repeaters", Scope(days: [.saturday]))) == "Swap Max hangs for Repeaters")
+        #expect(d(.removeOn(slot: "hang", [.saturday])) == "Remove Max hangs")
+        #expect(d(.swapOn(slot: "hang", to: "repeaters", [.saturday])) == "Swap Max hangs for Repeaters")
     }
 
     @Test func painExercisesGoOnlyWhenIncludedThisTime() async {

@@ -94,7 +94,7 @@ public final class TodayModel {
         case .swap(let swap): await commit(.exerciseSwapped) { $0.swaps[swap.slot] = swap.to }
         case .remove(let slot): await commit(.exerciseRemoved) { $0.removed.insert(slot) }
         case .restore(let slot): await commit(.exerciseRestored) { $0.removed.remove(slot) }
-        case .restoreDay(let edit): await restore(edit)
+        case .restoreDay(let edit): await commit(.exerciseRestored) { $0.dayEdits.removeAll { $0 == edit } }
         case .lacks(let item, let place): await commit(.equipmentLacking) { $0.lacks(item, at: place) }
         case .placeOnce(let session, let place): await commit(.locationChanged) { $0.sessionPlaces[session] = place }
         case .placeEvery(let day, let place): await commit(.locationChanged) { $0.places[day] = place }

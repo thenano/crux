@@ -8,10 +8,6 @@ public struct ClaudeAdvisor: PlanAdvisor {
 
     let client: AnthropicClient
 
-    public init(client: AnthropicClient) {
-        self.client = client
-    }
-
     /// Nil without a stored key.
     public static func make(
         keys: any KeyStore, http: any HTTPClient, onUsage: @escaping @Sendable (AIUsage) -> Void = { _ in }

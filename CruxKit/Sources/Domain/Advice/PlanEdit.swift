@@ -13,9 +13,9 @@ public enum PlanEdit: Hashable, Sendable {
     /// Sets added to (or taken from) every exercise outside rehab; absolute, within ±`VolumeRule.limit`.
     case sets(Int)
     /// A slot left out on some days, kept elsewhere.
-    case removeOn(slot: Exercise.ID, Scope)
+    case removeOn(slot: Exercise.ID, Set<Weekday>)
     /// A slot swapped on some days only.
-    case swapOn(slot: Exercise.ID, to: Exercise.ID, Scope)
+    case swapOn(slot: Exercise.ID, to: Exercise.ID, Set<Weekday>)
 
     /// The same edit on every day.
     var everywhere: PlanEdit {
@@ -29,42 +29,30 @@ public enum PlanEdit: Hashable, Sendable {
     /// Scoped edits one day each, so each day's change can be picked on its own; others as they are.
     public var perDay: [PlanEdit] {
         switch self {
-        case .removeOn(let slot, let scope): scope.single.map { .removeOn(slot: slot, $0) }
-        case .swapOn(let slot, let to, let scope): scope.single.map { .swapOn(slot: slot, to: to, $0) }
+        case .removeOn(let slot, let days): days.sorted().map { .removeOn(slot: slot, [$0]) }
+        case .swapOn(let slot, let to, let days): days.sorted().map { .swapOn(slot: slot, to: to, [$0]) }
         default: [self]
         }
     }
 }
 
-/// Where a scoped edit applies: these weekdays. No part: an exercise sits in one part only, so its own says which.
-public struct Scope: Hashable, Codable, Sendable {
-    public var days: Set<Weekday>
-
-    public init(days: Set<Weekday>) {
-        self.days = days
-    }
-
-    /// One scope per day, in week order.
-    var single: [Scope] { days.sorted().map { Scope(days: [$0]) } }
-}
-
-/// A slot removed (`to` nil) or swapped on some days only.
+/// A slot removed (`to` nil) or swapped on some days only. No session part: an exercise sits in one part only.
 public struct DayEdit: Hashable, Codable, Sendable {
     public var slot: Exercise.ID
     public var to: Exercise.ID?
-    public var scope: Scope
+    public var days: Set<Weekday>
 
-    public init(slot: Exercise.ID, to: Exercise.ID? = nil, scope: Scope) {
+    public init(slot: Exercise.ID, to: Exercise.ID? = nil, days: Set<Weekday>) {
         self.slot = slot
         self.to = to
-        self.scope = scope
+        self.days = days
     }
 
-    /// `items` of a session on `day`: this slot left out or swapped where the scope covers it. A swap keeps the dose,
+    /// `items` of a session on `day`: this slot left out or swapped on its days. A swap keeps the dose,
     /// so it only takes an exercise of the same mode.
     func apply(to items: [Prescription], on day: Weekday, library: [Exercise.ID: Exercise]) -> [Prescription] {
         items.compactMap { item in
-            guard item.slot == slot, scope.days.contains(day) else { return item }
+            guard item.slot == slot, days.contains(day) else { return item }
             guard let to else { return nil }
             guard library[to]?.mode == item.dose.mode else { return item }
             var swapped = item
@@ -85,8 +73,8 @@ extension Setup {
         case .order(let parts): order = parts
         case .lacks(let item): lacks(item)
         case .sets(let n): sets = n
-        case .removeOn(let slot, let scope): dayEdit(DayEdit(slot: slot, scope: scope))
-        case .swapOn(let slot, let to, let scope): dayEdit(DayEdit(slot: slot, to: to, scope: scope))
+        case .removeOn(let slot, let days): dayEdit(DayEdit(slot: slot, days: days))
+        case .swapOn(let slot, let to, let days): dayEdit(DayEdit(slot: slot, to: to, days: days))
         case .place(let day, let name):
             if let place = profile.locations.first(where: { $0.name == name }) {
                 places[day] = place.id == locationID ? nil : place.id
@@ -96,7 +84,7 @@ extension Setup {
 
     /// Adds a day edit; one already on the same slot and days gives way.
     mutating func dayEdit(_ edit: DayEdit) {
-        dayEdits.removeAll { $0.slot == edit.slot && $0.scope == edit.scope }
+        dayEdits.removeAll { $0.slot == edit.slot && $0.days == edit.days }
         dayEdits.append(edit)
     }
 }

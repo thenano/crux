@@ -24,20 +24,20 @@ struct DayEditTests {
     }
 
     @Test func removesOrSwapsOnlyOnItsDays() {
-        let sat = Scope(days: [.saturday])
-        #expect(apply(DayEdit(slot: "hips", scope: sat)) == ["laps"])
-        #expect(apply(DayEdit(slot: "hips", scope: sat), on: .tuesday) == ["hips", "laps"])
-        #expect(apply(DayEdit(slot: "laps", scope: sat)) == ["hips"])
-        #expect(apply(DayEdit(slot: "hips", to: "circles", scope: sat)) == ["circles", "laps"])
-        #expect(apply(DayEdit(slot: "hips", to: "hold", scope: sat)) == ["hips", "laps"])
-        #expect(apply(DayEdit(slot: "ghost", scope: sat)) == ["hips", "laps"])
+        let sat: Set<Weekday> = [.saturday]
+        #expect(apply(DayEdit(slot: "hips", days: sat)) == ["laps"])
+        #expect(apply(DayEdit(slot: "hips", days: sat), on: .tuesday) == ["hips", "laps"])
+        #expect(apply(DayEdit(slot: "laps", days: sat)) == ["hips"])
+        #expect(apply(DayEdit(slot: "hips", to: "circles", days: sat)) == ["circles", "laps"])
+        #expect(apply(DayEdit(slot: "hips", to: "hold", days: sat)) == ["hips", "laps"])
+        #expect(apply(DayEdit(slot: "ghost", days: sat)) == ["hips", "laps"])
     }
 
     @Test func scopedEditsSplitByDay() {
-        let both = Scope(days: [.sunday, .saturday])
+        let both: Set<Weekday> = [.sunday, .saturday]
         #expect(
             PlanEdit.removeOn(slot: "hips", both).perDay == [
-                .removeOn(slot: "hips", Scope(days: [.saturday])), .removeOn(slot: "hips", Scope(days: [.sunday])),
+                .removeOn(slot: "hips", [.saturday]), .removeOn(slot: "hips", [.sunday]),
             ])
         #expect(PlanEdit.swapOn(slot: "hips", to: "circles", both).everywhere == .swap(slot: "hips", to: "circles"))
         #expect(PlanEdit.removeOn(slot: "hips", both).everywhere == .remove(slot: "hips"))
@@ -51,13 +51,13 @@ struct DayEditTests {
             profile: Profile(
                 ageBand: .adult, experience: .intermediate, days: [.saturday], minutesPerSession: 60, locations: []),
             goals: [], locationID: nil, start: .now)
-        let sat = Scope(days: [.saturday])
+        let sat: Set<Weekday> = [.saturday]
         setup.apply(.removeOn(slot: "hips", sat))
         setup.apply(.swapOn(slot: "hips", to: "circles", sat))
-        setup.apply(.removeOn(slot: "hips", Scope(days: [.sunday])))
+        setup.apply(.removeOn(slot: "hips", [.sunday]))
         #expect(
             setup.dayEdits == [
-                DayEdit(slot: "hips", to: "circles", scope: sat), DayEdit(slot: "hips", scope: Scope(days: [.sunday])),
+                DayEdit(slot: "hips", to: "circles", days: sat), DayEdit(slot: "hips", days: [.sunday]),
             ])
         let saved = try JSONDecoder().decode(Setup.self, from: JSONEncoder().encode(setup))
         #expect(saved.dayEdits == setup.dayEdits)
@@ -71,8 +71,8 @@ struct DayEditTests {
         let edited = PlanBuilder.dayEdits(
             plan,
             [
-                DayEdit(slot: "hips", to: "circles", scope: Scope(days: [.saturday])),
-                DayEdit(slot: "laps", scope: Scope(days: [.saturday, .tuesday])),
+                DayEdit(slot: "hips", to: "circles", days: [.saturday]),
+                DayEdit(slot: "laps", days: [.saturday, .tuesday]),
             ],
             library: Self.library)
         #expect(edited.weeks[0].sessions.map { $0.items.map(\.exerciseID) } == [["circles"], ["hips"]])

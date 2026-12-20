@@ -69,13 +69,13 @@ public struct PlanContext: Sendable {
         case .lacks(let item): equipment.contains(item)
         case .place(let day, let name): days.contains(day) && places.contains(name)
         case .sets(let n): (-VolumeRule.limit...VolumeRule.limit).contains(n)
-        case .removeOn(let slot, let scope): allows(.remove(slot: slot)) && fits(scope)
-        case .swapOn(let slot, let to, let scope): allows(.swap(slot: slot, to: to)) && fits(scope)
+        case .removeOn(let slot, let some): allows(.remove(slot: slot)) && fits(some)
+        case .swapOn(let slot, let to, let some): allows(.swap(slot: slot, to: to)) && fits(some)
         }
     }
 
     /// Some of the training days, none other.
-    func fits(_ scope: Scope) -> Bool { !scope.days.isEmpty && scope.days.isSubset(of: days) }
+    func fits(_ some: Set<Weekday>) -> Bool { !some.isEmpty && some.isSubset(of: days) }
 }
 
 /// The AI's reply: edits that passed the gate, how many didn't, and asks the app can't do yet.
@@ -127,10 +127,10 @@ public struct PlanAdvice: Equatable, Sendable {
     }
 
     static func edit(_ e: Raw.Edit) -> PlanEdit? {
-        let scope = e.on.map { Scope(days: Set($0.compactMap(Weekday.init(rawValue:)))) }
-        switch (e.op, scope) {
-        case ("remove", let scope?): return e.slot.map { .removeOn(slot: $0, scope) }
-        case ("swap", let scope?): return e.slot.flatMap { slot in e.to.map { .swapOn(slot: slot, to: $0, scope) } }
+        let on = e.on.map { Set($0.compactMap(Weekday.init(rawValue:))) }
+        switch (e.op, on) {
+        case ("remove", let days?): return e.slot.map { .removeOn(slot: $0, days) }
+        case ("swap", let days?): return e.slot.flatMap { slot in e.to.map { .swapOn(slot: slot, to: $0, days) } }
         default: break
         }
         return switch e.op {
@@ -145,6 +145,9 @@ public struct PlanAdvice: Equatable, Sendable {
         default: nil
         }
     }
+
+    /// Nothing to change.
+    public static let none = PlanAdvice(edits: [], rejected: 0, unsupported: [])
 
     public init(edits: [PlanEdit], rejected: Int, unsupported: [String]) {
         self.edits = edits

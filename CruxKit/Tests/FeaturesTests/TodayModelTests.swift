@@ -329,7 +329,7 @@ struct TodayModelTests {
         let lines = m.adviceContext(health: false).sessions
         #expect(lines.first?.hasPrefix("1 Mon (crag: warm-up only) strength: hang") == true)
         let edits: [PlanEdit] = [
-            .removeOn(slot: "hang", Scope(days: [.monday])), .remove(slot: "pull"),
+            .removeOn(slot: "hang", [.monday]), .remove(slot: "pull"),
             .remove(slot: "ghost"),
         ]
         let all = m.preview(edits, picked: [0, 1, 2])
@@ -341,7 +341,7 @@ struct TodayModelTests {
         #expect(
             m.preview([edits[0], .days([.monday, .wednesday, .friday])], picked: []).map(\.title).last == "Friday")
         #expect(m.setup.dayEdits.isEmpty && m.dayPlan(for: .monday) != nil)
-        await m.apply([edits[0], .swapOn(slot: "pull", to: "pull", Scope(days: [.wednesday]))])
+        await m.apply([edits[0], .swapOn(slot: "pull", to: "pull", [.wednesday])])
         #expect(m.dayRemoved.map(\.name) == ["Max hang · Mon", "Pull-up → Pull-up · Wed"])
         await m.change(.restoreDay(m.setup.dayEdits[0]))
         let events = await usage.events

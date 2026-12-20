@@ -58,14 +58,9 @@ extension TodayModel {
     /// Slots removed or swapped on some days only, by name, to restore from the Plan tab.
     public var dayRemoved: [(edit: DayEdit, name: String)] {
         setup.dayEdits.map { edit in
-            let days = edit.scope.days.sorted().map(\.short).joined(separator: ", ")
+            let days = edit.days.sorted().map(\.short).joined(separator: ", ")
             let name = Self.name(edit.slot, in: programs)
             return (edit, edit.to.map { "\(name) → \(Self.name($0, in: programs)) · \(days)" } ?? "\(name) · \(days)")
         }
-    }
-
-    /// Takes a day edit back.
-    public func restore(_ edit: DayEdit) async {
-        await commit(.exerciseRestored) { $0.dayEdits.removeAll { $0 == edit } }
     }
 }
