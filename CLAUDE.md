@@ -35,7 +35,7 @@ Plan: [PLAN.md](PLAN.md). Designs: [design/screens.html](design/screens.html). L
 - Value types, protocols, actors. No singletons outside composition root.
 - AI output untrusted: decode → `PlanEdit` → safety validation → user applies.
 - Small units, no dead/commented code.
-- After each feature, before push: review the unpushed diff for bugs, dead code, DRY and fitting patterns (above); fix, then `scripts/check.sh`. Plus `/security-review` when it touches data/AI/network.
+- After each feature, before push: run `/review` (`.claude/skills/review`).
 
 ## Security & data
 - Local SwiftData, file protection `.complete`. Sync only to user's CloudKit private DB. No backend, accounts, or trackers. Usage counters stay on-device; leave only via user's share.
@@ -45,7 +45,7 @@ Plan: [PLAN.md](PLAN.md). Designs: [design/screens.html](design/screens.html). L
 - API keys: Keychain, `WhenUnlockedThisDeviceOnly`. Never in logs/SwiftData/UserDefaults.
 - No custom crypto. Logs use `.private`.
 - Export + delete-all in Settings.
-- `/security-review` on any data/AI/network change.
+- Data/AI/network change: `/review` security step.
 - Signing, bundle IDs, CloudKit, App Store Connect: personal team only, never the company team.
 
 ## Commands
