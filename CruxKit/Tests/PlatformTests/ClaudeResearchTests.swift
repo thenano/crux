@@ -9,7 +9,7 @@ struct ClaudeResearchTests {
     let request = ResearchRequest(goal: "Tennis elbow", experience: .intermediate, ageBand: .adult, equipment: ["band"])
 
     @Test func researcherMapsDraftIntoProgram() async throws {
-        let http = FakeHTTP([(200, AIFixture.response(AIFixture.programJSON))])
+        let http = FakeHTTP([(200, AIFixture.response("Here it is:\n```json\n\(AIFixture.programJSON)\n```"))])
         let researcher = ClaudeResearcher(client: AnthropicClient(http: http, credential: .apiKey("k"))) { Self.id }
         let p = try await researcher.research(request)
         #expect(p.id == Self.id && p.goal == "Tennis elbow")
@@ -24,6 +24,10 @@ struct ClaudeResearchTests {
         #expect(p.sources[0].doi == "10.1186/x" && p.sources[0].url == nil)
         let prompt = try JSONDecoder().decode(JSONValue.self, from: http.requests[0].httpBody!)["messages"]?.array?[0]
         #expect(prompt?["content"]?.string?.contains(#""goal":"Tennis elbow""#) == true)
+        // The program schema is too large to compile alongside web tools, so it rides in the prompt.
+        let body = try JSONDecoder().decode(JSONValue.self, from: http.requests[0].httpBody!)
+        #expect(body["output_config"]?["format"] == nil)
+        #expect(prompt?["content"]?.string?.hasSuffix("matching this schema:\n\(Schemas.program)") == true)
     }
 
     @Test func defaultIDsAreRandom() async throws {

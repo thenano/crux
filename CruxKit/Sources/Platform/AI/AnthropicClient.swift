@@ -47,8 +47,9 @@ public struct AnthropicClient: Sendable {
         ["claude-opus-5", "claude-sonnet-5-5", "claude-fable-5"].contains { model.hasPrefix($0) }
     }
 
-    /// Returns the final answer's JSON text, which matches `schema`.
-    public func answer(system: String, prompt: String, schema: JSONValue) async throws -> Data {
+    /// Returns the final answer's text: JSON matching `schema`, or, with no schema, whatever the prompt asked for.
+    /// Large schemas go in the prompt: the API won't compile them alongside the web tools.
+    public func answer(system: String, prompt: String, schema: JSONValue?) async throws -> Data {
         var messages: [JSONValue] = [.object(["role": .string("user"), "content": .string(prompt)])]
         var container: JSONValue?
         for _ in 0...maxPauses {
@@ -59,10 +60,12 @@ public struct AnthropicClient: Sendable {
                 "messages": .array(messages),
                 "tools": tools,
                 "cache_control": .object(["type": .string("ephemeral")]),
-                "output_config": .object([
-                    "effort": .string("high"),
-                    "format": .object(["type": .string("json_schema"), "schema": schema]),
-                ]),
+                "output_config": .object(
+                    [
+                        "effort": .string("high"),
+                        "format": schema.map { .object(["type": .string("json_schema"), "schema": $0]) },
+                    ]
+                    .compactMapValues(\.self)),
             ]
             body["container"] = container
             if hasFallback { body["fallbacks"] = .string("default") }

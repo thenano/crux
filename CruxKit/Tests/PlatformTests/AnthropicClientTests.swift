@@ -70,6 +70,13 @@ struct AnthropicClientTests {
         #expect(b["max_tokens"] == .number(32000))
     }
 
+    @Test func withoutSchemaSendsNoFormat() async throws {
+        let http = FakeHTTP([(200, AIFixture.response("{}"))])
+        _ = try await client(http).answer(system: "s", prompt: "p", schema: nil)
+        let config = try body(http.requests[0])["output_config"]
+        #expect(config?["format"] == nil && config?["effort"]?.string == "high")
+    }
+
     @Test func haikuSendsNoFallback() async throws {
         let http = FakeHTTP([(200, AIFixture.response("{}"))])
         _ = try await AnthropicClient(http: http, credential: .apiKey("k"), model: "claude-haiku-5-5", maxWebUses: 3)

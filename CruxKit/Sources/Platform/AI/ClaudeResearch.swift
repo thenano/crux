@@ -11,11 +11,13 @@ public struct ClaudeResearcher: Researcher {
         self.makeID = makeID
     }
 
+    /// The program schema is too large to enforce alongside web tools, so it goes in the prompt and the reply is
+    /// read like a pasted one.
     public func research(_ request: ResearchRequest) async throws -> Program {
         let data = try await client.answer(
-            system: Prompts.research, prompt: try Prompts.research(request), schema: try .parse(Schemas.program)
-        )
-        return try JSONResource.decode(ProgramDraft.self, from: data).program(id: makeID())
+            system: Prompts.research, prompt: Handoff.jsonOnly(try Prompts.research(request), Schemas.program),
+            schema: nil)
+        return try Handoff.draft(fromPasted: String(decoding: data, as: UTF8.self), id: makeID())
     }
 }
 
@@ -89,7 +91,11 @@ public enum Handoff {
     }
 
     static func wrap(_ system: String, _ prompt: String, _ schema: String) -> String {
-        "\(system)\n\n\(prompt)\n\nReply with only a JSON object matching this schema:\n\(schema)"
+        "\(system)\n\n\(jsonOnly(prompt, schema))"
+    }
+
+    static func jsonOnly(_ prompt: String, _ schema: String) -> String {
+        "\(prompt)\n\nReply with only a JSON object matching this schema:\n\(schema)"
     }
 
     /// Outermost `{…}`, so code fences or chatter around the reply are ignored.
