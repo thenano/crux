@@ -151,6 +151,27 @@ struct AppModelTests {
         #expect(app.research !== flow && app.researchStatus(typed) == nil)
     }
 
+    @Test func aResultThatArrivedWhileAwayReopensOnceOnReturn() async throws {
+        let gate = Gate(program: ResearchFlowTests().program)
+        let app = app(researcher: gate)
+        try await setups.save(setup(typed: true))
+        await app.load()
+        app.open(app.today!.setup.goals[1])
+        let flow = try #require(app.research)
+        let running = Task { await flow.researchDirectly() }
+        await wait { flow.progress == nil }
+        app.closeResearch()
+        app.returned()
+        #expect(app.research == nil)
+        gate.open.yield()
+        await running.value
+        app.returned()
+        #expect(app.research === flow)
+        app.closeResearch()
+        app.returned()
+        #expect(app.research == nil)
+    }
+
     @Test func anApprovedProgramJoinsThePlan() async throws {
         let researched = FakePrograms()
         let app = app(researched: researched)

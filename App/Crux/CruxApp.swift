@@ -9,6 +9,7 @@ import UIKit
 @main
 struct CruxApp: App {
     @State private var app: AppModel
+    @Environment(\.scenePhase) private var phase
 
     init() {
         do {
@@ -92,7 +93,8 @@ struct CruxApp: App {
                     CalendarView(model: today, keeper: app.keeper) { app.calendarOpen = false }
                 }
             }
-            .fullScreenCover(item: $app.research) { ResearchView(flow: $0) { app.research = nil } }
+            .fullScreenCover(item: $app.research) { ResearchView(flow: $0, done: app.closeResearch) }
+            .onChange(of: phase) { if phase == .active { app.returned() } }
             .preferredColorScheme(.dark)
         }
     }

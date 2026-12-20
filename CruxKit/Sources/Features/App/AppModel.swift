@@ -75,6 +75,8 @@ public final class AppModel {
     public var research: ResearchFlow?
     /// Runs still going or waiting for approval, by goal, so leaving the screen doesn't lose them.
     var flows: [Goal.ID: ResearchFlow] = [:]
+    /// Results already on screen once; they don't reopen by themselves.
+    var reviewed: Set<Program.ID> = []
     /// The calendar screen, from the Plan tab.
     public var calendarOpen = false
     public let keeper: AgendaKeeper
@@ -213,6 +215,23 @@ public final class AppModel {
             usage: services.usage, now: services.now, background: services.background, approved: adopt)
         flows[goal.id] = flow
         research = flow
+    }
+
+    /// The research screen closes. A result seen there won't reopen on return.
+    public func closeResearch() {
+        if let id = research.flatMap(Self.result) { reviewed.insert(id) }
+        research = nil
+    }
+
+    /// Crux is back in the foreground: a result that finished out of sight opens for review, once.
+    public func returned() {
+        guard research == nil, runner == nil, editing == nil else { return }
+        research = flows.values.first { Self.result($0).map { !reviewed.contains($0) } ?? false }
+        if let id = research.flatMap(Self.result) { reviewed.insert(id) }
+    }
+
+    static func result(_ flow: ResearchFlow) -> Program.ID? {
+        if case .approve(let program) = flow.stage { program.id } else { nil }
     }
 
     /// Worth reopening: still running, or a result waiting for approval.
