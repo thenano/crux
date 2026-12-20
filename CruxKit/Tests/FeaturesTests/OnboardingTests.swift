@@ -466,6 +466,51 @@ struct OnboardingTests {
         #expect(Onboarding(editing: finished[0], programs: [fingers], usage: usage).climbFirst)
     }
 
+    @Test func aPainSomewhereElseIsTypedAndResearchedWithoutCappingTheWholePlan() async {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.fingers)
+        o.page = .conditions
+        o.pick(area: .other)
+        _ = ImageRenderer(content: OnboardingView(model: o) { _ in }.frame(width: 390, height: 844)).cgImage
+        o.painText = "  "
+        o.describePain()
+        #expect(o.resolved == nil && o.question == .describe("What is it, in a few words?"))
+        o.painText = " stiff jaw "
+        o.describePain()
+        #expect(o.resolved == "stiff jaw" && o.question == nil && o.painText.isEmpty)
+        o.choose(impact: .limits)
+        #expect(o.ailments == [Ailment(goal: "stiff jaw", region: nil, side: .both, impact: .limits)])
+        o.toggle(place: "Gym")
+        let setup = o.finish(now: .now)
+        #expect(setup.goals.contains { $0.text == "stiff jaw" && $0.role == .rehab && $0.programID == nil })
+        #expect(setup.conditions.isEmpty)
+    }
+
+    @Test func aSideGoalThatReadsAsAPainMovesToPainsWithItsAreaPicked() async {
+        let o = Onboarding(programs: Self.seeds, usage: usage)
+        o.pick(.fingers)
+        o.sideText = "old wrist fracture with a plate"
+        o.addSide()
+        o.sideText = "sore jaw"
+        o.addSide()
+        o.page = .side
+        let view = OnboardingView(model: o) { _ in }
+        _ = ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage
+        view.move("old wrist fracture with a plate")()
+        #expect(o.page == .conditions && o.area == .wrist && o.typedSides == ["sore jaw"])
+        guard case .ask(_, let answers) = o.question else { return #expect(Bool(false)) }
+        o.answer(answers[0])
+        o.choose(side: .left)
+        o.choose(impact: .chronic)
+        #expect(o.ailments.first?.region == .wrists && o.ailments.first?.side == .left)
+        o.moveToPains("sore jaw")
+        #expect(o.area == .other && o.resolved == "sore jaw" && o.typedSides.isEmpty)
+        o.moveToPains("handstands")
+        #expect(o.area == .other && o.resolved == "handstands")
+        await o.pending?.value
+        #expect(await usage.events.contains(.sideMovedToPains))
+    }
+
     @Test func aTypedSideGoalIsKeptWithoutPressingReturn() {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.fingers)

@@ -488,7 +488,8 @@
     {
       "contraindications" : [
         "fingers",
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Hold a wide pinch block or thick plate by your side with the arm straight.",
@@ -502,7 +503,8 @@
       "name" : "Wide pinch with wrist extension",
       "regions" : [
         "fingers",
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -530,7 +532,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm on a table or thigh, palm up, wrist level.",
@@ -545,7 +548,8 @@
       "name" : "Isometric wrist flexion hold",
       "regions" : [
         "elbows",
-        "fingers"
+        "fingers",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -571,7 +575,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Stand with the arm by your side, holding a wrist wrench or heavy roller with the cord and load on the thumb side.",
@@ -586,7 +591,8 @@
       "name" : "Wrist wrench or roller flexion hold",
       "regions" : [
         "elbows",
-        "fingers"
+        "fingers",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -615,7 +621,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm on a table with the hand over the edge.",
@@ -630,7 +637,8 @@
       "name" : "Isometric wrist flexion with ulnar deviation (over edge)",
       "regions" : [
         "elbows",
-        "fingers"
+        "fingers",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -656,7 +664,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm palm down with the wrist off the edge of a table.",
@@ -670,7 +679,8 @@
       "mode" : "timed",
       "name" : "Wrist extensor isometric hold",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -696,7 +706,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Stand with the arm by your side, holding a wrist wrench or heavy roller with the cord and load on the finger side.",
@@ -709,7 +720,8 @@
       "mode" : "timed",
       "name" : "Wrist wrench or roller extension hold",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -738,7 +750,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm palm down with the hand over the edge of a table.",
@@ -752,7 +765,8 @@
       "mode" : "timed",
       "name" : "Isometric wrist extension with ulnar deviation (over edge)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -778,7 +792,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Stand with the arm by your side holding a hammer by the handle, head behind you, or loop a band.",
@@ -793,7 +808,8 @@
       "name" : "Ulnar deviation hold (hammer, band or self-resisted)",
       "regions" : [
         "fingers",
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -819,7 +835,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Arm by your side, hammer held by the handle with the head behind you.",
@@ -833,7 +850,8 @@
       "mode" : "reps",
       "name" : "Ulnar deviation with hammer",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -859,7 +877,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Arm by your side, hammer held by the handle with the head in front.",
@@ -873,7 +892,8 @@
       "mode" : "reps",
       "name" : "Radial deviation with hammer",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -899,7 +919,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm on a table, elbow bent 90 degrees, holding a hammer or bottle by one end.",
@@ -913,7 +934,8 @@
       "mode" : "reps",
       "name" : "Forearm supination with lever",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -945,7 +967,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm on a table, elbow bent 90 degrees, holding a hammer by one end.",
@@ -959,7 +982,8 @@
       "mode" : "reps",
       "name" : "Forearm pronation with lever",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -991,7 +1015,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Rest the forearm on a bench or thigh, palm up, with the hand past the edge.",
@@ -1006,7 +1031,8 @@
       "name" : "Wrist curl (wrist flexion)",
       "regions" : [
         "elbows",
-        "fingers"
+        "fingers",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -1032,7 +1058,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Forearm supported, palm down, hand past the edge.",
@@ -1046,7 +1073,8 @@
       "mode" : "reps",
       "name" : "Reverse wrist curl (wrist extension)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [

@@ -1,10 +1,25 @@
 import Foundation
 
-/// Where it hurts, as people say it; each loads one planner region.
+/// Where it hurts, as people say it; each loads one planner region, but `other`, which is typed and researched.
 public enum BodyArea: String, CaseIterable, Codable, Sendable {
-    case finger, elbow, shoulder, back, hip, knee
+    case finger, wrist, elbow, shoulder, neck, back, hip, knee, ankle, other
 
-    public var title: String { rawValue.capitalized }
+    public var title: String { self == .other ? "Somewhere else" : rawValue.capitalized }
+
+    /// The area typed words read as a pain in ("old wrist fracture"): the one they name, else `other`. Nil when they
+    /// don't read as a pain.
+    public init?(painIn text: String) {
+        let words = text.words(stemmed: true)
+        guard !words.isDisjoint(with: Self.painWords) else { return nil }
+        self = Self.allCases.first { words.contains($0.rawValue) } ?? .other
+    }
+
+    /// Stemmed: a trailing "s" is dropped from longer words.
+    static let painWords: Set<String> = [
+        "pain", "painful", "hurt", "sore", "ache", "achy", "injury", "injured", "fracture", "fractured", "broke",
+        "broken", "plate", "surgery", "sprain", "sprained", "strain", "strained", "tear", "torn", "tendinitis",
+        "tendonitis", "tendinopathy", "arthritis",
+    ]
 
     /// The area a body region's pain is triaged under, if any.
     public init?(region: Region) {
@@ -12,17 +27,21 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
         self = area
     }
 
-    /// Has a left and a right; the back doesn't.
-    public var sided: Bool { self != .back }
+    /// Has a left and a right; the back and neck don't.
+    public var sided: Bool { self != .back && self != .neck }
 
-    public var region: Region {
+    /// Nil for `other`: nothing in the plan is capped until research says what it loads.
+    public var region: Region? {
         switch self {
         case .finger: .fingers
+        case .wrist: .wrists
         case .elbow: .elbows
         case .shoulder: .shoulders
+        case .neck: .neck
         case .back: .core
         case .hip: .hips
-        case .knee: .legs
+        case .knee, .ankle: .legs
+        case .other: nil
         }
     }
 
@@ -54,12 +73,36 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
                     ("Front of the shoulder when pulling", .goal(Triage.biceps)),
                     ("Not sure", .goal("Shoulder pain in climbers")),
                 ])
+        case .wrist:
+            .ask(
+                "What's it like?",
+                [
+                    (
+                        "Old fracture or surgery, plate or screws",
+                        .goal("Wrist pain after a healed fracture or surgery")
+                    ),
+                    (
+                        "Little-finger side, worse on slopers or underclings",
+                        .goal("Ulnar-sided wrist pain in climbers")
+                    ),
+                    ("Thumb side, worse pinching", .goal("Thumb-side wrist pain in climbers")),
+                    ("Back of the wrist, pressing up", .goal("Back-of-wrist pain when pressing up")),
+                    ("Not sure", .goal("Wrist pain in climbers")),
+                ])
+        case .neck:
+            .ask(
+                "What's it like?",
+                [
+                    ("Stiff or sore from belaying, looking up", .goal("Belayer's neck: neck pain from looking up")),
+                    ("Pain or tingling into the arm", .goal("Neck pain with arm symptoms")),
+                    ("Not sure", .goal("Neck pain in climbers")),
+                ])
         case .back:
             .ask(
                 "Where?",
                 [
                     ("Low back", .goal("Low back pain: strength and mobility")),
-                    ("Upper back or neck", .goal("Upper back and neck pain: strength and mobility")),
+                    ("Upper back", .goal("Upper back pain: strength and mobility")),
                 ])
         case .hip:
             .ask(
@@ -78,6 +121,16 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
                     ("Twisted, heel or drop knee", .goal("Knee strain from heel hooks or drop knees")),
                     ("Not sure", .goal("Knee pain in climbers")),
                 ])
+        case .ankle:
+            .ask(
+                "What's it like?",
+                [
+                    ("Rolled it, a sprain", .goal("Ankle sprain rehab and return to climbing")),
+                    ("Sore after falls or landings", .goal("Ankle pain after bouldering falls")),
+                    ("Not sure", .goal("Ankle pain in climbers")),
+                ])
+        case .other:
+            .describe("What is it, in a few words?")
         }
     }
 }
@@ -86,6 +139,8 @@ public enum BodyArea: String, CaseIterable, Codable, Sendable {
 /// for research to refine.
 public indirect enum Triage: Hashable, Sendable {
     case ask(String, [Answer])
+    /// Typed: the words become the goal.
+    case describe(String)
     case goal(String)
 
     public struct Answer: Hashable, Sendable {
@@ -128,8 +183,8 @@ public enum PainImpact: String, CaseIterable, Codable, Sendable {
     }
 }
 
-/// One answered pain: what it resolved to and how it affects training. `region` is nil only for care with no
-/// condition, kept from a saved setup.
+/// One answered pain: what it resolved to and how it affects training. `region` is nil for a pain typed somewhere
+/// not listed (research decides what it loads) and for care with no condition, kept from a saved setup.
 public struct Ailment: Hashable, Sendable {
     public var goal: String
     public var region: Region?

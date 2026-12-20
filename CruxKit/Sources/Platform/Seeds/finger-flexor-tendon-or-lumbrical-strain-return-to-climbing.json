@@ -971,7 +971,8 @@
     },
     {
       "contraindications" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "cues" : [
         "Forearm supported, palm down, hand past the edge.",
@@ -985,7 +986,8 @@
       "mode" : "reps",
       "name" : "Reverse wrist curl (wrist extension)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [

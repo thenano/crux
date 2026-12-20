@@ -29,6 +29,14 @@ struct SeedProgramsTests {
         #expect(programs.allSatisfy { p in p.exercises.contains { p.grade(of: $0.id) > .unsupported } })
     }
 
+    /// A wrist pain can cap them: wrist and forearm work loads the wrist as well as the elbow.
+    @Test func wristWorkLoadsTheWrist() throws {
+        let exercises = try SeedPrograms.load().flatMap(\.exercises)
+        let wrist = exercises.filter { $0.id.contains("wrist-curl") || $0.id.contains("forearm-") }
+        #expect(!wrist.isEmpty && wrist.allSatisfy { $0.regions.contains(.wrists) })
+        #expect(exercises.filter { $0.regions.contains(.wrists) }.allSatisfy { $0.regions.contains(.elbows) })
+    }
+
     /// A deload phase is a deload, except a taper, which is for sends; rehab seeds keep to rehab and deloads.
     @Test func everySeedPhaseSaysWhatItTrains() throws {
         let phases = try SeedPrograms.load().flatMap(\.phases)

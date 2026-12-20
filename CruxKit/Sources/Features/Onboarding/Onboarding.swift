@@ -36,6 +36,8 @@ public final class Onboarding: Identifiable {
     /// Side goals in the user's words, kept for research.
     public private(set) var typedSides: [String] = []
     public var sideText = ""
+    /// A pain somewhere not listed, in the user's words.
+    public var painText = ""
     public private(set) var ailments: [Ailment] = []
     /// The pain being triaged: its area, the question on screen, and the goal it resolved to.
     public private(set) var area: BodyArea?
@@ -208,6 +210,7 @@ public final class Onboarding: Identifiable {
         self.area = area
         question = area.triage
         resolved = nil
+        painText = ""
         flags = []
         side = .both
         record(.onboardingTriage)
@@ -218,10 +221,32 @@ public final class Onboarding: Identifiable {
         case .goal(let text):
             resolved = text
             question = nil
-        case .ask:
+        case .ask, .describe:
             question = answer.next
         }
         record(.onboardingTriage)
+    }
+
+    /// Takes the typed pain as its goal, for research.
+    public func describePain() {
+        let text = painText.trimmingCharacters(in: .whitespaces)
+        guard !text.isEmpty else { return }
+        painText = ""
+        resolved = text
+        question = nil
+        record(.onboardingTriage)
+    }
+
+    /// A typed side goal that reads as a pain: off the side goals and into triage, its area picked.
+    public func moveToPains(_ text: String) {
+        typedSides.removeAll { $0 == text }
+        page = .conditions
+        pick(area: BodyArea(painIn: text) ?? .other)
+        if area == .other {
+            painText = text
+            describePain()
+        }
+        record(.sideMovedToPains)
     }
 
     public func choose(side: Side) {

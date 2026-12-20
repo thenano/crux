@@ -7,18 +7,34 @@ struct TriageTests {
     func goals(_ node: Triage) -> [String] {
         switch node {
         case .goal(let text): [text]
+        case .describe: []
         case .ask(_, let answers): answers.flatMap { goals($0.next) }
         }
     }
 
-    @Test func everyAreaAsksThenEndsAtAGoal() {
-        for area in BodyArea.allCases {
+    @Test func everyListedAreaAsksThenEndsAtAGoal() {
+        for area in BodyArea.allCases where area != .other {
             guard case .ask(let question, let answers) = area.triage else { return #expect(Bool(false)) }
             #expect(!question.isEmpty && answers.count >= 2 && !area.title.isEmpty)
             #expect(goals(area.triage).allSatisfy { !$0.isEmpty })
         }
-        #expect(BodyArea.allCases.map(\.region) == [.fingers, .elbows, .shoulders, .core, .hips, .legs])
+        #expect(
+            BodyArea.allCases.map(\.region) == [
+                .fingers, .wrists, .elbows, .shoulders, .neck, .core, .hips, .legs, .legs, nil,
+            ])
         #expect(goals(BodyArea.elbow.triage).contains("Lateral elbow tendinopathy (tennis elbow)"))
+        #expect(goals(BodyArea.wrist.triage).contains("Wrist pain after a healed fracture or surgery"))
+        #expect(!BodyArea.neck.sided && BodyArea.ankle.sided && BodyArea.other.title == "Somewhere else")
+        #expect(BodyArea.other.triage == .describe("What is it, in a few words?"))
+        #expect(BodyArea(region: .legs) == .knee && BodyArea(region: .wrists) == .wrist)
+    }
+
+    @Test func typedWordsThatReadAsAPainFindTheirArea() {
+        #expect(BodyArea(painIn: "My partner's old wrist fracture, it has a plate") == .wrist)
+        #expect(BodyArea(painIn: "Knees ache on stairs") == .knee)
+        #expect(BodyArea(painIn: "Sore jaw") == .other)
+        #expect(BodyArea(painIn: "Stronger wrists for slopers") == nil)
+        #expect(BodyArea(painIn: "surf pop-ups") == nil)
     }
 
     @Test func labelsReadAsPeopleSayThem() {

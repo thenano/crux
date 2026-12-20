@@ -933,7 +933,8 @@
       "mode" : "reps",
       "name" : "Reverse wrist curl (wrist extension)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [

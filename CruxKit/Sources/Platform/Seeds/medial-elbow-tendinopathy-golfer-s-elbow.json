@@ -202,7 +202,8 @@
       "mode" : "timed",
       "name" : "Isometric wrist flexion hold",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -248,7 +249,8 @@
       "mode" : "timed",
       "name" : "Isometric wrist flexion with ulnar deviation (over edge)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -288,7 +290,8 @@
       "mode" : "timed",
       "name" : "Isometric forearm pronation hold",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -334,7 +337,8 @@
       "mode" : "reps",
       "name" : "Eccentric wrist flexion (slow lowering)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -380,7 +384,8 @@
       "mode" : "reps",
       "name" : "Wrist curl (wrist flexion)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -420,7 +425,8 @@
       "mode" : "reps",
       "name" : "Resisted wrist flexion with band",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -448,7 +454,8 @@
       "mode" : "reps",
       "name" : "Eccentric pronation with hammer",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -494,7 +501,8 @@
       "mode" : "reps",
       "name" : "Forearm pronation with lever",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -533,7 +541,8 @@
       "mode" : "reps",
       "name" : "Resisted forearm pronation with band",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -743,7 +752,8 @@
       "mode" : "reps",
       "name" : "Forearm supination with lever",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [

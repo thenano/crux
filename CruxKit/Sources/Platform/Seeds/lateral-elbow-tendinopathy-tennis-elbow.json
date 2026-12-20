@@ -229,7 +229,8 @@
       "mode" : "timed",
       "name" : "Wrist extension isometric",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -274,7 +275,8 @@
       "mode" : "timed",
       "name" : "Wrist extension isometric, elbow straight",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -354,7 +356,8 @@
       "mode" : "reps",
       "name" : "Eccentric wrist extension",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -400,7 +403,8 @@
       "mode" : "reps",
       "name" : "Tyler twist (FlexBar eccentric wrist extension)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -427,7 +431,8 @@
       "mode" : "reps",
       "name" : "Eccentric wrist extension, elbow straight",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -467,7 +472,8 @@
       "mode" : "reps",
       "name" : "Reverse wrist curl (wrist extension)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -506,7 +512,8 @@
       "mode" : "reps",
       "name" : "Wrist extension, elbow straight (long lever)",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -580,7 +587,8 @@
       "mode" : "reps",
       "name" : "Forearm supination with lever",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -625,7 +633,8 @@
       "mode" : "reps",
       "name" : "Wrist radial deviation",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -741,7 +750,8 @@
       "mode" : "timed",
       "name" : "Wrist extensor stretch, elbow straight",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [
@@ -767,7 +777,8 @@
       "mode" : "timed",
       "name" : "Gentle wrist extensor stretch, elbow bent",
       "regions" : [
-        "elbows"
+        "elbows",
+        "wrists"
       ],
       "sided" : true,
       "variants" : [

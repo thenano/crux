@@ -73,6 +73,13 @@ public struct OnboardingView: View {
                     select: model.toggle(side:))
                 ForEach(model.typedSides, id: \.self) { text in
                     removable(text, detail: "Researched later", remove: drop(side: text))
+                    if BodyArea(painIn: text) != nil {
+                        VStack(alignment: .leading, spacing: Space.s) {
+                            Text("Sounds like a pain. Add it to pains so training works around it.")
+                                .foregroundStyle(Palette.rehab)
+                            secondaryButton("Add to pains", run: move(text))
+                        }
+                    }
                 }
                 HStack(spacing: Space.s) {
                     TextField("Something else, like surf pop-ups", text: $model.sideText)
@@ -216,7 +223,16 @@ public struct OnboardingView: View {
                     Button("Cancel", systemImage: "xmark", action: model.cancelTriage).labelStyle(.iconOnly)
                         .target().foregroundStyle(Palette.muted)
                 }
-                if case .ask(let text, let answers) = model.question {
+                if case .describe(let prompt) = model.question {
+                    Text(prompt).foregroundStyle(Palette.muted)
+                    HStack(spacing: Space.s) {
+                        TextField("Sore ribs after a fall", text: $model.painText)
+                            .onSubmit(model.describePain)
+                            .field()
+                        Button("Add pain", systemImage: "plus.circle.fill", action: model.describePain)
+                            .labelStyle(.iconOnly).font(.title2).foregroundStyle(Palette.rehab).target()
+                    }
+                } else if case .ask(let text, let answers) = model.question {
                     Text(text).foregroundStyle(Palette.muted)
                     ChoiceRow(
                         options: answers.map { ($0, $0.label) }, selected: nil, tint: Palette.rehab, columns: 1,
@@ -267,6 +283,10 @@ public struct OnboardingView: View {
     /// "Left · Long-term, I train around it".
     static func detail(_ ailment: Ailment) -> String {
         (ailment.side == .both ? "" : ailment.side.rawValue.capitalized + " · ") + ailment.impact.title
+    }
+
+    func move(_ text: String) -> () -> Void {
+        { model.moveToPains(text) }
     }
 
     func drop(side text: String) -> () -> Void {
