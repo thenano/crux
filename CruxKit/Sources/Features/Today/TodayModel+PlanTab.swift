@@ -63,25 +63,82 @@ extension TodayModel {
         }
     }
 
-    /// What didn't fit the week on screen: each exercise once, with why.
-    public var skipped: [Skipped] {
+    /// What didn't fit the week on screen, one card per goal: how much of the goal still landed this week, why the
+    /// rest didn't, and each exercise once.
+    public var skippedGoals: [SkippedGoal] {
         guard let week else { return [] }
-        var seen: Set<Skipped> = []
+        let misses = misses(in: week.index).uniqued()
+        let items = plan.weeks[week.index].sessions.flatMap(\.items)
+        return misses.map(\.program).uniqued().map { id in
+            let mine = misses.filter { $0.program == id }
+            let options = Set(
+                programs.filter { $0.id == id }.flatMap(\.phases).flatMap(\.items)
+                    .flatMap { [$0.exerciseID] + $0.alternatives })
+            let landed = Set(items.filter { options.contains($0.slot) || options.contains($0.exerciseID) }.map(\.slot))
+            return SkippedGoal(
+                goal: mine[0].item.goal, scheduled: landed.count, total: landed.union(mine.map(\.slot)).count,
+                summary: Self.summary(mine.map(\.cause)), items: mine.map(\.item).uniqued())
+        }
+    }
+
+    /// One skipped exercise of a goal's program, and what kept it out.
+    struct Miss: Hashable {
+        let program: Program.ID
+        let slot: Exercise.ID
+        let cause: Cause
+        let item: Skipped
+    }
+
+    /// Why work didn't fit, as the summary groups it: equipment by the item and place that would unlock it.
+    enum Cause: Hashable {
+        case time, days, injury(Region), lacks(Equipment, place: String), place
+    }
+
+    /// Every exercise a goal's program lost in week `index`, with why.
+    func misses(in index: Int) -> [Miss] {
         let goals = setup.goals.reduce(into: [Program.ID: String]()) { goals, goal in
             if let id = goal.programID, goals[id] == nil { goals[id] = goal.text }
         }
-        return tradeoffs.filter { $0.week == week.index }.compactMap { t in goals[t.programID].map { (t, $0) } }
+        return tradeoffs.filter { $0.week == index }.compactMap { t in goals[t.programID].map { (t, $0) } }
             .flatMap { tradeoff, goal in
                 tradeoff.items.map { item in
                     let need = need(item, for: tradeoff.reason)
-                    return Skipped(
+                    let skipped = Skipped(
                         goal: goal, name: Self.name(item.exerciseID, in: programs),
                         reason: need.map { "\($0.place) has no \(Equipment.label($0.item).lowercased())" }
                             ?? Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession),
                         need: need.map { Skipped.Need(equipment: $0.item, place: $0.id) })
+                    return Miss(
+                        program: tradeoff.programID, slot: item.slot,
+                        cause: need.map { .lacks($0.item, place: $0.place) } ?? Self.cause(tradeoff.reason),
+                        item: skipped)
                 }
             }
-            .filter { seen.insert($0).inserted }
+    }
+
+    static func cause(_ reason: Tradeoff.Reason) -> Cause {
+        switch reason {
+        case .time: .time
+        case .days: .days
+        case .injury(let region): .injury(region)
+        case .equipment: .place
+        }
+    }
+
+    /// "2 need more time · 1 needs bands at Home": each cause once, in first-seen order, with its count.
+    static func summary(_ causes: [Cause]) -> String {
+        causes.uniqued().map { cause in
+            let n = causes.count { $0 == cause }
+            let need = n == 1 ? "needs" : "need"
+            return switch cause {
+            case .time: "\(n) \(need) more time"
+            case .days: "\(n) \(need) another training day"
+            case .injury(let region): "\(n) held back for your \(area(region).lowercased())"
+            case .lacks(let item, let place): "\(n) \(need) \(Equipment.label(item).lowercased()) at \(place)"
+            case .place: "\(n) can't be done where planned"
+            }
+        }
+        .joined(separator: " · ")
     }
 
     /// The one item that would let `item` (or an alternative) run at the place of an equipment tradeoff's day.
@@ -150,6 +207,11 @@ extension TodayModel {
     public func closeDay() {
         openDay = nil
         dayPlan = nil
+    }
+
+    /// A Plan tab goal card opened or closed.
+    public func skippedToggled() {
+        Task { [usage] in await usage.record(.planSkippedToggled) }
     }
 
     public func videoOpened() {

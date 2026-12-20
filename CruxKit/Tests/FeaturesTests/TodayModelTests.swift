@@ -917,20 +917,25 @@ struct TodayModelTests {
             now: { [monday] in monday },
             calendar: Self.calendar)
         await m.refresh()
-        let skipped = m.skipped
-        #expect(skipped == [Skipped(goal: "pulls", name: "Inverted row", reason: "No room in 5 min sessions")])
+        let skipped = m.skippedGoals
+        let inverted = Skipped(goal: "pulls", name: "Inverted row", reason: "No room in 5 min sessions")
+        #expect(
+            skipped == [
+                SkippedGoal(goal: "pulls", scheduled: 0, total: 1, summary: "1 needs more time", items: [inverted])
+            ])
+        #expect(skipped[0].spoken == "pulls, 0 of 1 exercises this week, 1 didn't fit" && skipped[0].coverage == 0)
         let view = PlanView(
             week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
             change: { _ in }, skipped: skipped, feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
         #expect(TodayModel.reason(.injury(.fingers), minutes: 60) == "Held back for your finger")
         #expect(TodayModel.reason(.days, minutes: 60) == "More sessions than training days")
-        let a = Skipped(goal: "a", name: "x", reason: "")
-        let b = Skipped(goal: "b", name: "y", reason: "")
         #expect(
-            PlanView.byGoal([a, b, a]).map(\.goal) == ["a", "b"] && PlanView.byGoal([a, b, a])[0].items.count == 2)
-        #expect(await model(atGym()).skipped.isEmpty)
-        #expect(await model(setup(goals: [])).skipped.isEmpty)
+            TodayModel.summary([.time, .lacks("band", place: "Home"), .time, .days, .injury(.fingers), .place, .place])
+                == "2 need more time · 1 needs bands at Home · 1 needs another training day · "
+                + "1 held back for your finger · 2 can't be done where planned")
+        #expect(await model(atGym()).skippedGoals.isEmpty)
+        #expect(await model(setup(goals: [])).skippedGoals.isEmpty)
         #expect(TodayModel.reason(.equipment(.monday), minutes: 60) == "Can't be done where its days train")
     }
 
@@ -938,24 +943,38 @@ struct TodayModelTests {
         let m = await model(setup())
         let need = Skipped.Need(equipment: "pull-up-bar", place: home.id)
         let pull = Skipped(goal: "fingers", name: "Pull-up", reason: "Home has no pull-up bar", need: need)
-        #expect(m.skipped == [pull])
+        let goal = SkippedGoal(
+            goal: "fingers", scheduled: 1, total: 2, summary: "1 needs pull-up bar at Home", items: [pull])
+        #expect(m.skippedGoals == [goal])
+        #expect(goal.coverage == 0.5)
         var tapped: Skipped?
+        var toggles = 0
         let view = PlanView(
             week: m.week, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {},
-            change: { _ in }, skipped: m.skipped, have: { tapped = $0 }, feedback: {}, edit: {})
+            change: { _ in }, skipped: m.skippedGoals, have: { tapped = $0 }, toggled: { toggles += 1 },
+            feedback: {}, edit: {})
         #expect(ImageRenderer(content: view.frame(width: 390, height: 1200)).cgImage != nil)
-        view.has(pull)()
+        view.toggle("fingers")()
+        #expect(toggles == 1)
+        for expanded in [true, false] {
+            let card = SkippedCard(goal: goal, expanded: expanded, toggle: {}, have: { tapped = $0 })
+            #expect(ImageRenderer(content: card.frame(width: 390)).cgImage != nil)
+        }
+        SkippedCard(goal: goal, expanded: true, toggle: {}, have: { tapped = $0 }).has(pull)()
         #expect(tapped == pull)
-        PlanView(
+        let bare = PlanView(
             week: nil, open: { _ in }, close: {}, step: { _ in }, showStage: { _ in }, played: {}, change: { _ in },
-            feedback: {}, edit: {}
-        ).have(pull)
+            feedback: {}, edit: {})
+        bare.have(pull)
+        bare.toggled()
         await m.have(Skipped(goal: "fingers", name: "Pull-up", reason: ""))
         await m.have(Skipped(goal: "", name: "", reason: "", need: .init(equipment: "rings", place: UUID())))
         #expect(await usage.events.isEmpty)
         await m.have(pull)
-        #expect(m.setup.location?.equipment == ["hangboard", "pull-up-bar"] && m.skipped.isEmpty)
+        #expect(m.setup.location?.equipment == ["hangboard", "pull-up-bar"] && m.skippedGoals.isEmpty)
         #expect(await usage.events == [.equipmentAdded])
+        m.skippedToggled()
+        await wait { await !usage.events.contains(.planSkippedToggled) }
         let both = Exercise(
             id: "pull", name: "Pull-up", regions: [.pull], demand: .strength, mode: .reps,
             variants: [Variant(equipment: ["pull-up-bar", "weights"], load: .addedKg)])

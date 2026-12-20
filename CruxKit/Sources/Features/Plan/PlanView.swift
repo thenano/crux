@@ -35,9 +35,13 @@ public struct PlanView: View {
     let played: () -> Void
     let change: (TodayPlan.Change) -> Void
     let removed: [(slot: Exercise.ID, name: String)]
-    let skipped: [Skipped]
+    let skipped: [SkippedGoal]
     /// The user has what a skipped exercise needs.
     let have: (Skipped) -> Void
+    /// A goal card opened or closed.
+    let toggled: () -> Void
+    /// Goals whose cards are open.
+    @State private var expanded: Set<String> = []
     let places: [Location]
     let feedback: () -> Void
     let edit: () -> Void
@@ -50,8 +54,8 @@ public struct PlanView: View {
         week: PlanWeek?, openDay: Weekday? = nil, dayPlan: TodayPlan? = nil, open: @escaping (Weekday) -> Void,
         close: @escaping () -> Void, step: @escaping (Int) -> Void, showStage: @escaping (Int) -> Void,
         played: @escaping () -> Void, change: @escaping (TodayPlan.Change) -> Void,
-        removed: [(slot: Exercise.ID, name: String)] = [], skipped: [Skipped] = [],
-        have: @escaping (Skipped) -> Void = { _ in }, places: [Location] = [],
+        removed: [(slot: Exercise.ID, name: String)] = [], skipped: [SkippedGoal] = [],
+        have: @escaping (Skipped) -> Void = { _ in }, toggled: @escaping () -> Void = {}, places: [Location] = [],
         feedback: @escaping () -> Void,
         edit: @escaping () -> Void, calendar: (() -> Void)? = nil, note: String? = nil
     ) {
@@ -71,6 +75,7 @@ public struct PlanView: View {
         self.removed = removed
         self.skipped = skipped
         self.have = have
+        self.toggled = toggled
         self.edit = edit
     }
 
@@ -83,8 +88,8 @@ public struct PlanView: View {
             week: model.week, openDay: model.openDay, dayPlan: model.dayPlan, open: { model.open($0) },
             close: model.closeDay, step: { model.step($0) }, showStage: { model.show(stage: $0) },
             played: model.videoOpened, change: { change in Task { await model.change(change) } },
-            removed: model.removed, skipped: model.skipped, have: { item in Task { await model.have(item) } },
-            places: model.setup.profile.locations,
+            removed: model.removed, skipped: model.skippedGoals, have: { item in Task { await model.have(item) } },
+            toggled: model.skippedToggled, places: model.setup.profile.locations,
             feedback: feedback, edit: edit, calendar: calendar, note: model.fingerNote)
     }
 
@@ -181,34 +186,16 @@ public struct PlanView: View {
     @ViewBuilder var skippedRows: some View {
         if !skipped.isEmpty {
             Eyebrow(text: "Didn't fit this week", tint: Palette.muted)
-            ForEach(Self.byGoal(skipped), id: \.goal) { group in
-                VStack(alignment: .leading, spacing: Space.s) {
-                    Text(group.goal).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.muted)
-                    ForEach(group.items, id: \.self) { item in
-                        HStack(spacing: Space.s) {
-                            VStack(alignment: .leading, spacing: Space.xs) {
-                                Text(item.name).foregroundStyle(Palette.text)
-                                Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityElement(children: .combine)
-                            if item.need != nil {
-                                Button("I have one", action: has(item)).foregroundStyle(Palette.accent).target()
-                                    .accessibilityLabel("I have one: \(item.reason)")
-                            }
-                        }
-                    }
-                }
+            ForEach(skipped, id: \.goal) { goal in
+                SkippedCard(goal: goal, expanded: expanded.contains(goal.goal), toggle: toggle(goal.goal), have: have)
             }
         }
     }
 
-    func has(_ item: Skipped) -> () -> Void { { have(item) } }
-
-    /// Skipped work by goal, in the order goals first appear.
-    static func byGoal(_ skipped: [Skipped]) -> [(goal: String, items: [Skipped])] {
-        skipped.map(\.goal).uniqued().map { goal in
-            (goal, skipped.filter { $0.goal == goal })
+    func toggle(_ goal: String) -> () -> Void {
+        {
+            withAnimation(.snappy) { expanded.formSymmetricDifference([goal]) }
+            toggled()
         }
     }
 
