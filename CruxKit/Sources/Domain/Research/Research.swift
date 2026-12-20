@@ -84,9 +84,26 @@ public struct Review: Hashable, Codable, Sendable {
     }
 }
 
+/// Where a direct research run is, in order.
+public enum ResearchStep: Hashable, Sendable {
+    /// Claude searches and writes the program: the long part.
+    case reading
+    case checking(done: Int, of: Int)
+    /// A separate Claude pass grades the claims.
+    case reviewing
+}
+
 /// Produces a Program with claims and sources for a goal (Strategy: remote model, handoff, fake).
 public protocol Researcher: Sendable {
-    func research(_ request: ResearchRequest) async throws -> Program
+    /// Reports each step it reaches through `progress`.
+    func research(_ request: ResearchRequest, progress: @escaping @Sendable (ResearchStep) -> Void) async throws
+        -> Program
+}
+
+extension Researcher {
+    public func research(_ request: ResearchRequest) async throws -> Program {
+        try await research(request) { _ in }
+    }
 }
 
 /// Deterministic source check (DOI/URL resolves, metadata matches, not retracted).

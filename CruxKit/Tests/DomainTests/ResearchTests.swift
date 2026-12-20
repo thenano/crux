@@ -257,7 +257,17 @@ struct ResearchGateTests {
 
 struct FakeResearcher: Researcher {
     let program: Program
-    func research(_ request: ResearchRequest) async throws -> Program { program }
+    func research(_ request: ResearchRequest, progress: @escaping @Sendable (ResearchStep) -> Void) async throws
+        -> Program
+    {
+        progress(.reading)
+        return program
+    }
+}
+
+final class Steps: @unchecked Sendable {
+    var all: [ResearchStep] = []
+    func add(_ step: ResearchStep) { all.append(step) }
 }
 
 struct FakeVerifier: SourceVerifier {
@@ -324,8 +334,11 @@ struct ResearchPipelineTests {
             verifier: FakeVerifier(results: ["rct": .resolved, "blog": .resolved]),
             reviewer: reviewer
         )
+        let steps = Steps()
         let result = try await pipeline.research(
-            ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult))
+            ResearchRequest(goal: "Tennis elbow", experience: .new, ageBand: .adult), progress: steps.add)
+        let n = program.sources.count
+        #expect(steps.all == [.reading] + (0..<n).map { .checking(done: $0, of: n) } + [.reviewing])
         #expect(result.exercises.map(\.id) == ["wrist-curl"])
         let reviewed = try #require(await reviewer.received.program)
         #expect(reviewed.sources.filter { $0.verification == .unchecked }.map(\.id).allSatisfy { $0 == "ghost" })

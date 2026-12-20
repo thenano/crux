@@ -13,7 +13,10 @@ public struct ClaudeResearcher: Researcher {
 
     /// The program schema is too large to enforce alongside web tools, so it goes in the prompt and the reply is
     /// read like a pasted one.
-    public func research(_ request: ResearchRequest) async throws -> Program {
+    public func research(_ request: ResearchRequest, progress: @escaping @Sendable (ResearchStep) -> Void)
+        async throws -> Program
+    {
+        progress(.reading)
         let data = try await client.answer(
             system: Prompts.research, prompt: Handoff.jsonOnly(try Prompts.research(request), Schemas.program),
             schema: nil)

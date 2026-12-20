@@ -4,6 +4,10 @@ import Testing
 
 @testable import Platform
 
+final class Reached: @unchecked Sendable {
+    var step: ResearchStep?
+}
+
 struct ClaudeResearchTests {
     static let id = UUID(uuidString: "00000000-0000-0000-0000-000000000002")!
     let request = ResearchRequest(goal: "Tennis elbow", experience: .intermediate, ageBand: .adult, equipment: ["band"])
@@ -11,7 +15,9 @@ struct ClaudeResearchTests {
     @Test func researcherMapsDraftIntoProgram() async throws {
         let http = FakeHTTP([(200, AIFixture.response("Here it is:\n```json\n\(AIFixture.programJSON)\n```"))])
         let researcher = ClaudeResearcher(client: AnthropicClient(http: http, credential: .apiKey("k"))) { Self.id }
-        let p = try await researcher.research(request)
+        let reached = Reached()
+        let p = try await researcher.research(request) { step in reached.step = step }
+        #expect(reached.step == .reading)
         #expect(p.id == Self.id && p.goal == "Tennis elbow")
         let ext = p.exercises[0]
         #expect(ext.variants.map(\.equipment) == [["dumbbell"], ["resistance-band"]])

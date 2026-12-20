@@ -9,7 +9,9 @@ struct Failure: Error {}
 
 struct StubResearcher: Researcher {
     let program: Program?
-    func research(_ request: ResearchRequest) async throws -> Program {
+    func research(_ request: ResearchRequest, progress: @escaping @Sendable (ResearchStep) -> Void) async throws
+        -> Program
+    {
         guard let program else { throw Failure() }
         return program
     }
@@ -17,7 +19,9 @@ struct StubResearcher: Researcher {
 
 struct ThrowingResearcher: Researcher {
     let error: any Error
-    func research(_ request: ResearchRequest) async throws -> Program { throw error }
+    func research(_ request: ResearchRequest, progress: @escaping @Sendable (ResearchStep) -> Void) async throws
+        -> Program
+    { throw error }
 }
 
 struct StubPasted: PastedResearch {
@@ -34,9 +38,22 @@ final class Gate: Researcher, @unchecked Sendable {
     let program: Program
     let (opened, open) = AsyncStream<Void>.makeStream()
     init(program: Program) { self.program = program }
-    func research(_ request: ResearchRequest) async throws -> Program {
+    func research(_ request: ResearchRequest, progress: @escaping @Sendable (ResearchStep) -> Void) async throws
+        -> Program
+    {
+        progress(.reading)
+        progress(.checking(done: 0, of: 2))
         for await _ in opened { break }
         return program
+    }
+}
+
+/// Each read is a second later than the last.
+final class Ticking: @unchecked Sendable {
+    var seconds = -1.0
+    func next() -> Date {
+        seconds += 1
+        return Date(timeIntervalSince1970: seconds)
     }
 }
 
@@ -70,11 +87,12 @@ struct ResearchFlowTests {
 
     func flow(
         direct: (any Researcher)?, request: ResearchRequest? = nil, injured: Set<Region> = [],
-        approved: @escaping (Goal, Program) async -> Bool = { _, _ in true }
+        approved: @escaping (Goal, Program) async -> Bool = { _, _ in true },
+        now: @escaping () -> Date = { .distantPast }
     ) -> ResearchFlow {
         ResearchFlow(
             goal: goal, request: request ?? self.request, injured: injured, direct: direct,
-            handoff: StubHandoff(program: program), usage: usage, approved: approved)
+            handoff: StubHandoff(program: program), usage: usage, now: now, approved: approved)
     }
 
     @Test func withAKeyResearchRunsThenWaitsForApproval() async {
@@ -109,6 +127,14 @@ struct ResearchFlowTests {
         await f.discard()
         #expect(f.stage == .choose)
         #expect(await usage.events == [.researchHandoff, .researchDiscarded])
+    }
+
+    @Test func stepsAndElapsedReadPlainly() {
+        #expect(ResearchView.describe(.reading) == "Step 1 of 3 · Claude is reading studies")
+        #expect(ResearchView.describe(.checking(done: 3, of: 12)) == "Step 2 of 3 · Checking sources · 4 of 12")
+        #expect(ResearchView.describe(.reviewing) == "Step 3 of 3 · A second pass grades the evidence")
+        #expect(ResearchView.elapsed(59) == "Under a minute so far" && ResearchView.elapsed(185) == "3 min so far")
+        #expect(flow(direct: nil).elapsed == 0)
     }
 
     @Test func directFailureSaysWhy() async {
@@ -216,13 +242,15 @@ struct ResearchFlowTests {
 
     @Test func showsWorkWhileResearching() async {
         let gate = Gate(program: program)
-        let f = flow(direct: gate)
+        let clock = Ticking()
+        let f = flow(direct: gate, now: clock.next)
         let running = Task { await f.researchDirectly() }
-        await wait { f.stage != .working }
+        await wait { f.progress != .checking(done: 0, of: 2) }
+        #expect(f.stage == .working && f.startedAt == Date(timeIntervalSince1970: 0) && f.elapsed > 0)
         #expect(ImageRenderer(content: ResearchView(flow: f, done: {}).frame(width: 390, height: 844)).cgImage != nil)
         gate.open.yield()
         await running.value
-        #expect(f.stage == .approve(program))
+        #expect(f.stage == .approve(program) && f.progress == nil)
     }
 
     @Test func viewActionsReachTheFlow() async throws {

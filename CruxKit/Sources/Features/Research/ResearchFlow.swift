@@ -29,12 +29,18 @@ public final class ResearchFlow: Identifiable {
     /// Saves the Program and attaches it to the goal; false if it couldn't.
     let approved: (Goal, Program) async -> Bool
     public private(set) var stage = Stage.choose
+    /// The direct run's current step, and when it began.
+    public private(set) var progress: ResearchStep?
+    public private(set) var startedAt: Date?
+    let now: () -> Date
     var waiting: (any PastedResearch)?
 
     public init(
         goal: Goal, health: Bool = false, request: ResearchRequest, injured: Set<Region>, direct: (any Researcher)?,
-        handoff: any ResearchHandoff, usage: any UsageCounter, approved: @escaping (Goal, Program) async -> Bool
+        handoff: any ResearchHandoff, usage: any UsageCounter, now: @escaping () -> Date = Date.init,
+        approved: @escaping (Goal, Program) async -> Bool
     ) {
+        self.now = now
         self.goal = goal
         self.health = health
         self.request = request
@@ -71,12 +77,31 @@ public final class ResearchFlow: Identifiable {
         guard let direct, mayShare else { return }
         await usage.record(.researchDirect)
         stage = .working
+        startedAt = now()
+        let (steps, report) = AsyncStream.makeStream(of: ResearchStep.self)
+        let watching = Task { for await step in steps { reached(step) } }
+        defer { progress = nil }
         do {
-            stage = spared(try await direct.research(request))
+            let program = try await direct.research(request) { report.yield($0) }
+            report.finish()
+            await watching.value
+            AIFailure.log.info("Research done after \(self.elapsed) s")
+            stage = spared(program)
         } catch {
+            report.finish()
+            await watching.value
+            AIFailure.log.info("Research stopped after \(self.elapsed) s")
             stage = .failed(Self.reason(for: error))
         }
     }
+
+    func reached(_ step: ResearchStep) {
+        progress = step
+        AIFailure.log.info("Research step after \(self.elapsed) s: \(String(describing: step))")
+    }
+
+    /// Whole seconds since the direct run began.
+    var elapsed: Int { startedAt.map { Int(now().timeIntervalSince($0)) } ?? 0 }
 
     /// What to tell the user about a failed direct run.
     static func reason(for error: any Error) -> String {
