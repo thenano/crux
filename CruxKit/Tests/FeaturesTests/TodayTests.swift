@@ -39,7 +39,7 @@ struct TodayTests {
 
     @Test func rowsCarryTheirHowTo() {
         let plan = TodayPlan(
-            title: "Fingers", location: "Home", steps: Self.steps, names: Self.names, howTo: ["hang": ["Half-crimp"]])
+            title: "Fingers", location: "Home", steps: Self.steps, names: Self.names, cues: ["hang": ["Half-crimp"]])
         #expect(plan.rows.map(\.cues) == [["Half-crimp"], [], [], []])
     }
 

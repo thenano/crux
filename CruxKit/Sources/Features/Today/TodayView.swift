@@ -492,7 +492,9 @@ struct TodayRow: View {
     }
 
     /// Cues or a video to show.
-    var tappable: Bool { !row.cues.isEmpty || row.video != nil }
+    var tappable: Bool { !howTo.isEmpty }
+
+    var howTo: HowTo { HowTo(name: row.name, cues: row.cues, video: row.video) }
 
     func play() {
         playing = true
@@ -543,5 +545,5 @@ struct TodayRow: View {
 
     func player() -> VideoSheet { VideoSheet(url: row.video) }
 
-    func sheet() -> ExerciseSheet { ExerciseSheet(row: row, opened: opened) }
+    func sheet() -> ExerciseSheet { ExerciseSheet(howTo: howTo, opened: opened) }
 }

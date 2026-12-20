@@ -183,7 +183,7 @@ struct AppModelTests {
         let today = try #require(app.today?.today)
         app.start(today)
         let runner = try #require(app.runner)
-        #expect(runner.howTo == today.howTo && !today.howTo.isEmpty)
+        #expect(runner.howTo == today.howTo && today.howTo.values.contains { !$0.isEmpty })
         await app.workoutEnded(runner)
         await app.closeWorkout()
         #expect(app.runner == nil)

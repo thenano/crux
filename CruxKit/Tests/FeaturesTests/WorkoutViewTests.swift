@@ -37,8 +37,7 @@ struct WorkoutViewTests {
         #expect(render([], after: []) != nil)
     }
 
-    @Test func rendersTheHowToCard() {
-        #expect(ImageRenderer(content: HowToCard(cues: ["Half-crimp", "[link](https://x.test)"])).cgImage != nil)
+    @Test func rendersTheTitleAsAHowToButton() {
         let runner = WorkoutRunner(
             sessionID: UUID(),
             steps: [
@@ -46,8 +45,12 @@ struct WorkoutViewTests {
                     exerciseID: "pull", set: 1, side: .both, dose: .reps(5), load: .bodyweight, recovery: nil,
                     fills: nil)
             ],
-            names: [:], howTo: ["pull": ["Brace"]], logs: FakeLogs(), usage: FakeUsage(), now: { [clock] in clock.now })
-        #expect(ImageRenderer(content: WorkoutView(runner: runner).frame(width: 390, height: 844)).cgImage != nil)
+            names: [:], howTo: ["pull": HowTo(name: "Pull", cues: ["[link](https://x.test)"])], logs: FakeLogs(),
+            usage: FakeUsage(), now: { [clock] in clock.now })
+        let view = WorkoutView(runner: runner)
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+        runner.openHowTo()
+        #expect(ImageRenderer(content: view.sheet(runner.shownHowTo!).frame(width: 390, height: 600)).cgImage != nil)
     }
 
     @Test func rendersTheRatingRowsAndChipsSelect() {

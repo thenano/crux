@@ -32,19 +32,28 @@ struct WorkoutRunnerTests {
         r.tick()
     }
 
-    @Test func showsHowToOnRepsAndRestsButNotMidHold() {
+    @Test func theTitleOpensHowToForTheExerciseOnScreen() async {
+        let pull = HowTo(name: "Pull", cues: ["Brace"])
+        let hang = HowTo(name: "Hang", video: URL(string: "https://example.com/hang"))
         let r = WorkoutRunner(
             sessionID: id,
             steps: [step("pull", dose: .reps(5), recovery: 60), step("hang"), step("row", dose: .reps(5))],
-            names: [:], howTo: ["pull": ["Brace", "Pull to the hip", "Lower slowly"], "hang": ["Half-crimp"]],
+            names: [:], howTo: ["pull": pull, "hang": hang, "row": HowTo(name: "Row")],
             logs: logs, usage: usage, now: { [clock] in clock.now })
-        #expect(r.screen.howTo == ["Brace", "Pull to the hip"])
+        #expect(r.screen.howTo == pull)
         r.primary()
-        #expect(r.screen.phase == .rest && r.screen.howTo == ["Half-crimp"])
+        #expect(r.screen.phase == .rest && r.screen.howTo == hang)
         r.primary()
-        #expect(r.screen.phase == .work && r.screen.howTo.isEmpty)
+        #expect(r.screen.phase == .work && r.screen.howTo == hang)
+        r.openHowTo()
+        #expect(r.shownHowTo == hang)
+        r.shownHowTo = nil
         advance(10, r)
-        #expect(r.screen.title == "row" && r.screen.howTo.isEmpty)
+        #expect(r.screen.title == "row" && r.screen.howTo == nil)
+        r.openHowTo()
+        #expect(r.shownHowTo == nil)
+        await r.pending?.value
+        #expect(await usage.events.filter { $0 == .cuesOpened }.count == 1)
     }
 
     @Test func showsTheCurrentTimedStep() {

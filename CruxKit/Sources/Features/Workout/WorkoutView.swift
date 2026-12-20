@@ -22,14 +22,37 @@ public struct WorkoutView: View {
         .sensoryFeedback(.impact, trigger: runner.workout.index)
         .task(runner.run)
         .sensoryFeedback(.impact(weight: .heavy), trigger: runner.cueKey)
+        .sheet(item: Bindable(runner).shownHowTo, content: sheet)
+    }
+
+    /// Opens the exercise's cues and video when it has any; optional, so it never asks for a tap mid-set.
+    @ViewBuilder func title(_ screen: WorkoutScreen) -> some View {
+        let text = Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
+        if screen.howTo != nil {
+            Button(action: runner.openHowTo) {
+                HStack(spacing: Space.s) {
+                    text.multilineTextAlignment(.leading)
+                    Image(systemName: "info.circle").font(.title3).foregroundStyle(Palette.muted)
+                }
+                .frame(maxWidth: .infinity, minHeight: Target.workout, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Shows how to do it")
+        } else {
+            text.frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    func sheet(_ howTo: HowTo) -> ExerciseSheet {
+        ExerciseSheet(howTo: howTo, opened: runner.record)
     }
 
     func content(_ screen: WorkoutScreen) -> some View {
         VStack(spacing: Space.l) {
             Eyebrow(text: screen.eyebrow, tint: Self.tint(screen))
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            title(screen)
             Spacer(minLength: Space.l)
             Dial(screen: screen, tint: Self.tint(screen))
             if screen.side != .both {
@@ -41,9 +64,6 @@ public struct WorkoutView: View {
             Spacer(minLength: Space.l)
             if let rating = screen.rating {
                 RatingView(rating: rating, askingPain: runner.askingPain, runner: runner)
-            }
-            if !screen.howTo.isEmpty {
-                HowToCard(cues: screen.howTo)
             }
             if let next = screen.next {
                 Card(label: next.label, value: next.name)
@@ -134,23 +154,6 @@ struct Card: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.m)
         .surface()
-    }
-}
-
-/// Read-only form cues (design 3b): nothing to tap.
-struct HowToCard: View {
-    let cues: [String]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Space.xs) {
-            Text("HOW TO").font(.caption2.weight(.semibold)).foregroundStyle(Palette.muted)
-            // Verbatim: cues can be model-written and must not render Markdown links.
-            ForEach(cues, id: \.self) { Text(verbatim: $0).font(.headline).foregroundStyle(Palette.text) }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.m)
-        .surface()
-        .accessibilityElement(children: .combine)
     }
 }
 

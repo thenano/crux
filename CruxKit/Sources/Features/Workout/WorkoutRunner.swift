@@ -32,8 +32,8 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var left: Duration?
     /// The interval rep running, so each hold and pause gets its own tone.
     public var rep: Int?
-    /// Form cues for the exercise in `title`: read before a set or during reps, never mid-hold.
-    public var howTo: [String] = []
+    /// Cues and video for the exercise in `title`; nil when there are none.
+    public var howTo: HowTo?
 
     /// A skippable rest counting down `left` of `length`.
     mutating func count(down label: String, left: Duration, of length: Duration) {
@@ -81,8 +81,10 @@ public final class WorkoutRunner: Identifiable {
     let place: String?
     let readiness: Readiness?
     let names: [Exercise.ID: String]
-    /// Each exercise's form cues.
-    let howTo: [Exercise.ID: [String]]
+    /// Each exercise's cues and video.
+    let howTo: [Exercise.ID: HowTo]
+    /// The how-to sheet open over the workout.
+    public var shownHowTo: HowTo?
     let logs: any SessionLogRepository
     let usage: any UsageCounter
     let now: @Sendable () -> Date
@@ -100,7 +102,7 @@ public final class WorkoutRunner: Identifiable {
     public private(set) var closed = false
 
     public init(
-        sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], howTo: [Exercise.ID: [String]] = [:],
+        sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], howTo: [Exercise.ID: HowTo] = [:],
         logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
         makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil,
@@ -250,6 +252,13 @@ public final class WorkoutRunner: Identifiable {
     public func heavier() { correct(heavier: true) }
     public func lighter() { correct(heavier: false) }
 
+    /// The title's how-to sheet, for the exercise on screen. The timer keeps running behind it.
+    public func openHowTo() {
+        guard let howTo = screen.howTo else { return }
+        shownHowTo = howTo
+        record(.cuesOpened)
+    }
+
     /// The pain scale replaces the effort row until a level is picked.
     public private(set) var askingPain = false
 
@@ -327,7 +336,7 @@ public final class WorkoutRunner: Identifiable {
             title: name(of: step.exerciseID), label: "Reps", big: "", detail: Format.describe(step.load),
             side: step.side,
             primary: .done, progress: 0, resting: false, next: upcoming(after: step),
-            howTo: Array(howTo[step.exerciseID, default: []].prefix(2)))
+            howTo: howTo[step.exerciseID].flatMap { $0.isEmpty ? nil : $0 })
         if case .ready = workout.state {
             screen.count(down: "Get ready", left: workout.remaining(at: t)!, of: leadIn)
             return screen
@@ -348,7 +357,6 @@ public final class WorkoutRunner: Identifiable {
         }
         if case .reps(let n) = step.dose { screen.big = "\(n)" }
         if let length = step.dose.length, let elapsed = workout.elapsed(at: t) {
-            screen.howTo = []
             if case .paused = workout.state { screen.primary = .resume } else { screen.primary = .pause }
             screen.label = "Go"
             screen.big = Format.countdown(length - elapsed)

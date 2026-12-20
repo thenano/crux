@@ -105,7 +105,7 @@ public struct TodayPlan: Equatable, Sendable {
 
     public init(
         title: String, location: String, steps: [Step], names: [Exercise.ID: String],
-        media: [Exercise.ID: URL] = [:], howTo: [Exercise.ID: [String]] = [:], swaps: [Exercise.ID: [Swap]] = [:],
+        media: [Exercise.ID: URL] = [:], cues: [Exercise.ID: [String]] = [:], swaps: [Exercise.ID: [Swap]] = [:],
         slots: [Exercise.ID: Exercise.ID] = [:], needs: [Exercise.ID: [Equipment]] = [:],
         order plan: [Exercise.ID] = [], kinds: [Exercise.ID: Kind] = [:], timing: SessionTiming = SessionTiming()
     ) {
@@ -139,7 +139,7 @@ public struct TodayPlan: Equatable, Sendable {
                 name: names[id] ?? id, dose: Self.describe(step.dose, times: sets[id]!.count),
                 load: Self.describe(step.load), inRest: step.fills != nil,
                 video: media[id], swaps: swaps[id] ?? [], slot: slots[id],
-                needs: needs[id] ?? [], kind: kinds[id] ?? .strength, cues: howTo[id] ?? []
+                needs: needs[id] ?? [], kind: kinds[id] ?? .strength, cues: cues[id] ?? []
             )
         }
         self.parts = Self.parts(rows) { mins(seconds($0)) }
