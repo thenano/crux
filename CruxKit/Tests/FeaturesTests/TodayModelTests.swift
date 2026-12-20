@@ -327,22 +327,21 @@ struct TodayModelTests {
         s.places[.wednesday] = gym.id
         let m = await model(s)
         let lines = m.adviceContext(health: false).sessions
-        #expect(lines.first?.hasPrefix("1 Mon (crag: warm-up only) strength: hang") == true)
+        #expect(lines.first == "1 Mon crag: fixed warm-up, not editable")
+        #expect(lines.dropFirst().allSatisfy { $0.contains(" strength: hang") })
         let edits: [PlanEdit] = [
-            .removeOn(slot: "hang", [.monday]), .remove(slot: "pull"),
-            .remove(slot: "ghost"),
+            .place(.monday, "Home"), .removeOn(slot: "hang", [.wednesday]), .remove(slot: "ghost"),
         ]
         let all = m.preview(edits, picked: [0, 1, 2])
         #expect(all.map(\.title) == ["Monday · crag warm-up", "Wednesday", "Rest of the plan"])
-        #expect(
-            all[0].lines.map(\.text) == ["Remove Max hang"] && all[0].after! < all[0].before!)
-        #expect(all[1].lines.map(\.edit) == [1] && all[2].before == nil)
-        #expect(m.preview(edits, picked: [])[0].after == all[0].before)
+        #expect(all[1].lines.map(\.text) == ["Remove Max hang"] && all[1].after! < all[1].before!)
+        #expect(all[0].lines.map(\.edit) == [0] && all[2].before == nil)
+        #expect(m.preview(edits, picked: [])[1].after == all[1].before)
         #expect(
             m.preview([edits[0], .days([.monday, .wednesday, .friday])], picked: []).map(\.title).last == "Friday")
         #expect(m.setup.dayEdits.isEmpty && m.dayPlan(for: .monday) != nil)
-        await m.apply([edits[0], .swapOn(slot: "pull", to: "pull", [.wednesday])])
-        #expect(m.dayRemoved.map(\.name) == ["Max hang · Mon", "Pull-up → Pull-up · Wed"])
+        await m.apply([edits[1], .swapOn(slot: "pull", to: "pull", [.wednesday])])
+        #expect(m.dayRemoved.map(\.name) == ["Max hang · Wed", "Pull-up → Pull-up · Wed"])
         await m.change(.restoreDay(m.setup.dayEdits[0]))
         let events = await usage.events
         #expect(m.setup.dayEdits.count == 1 && events.contains(.exerciseRestored))
@@ -377,14 +376,18 @@ struct TodayModelTests {
             place: gym.id)
         row.lack("pull-up-bar")()
         #expect(changes == [.lacks("pull-up-bar", at: gym.id)])
-        let crag = Location(id: UUID(), name: "Crag", equipment: ["rope", "hangboard"])
+        let crag = Location(id: UUID(), name: "Crag", equipment: ["rope", "band", "portable-hangboard"])
         var outside = setup()
         outside.profile.locations.append(crag)
         outside.places[.monday] = crag.id
         let c = await model(outside)
         let today = try #require(c.today)
-        #expect(today.plan.outside && today.plan.rows.map(\.name) == ["Max hang"] && today.plan.over == nil)
-        #expect(today.plan.rows[0].dose.hasPrefix("2 × ") && c.week?.days[0].outside == true)
+        #expect(
+            today.plan.outside && today.plan.over == nil
+                && today.plan.rows.map(\.name) == [
+                    "Arm circles", "Leg swings", "Band pull-apart", "Band external rotation", "Warm-up hangs",
+                ])
+        #expect(today.plan.rows.last?.dose.hasPrefix("3 × ") == true && c.week?.days[0].outside == true)
         #expect(c.week?.days[0].place == "Crag" && c.week?.days[2].place == "Home")
         #expect(today.plan.parts.last?.rows.first?.name == "Mileage" && c.week?.days[0].focus == "Mileage")
         #expect(today.plan.parts.last?.rows.first?.detail.contains("routes") == true)
@@ -1056,7 +1059,7 @@ struct TodayModelTests {
         _ = render(m)
         var item = Self.program.phases[0].items[0]
         item.care = true
-        #expect(CragDay.warmUp([item], library: ["hang": Self.hang]) == [item])
+        #expect(CragDay.warmUp([item], equipment: [], fingers: false).first == item)
     }
 
 }

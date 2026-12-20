@@ -43,7 +43,9 @@ public struct PlanBuilder: Sendable {
         if setup.profile.detrained == true {
             plan = Self.rampIn(plan, library: schedule.library)
         }
-        return PlanBuilder(plan: plan.keyed(), library: schedule.library, title: title, tradeoffs: schedule.tradeoffs)
+        return PlanBuilder(
+            plan: plan.keyed(), library: Self.withCrag(schedule.library), title: title,
+            tradeoffs: schedule.tradeoffs)
     }
 
     /// After time off, the first `rampWeeks` train as a weak day would (⅔ sets, RPE −1 on hard work). Length is our
@@ -59,6 +61,13 @@ public struct PlanBuilder: Sendable {
             }
         }
         return plan
+    }
+
+    /// `library` plus the crag warm-up's own exercises.
+    static func withCrag(_ library: [Exercise.ID: Exercise]) -> [Exercise.ID: Exercise] {
+        var library = library
+        for exercise in CragDay.exercises where library[exercise.id] == nil { library[exercise.id] = exercise }
+        return library
     }
 
     /// Each session with the user's day edits, in the order they were made.

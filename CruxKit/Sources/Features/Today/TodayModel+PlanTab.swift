@@ -34,17 +34,18 @@ extension TodayModel {
             sets: setup.sets, sessions: sessionLines(hiding: locked))
     }
 
-    /// Each session of the shown week: its day, whether it's a crag warm-up, and its shareable slots by part.
+    /// Each session of the shown week: its day and its shareable slots by part; a crag day's warm-up is fixed.
     func sessionLines(hiding locked: Set<Exercise.ID>) -> [String] {
         guard let index = week?.index, plan.weeks.indices.contains(index) else { return [] }
         return plan.weeks[index].sessions.map { session in
-            let crag = setup.location(for: session)?.isCrag == true ? " (crag: warm-up only)" : ""
+            let day = "\(session.day.rawValue) \(session.day.short)"
+            if setup.location(for: session)?.isCrag == true { return day + " crag: fixed warm-up, not editable" }
             let parts = SessionPart.allCases.compactMap { part -> String? in
                 let slots = session.items.filter { !locked.contains($0.slot) && library[$0.exerciseID]?.part == part }
                     .map(\.slot)
                 return slots.isEmpty ? nil : "\(part.rawValue): " + slots.joined(separator: ", ")
             }
-            return "\(session.day.rawValue) \(session.day.short)\(crag) " + parts.joined(separator: "; ")
+            return "\(day) " + parts.joined(separator: "; ")
         }
     }
 

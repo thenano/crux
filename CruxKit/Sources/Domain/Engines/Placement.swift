@@ -54,6 +54,14 @@ struct Placement {
         return (kept, missing)
     }
 
+    /// Every item (or an alternative) runs with `day`'s kit; a day not listed runs anything.
+    func portable(_ items: [Prescription], on day: Weekday) -> Bool {
+        guard let available = places[day] else { return true }
+        return items.allSatisfy { item in
+            ([item.exerciseID] + item.alternatives).contains { library[$0]?.variant(with: available) != nil }
+        }
+    }
+
     /// `items` on `day`, noting what its place can't run as `program`'s.
     mutating func adding(_ items: [Prescription], of program: Program.ID, to day: [Prescription], on weekday: Weekday)
         -> [Prescription]
@@ -89,7 +97,9 @@ struct Placement {
             // Care goes anywhere; light work tries light days first; the rest stays off them.
             let first = week.role.isHealth ? off : spec.items.allSatisfy(isLight) ? easy + full : full
             var candidates = Planner.spread(spec.sessions, over: first)
-            candidates += (first + outside).filter { !candidates.contains($0) }
+            // Care goes to a crag day only when the crag's kit runs it.
+            let crags = week.role.isHealth ? outside.filter { portable(spec.items, on: $0) } : outside
+            candidates += (first + crags).filter { !candidates.contains($0) }
             var placed = 0
             var full = false
             for day in candidates where placed < spec.sessions {

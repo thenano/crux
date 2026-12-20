@@ -243,8 +243,10 @@ public final class TodayModel {
         var session = session
         let readiness = readiness ?? setup.readiness[session.id]
         session.items = readiness?.adjust(session.items, library: library) ?? session.items
-        if setup.location(for: session)?.isCrag == true {
-            guard var warm = built(session, items: CragDay.warmUp(session.items, library: library)) else { return nil }
+        if let crag = setup.location(for: session), crag.isCrag {
+            let items = CragDay.warmUp(
+                session.items, equipment: crag.available, fingers: setup.profile.fingerGate == nil)
+            guard var warm = built(session, items: items) else { return nil }
             warm.plan.climbOutside(cragFocus(for: session))
             return warm
         }

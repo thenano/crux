@@ -188,8 +188,7 @@ public struct PlanAdvice: Equatable, Sendable {
 
             Reply with only a JSON object:
             {"edits": [{"op": "remove", "slot": "<slot>"} | {"op": "swap", "slot": "<slot>", "to": "<one of its swaps>"} \
-            | either of those two with "on": [<1-7>], to change only those days (a crag day's warm-up is its \
-            strength part) \
+            | either of those two with "on": [<1-7>], to change only those days (not crag days: their warm-up is fixed) \
             | {"op": "minutes", "minutes": <a choice>} | {"op": "days", "days": [<1-7>]} \
             | {"op": "order", "order": ["strength", "climbing"] or ["climbing", "strength"]} \
             | {"op": "lacks", "equipment": "<item the place has>"} | {"op": "place", "day": <a training day>, "place": "<a place>"} \

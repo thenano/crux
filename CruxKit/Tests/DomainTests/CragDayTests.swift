@@ -4,26 +4,26 @@ import Testing
 @testable import Domain
 
 struct CragDayTests {
-    func exercise(_ id: String, _ regions: Set<Region>, _ demand: Demand, wall: Bool = false) -> Exercise {
-        Exercise(
-            id: id, name: id, regions: regions, demand: demand, mode: .reps,
-            variants: [Variant(equipment: wall ? ["bouldering-wall"] : [], load: .bodyweight)])
+    func rx(_ id: String, care: Bool = false) -> Prescription {
+        var item = Prescription(
+            exerciseID: id, sets: 4, dose: .reps(5), load: .bodyweight, rest: .seconds(60), targetRPE: RPE(8))
+        item.care = care
+        return item
     }
 
-    func rx(_ id: String, sets: Int) -> Prescription {
-        Prescription(
-            exerciseID: id, sets: sets, dose: .reps(5), load: .bodyweight, rest: .seconds(60), targetRPE: RPE(8))
-    }
-
-    @Test func keepsMobilityPrehabAndOneLightFingersDrill() {
-        let library = [
-            "hang": exercise("hang", [.fingers], .neural), "lift": exercise("lift", [.fingers], .strength),
-            "pull": exercise("pull", [.pull], .strength), "hips": exercise("hips", [.hips], .mobility),
-            "cuff": exercise("cuff", [.shoulders], .rehab), "limit": exercise("limit", [.fingers], .power, wall: true),
-        ]
-        let items = ["limit", "hang", "pull", "lift", "hips", "cuff", "gone"].map { rx($0, sets: 4) }
-        let warm = CragDay.warmUp(items, library: library)
-        #expect(warm.map(\.exerciseID) == ["hang", "hips", "cuff"] && warm.allSatisfy { $0.sets == 2 })
-        #expect(CragDay.warmUp([rx("hips", sets: 1)], library: library)[0].sets == 1)
+    @Test func aFixedWarmUpFromTheCragsKitPlusCareWork() {
+        let items = [rx("limit"), rx("plank"), rx("knee", care: true)]
+        let ids = { (kit: Set<Equipment>, fingers: Bool) in
+            CragDay.warmUp(items, equipment: kit, fingers: fingers).map(\.exerciseID)
+        }
+        #expect(
+            ids(["band", "portable-hangboard"], true) == [
+                "knee", "crag-arm-circles", "crag-leg-swings", "crag-band-pull-apart", "crag-band-external-rotation",
+                "crag-warm-up-hangs",
+            ])
+        #expect(ids(["rope"], true) == ["knee", "crag-arm-circles", "crag-leg-swings"])
+        #expect(ids(["lifting-edge"], false) == ["knee", "crag-arm-circles", "crag-leg-swings"])
+        #expect(ids(["lifting-edge"], true).last == "crag-warm-up-hangs")
+        #expect(CragDay.template.allSatisfy { CragDay.library[$0.exerciseID] != nil && $0.targetRPE <= RPE(6) })
     }
 }

@@ -61,6 +61,23 @@ struct PlannerTests {
         #expect(empty.plan.weeks[0].sessions.isEmpty)
     }
 
+    @Test func careGoesToACragDayOnlyWhenTheCragsKitRunsIt() {
+        func knee(_ kit: Set<Equipment>) -> Schedule {
+            let exercise = Exercise(
+                id: "Knee", name: "Knee", regions: [.legs], demand: .rehab, mode: .timed,
+                variants: [Variant(equipment: kit, load: .bodyweight)])
+            let care = program([phase("Knee", weeks: 1, sessions: 2)], exercises: [exercise])
+            let climb = program([phase("Climb", weeks: 1)])
+            return planner.schedule(
+                [PlannedProgram(program: climb, role: .primary), PlannedProgram(program: care, role: .rehab)],
+                days: [.monday, .saturday], minutesPerSession: 60,
+                start: .distantPast, cragDays: [.saturday], places: [.saturday: ["rope", "band"]])
+        }
+        #expect(ids(knee(["band"])) == [["Climb", "Knee"], ["Knee"]] && knee(["band"]).tradeoffs.isEmpty)
+        #expect(
+            ids(knee(["box"])) == [["Climb", "Knee"], ["Climb"]] && knee(["box"]).tradeoffs.map(\.reason) == [.days])
+    }
+
     func blocks(_ s: Schedule) -> [String] {
         s.plan.blocks.map { "\($0.name)×\($0.weeks.count)" }
     }
