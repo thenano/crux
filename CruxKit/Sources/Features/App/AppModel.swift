@@ -19,6 +19,8 @@ public struct AppServices {
     public var claude: () -> (any PlanAdvisor)?
     public var cues: @MainActor () -> (any CuePlayer)?
     public var live: @MainActor () -> (any LivePresenter)?
+    /// Keeps research going outside the app.
+    public var background: (any Backgrounding)?
     public var leadIn: Duration
     public var now: @Sendable () -> Date
     public var calendar: Calendar
@@ -30,9 +32,10 @@ public struct AppServices {
         researcher: @escaping () -> (any Researcher)?, handoff: @escaping () -> any ResearchHandoff,
         advisor: (any PlanAdvisor)?, claude: @escaping () -> (any PlanAdvisor)? = { nil },
         cues: @escaping @MainActor () -> (any CuePlayer)?,
-        live: @escaping @MainActor () -> (any LivePresenter)?, leadIn: Duration,
-        now: @escaping @Sendable () -> Date, calendar: Calendar
+        live: @escaping @MainActor () -> (any LivePresenter)?, background: (any Backgrounding)? = nil,
+        leadIn: Duration, now: @escaping @Sendable () -> Date, calendar: Calendar
     ) {
+        self.background = background
         self.programs = programs
         self.setups = setups
         self.logs = logs
@@ -70,6 +73,8 @@ public final class AppModel {
     public var editing: Onboarding?
     public var feedback: FeedbackFlow?
     public var research: ResearchFlow?
+    /// Runs still going or waiting for approval, by goal, so leaving the screen doesn't lose them.
+    var flows: [Goal.ID: ResearchFlow] = [:]
     /// The calendar screen, from the Plan tab.
     public var calendarOpen = false
     public let keeper: AgendaKeeper
@@ -129,6 +134,7 @@ public final class AppModel {
     func erased() {
         today = nil
         research = nil
+        flows = [:]
         researched = []
         unreadable = false
         onboarding = Onboarding(programs: services.programs, usage: services.usage, now: services.now)
@@ -195,11 +201,34 @@ public final class AppModel {
     /// name goes out only after the user agrees on that screen; conditions never do. An approved Program is stored on
     /// device and joins the plan.
     public func open(_ goal: Goal) {
+        if let flow = flows[goal.id], Self.keeps(flow) {
+            research = flow
+            return
+        }
         guard let setup = today?.setup else { return }
-        research = ResearchFlow(
+        let flow = ResearchFlow(
             goal: goal, health: setup.isHealth(goal), request: setup.researchRequest(for: goal),
             injured: setup.injuredRegions(in: programs), direct: services.researcher(), handoff: services.handoff(),
-            usage: services.usage, approved: adopt)
+            usage: services.usage, now: services.now, background: services.background, approved: adopt)
+        flows[goal.id] = flow
+        research = flow
+    }
+
+    /// Worth reopening: still running, or a result waiting for approval.
+    static func keeps(_ flow: ResearchFlow) -> Bool {
+        switch flow.stage {
+        case .working, .approve: true
+        default: false
+        }
+    }
+
+    /// Today's line under a goal's research row while a run is out of sight.
+    public func researchStatus(_ goal: Goal) -> String? {
+        switch flows[goal.id]?.stage {
+        case .working: flows[goal.id]?.stepText
+        case .approve: "Ready to review"
+        default: nil
+        }
     }
 
     /// The setup is saved first, so a stored Program is never left without its goal (a goal pointing at a missing

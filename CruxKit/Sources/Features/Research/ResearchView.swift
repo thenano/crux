@@ -28,14 +28,6 @@ public struct ResearchView: View {
         .background(Palette.bg)
     }
 
-    static func describe(_ step: ResearchStep) -> String {
-        switch step {
-        case .reading: "Step 1 of 3 · Claude is reading studies"
-        case .checking(let done, let total): "Step 2 of 3 · Checking sources · \(done + 1) of \(total)"
-        case .reviewing: "Step 3 of 3 · A second pass grades the evidence"
-        }
-    }
-
     static func elapsed(_ seconds: TimeInterval) -> String {
         seconds < 60 ? "Under a minute so far" : "\(Int(seconds / 60)) min so far"
     }
@@ -67,14 +59,16 @@ public struct ResearchView: View {
         case .working:
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)
             if let progress = flow.progress {
-                Text(Self.describe(progress)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.accent)
+                Text(ResearchFlow.describe(progress)).font(.subheadline.weight(.semibold)).foregroundStyle(
+                    Palette.accent)
             }
             if let start = flow.startedAt {
                 TimelineView(.periodic(from: start, by: 1)) { context in
                     note(Self.elapsed(context.date.timeIntervalSince(start)))
                 }
             }
-            note("This often takes 5 to 15 minutes.")
+            note("This often takes 5 to 15 minutes. It carries on if you leave.")
+            secondaryButton("Keep using Crux", run: run(keepGoing))
         case .copy(let prompt):
             note(
                 flow.step == 2
@@ -115,6 +109,11 @@ public struct ResearchView: View {
     }
 
     func later() { leave() }
+
+    func keepGoing() async {
+        await flow.keepGoing()
+        done()
+    }
 
     @discardableResult func leave() -> Task<Void, Never> {
         Task {

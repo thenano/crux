@@ -7,16 +7,19 @@ public struct TodayView: View {
     let model: TodayModel
     let start: (TodaySession) -> Void
     let research: (Goal) -> Void
+    /// A running or finished research run's line for a goal.
+    let researchStatus: (Goal) -> String?
     /// Opens the pain questions for a region.
     let triage: ((Region) -> Void)?
 
     public init(
         model: TodayModel, start: @escaping (TodaySession) -> Void, research: @escaping (Goal) -> Void,
-        triage: ((Region) -> Void)? = nil
+        researchStatus: @escaping (Goal) -> String? = { _ in nil }, triage: ((Region) -> Void)? = nil
     ) {
         self.model = model
         self.start = start
         self.research = research
+        self.researchStatus = researchStatus
         self.triage = triage
     }
 
@@ -163,8 +166,11 @@ public struct TodayView: View {
             Button(action: pick(goal)) {
                 HStack(spacing: Space.m) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Palette.accent)
-                    Text(verbatim: "Research \(goal.text)").foregroundStyle(Palette.text).multilineTextAlignment(
-                        .leading)
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Text(verbatim: "Research \(goal.text)").foregroundStyle(Palette.text)
+                        if let status = researchStatus(goal) { note(status).font(.footnote) }
+                    }
+                    .multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").foregroundStyle(Palette.muted)
                 }

@@ -470,6 +470,9 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
         view.pick(typed)()
         #expect(picked == [typed])
+        let running = TodayView(model: m, start: { _ in }, research: { _ in }, researchStatus: { _ in "Researching" })
+        #expect(running.researchStatus(typed) == "Researching")
+        #expect(ImageRenderer(content: running.frame(width: 390, height: 844)).cgImage != nil)
     }
 
     @Test func afterThePlanEndsNothingIsScheduled() async {

@@ -275,6 +275,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Crux-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Crux;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Crux keeps your planned sessions in a Crux calendar and checks your other calendars on this phone for clashes.";
@@ -303,6 +304,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Crux-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Crux;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Crux keeps your planned sessions in a Crux calendar and checks your other calendars on this phone for clashes.";

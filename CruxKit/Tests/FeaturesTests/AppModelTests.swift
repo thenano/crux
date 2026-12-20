@@ -127,6 +127,30 @@ struct AppModelTests {
         #expect(app.research != nil)
     }
 
+    @Test func researchKeepsRunningOutOfSight() async throws {
+        // Has a claim, so the safety gate keeps it.
+        let gate = Gate(program: ResearchFlowTests().program)
+        let app = app(researcher: gate)
+        try await setups.save(setup(typed: true))
+        await app.load()
+        let typed = app.today!.setup.goals[1]
+        #expect(app.researchStatus(typed) == nil)
+        app.open(typed)
+        let flow = try #require(app.research)
+        let running = Task { await flow.researchDirectly() }
+        await wait { flow.progress != .checking(done: 0, of: 2) }
+        app.research = nil
+        #expect(app.researchStatus(typed) == "Step 2 of 3 · Checking sources · 1 of 2")
+        app.open(typed)
+        #expect(app.research === flow)
+        gate.open.yield()
+        await running.value
+        #expect(app.researchStatus(typed) == "Ready to review")
+        await flow.discard()
+        app.open(typed)
+        #expect(app.research !== flow && app.researchStatus(typed) == nil)
+    }
+
     @Test func anApprovedProgramJoinsThePlan() async throws {
         let researched = FakePrograms()
         let app = app(researched: researched)

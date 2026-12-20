@@ -8,7 +8,7 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
         exerciseSwapped,
         exerciseRemoved, exerciseRestored, equipmentLacking, sessionTrimmed, sessionKeptLong
     case dataExported
-    case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater
+    case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater, researchBackground
     case planEdited
     case feedbackAsked, feedbackApplied, feedbackDiscarded, feedbackOnDevice, feedbackChangeToggled
     case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared, aiKeySaved, aiKeyRemoved, painChecked,

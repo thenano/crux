@@ -27,6 +27,7 @@ struct CruxApp: App {
                 advisor: OnDeviceAdvisor.system,
                 claude: { (try? ClaudeAdvisor.make(keys: keys, http: http)) ?? nil },
                 cues: { ToneCues() }, live: { LiveActivities() },
+                background: ResearchBackground(bundleID: Bundle.main.bundleIdentifier ?? "crux"),
                 leadIn: .seconds(5), now: Date.init, calendar: .current)
             _app = State(initialValue: AppModel(services: services))
         } catch {
@@ -40,7 +41,9 @@ struct CruxApp: App {
                 if let today = app.today {
                     TabView {
                         Tab("Today", systemImage: "figure.climbing") {
-                            TodayView(model: today, start: app.start, research: app.open, triage: app.triage)
+                            TodayView(
+                                model: today, start: app.start, research: app.open,
+                                researchStatus: app.researchStatus, triage: app.triage)
                         }
                         Tab("Plan", systemImage: "calendar") {
                             PlanView(model: today, feedback: app.askFeedback, edit: app.edit, calendar: app.openCalendar)

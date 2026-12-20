@@ -44,8 +44,30 @@ final class Gate: Researcher, @unchecked Sendable {
         progress(.reading)
         progress(.checking(done: 0, of: 2))
         for await _ in opened { break }
+        try Task.checkCancellation()
         return program
     }
+}
+
+@MainActor final class RecordingBackground: Backgrounding {
+    var title: String?
+    var status: (@MainActor () -> BackgroundStatus)?
+    var expired: (@MainActor () -> Void)?
+    let job = RecordedJob()
+
+    func begin(
+        title: String, status: @escaping @MainActor () -> BackgroundStatus, expired: @escaping @MainActor () -> Void
+    ) -> any BackgroundJob {
+        self.title = title
+        self.status = status
+        self.expired = expired
+        return job
+    }
+}
+
+@MainActor final class RecordedJob: BackgroundJob {
+    var ended: Bool?
+    func end(success: Bool) { ended = success }
 }
 
 /// Each read is a second later than the last.
@@ -88,11 +110,12 @@ struct ResearchFlowTests {
     func flow(
         direct: (any Researcher)?, request: ResearchRequest? = nil, injured: Set<Region> = [],
         approved: @escaping (Goal, Program) async -> Bool = { _, _ in true },
-        now: @escaping () -> Date = { .distantPast }
+        now: @escaping () -> Date = { .distantPast }, background: (any Backgrounding)? = nil
     ) -> ResearchFlow {
         ResearchFlow(
             goal: goal, request: request ?? self.request, injured: injured, direct: direct,
-            handoff: StubHandoff(program: program), usage: usage, now: now, approved: approved)
+            handoff: StubHandoff(program: program), usage: usage, now: now, background: background,
+            approved: approved)
     }
 
     @Test func withAKeyResearchRunsThenWaitsForApproval() async {
@@ -129,10 +152,54 @@ struct ResearchFlowTests {
         #expect(await usage.events == [.researchHandoff, .researchDiscarded])
     }
 
+    @Test func backgroundShowsProgressAndEnds() async throws {
+        let gate = Gate(program: program)
+        let background = RecordingBackground()
+        let f = flow(direct: gate, now: Ticking().next, background: background)
+        let running = Task { await f.researchDirectly() }
+        await wait { f.progress != .checking(done: 0, of: 2) }
+        #expect(background.title == "Researching surf pop-up")
+        let status = try #require(background.status?())
+        #expect(status.fraction > 0.6 && status.fraction < 0.7)
+        #expect(status.subtitle == "Step 2 of 3 · Checking sources · 1 of 2")
+        gate.open.yield()
+        await running.value
+        #expect(f.stage == .approve(program) && background.job.ended == true)
+    }
+
+    @Test func iOSStoppingTheRunSaysSo() async {
+        let gate = Gate(program: program)
+        let background = RecordingBackground()
+        let f = flow(direct: gate, background: background)
+        let running = Task { await f.researchDirectly() }
+        await wait { f.progress == nil }
+        background.expired?()
+        await running.value
+        #expect(f.stage == .failed("iOS stopped research in the background. Try again."))
+        #expect(background.job.ended == false)
+    }
+
+    @Test func progressCreepsWithinEachStep() {
+        let f = flow(direct: nil, now: Ticking().next)
+        #expect(f.status == BackgroundStatus(fraction: 0, subtitle: "Starting"))
+        f.reached(.reading)
+        #expect(f.status.fraction > 0 && f.status.fraction < 0.6)
+        f.reached(.reviewing)
+        #expect(f.status.fraction > 0.8 && f.status.fraction < 1)
+    }
+
+    @Test func keepingGoingLeavesTheScreen() async {
+        var left = false
+        let view = ResearchView(flow: flow(direct: nil)) { left = true }
+        await view.keepGoing()
+        let events = await usage.events
+        #expect(left && events == [.researchBackground])
+    }
+
     @Test func stepsAndElapsedReadPlainly() {
-        #expect(ResearchView.describe(.reading) == "Step 1 of 3 · Claude is reading studies")
-        #expect(ResearchView.describe(.checking(done: 3, of: 12)) == "Step 2 of 3 · Checking sources · 4 of 12")
-        #expect(ResearchView.describe(.reviewing) == "Step 3 of 3 · A second pass grades the evidence")
+        #expect(ResearchFlow.describe(.reading) == "Step 1 of 3 · Claude is reading studies")
+        #expect(ResearchFlow.describe(.checking(done: 3, of: 12)) == "Step 2 of 3 · Checking sources · 4 of 12")
+        #expect(ResearchFlow.describe(.reviewing) == "Step 3 of 3 · A second pass grades the evidence")
         #expect(ResearchView.elapsed(59) == "Under a minute so far" && ResearchView.elapsed(185) == "3 min so far")
         #expect(flow(direct: nil).elapsed == 0)
     }
