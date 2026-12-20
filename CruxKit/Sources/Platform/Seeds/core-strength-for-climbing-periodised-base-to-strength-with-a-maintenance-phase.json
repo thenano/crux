@@ -1188,8 +1188,7 @@
         },
         {
           "alternatives" : [
-            "split-stance-pallof-press",
-            "one-arm-inverted-row-roof"
+            "split-stance-pallof-press"
           ],
           "dose" : {
             "reps" : {
@@ -1418,7 +1417,6 @@
         },
         {
           "alternatives" : [
-            "windshield-wiper",
             "split-stance-pallof-press"
           ],
           "dose" : {

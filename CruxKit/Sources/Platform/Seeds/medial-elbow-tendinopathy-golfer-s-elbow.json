@@ -958,6 +958,7 @@
         {
           "alternatives" : [
 
+
           ],
           "dose" : {
             "time" : {
@@ -986,6 +987,7 @@
         {
           "alternatives" : [
 
+
           ],
           "dose" : {
             "time" : {
@@ -1013,7 +1015,6 @@
         },
         {
           "alternatives" : [
-            "median-nerve-floss",
             "flexor-stretch-nerve-glide"
           ],
           "dose" : {
@@ -1102,6 +1103,7 @@
         {
           "alternatives" : [
 
+
           ],
           "dose" : {
             "time" : {
@@ -1130,6 +1132,7 @@
         {
           "alternatives" : [
 
+
           ],
           "dose" : {
             "time" : {
@@ -1157,7 +1160,6 @@
         },
         {
           "alternatives" : [
-            "median-nerve-floss",
             "flexor-stretch-nerve-glide"
           ],
           "dose" : {
@@ -1245,8 +1247,7 @@
         },
         {
           "alternatives" : [
-            "supinating-dumbbell-curl",
-            "forearm-supination"
+
           ],
           "dose" : {
             "reps" : {
@@ -1327,6 +1328,7 @@
         },
         {
           "alternatives" : [
+
 
           ],
           "dose" : {

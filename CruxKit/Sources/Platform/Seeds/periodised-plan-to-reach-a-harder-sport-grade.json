@@ -1406,7 +1406,6 @@
         {
           "alternatives" : [
             "arm-lock-off-wall",
-            "side-plank",
             "front-plank"
           ],
           "dose" : {
@@ -1432,7 +1431,7 @@
         },
         {
           "alternatives" : [
-            "front-plank"
+
           ],
           "dose" : {
             "time" : {
@@ -1551,7 +1550,7 @@
         },
         {
           "alternatives" : [
-            "side-plank"
+
           ],
           "dose" : {
             "time" : {
@@ -1678,7 +1677,7 @@
         },
         {
           "alternatives" : [
-            "side-plank"
+
           ],
           "dose" : {
             "time" : {
@@ -1801,7 +1800,7 @@
         },
         {
           "alternatives" : [
-            "front-plank"
+
           ],
           "dose" : {
             "time" : {
@@ -1922,7 +1921,6 @@
         {
           "alternatives" : [
             "arm-lock-off-wall",
-            "side-plank",
             "front-plank"
           ],
           "dose" : {
