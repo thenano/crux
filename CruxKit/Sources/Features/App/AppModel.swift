@@ -99,7 +99,7 @@ public final class AppModel {
     public func load() async {
         settings = DataSettings(
             setups: services.setups, logs: services.logs, programs: services.researched, usage: services.usage,
-            keys: services.keys, erased: { [weak self] in self?.erased() })
+            keys: services.keys, erased: { [weak self] in await self?.erased() })
         researched = (try? await services.researched.programs()) ?? []
         do {
             if let saved = try await services.setups.setup() { show(saved) }
@@ -112,7 +112,15 @@ public final class AppModel {
     /// From onboarding or Edit plan: Today opens only once the setup is saved (a failed save leaves the pages up to
     /// try again), the plan is rebuilt with logs kept, and a typed goal is researched next as the last step.
     public func finish(_ setup: Setup) async {
-        guard (try? await services.setups.save(setup)) != nil else { return }
+        guard (try? await services.setups.save(setup)) != nil else {
+            (editing ?? onboarding).unsaved = true
+            return
+        }
+        let kept = Set(setup.goals.map(\.id))
+        for (id, flow) in flows where !kept.contains(id) {
+            flow.cancel()
+            flows[id] = nil
+        }
         show(setup)
         pendingResearch = true
         if editing == nil {
@@ -136,10 +144,14 @@ public final class AppModel {
         Task { await services.usage.record(.calendarOpened) }
     }
 
-    func erased() {
+    func erased() async {
         today = nil
         research = nil
+        feedback = nil
+        flows.values.forEach { $0.cancel() }
         flows = [:]
+        aiKey.erased()
+        await keeper.clear()
         researched = []
         unreadable = false
         onboarding = Onboarding(programs: services.programs, usage: services.usage, now: services.now)
@@ -191,15 +203,10 @@ public final class AppModel {
             leadIn: services.leadIn, place: session.plan.location, readiness: session.readiness)
     }
 
-    /// The workout's close button, before the end.
-    public func closeWorkout() async {
-        runner = nil
-        await services.usage.record(.workoutClosed)
-    }
-
     /// The workout cover went away, closed or finished: its Live Activity ends and Today picks up the new log.
     public func workoutEnded(_ runner: WorkoutRunner) async {
         runner.endLive()
+        await runner.pending?.value
         await today?.refresh()
     }
 
@@ -233,11 +240,15 @@ public final class AppModel {
     /// Crux is back in the foreground: Today catches up with the date, and a result that finished out of sight opens
     /// for review, once.
     public func returned() {
+        runner?.comeBack()
         if runner == nil { Task { await today?.refresh() } }
         guard research == nil, runner == nil, editing == nil else { return }
         research = flows.values.first { Self.result($0).map { !reviewed.contains($0) } ?? false }
         if let id = research.flatMap(Self.result) { reviewed.insert(id) }
     }
+
+    /// Crux left the screen.
+    public func left() { runner?.leave() }
 
     static func result(_ flow: ResearchFlow) -> Program.ID? {
         if case .approve(let program) = flow.stage { program.id } else { nil }
@@ -263,7 +274,7 @@ public final class AppModel {
     /// The setup is saved first, so a stored Program is never left without its goal (a goal pointing at a missing
     /// Program just asks for research again).
     func adopt(_ goal: Goal, _ program: Program) async -> Bool {
-        guard var setup = today?.setup else { return false }
+        guard var setup = today?.setup, setup.goals.contains(where: { $0.id == goal.id }) else { return false }
         setup.adopt(program, for: goal.id)
         do {
             try await services.setups.save(setup)

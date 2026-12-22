@@ -42,6 +42,12 @@ struct PlanAdviceTests {
         #expect(places.edits == [.place(.tuesday, "Crag")] && places.rejected == 4)
         let unknown = try PlanAdvice.decode("{\"edits\": [{\"op\": \"delete-all\"}]}", context: context)
         #expect(unknown.edits.isEmpty && unknown.rejected == 1)
+        let odd = try PlanAdvice.decode(
+            #"{"edits": [{"op": "order", "order": ["yoga"]}, {"op": 3}, {"op": "minutes", "minutes": 90}]}"#,
+            context: context)
+        #expect(odd.edits == [.minutes(90)] && odd.rejected == 2)
+        let prompt = PlanAdvice.prompt(feedback: "too long", context: context)
+        #expect(prompt.hasPrefix(PlanAdvice.brief(context)) && prompt.hasSuffix("too long"))
     }
 
     @Test func refusesWhatItCannotRead() {

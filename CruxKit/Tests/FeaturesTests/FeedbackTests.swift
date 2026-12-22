@@ -49,7 +49,7 @@ struct FeedbackTests {
         await flow.ask()
         guard case .copy(let prompt) = flow.stage else { Issue.record("no prompt"); return }
         #expect(prompt.contains("Tuesday is too long") && render(flow))
-        flow.copied()
+        await flow.copied()
         #expect(flow.stage == .paste && render(flow))
         flow.paste([
             "{\"edits\": [{\"op\": \"minutes\", \"minutes\": 90}, {\"op\": \"minutes\", \"minutes\": 5},",
@@ -184,7 +184,8 @@ struct FeedbackTests {
         flow.paste(["{\"edits\": []}"])
         #expect(asked == [false, false])
         await flow.discard()
-        flow.includeHealth = true
+        flow.include(health: true)
+        await wait { await !usage.events.contains(.healthIncluded) }
         #expect(render(flow))
         await flow.ask()
         flow.paste(["{\"edits\": []}"])

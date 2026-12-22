@@ -37,9 +37,12 @@ public actor SwiftDataLogStore: SessionLogRepository {
         try modelContext.save()
     }
 
+    /// One that no longer decodes is left out, not the lot: the rest of the history stays.
     public func logs() throws -> [SessionLog] {
         let newestFirst = FetchDescriptor<StoredSessionLog>(sortBy: [SortDescriptor(\.date, order: .reverse)])
-        return try modelContext.fetch(newestFirst).map { try JSONDecoder().decode(SessionLog.self, from: $0.payload) }
+        return try modelContext.fetch(newestFirst).compactMap {
+            try? JSONDecoder().decode(SessionLog.self, from: $0.payload)
+        }
     }
 
     public func deleteAll() throws {

@@ -142,6 +142,31 @@ struct LoadingTests {
         #expect(load(loading([set(.weight(20))]), exercise: rehab).load == .weight(16))
     }
 
+    @Test func aSessionWithoutWeightsKeepsTheEarlierAddedKg() {
+        let item = rx("hang", .edge(mm: 20, kg: 10), dose: .time(.seconds(10)))
+        let done = { (day: Double, kg: Double, variant: LoadKind?) in
+            var set = SetLog(
+                exerciseID: "hang", load: .edge(mm: 20, kg: kg), dose: item.dose, rpe: RPE(8),
+                target: item.dose, planned: Planned(dose: item.dose, load: item.load))
+            set.variant = variant
+            return SessionLog(
+                id: UUID(), sessionID: UUID(), date: Date(timeIntervalSinceReferenceDate: day), sets: [set])
+        }
+        let bare = Location(id: UUID(), name: "Home", equipment: ["hangboard"])
+        let last = Loading.last(in: [done(3, 0, .edge), done(2, 14, .weightedEdge), done(1, 12, .weightedEdge)]) { _ in
+            true
+        }
+        #expect(last["hang"]?.others.count == 1)
+        #expect(load(Loading(last: last), item, exercise: hang).load == .edge(mm: 20, kg: 14))
+        #expect(load(Loading(last: last), item, exercise: hang, at: bare).load == .edge(mm: 20, kg: 0))
+        let kinds: [(Load, Set<LoadKind>)] = [
+            (.bodyweight, [.bodyweight]), (.addedKg(1), [.addedKg]), (.weight(1), [.weight]),
+            (.edge(mm: 20, kg: 0), [.edge, .weightedEdge]), (.band, [.band]), (.edgeLift(mm: 20, kg: 1), [.edgeLift]),
+        ]
+        for (load, kind) in kinds { #expect(Loading.Last(sets: [set(load)], mayIncrease: true).kinds == kind) }
+        #expect(Loading.Last(sets: [], mayIncrease: true).kinds.isEmpty)
+    }
+
     @Test func anotherKindOfLoadStartsFromTheProgram() {
         #expect(load(loading([set(.band)])).load == .weight(16))
         #expect(Loading.same(.band, .band) && !Loading.same(.band, .bodyweight))

@@ -113,7 +113,15 @@ public final class FeedbackFlow: Identifiable {
         stage = .copy(PlanAdvice.prompt(feedback: text, context: context(shared)))
     }
 
-    public func copied() { stage = .paste }
+    public func copied() async {
+        stage = .paste
+        await usage.record(.replyReady)
+    }
+
+    func include(health: Bool) {
+        includeHealth = health
+        Task { [usage] in await usage.record(.healthIncluded) }
+    }
 
     public func paste(_ strings: [String]) {
         do {

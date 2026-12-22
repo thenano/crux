@@ -27,7 +27,7 @@ public enum RedFlag: String, CaseIterable, Codable, Sendable {
     public static let shared: [RedFlag] = [.popHeard, .numbness, .swelling, .deformity, .nightPain, .cannotBear]
 }
 
-/// Something that limits training: the safety filter, region caps and rehab act on it while it's active. A chronic
+/// Something that limits training: the safety filter and rehab act on it while it's active. A chronic
 /// condition (OA, back pain) is served by a care goal and limits nothing until it flares up.
 public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public let id: UUID

@@ -82,11 +82,18 @@ public struct AnthropicClient: Sendable {
         throw AIError.tooManyPauses
     }
 
-    /// One short answer with no tools: the reply's text.
-    public func reply(system: String, prompt: String, maxTokens: Int = 2_000) async throws -> String {
+    /// One short answer with no tools: the reply's text. `stable` stays the same between calls, so it's cached.
+    public func reply(system: String, stable: String, prompt: String, maxTokens: Int = 2_000) async throws -> String {
         let response = try await send(
             .object([
-                "model": .string(model), "max_tokens": .number(Double(maxTokens)), "system": .string(system),
+                "model": .string(model), "max_tokens": .number(Double(maxTokens)),
+                "system": .array([
+                    .object(["type": .string("text"), "text": .string(system)]),
+                    .object([
+                        "type": .string("text"), "text": .string(stable),
+                        "cache_control": .object(["type": .string("ephemeral")]),
+                    ]),
+                ]),
                 "messages": .array([.object(["role": .string("user"), "content": .string(prompt)])]),
             ]))
         onUsage(Self.usage(response, fallbackModel: model))

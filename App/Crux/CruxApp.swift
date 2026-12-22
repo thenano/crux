@@ -61,6 +61,7 @@ struct CruxApp: App {
                         }
                     }
                     .tint(Palette.accent)
+                    .safeAreaInset(edge: .top) { if today.unsaved { SaveFailed() } }
                 } else if app.unreadable, let settings = app.settings {
                     VStack(spacing: Space.l) {
                         Text("Your saved plan couldn't be read.").font(.title2.bold()).foregroundStyle(Palette.text)
@@ -83,14 +84,12 @@ struct CruxApp: App {
                         Task { await app.workoutEnded(runner) }
                     }
                     .onChange(of: runner.closed) { app.runner = nil }
-                    .overlay(alignment: .topTrailing) {
-                        Button("Close", systemImage: "xmark") { Task { await app.closeWorkout() } }
-                            .labelStyle(.iconOnly).font(.title3).foregroundStyle(Palette.muted).padding(Space.l)
-                            .frame(minWidth: Target.standard, minHeight: Target.standard)
-                    }
             }
             .fullScreenCover(item: $app.editing, onDismiss: app.researchNext) { model in
-                OnboardingView(model: model, done: finish) { app.editing = nil }
+                OnboardingView(model: model, done: finish) {
+                    model.cancelled()
+                    app.editing = nil
+                }
             }
             .sheet(item: $app.feedback) { FeedbackView(flow: $0) { app.feedback = nil } }
             .sheet(isPresented: $app.calendarOpen) {
@@ -99,7 +98,13 @@ struct CruxApp: App {
                 }
             }
             .fullScreenCover(item: $app.research) { ResearchView(flow: $0, done: app.closeResearch) }
-            .onChange(of: phase) { if phase == .active { app.returned() } }
+            .onChange(of: phase) {
+                switch phase {
+                case .active: app.returned()
+                case .background: app.left()
+                default: break
+                }
+            }
             .preferredColorScheme(.dark)
         }
     }

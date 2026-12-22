@@ -68,9 +68,21 @@ struct Eyebrow: View {
 }
 
 /// An icon-only button whose whole target takes taps; `title` is for VoiceOver.
-@MainActor func iconButton(_ title: String, _ icon: String, run: @escaping () -> Void) -> some View {
+@MainActor func iconButton(
+    _ title: String, _ icon: String, size: CGFloat = Target.standard, run: @escaping () -> Void
+) -> some View {
     Button(action: run) {
-        Label(title, systemImage: icon).labelStyle(.iconOnly).target().contentShape(Rectangle())
+        Label(title, systemImage: icon).labelStyle(.iconOnly).frame(minWidth: size, minHeight: size).contentShape(
+            Rectangle())
+    }
+}
+
+/// Shown until a save works again.
+public struct SaveFailed: View {
+    public init() {}
+
+    public var body: some View {
+        Label("Couldn't save. Try again.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Palette.alert)
     }
 }
 

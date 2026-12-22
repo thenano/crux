@@ -1,7 +1,7 @@
 import Foundation
 
 /// Post-session "amount" answers → a set more or less on every exercise outside rehab. One answer is noise; two in a
-/// row since the last answered suggestion is a trend. Steps of one set, within ±`limit`; region caps still apply.
+/// row since the last answered suggestion is a trend. Steps of one set, within ±`limit`.
 public struct VolumeRule: Sendable {
     public static let limit = 2
 

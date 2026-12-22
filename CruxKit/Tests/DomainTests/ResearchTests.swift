@@ -276,25 +276,6 @@ struct FakeVerifier: SourceVerifier {
 }
 
 struct ResearchRequestTests {
-    @Test func deidentifiedRequestSendsHealthOnlyWhenOptedIn() {
-        let profile = Profile(
-            ageBand: .over40, experience: .advanced, days: [], minutesPerSession: 60, locations: [],
-            weightKg: 70
-        )
-        var old = Condition(id: Fixture.id, region: .legs, side: .left, pain: Pain(2))
-        old.phase = .healed
-        let conditions = [Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4)), old]
-        let shared = ResearchRequest.deidentified(
-            goal: "g", profile: profile, conditions: conditions, equipment: ["band"], shareHealth: true
-        )
-        #expect(shared.conditions.map(\.region) == [.elbows] && shared.ageBand == .over40)
-        #expect(shared.experience == .advanced && shared.equipment == ["band"])
-        let withheld = ResearchRequest.deidentified(
-            goal: "g", profile: profile, conditions: conditions, equipment: [], shareHealth: false
-        )
-        #expect(withheld.conditions.isEmpty)
-    }
-
     @Test func requestKeepsOnlyConditionSummary() throws {
         let condition = Condition(id: Fixture.id, region: .elbows, side: .right, pain: Pain(4))
         let request = ResearchRequest(

@@ -40,15 +40,13 @@ struct Placement {
         var kept: [Prescription] = []
         var missing: [Prescription] = []
         for item in items {
-            let option = ([item.exerciseID] + item.alternatives).first {
-                library[$0]?.variant(with: available) != nil
-            }
+            let option = options(item).first { library[$0]?.variant(with: available) != nil }
             guard let option else {
                 missing.append(item)
                 continue
             }
             var swapped = item
-            swapped.exerciseID = option
+            swapped.run(as: option)
             kept.append(swapped)
         }
         return (kept, missing)
@@ -58,8 +56,13 @@ struct Placement {
     func portable(_ items: [Prescription], on day: Weekday) -> Bool {
         guard let available = places[day] else { return true }
         return items.allSatisfy { item in
-            ([item.exerciseID] + item.alternatives).contains { library[$0]?.variant(with: available) != nil }
+            options(item).contains { library[$0]?.variant(with: available) != nil }
         }
+    }
+
+    /// What `item` can run as at its dose: itself, or an alternative done the same way (reps or timed).
+    func options(_ item: Prescription) -> [Exercise.ID] {
+        [item.exerciseID] + item.alternatives.filter { library[$0]?.mode == item.dose.mode }
     }
 
     /// `items` on `day`, noting what its place can't run as `program`'s.

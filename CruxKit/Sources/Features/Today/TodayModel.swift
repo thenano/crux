@@ -65,6 +65,8 @@ public final class TodayModel {
     let programs: [Program]
     /// Session ids come from their place in the plan, so logs survive rebuilds.
     var plan: Plan
+    /// The week it was built in: rehab holds its phase, so a new week builds it again.
+    var builtWeek: Int?
     var library: [Exercise.ID: Exercise]
     /// Each exercise's latest logged sets, for its next load.
     var last: [Exercise.ID: Loading.Last] = [:]
@@ -87,7 +89,8 @@ public final class TodayModel {
         self.usage = usage
         self.now = now
         self.calendar = calendar
-        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, calendar: calendar).parts
+        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, now: now(), calendar: calendar).parts
+        builtWeek = plan.position(at: now(), calendar: calendar)?.index
     }
 
     /// Keeps the change for the rest of the plan and rebuilds it.
@@ -118,9 +121,14 @@ public final class TodayModel {
     /// When she last logged or moved a period: it stays on screen that day, however far back it was moved.
     var periodTouched: Date?
 
-    /// The plan again after a change it depends on.
+    /// The plan again after a change it depends on; deloads up to this week stay where they were.
     func reschedule() {
-        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, calendar: calendar).parts
+        let week = plan.position(at: now(), calendar: calendar)?.index
+        if let week, plan.start == setup.start {
+            setup.lived = plan.blocks.flatMap { b in b.weeks.map { _ in b.deload } }.prefix(week + 1).map(\.self)
+        }
+        builtWeek = week
+        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, now: now(), calendar: calendar).parts
     }
 
     /// One user change: edit the setup, rebuild the plan unless it can't change, count the control, save (which
@@ -163,8 +171,9 @@ public final class TodayModel {
     }
 
     public func refresh() async {
+        if plan.position(at: now(), calendar: calendar)?.index != builtWeek { reschedule() }
         let all = (try? await logs.logs()) ?? []
-        logged = all.reduce(into: [:]) { $0[$1.sessionID] = $1 }
+        logged = all.filter { $0.unfinished != true }.reduce(into: [:]) { $0[$1.sessionID] = $1 }
         flareUps = setup.flareUps(in: all, exercises: library)
         newPains = setup.newPains(in: all, exercises: library)
         weakStretch = setup.profile.cycle?.pattern(.weak, in: all, calendar: calendar)
@@ -185,7 +194,7 @@ public final class TodayModel {
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
         spikes = []
         if volume == nil, setup.sets > -VolumeRule.limit, let at = plan.position(at: now(), calendar: calendar) {
-            let start = calendar.adding(days: at.index * 7, to: calendar.startOfDay(for: plan.start))
+            let start = calendar.adding(days: at.index * 7, to: Plan.firstDay(plan.start, calendar: calendar))
             if setup.volumeAsked < start {
                 spikes = RegionLoad().spikes(
                     plan.weeks[at.index], logs: all, library: library, start: start, calendar: calendar)
@@ -222,8 +231,11 @@ public final class TodayModel {
         return TodayPlan(logged: log, names: library.mapValues(\.name), kinds: library.mapValues(Self.kind))
     }
 
+    /// The last change couldn't be saved: it holds only until Crux closes.
+    public private(set) var unsaved = false
+
     func save() async {
-        try? await store.save(setup)
+        unsaved = (try? await store.save(setup)) == nil
         await refresh()
     }
 
@@ -254,7 +266,8 @@ public final class TodayModel {
         session.items = readiness?.adjust(session.items, library: library) ?? session.items
         if let crag = setup.location(for: session), crag.isCrag {
             let items = CragDay.warmUp(
-                session.items, equipment: crag.available, fingers: setup.profile.fingerGate == nil)
+                session.items, equipment: crag.available,
+                fingers: setup.profile.fingerGate == nil && !setup.injuredRegions(in: programs).contains(.fingers))
             guard var warm = built(session, items: items) else { return nil }
             warm.plan.climbOutside(cragFocus(for: session))
             return warm

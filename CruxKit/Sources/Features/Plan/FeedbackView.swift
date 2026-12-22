@@ -40,7 +40,8 @@ public struct FeedbackView: View {
                 .lineLimit(3...8).padding(Space.m).foregroundStyle(Palette.text)
                 .surface()
             if flow.health {
-                Toggle("Include pain exercises", isOn: $flow.includeHealth).tint(Palette.accent)
+                Toggle("Include pain exercises", isOn: Binding(get: { flow.includeHealth }, set: flow.include(health:)))
+                    .tint(Palette.accent)
                     .foregroundStyle(Palette.text).frame(minHeight: Target.standard)
             }
             note(Self.sees(flow.health && flow.includeHealth, here: flow.readsHere)).font(.footnote)
@@ -52,7 +53,7 @@ public struct FeedbackView: View {
         case .copy(let prompt):
             note("Send this to the Claude app, then copy its whole reply.")
             ClaudeApp.send(prompt)
-            secondaryButton("I have the reply", run: flow.copied)
+            secondaryButton("I have the reply", run: run(flow.copied))
         case .paste:
             note("Paste Claude's reply.")
             ClaudeApp.paste(flow.paste)

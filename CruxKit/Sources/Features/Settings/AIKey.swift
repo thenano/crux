@@ -20,6 +20,13 @@ public final class AIKey {
         saved = ((try? keys.load()) ?? nil) != nil
     }
 
+    /// Everything on the phone was erased, the key too.
+    func erased() {
+        saved = false
+        draft = ""
+        problem = nil
+    }
+
     public var canSave: Bool { !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     /// Anthropic keys start "sk-ant-"; anything else is refused before it's stored.

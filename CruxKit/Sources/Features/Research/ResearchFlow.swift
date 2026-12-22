@@ -102,7 +102,8 @@ public final class ResearchFlow: Identifiable {
         stepAt = startedAt
         expired = false
         let job = background?.begin(
-            title: "Researching \(goal.text)", status: { self.status }, expired: { self.expire() })
+            title: health ? "Researching your goal" : "Researching \(goal.text)", status: { self.status },
+            expired: { self.expire() })
         let (steps, report) = AsyncStream.makeStream(of: ResearchStep.self)
         let watching = Task { for await step in steps { reached(step) } }
         let run = Task { try await direct.research(request) { report.yield($0) } }
@@ -187,7 +188,8 @@ public final class ResearchFlow: Identifiable {
     }
 
     /// The prompt is on its way to the Claude app; next comes its reply.
-    public func copied() {
+    public func copied() async {
+        await usage.record(.replyReady)
         stage = waiting == nil ? .pasteResearch : .pasteReview
     }
 
@@ -228,8 +230,12 @@ public final class ResearchFlow: Identifiable {
     public func discard() async {
         if case .approve = stage { await usage.record(.researchDiscarded) }
         waiting = nil
+        consented = false
         stage = .choose
     }
+
+    /// The goal is gone (deleted, or taken off the plan): stop asking Claude about it.
+    func cancel() { running?.cancel() }
 
     /// The result, minus anything unsafe alongside the user's rehab.
     func spared(_ program: Program) -> Stage {

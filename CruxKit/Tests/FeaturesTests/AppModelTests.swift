@@ -1,5 +1,6 @@
 import Domain
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import Features
@@ -91,7 +92,9 @@ struct AppModelTests {
         await app.load()
         await setups.breakSaves()
         await app.finish(setup())
-        #expect(app.today == nil)
+        #expect(app.today == nil && app.onboarding.unsaved)
+        let page = OnboardingView(model: app.onboarding, done: { _ in })
+        #expect(ImageRenderer(content: page.frame(width: 390, height: 844)).cgImage != nil)
     }
 
     @Test func anUnreadableSetupIsNeverOverwritten() async throws {
@@ -106,8 +109,14 @@ struct AppModelTests {
         let app = app()
         await app.load()
         #expect(app.today != nil)
+        app.open(Goal(id: UUID(), text: "surf", role: .secondary))
+        #expect(app.flows.count == 1)
+        app.aiKey.draft = "sk-ant-api03-abcdefghijklmnop"
+        await app.aiKey.save()
+        await wait { await notifier.pending.isEmpty }
         await app.settings?.deleteAll()
-        #expect(app.today == nil && app.loaded && !app.unreadable)
+        #expect(app.today == nil && app.loaded && !app.unreadable && !app.aiKey.saved && app.keeper.slots.isEmpty)
+        #expect(await notifier.pending.isEmpty)
     }
 
     @Test func editingThenSavingResearchesATypedGoalOnceThePagesClose() async throws {
@@ -179,6 +188,16 @@ struct AppModelTests {
         #expect(app.research == nil)
     }
 
+    @Test func droppingAGoalStopsItsResearch() async throws {
+        let app = app(researcher: Gate(program: ResearchFlowTests().program))
+        try await setups.save(setup(typed: true))
+        await app.load()
+        app.open(app.today!.setup.goals[1])
+        #expect(app.flows.count == 1)
+        await app.finish(setup())
+        #expect(app.flows.isEmpty)
+    }
+
     @Test func anApprovedProgramJoinsThePlan() async throws {
         let researched = FakePrograms()
         let app = app(researched: researched)
@@ -195,8 +214,11 @@ struct AppModelTests {
         #expect(await app.adopt(typed, shoulder))
         #expect(app.researched == [shoulder] && app.today?.setup.goals[1].programID == shoulder.id)
         #expect(await researched.stored == [shoulder])
+        #expect(await !app.adopt(Goal(id: UUID(), text: "gone", role: .secondary), shoulder))
         await setups.breakSaves()
         #expect(await !app.adopt(typed, shoulder))
+        await app.today?.save()
+        #expect(app.today?.unsaved == true)
     }
 
     @Test func feedbackAndWorkoutsRunFromToday() async throws {
@@ -212,9 +234,10 @@ struct AppModelTests {
         app.start(today)
         let runner = try #require(app.runner)
         #expect(runner.howTo == today.howTo && today.howTo.values.contains { !$0.isEmpty })
+        app.left()
+        #expect(runner.away)
+        app.returned()
+        #expect(!runner.away)
         await app.workoutEnded(runner)
-        await app.closeWorkout()
-        #expect(app.runner == nil)
-        #expect(await usage.events.contains(.workoutClosed))
     }
 }

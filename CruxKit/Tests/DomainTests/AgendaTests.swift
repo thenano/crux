@@ -113,6 +113,31 @@ struct AgendaTests {
         #expect(agenda.window(from: at(0, 12)) == DateInterval(start: at(0, 0), end: at(14, 0)))
     }
 
+    @Test func anAllDayEntryIsNotRewrittenForReadingBackAtMidnight() {
+        let id = UUID()
+        let want = Slot(id: id, start: at(5, 18), end: at(5, 18), allDay: true, place: "Crag")
+        let back = Slot(id: id, start: at(5, 0), end: at(6, 0), allDay: true, place: "Crag")
+        #expect(Agenda.changes([want], have: [back]).save.isEmpty)
+        let moved = Slot(id: id, start: at(5, 0), end: at(6, 0), allDay: true, place: "Fontainebleau")
+        #expect(Agenda.changes([want], have: [moved]).save == [want])
+    }
+
+    @Test func aPlanKeepsItsDaysInAnotherTimeZone() {
+        let p = plan()
+        var west = calendar
+        west.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        var east = calendar
+        east.timeZone = TimeZone(identifier: "Pacific/Auckland")!
+        for zone in [west, east] {
+            let monday = p.date(week: 1, day: .monday, calendar: zone)
+            #expect(Weekday(monday, calendar: zone) == .monday)
+            #expect(zone.component(.day, from: monday) == 12)
+            #expect(p.position(at: monday, calendar: zone)?.index == 1)
+        }
+        let midweek = Plan.firstDay(at(2, 9), calendar: calendar)
+        #expect(midweek == at(2, 0))
+    }
+
     @Test func alertsDecodeFromOlderSetups() throws {
         var s = setup()
         s.alerts.calendar = true

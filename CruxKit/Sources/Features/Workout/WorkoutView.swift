@@ -23,6 +23,13 @@ public struct WorkoutView: View {
         .task(runner.run)
         .sensoryFeedback(.impact(weight: .heavy), trigger: runner.cueKey)
         .sheet(item: Bindable(runner).shownHowTo, content: sheet)
+        .confirmationDialog(
+            "End the workout here?", isPresented: Bindable(runner).askingToEnd, titleVisibility: .visible
+        ) {
+            Button("End workout", action: runner.end)
+        } message: {
+            Text("The sets you've done are saved.")
+        }
     }
 
     /// Opens the exercise's cues and video when it has any; optional, so it never asks for a tap mid-set.
@@ -50,10 +57,24 @@ public struct WorkoutView: View {
 
     func content(_ screen: WorkoutScreen) -> some View {
         VStack(spacing: Space.l) {
-            Eyebrow(text: screen.eyebrow, tint: Self.tint(screen))
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                Eyebrow(text: screen.eyebrow, tint: Self.tint(screen))
+                Spacer()
+                iconButton("Close", "xmark", size: Target.workout, run: runner.close).foregroundStyle(Palette.muted)
+            }
+            GeometryReader { space in
+                ScrollView { steps(screen).frame(minHeight: space.size.height) }
+                    .scrollBounceBehavior(.basedOnSize).scrollIndicators(.hidden)
+            }
+            Controls(primary: screen.primary, finished: screen.phase == .finished, runner: runner)
+        }
+    }
+
+    /// Everything between the header and the controls; scrolls when large text needs it.
+    func steps(_ screen: WorkoutScreen) -> some View {
+        VStack(spacing: Space.l) {
             title(screen)
-            Spacer(minLength: Space.l)
+            Spacer(minLength: 0)
             Dial(screen: screen, tint: Self.tint(screen))
             if screen.side != .both {
                 Text(WorkoutRunner.side(screen.side))
@@ -61,9 +82,9 @@ public struct WorkoutView: View {
                     .padding(.horizontal, Space.l).padding(.vertical, Space.s)
                     .background(Palette.surface2, in: Capsule())
             }
-            Spacer(minLength: Space.l)
+            Spacer(minLength: 0)
             if let rating = screen.rating {
-                RatingView(rating: rating, askingPain: runner.askingPain, runner: runner)
+                RatingView(rating: rating, names: screen.ratings, askingPain: runner.askingPain, runner: runner)
             }
             if let next = screen.next {
                 Card(label: next.label, value: next.name)
@@ -71,7 +92,6 @@ public struct WorkoutView: View {
             if let bar = screen.recovery {
                 RecoveryView(bar: bar)
             }
-            Controls(primary: screen.primary, finished: screen.phase == .finished, runner: runner)
         }
     }
 
@@ -92,29 +112,38 @@ struct Dial: View {
                 Eyebrow(text: screen.label, tint: tint)
                 Text(screen.big).font(.system(size: 64, weight: .bold).monospacedDigit())
                     .foregroundStyle(Palette.text).contentTransition(.numericText())
+                    .lineLimit(1).minimumScaleFactor(0.5)
                 Text(screen.detail).font(.subheadline).foregroundStyle(Palette.muted)
             }
         }
-        .frame(width: 260, height: 260)
+        .frame(minWidth: 180, maxWidth: 260, minHeight: 180, maxHeight: 260).aspectRatio(1, contentMode: .fit)
         .accessibilityElement(children: .combine)
     }
 }
 
-/// Effort (or pain) for the set whose rest is running: one tap, prefilled with what was picked.
+/// Effort (or pain) for a set just done: one tap, prefilled with what was picked. When the rest held more than one
+/// exercise, chips switch between them.
 struct RatingView: View {
     let rating: SetRating
+    var names: [String] = []
     let askingPain: Bool
     let runner: WorkoutRunner
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
+            if !names.isEmpty {
+                ChoiceRow(
+                    options: names.enumerated().map { ($0.offset, $0.element) },
+                    selected: names.firstIndex(of: rating.name), tint: Palette.text, columns: names.count,
+                    height: Target.workout, select: runner.pick(rating:))
+            }
             HStack {
                 Text(askingPain ? "Pain in set \(rating.set)" : "Set \(rating.set) effort")
                     .font(.caption.weight(.semibold)).foregroundStyle(askingPain ? Palette.alert : Palette.muted)
                 Spacer()
                 Button(action: runner.togglePain) {
                     Image(systemName: askingPain ? "xmark" : "exclamationmark.triangle.fill")
-                        .frame(width: Target.standard, height: Target.standard)
+                        .frame(width: Target.workout, height: Target.workout)
                         .foregroundStyle(Palette.alert)
                         .background(Palette.alert.opacity(0.14), in: Circle())
                 }
@@ -124,12 +153,12 @@ struct RatingView: View {
             if askingPain {
                 ChoiceRow(
                     options: ChoiceRow.numbers(1...10), selected: rating.pain?.value, tint: Palette.alert, columns: 5,
-                    select: runner.reportPain(level:))
+                    height: Target.workout, select: runner.reportPain(level:))
             } else {
                 ChoiceRow(
                     options: ChoiceRow.numbers(5...10), selected: rating.rpe.map { Int($0.value) },
                     tint: Palette.accent,
-                    columns: 6, select: runner.rate(level:))
+                    columns: 6, height: Target.workout, select: runner.rate(level:))
             }
             if let load = rating.load {
                 Adjuster(
@@ -229,7 +258,7 @@ struct ControlButton: View {
     }
 }
 
-/// After the last step (design 12): how it felt and how much, then save. One primary action.
+/// After the last step (design 12): the last set's effort, how it felt and how much, then save. One primary action.
 struct PostSessionView: View {
     let runner: WorkoutRunner
     let session: SessionLog
@@ -240,23 +269,29 @@ struct PostSessionView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
+            ScrollView { answers }.scrollBounceBehavior(.basedOnSize)
+            if runner.unsaved { SaveFailed() }
+            Button("Save", action: runner.save).buttonStyle(.large(enabled: true))
+        }
+    }
+
+    var answers: some View {
+        VStack(alignment: .leading, spacing: Space.l) {
             Eyebrow(text: "Done · \(summary.minutes) min")
             Text("Nice work. \(summary.sets) sets.").font(.title.bold()).foregroundStyle(Palette.text)
+            if let rating = runner.rating {
+                RatingView(
+                    rating: rating, names: runner.ratingNames, askingPain: runner.askingPain, runner: runner)
+            }
             Text("How was it?").font(.headline).foregroundStyle(Palette.muted)
             ChoiceRow(
                 options: Self.feelings.enumerated().map { ($0.offset + 1, $0.element) }, selected: session.enjoyment,
-                tint: Palette.accent, columns: 5, select: runner.feel)
+                tint: Palette.accent, columns: 5, height: Target.workout, select: runner.feel)
             Text("Amount").font(.headline).foregroundStyle(Palette.muted)
             ChoiceRow(
                 options: Self.amounts.enumerated().map { ($0.offset, $0.element) },
                 selected: session.volume.flatMap { VolumeFeel.allCases.firstIndex(of: $0) }, tint: Palette.accent,
-                columns: 3, select: runner.amount(index:))
-            Spacer(minLength: 0)
-            Button(action: runner.save) {
-                Text("Save").font(.headline).frame(maxWidth: .infinity, minHeight: Target.workout)
-                    .foregroundStyle(Palette.bg).background(Palette.accent, in: Capsule())
-            }
-            .buttonStyle(.plain)
+                columns: 3, height: Target.workout, select: runner.amount(index:))
         }
     }
 }

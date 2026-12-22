@@ -6,7 +6,10 @@ import Testing
 
 actor FakeLogs: SessionLogRepository {
     var saved: [SessionLog] = []
-    func save(_ log: SessionLog) { saved.append(log) }
+    /// Replaces a log already saved, as the real store does.
+    func save(_ log: SessionLog) {
+        if let k = saved.firstIndex(where: { $0.id == log.id }) { saved[k] = log } else { saved.append(log) }
+    }
     func logs() -> [SessionLog] { saved }
     func deleteAll() { saved = [] }
 }

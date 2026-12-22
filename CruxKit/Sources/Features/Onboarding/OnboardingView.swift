@@ -31,6 +31,7 @@ public struct OnboardingView: View {
             Text(Self.title(model.page)).font(.title.bold()).foregroundStyle(Palette.text)
             ScrollView { page.frame(maxWidth: .infinity, alignment: .leading) }.scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
+            if model.unsaved { SaveFailed() }
             Button(model.isLast ? (model.isEditing ? "Save" : "Finish") : "Next", action: primary)
                 .buttonStyle(.large(enabled: model.canAdvance))
                 .disabled(!model.canAdvance)

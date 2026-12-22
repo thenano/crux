@@ -37,6 +37,8 @@ public struct Setup: Hashable, Codable, Sendable {
     public var sessionStarts: [Session.ID: Int]
     /// Which reminders and calendar the user keeps.
     public var alerts: Alerts
+    /// Whether each plan week up to now was a deload (see `Planner.lived`).
+    public var lived: [Bool] = []
 
     public init(
         profile: Profile, goals: [Goal], locationID: Location.ID?, start: Date, swaps: [Exercise.ID: Exercise.ID] = [:],
@@ -65,7 +67,7 @@ public struct Setup: Hashable, Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case profile, goals, locationID, start, swaps, removed, order, fits, peak, places, sessionPlaces, conditions,
-            painChecked, sets, volumeAsked, readiness, sessionStarts, alerts, dayEdits
+            painChecked, sets, volumeAsked, readiness, sessionStarts, alerts, dayEdits, lived
     }
 
     /// Setups saved before swaps and removals existed decode with none.
@@ -90,6 +92,7 @@ public struct Setup: Hashable, Codable, Sendable {
         sessionStarts = try c.decode([Session.ID: Int].self, forKey: .sessionStarts, default: [:])
         alerts = try c.decode(Alerts.self, forKey: .alerts, default: Alerts())
         dayEdits = try c.decode([DayEdit].self, forKey: .dayEdits, default: [])
+        lived = try c.decode([Bool].self, forKey: .lived, default: [])
     }
 
     /// Plan length bounds, in weeks.
@@ -117,10 +120,10 @@ public struct Setup: Hashable, Codable, Sendable {
         profile.locations.first { $0.id == places[day] } ?? location
     }
 
-    /// Training days whose place is a crag: they warm up, then climb outside.
     /// `session` runs at the crag: its own warm-up, then climbing outside.
     public func atCrag(_ session: Session) -> Bool { location(for: session)?.isCrag == true }
 
+    /// Training days whose place is a crag: they warm up, then climb outside.
     public var cragDays: Set<Weekday> { profile.days.filter { location(on: $0)?.isCrag == true } }
 
     /// Weekends at the crag: adds a Crag place if there's none and puts Saturday and Sunday there.
@@ -153,12 +156,12 @@ public struct Setup: Hashable, Codable, Sendable {
     /// Everything the user has at any place they train, household items included.
     public var equipment: Set<Equipment> { Set(profile.locations.flatMap(\.available)).union(Equipment.everyday) }
 
-    /// What a researcher is told about a typed goal: no conditions (health sharing isn't opted into), and the
+    /// What a researcher is told about a typed goal: never conditions, and the
     /// equipment of every place the user trains.
     public func researchRequest(for goal: Goal) -> ResearchRequest {
-        .deidentified(
-            goal: goal.text, profile: profile, conditions: [],
-            equipment: Set(profile.locations.flatMap(\.equipment)), shareHealth: false)
+        ResearchRequest(
+            goal: goal.text, experience: profile.experience, ageBand: profile.ageBand,
+            equipment: Set(profile.locations.flatMap(\.equipment)))
     }
 
     /// A pain goal (rehab or care): its text is health data, so it leaves only with the user's consent and never

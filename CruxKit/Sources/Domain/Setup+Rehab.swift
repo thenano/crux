@@ -5,10 +5,10 @@ extension Setup {
     /// How long after a session its region is asked about: the pain model's "settled by next morning".
     static let settleHours = 12.0
 
-    /// Regions with pain past the OK line (> 3/10) logged since last checked, where no condition is: each asks to
+    /// Regions with pain past the OK line (> 3/10) logged since last checked, where no unhealed condition is: each asks to
     /// go through triage. Quiet chronic conditions ask about a flare-up instead.
     public func newPains(in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [Region] {
-        let covered = Set(conditions.map(\.region))
+        let covered = Set(conditions.filter { $0.phase < .healed }.map(\.region))
         let regions = logs.flatMap { log in
             log.sets.filter { $0.pain.map { !$0.isAcceptable } ?? false }.flatMap { set in
                 (exercises[set.exerciseID]?.regions ?? []).filter { log.date > painChecked[$0] ?? .distantPast }
@@ -82,6 +82,21 @@ extension Setup {
         conditions[k].phase = advice == .advance ? phase.next : phase.previous
         conditions[k].phaseSince = now
         conditions[k].followUps = []
+        // Healed: the injury limits nothing any more; its Program's last phase stays on as care.
+        guard conditions[k].phase == .healed, let g = goals.firstIndex(where: { $0.id == conditions[k].goalID })
+        else { return }
+        goals[g].role = .maintenance
+    }
+
+    /// Where `goal`'s injury stands in the plan: an injury in rehab or healed, or a chronic one flaring up. Quiet
+    /// chronic care and goals without a condition follow the calendar.
+    func stage(of goal: Goal, now: Date, calendar: Calendar) -> RehabStage? {
+        guard let condition = conditions.first(where: { $0.goalID == goal.id }), !condition.isDormant else {
+            return nil
+        }
+        let first = Plan.firstDay(start, calendar: calendar)
+        let week = { (date: Date) in max(0, calendar.days(from: first, to: max(first, date))) / 7 }
+        return RehabStage(phase: condition.phase, since: week(condition.phaseStart), now: week(now))
     }
 
     /// Quiet chronic conditions with pain logged on their region since last asked: is it flaring up?

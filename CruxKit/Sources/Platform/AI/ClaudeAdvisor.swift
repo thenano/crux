@@ -22,7 +22,7 @@ public struct ClaudeAdvisor: PlanAdvisor {
     public func advise(_ feedback: String, context: PlanContext) async throws -> PlanAdvice {
         let reply = try await client.reply(
             system: "You turn a climber's feedback into edits for their training plan. Reply with JSON only.",
-            prompt: PlanAdvice.prompt(feedback: feedback, context: context))
+            stable: PlanAdvice.brief(context), prompt: PlanAdvice.words(feedback))
         return try PlanAdvice.decode(reply, context: context)
     }
 }

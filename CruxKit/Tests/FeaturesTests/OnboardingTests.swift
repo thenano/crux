@@ -367,6 +367,39 @@ struct OnboardingTests {
         #expect(await usage.events.last == .planEdited)
     }
 
+    @Test func editingKeepsWhatThePagesDontAsk() {
+        var before = saved()
+        before.alerts.sessions = false
+        before.sets = -1
+        before.dayEdits = [DayEdit(slot: "hang", days: [.monday])]
+        before.lived = [false, true]
+        let same = editing(before).finish(now: Date(timeIntervalSinceReferenceDate: 0))
+        #expect(!same.alerts.sessions && same.sets == -1 && same.dayEdits == before.dayEdits && same.lived.count == 2)
+        let o = editing(before)
+        o.goalText = "surf pop-up"
+        let restarted = o.finish(now: Date(timeIntervalSinceReferenceDate: 0))
+        #expect(!restarted.alerts.sessions && restarted.sets == -1)
+        #expect(restarted.dayEdits.isEmpty && restarted.lived.isEmpty)
+    }
+
+    @Test func hurtingAHealedPartAgainStartsItsRehabOver() async throws {
+        let first = onboarding()
+        addElbow(first, .limits)
+        first.goalText = "x"
+        var setup = first.finish(now: .now)
+        setup.conditions[0].phase = .healed
+        let o = editing(setup)
+        addElbow(o, .limits)
+        let now = Date.now
+        let again = o.finish(now: now)
+        #expect(again.conditions[0].phase == .acute && again.conditions[0].phaseSince == now)
+        o.pick(area: .elbow)
+        o.cancelTriage()
+        o.cancelled()
+        await o.pending?.value
+        #expect(await usage.events.suffix(2) == [.triageCancelled, .editCancelled])
+    }
+
     @Test func changedGoalsRestartThePlanFromThisMonday() {
         let before = saved()
         let o = editing(before)

@@ -34,7 +34,7 @@ public struct RegionLoad: Hashable, Sendable {
         guard days >= Self.minHistoryDays else { return [] }
         let weeks = (Double(days) / 7).rounded(.up)
         var logged: [Region: Double] = [:]
-        for set in window.flatMap(\.sets) where !set.skipped {
+        for set in window.flatMap(\.sets) where !set.skipped && set.side != .right {  // a right side is its left's set
             guard let exercise = library[set.exerciseID] else { continue }
             for region in exercise.regions { logged[region, default: 0] += Self.weight(exercise.demand) }
         }

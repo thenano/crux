@@ -36,7 +36,8 @@ extension TodayModel {
             dayPlaces: setup.profile.days.reduce(into: [:]) { names, day in
                 names[day] = setup.location(for: Session(id: UUID(), day: day, items: []))?.name
             },
-            block: week.flatMap { shown in plan.blocks.first { $0.weeks.contains(plan.weeks[shown.index]) }?.type },
+            block: week.flatMap { shown in plan.blocks.first { $0.weeks.contains(plan.weeks[shown.index]) }?.type }
+                .flatMap { $0 == .rehab && !health ? nil : $0 },
             sets: setup.sets, sessions: sessionLines(hiding: locked))
     }
 
@@ -55,12 +56,14 @@ extension TodayModel {
         }
     }
 
-    /// What a slot could swap to: its other options, only those this place can run, or the row would vanish with
-    /// no swap back.
+    /// What a slot could swap to: its other options, only those the user's injuries allow and this place can run, or
+    /// the row would vanish with no swap back.
     func options(for item: Prescription, at available: Set<Equipment>) -> [Exercise.ID] {
         var seen: Set<Exercise.ID> = [item.exerciseID]
-        return ([item.slot] + item.alternatives).filter {
-            seen.insert($0).inserted && library[$0]?.variant(with: available) != nil
+        let allowed = PlanBuilder.allows(setup, programs)
+        return ([item.slot] + item.alternatives).filter { id in
+            guard seen.insert(id).inserted, let exercise = library[id] else { return false }
+            return allowed.isSatisfied(by: exercise) && exercise.variant(with: available) != nil
         }
     }
 

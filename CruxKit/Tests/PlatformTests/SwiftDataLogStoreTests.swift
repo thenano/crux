@@ -1,5 +1,6 @@
 import Domain
 import Foundation
+import SwiftData
 import Testing
 
 @testable import Platform
@@ -30,6 +31,17 @@ struct SwiftDataLogStoreTests {
         edited.note = "felt strong"
         try await store.save(edited)
         #expect(try await store.logs() == [edited])
+    }
+
+    @Test func oneUnreadableSessionDoesNotHideTheRest() async throws {
+        let container = try ModelContainer(
+            for: Persistence.schema, configurations: Persistence.configurations(inMemory: true))
+        let store = SwiftDataLogStore(modelContainer: container)
+        try await store.save(log(1, day: 1))
+        let context = ModelContext(container)
+        context.insert(StoredSessionLog(id: UUID(), date: .now, payload: Data("{".utf8)))
+        try context.save()
+        #expect(try await store.logs() == [log(1, day: 1)])
     }
 
     @Test func deleteAllEmptiesTheStore() async throws {

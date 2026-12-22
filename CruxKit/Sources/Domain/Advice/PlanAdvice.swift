@@ -117,7 +117,7 @@ public struct PlanAdvice: Equatable, Sendable {
             let to: String?
             let minutes: Int?
             let days: [Int]?
-            let order: [SessionPart]?
+            let order: [String]?
             let equipment: String?
             let day: Int?
             let place: String?
@@ -125,7 +125,12 @@ public struct PlanAdvice: Equatable, Sendable {
             /// Scope of a remove or swap: ISO weekdays.
             let on: [Int]?
         }
-        let edits: [Edit]
+        /// One malformed edit counts as rejected; the others stand.
+        struct Lossy: Decodable {
+            let edit: Edit?
+            init(from decoder: any Decoder) throws { edit = try? Edit(from: decoder) }
+        }
+        let edits: [Lossy]
         let unsupported: [String]?
     }
 
@@ -138,7 +143,7 @@ public struct PlanAdvice: Equatable, Sendable {
         guard text.count <= maxCharacters else { throw .tooLong }
         guard let json = text.outermostJSONObject, let raw = try? JSONDecoder().decode(Raw.self, from: Data(json.utf8))
         else { throw .unreadable }
-        let parsed = raw.edits.prefix(maxEdits).map(edit)
+        let parsed = raw.edits.prefix(maxEdits).map { $0.edit.flatMap(edit) }
         let kept = context.gate(parsed.compactMap(\.self))
         // A small model can echo the prompt's "<…>" placeholder as a note.
         let notes = (raw.unsupported ?? []).filter { !($0.hasPrefix("<") && $0.hasSuffix(">")) }.prefix(maxNotes).map {
@@ -159,7 +164,7 @@ public struct PlanAdvice: Equatable, Sendable {
         case "swap": e.slot.flatMap { slot in e.to.map { .swap(slot: slot, to: $0) } }
         case "minutes": e.minutes.map(PlanEdit.minutes)
         case "days": e.days.map { Set($0.compactMap(Weekday.init(rawValue:))) }.map(PlanEdit.days)
-        case "order": e.order.map(PlanEdit.order)
+        case "order": e.order.map { .order($0.compactMap(SessionPart.init)) }
         case "lacks": e.equipment.map { .lacks(Equipment($0)) }
         case "place": e.day.flatMap(Weekday.init(rawValue:)).flatMap { day in e.place.map { .place(day, $0) } }
         case "sets": e.sets.map(PlanEdit.sets)
@@ -176,8 +181,16 @@ public struct PlanAdvice: Equatable, Sendable {
         self.unsupported = unsupported
     }
 
-    /// For the Claude app: the plan in brief, the user's words, and the only edits the app accepts.
+    /// The plan in brief and the only edits the app accepts, then the user's words.
     public static func prompt(feedback: String, context: PlanContext) -> String {
+        brief(context) + "\n\n" + words(feedback)
+    }
+
+    /// The user's words, last, so everything before them can be cached.
+    public static func words(_ feedback: String) -> String { "Athlete's feedback:\n\(feedback.prefix(maxFeedback))" }
+
+    /// The part of the prompt that stays the same for a plan.
+    public static func brief(_ context: PlanContext) -> String {
         let slots = context.slots.map { slot in
             "- \(slot.id): \(slot.name)\(slot.renamed)"
                 + (slot.alternatives.isEmpty
@@ -186,9 +199,6 @@ public struct PlanAdvice: Equatable, Sendable {
         let days = context.days.sorted().map { String($0.rawValue) }.joined(separator: ", ")
         return """
             You adjust a climbing training plan. The athlete says what's off; reply with edits the app can apply.
-
-            Athlete's feedback:
-            \(feedback.prefix(maxFeedback))
 
             This week\(context.block.map { " (a \($0.title) block)" } ?? ""):
             \(context.week.joined(separator: "\n"))

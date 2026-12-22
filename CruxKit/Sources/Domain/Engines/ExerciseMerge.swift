@@ -31,8 +31,12 @@ extension Planner {
                 rename[exercise.id] = id
             }
             var program = planned.program
-            program.editItems { $0.exerciseID = rename[$0.exerciseID] ?? $0.exerciseID }
-            return PlannedProgram(program: program, role: planned.role)
+            program.editItems { item in
+                item.exerciseID = rename[item.exerciseID] ?? item.exerciseID
+                item.alternatives = item.alternatives.map { rename[$0] ?? $0 }.uniqued()
+                    .filter { $0 != item.exerciseID }
+            }
+            return PlannedProgram(program: program, role: planned.role, stage: planned.stage)
         }
         return (library, merged)
     }

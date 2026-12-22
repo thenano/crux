@@ -21,6 +21,9 @@ struct ClaudeAdvisorTests {
         #expect(advice.rejected == 1 && recorded.all.count == 1)
         let body = try JSONValue.parse(String(decoding: try #require(http.requests[0].httpBody), as: UTF8.self))
         #expect(body["model"]?.string == "claude-haiku-5-5" && body["tools"] == nil)
+        let system = body["system"]?.array
+        #expect(system?.count == 2 && system?[1]["cache_control"]?["type"]?.string == "ephemeral")
+        #expect(system?[1]["text"]?.string?.contains("crag warm-ups") == false)
         #expect(body["messages"]?.array?[0]["content"]?.string?.contains("crag warm-ups too long") == true)
         #expect(http.requests[0].value(forHTTPHeaderField: "x-api-key") == "k")
     }
@@ -33,11 +36,12 @@ struct ClaudeAdvisorTests {
         await #expect(throws: AIError.refused) { try await advisor.advise("x", context: context) }
         let cut = FakeHTTP([(200, AIFixture.response("{\"edits\": [", stop: "max_tokens"))])
         await #expect(throws: AIError.truncated) {
-            try await AnthropicClient(http: cut, credential: .apiKey("k")).reply(system: "s", prompt: "p")
+            try await AnthropicClient(http: cut, credential: .apiKey("k")).reply(system: "s", stable: "b", prompt: "p")
         }
         let empty = FakeHTTP([(200, #"{"content":[],"stop_reason":"end_turn"}"#)])
         await #expect(throws: AIError.noAnswer) {
-            try await AnthropicClient(http: empty, credential: .apiKey("k")).reply(system: "s", prompt: "p")
+            try await AnthropicClient(http: empty, credential: .apiKey("k")).reply(
+                system: "s", stable: "b", prompt: "p")
         }
     }
 }

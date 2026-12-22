@@ -81,7 +81,7 @@ public struct ResearchView: View {
                     ? "Send this to the Claude app so it checks the sources, then copy its whole reply."
                     : "Send this to the Claude app, then copy its whole reply.")
             ClaudeApp.send(prompt)
-            secondaryButton("I have the reply", run: flow.copied)
+            secondaryButton("I have the reply", run: run(flow.copied))
         case .pasteResearch, .pasteReview:
             note(flow.stage == .pasteReview ? "Paste the review." : "Paste the research.")
             ClaudeApp.paste(paste)

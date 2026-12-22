@@ -19,19 +19,6 @@ public struct ResearchRequest: Hashable, Codable, Sendable {
     }
 }
 
-extension ResearchRequest {
-    /// Request with health data only when the user opted in for this provider; healed conditions never sent.
-    public static func deidentified(
-        goal: String, profile: Profile, conditions: [Condition], equipment: Set<Equipment>, shareHealth: Bool
-    ) -> Self {
-        Self(
-            goal: goal, experience: profile.experience, ageBand: profile.ageBand,
-            conditions: shareHealth ? conditions.filter(\.isActive).map(ConditionSummary.init) : [],
-            equipment: equipment
-        )
-    }
-}
-
 public struct ConditionSummary: Hashable, Codable, Sendable {
     public var region: Region
     public var side: Side

@@ -27,12 +27,12 @@ public enum Dose: Hashable, Codable, Sendable {
         return Interval(rep: rep, on: true, left: on - into, length: on)
     }
 
-    /// What was done when a timed set stops after `elapsed`: the time held, or the reps started.
     /// Reps doses wait for a tap; time and intervals run a timer.
     public var mode: StepMode {
         if case .reps = self { .reps } else { .timed }
     }
 
+    /// What was done when a timed set stops after `elapsed`: the time held, or the reps started.
     public func done(after elapsed: Duration) -> Dose {
         switch self {
         case .reps: self
@@ -171,12 +171,21 @@ public struct Prescription: Hashable, Codable, Sendable {
         set { picked = newValue }
     }
     var picked: Exercise.ID? = nil
+
+    /// Runs another of its options, still filling the same slot.
+    mutating func run(as id: Exercise.ID) {
+        slot = slot
+        exerciseID = id
+    }
+
     /// From a rehab or care goal: it always lands, at full dose, crag days included. Set by the plan, never stored.
     public var care = false
     /// The Program's dose and load before progression. Set by `Loading`, never stored.
     public var planned: Planned? = nil
     /// Smallest load change for the variant chosen. Set by `Loading`, never stored.
     public var stepKg: Double = 1
+    /// How the variant chosen is loaded. Set by `Loading`, never stored.
+    public var variant: LoadKind? = nil
 
     public init(
         exerciseID: Exercise.ID, sets: Int, dose: Dose, load: Load, rest: Duration, targetRPE: RPE,

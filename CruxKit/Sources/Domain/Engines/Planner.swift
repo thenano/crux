@@ -4,10 +4,13 @@ import Foundation
 public struct PlannedProgram: Sendable {
     public let program: Program
     public let role: GoalRole
+    /// For an injury: its Program follows the user's phase, not the calendar.
+    public let stage: RehabStage?
 
-    public init(program: Program, role: GoalRole) {
+    public init(program: Program, role: GoalRole, stage: RehabStage? = nil) {
         self.program = program
         self.role = role
+        self.stage = stage
     }
 }
 
@@ -38,13 +41,15 @@ public struct Schedule: Hashable, Sendable {
 }
 
 /// Lays any number of Programs onto the user's week by goal role. The primary (else highest role) sets the blocks; all
-/// Programs share one 3:1 deload grid (`deloadOn` can shift a deload a week). Same movements merge across Programs, the higher role's dose winning. Each
-/// region has a weekly hard-set limit shared by all Programs. What doesn't fit comes back as `tradeoffs`.
+/// Programs share one 3:1 deload grid (`deloadOn` can shift a deload a week). Same movements merge across Programs, the
+/// higher role's dose winning. What doesn't fit comes back as `tradeoffs`.
 public struct Planner: Sendable {
     /// Hard weeks between shared deloads.
     public static let deloadEvery = 3
     /// Plan weeks a deload should land on when it can: one hard week early or late (her weak stretch, `Cycle`).
     public var deloadOn: Set<Int> = []
+    /// Whether each week up to this one was a deload: rebuilding never moves one already trained.
+    public var lived: [Bool] = []
     public var timing: SessionTiming
     let makeID: @Sendable () -> UUID
 
@@ -67,11 +72,13 @@ public struct Planner: Sendable {
 
         var tradeoffs: [Tradeoff] = []
         var built: [Week] = []
+        var specs: [WeekSpec] = []
         for (index, slot) in slots.enumerated() {
-            let leadSpec = slot.spec
+            let leadSpec = Self.staged(lead, at: index).map { slot.spec.deload ? Self.deload(of: $0) : $0 } ?? slot.spec
+            specs.append(leadSpec)
             let weekly = programs.compactMap { planned -> ProgramWeek? in
                 if planned.program.id == lead.program.id { return ProgramWeek(planned, leadSpec) }
-                return week(slot.step, of: planned).map {
+                return (Self.staged(planned, at: index) ?? week(slot.step, of: planned)).map {
                     ProgramWeek(planned, leadSpec.deload ? Self.deload(of: $0) : $0)
                 }
             }
@@ -92,7 +99,7 @@ public struct Planner: Sendable {
         }
 
         return Schedule(
-            plan: Plan(start: start, blocks: Self.blocks(slots.map(\.spec), built)), tradeoffs: tradeoffs,
+            plan: Plan(start: start, blocks: Self.blocks(specs, built)), tradeoffs: tradeoffs,
             library: library)
     }
 
@@ -114,8 +121,8 @@ public struct Planner: Sendable {
         var unsafe: [(program: Program.ID, region: Region, items: [Prescription])] = []
     }
 
-    /// In priority order: drops items already planned this week (merged movements) and moves items contraindicated by
-    /// an injured region into `unsafe`.
+    /// In priority order: drops items already planned this week (merged movements). An item contraindicated by an
+    /// injured region runs as its first safe alternative, else goes into `unsafe`; no place can swap to an unsafe one.
     static func allot(
         _ weekly: [ProgramWeek], library: [Exercise.ID: Exercise], conditions: Set<Region>
     ) -> Allotment {
@@ -124,11 +131,20 @@ public struct Planner: Sendable {
         for var week in weekly {
             var kept: [Prescription] = []
             var unsafe: [Region: [Prescription]] = [:]
-            for item in week.spec.items where seen.insert(item.exerciseID).inserted {
-                if let region = library[item.exerciseID]?.contraindications.intersection(conditions).min() {
-                    unsafe[region, default: []].append(item)
-                } else {
+            let harms = { (id: Exercise.ID) in library[id]?.contraindications.intersection(conditions).min() }
+            for var item in week.spec.items where seen.insert(item.exerciseID).inserted {
+                item.alternatives.removeAll { harms($0) != nil }
+                guard let region = harms(item.exerciseID) else {
                     kept.append(item)
+                    continue
+                }
+                let safe = item.alternatives.first { library[$0]?.mode == item.dose.mode && !seen.contains($0) }
+                if let safe {
+                    seen.insert(safe)
+                    item.run(as: safe)
+                    kept.append(item)
+                } else {
+                    unsafe[region, default: []].append(item)
                 }
             }
             result.unsafe += unsafe.keys.sorted().map { (week.id, $0, unsafe[$0]!) }
@@ -159,11 +175,17 @@ public struct Planner: Sendable {
         var items: [Prescription]
     }
 
-    /// A non-lead Program's week; maintenance repeats its last week for as long as the plan runs.
+    /// A non-lead Program's week; one shorter than the plan repeats its last working week.
     func week(_ index: Int, of planned: PlannedProgram) -> WeekSpec? {
         let weeks = Self.weeks(of: planned.program)
-        if index < weeks.count { return weeks[index] }
-        return planned.role == .maintenance ? weeks.last : nil
+        return index < weeks.count ? weeks[index] : weeks.last { !$0.deload } ?? weeks.last
+    }
+
+    /// An injury's plan week, by the phase it's in; nil for any other goal.
+    static func staged(_ planned: PlannedProgram, at index: Int) -> WeekSpec? {
+        let phases = planned.program.phases.filter { !$0.deload }
+        guard let stage = planned.stage, !phases.isEmpty else { return nil }
+        return week(of: phases[stage.phase(at: index, weeks: phases.map(\.weeks))])
     }
 
     /// Stretches or squeezes the hard phases in proportion, then nudges the longest so the plan, recovery weeks
@@ -216,6 +238,7 @@ public struct Planner: Sendable {
 
     /// Every `deloadEvery` hard weeks; with `deloadOn`, one early to land on it, or one late when the next week is it.
     func due(hard: Int, at index: Int) -> Bool {
+        if lived.indices.contains(index) { return lived[index] }
         guard !deloadOn.isEmpty else { return hard == Self.deloadEvery }
         if deloadOn.contains(index) { return hard >= Self.deloadEvery - 1 }
         return hard == Self.deloadEvery + 1 || (hard == Self.deloadEvery && !deloadOn.contains(index + 1))
@@ -225,14 +248,14 @@ public struct Planner: Sendable {
     /// to align with a cycle); a deload or taper that ends it stays.
     static func weeks(of program: Program) -> [WeekSpec] {
         program.phases.enumerated().filter { !$1.deload || $0 == program.phases.count - 1 }.flatMap { _, phase in
-            Array(
-                repeating: WeekSpec(
-                    name: phase.name, type: phase.type, deload: phase.deload, sessions: phase.sessionsPerWeek,
-                    items: phase.items
-                ),
-                count: phase.weeks
-            )
+            Array(repeating: week(of: phase), count: phase.weeks)
         }
+    }
+
+    static func week(of phase: ProgramPhase) -> WeekSpec {
+        WeekSpec(
+            name: phase.name, type: phase.type, deload: phase.deload, sessions: phase.sessionsPerWeek,
+            items: phase.items)
     }
 
     /// Same week at half the sets (rounded up).

@@ -178,6 +178,30 @@ struct WorkoutTests {
         #expect(w.log(set: 1, of: "lift")?.rpe == RPE(8) && w.log(set: 2, of: "lift") == nil)
     }
 
+    @Test func timeAwayEndsAtMostTheHoldAndRestThatWereRunning() {
+        let steps = [step("a", recovery: 30), step("a", set: 2, recovery: 30), step("a", set: 3)]
+        var w = Workout(steps: steps, now: t0)
+        w.catchUp(at(5))
+        #expect(w.state == .working(started: t0, banked: .zero))
+        w.catchUp(at(600))
+        #expect(w.index == 1 && w.state == .paused(banked: .zero) && w.logs.count == 1)
+        w.catchUp(at(700))
+        #expect(w.state == .paused(banked: .zero))
+        var reps = Workout(steps: [step("a", recovery: 30), step("b", dose: .reps(5))], now: t0)
+        reps.catchUp(at(600))
+        #expect(reps.state == .working(started: at(600), banked: .zero))
+        var resting = Workout(steps: steps, now: t0)
+        resting.catchUp(at(12))
+        #expect(resting.state == .resting(until: at(40)))
+    }
+
+    @Test func endingEarlyDropsTheStepsNotReached() {
+        var w = Workout(steps: [step("a", recovery: 30), step("b")], now: t0)
+        w.tick(at(10))
+        w.end()
+        #expect(w.state == .finished && w.steps.count == 1 && w.logs.count == 1 && w.recoveryUntil == nil)
+    }
+
     @Test func finishedIgnoresInput() {
         var w = Workout(steps: [], now: t0)
         w.tick(at(1))

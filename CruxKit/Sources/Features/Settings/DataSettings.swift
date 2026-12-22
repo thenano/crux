@@ -22,11 +22,11 @@ public final class DataSettings {
     let usage: any UsageCounter
     /// The AI key, if the app has one: delete-all removes it too.
     let keys: (any KeyStore)?
-    let erased: () -> Void
+    let erased: () async -> Void
 
     public init(
         setups: any SetupRepository, logs: any SessionLogRepository, programs: any ProgramRepository,
-        usage: any UsageCounter, keys: (any KeyStore)? = nil, erased: @escaping () -> Void
+        usage: any UsageCounter, keys: (any KeyStore)? = nil, erased: @escaping () async -> Void
     ) {
         self.keys = keys
         self.setups = setups
@@ -66,7 +66,8 @@ public final class DataSettings {
             try keys?.delete()
             await usage.deleteAll()
             confirmingDelete = false
-            erased()
+            failed = false
+            await erased()
         } catch {
             failed = true
         }

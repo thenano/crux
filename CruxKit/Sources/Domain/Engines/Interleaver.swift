@@ -12,10 +12,15 @@ public struct Step: Hashable, Sendable {
     public let planned: Planned?
     /// Smallest load correction.
     public let stepKg: Double
+    /// How it was loaded, for the next load.
+    public let variant: LoadKind?
+    /// Effort and pain are worth asking about: all but mobility.
+    public let rated: Bool
 
     public init(
         exerciseID: Exercise.ID, set: Int, side: Side, dose: Dose, load: Load, recovery: Duration?,
-        fills: Exercise.ID?, planned: Planned? = nil, stepKg: Double = 1
+        fills: Exercise.ID?, planned: Planned? = nil, stepKg: Double = 1, variant: LoadKind? = nil,
+        rated: Bool = true
     ) {
         self.exerciseID = exerciseID
         self.set = set
@@ -26,6 +31,8 @@ public struct Step: Hashable, Sendable {
         self.fills = fills
         self.planned = planned
         self.stepKg = stepKg
+        self.variant = variant
+        self.rated = rated
     }
 }
 
@@ -104,7 +111,7 @@ public struct Interleaver: Sendable {
                 Step(
                     exerciseID: item.exerciseID, set: set, side: side, dose: item.dose, load: item.load,
                     recovery: i == sides.count - 1 ? recovery : sideSwitch, fills: fills, planned: item.planned,
-                    stepKg: item.stepKg)
+                    stepKg: item.stepKg, variant: item.variant, rated: exercise.demand != .mobility)
             }
         }
     }

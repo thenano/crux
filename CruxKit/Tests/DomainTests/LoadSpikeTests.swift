@@ -15,6 +15,23 @@ struct LoadSpikeTests {
         "stretch": Exercise(id: "stretch", name: "Stretch", regions: [.hips], demand: .mobility, mode: .timed),
     ]
 
+    @Test func aSidedSetCountsOnce() {
+        let sided = logs(weeks: 4, setsPerWeek: 5).map { log in
+            var log = log
+            log.sets = log.sets.flatMap { set in
+                [Side.left, .right].map { side in
+                    var one = set
+                    one.side = side
+                    return one
+                }
+            }
+            return log
+        }
+        #expect(
+            RegionLoad().spikes(week(7), logs: sided, library: library, start: start, calendar: calendar)
+                == [.fingers])
+    }
+
     func week(_ sets: Int) -> Week {
         Week(sessions: [
             Session(

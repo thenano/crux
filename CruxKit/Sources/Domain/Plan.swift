@@ -91,12 +91,12 @@ public struct Plan: Hashable, Codable, Sendable {
     }
 
     func weekIndex(of date: Date, _ calendar: Calendar) -> Int {
-        max(0, calendar.days(from: start, to: date)) / 7
+        max(0, calendar.days(from: Self.firstDay(start, calendar: calendar), to: date)) / 7
     }
 
     /// The first session on or after `date`'s day, with the day it falls on; nil once the plan is over.
     public func next(from date: Date, calendar: Calendar) -> (session: Session, date: Date)? {
-        let today = max(calendar.startOfDay(for: date), calendar.startOfDay(for: start))
+        let today = max(calendar.startOfDay(for: date), Self.firstDay(start, calendar: calendar))
         for (w, week) in weeks.enumerated().dropFirst(weekIndex(of: date, calendar)) {
             for session in week.sessions.sorted(by: { $0.day < $1.day }) {
                 let day = self.date(week: w, day: session.day, calendar: calendar)
@@ -108,9 +108,20 @@ public struct Plan: Hashable, Codable, Sendable {
 
     /// Start of `day` in plan week `week` (0-based), counted from the plan's first day.
     public func date(week: Int, day: Weekday, calendar: Calendar) -> Date {
-        let first = calendar.startOfDay(for: start)
+        let first = Self.firstDay(start, calendar: calendar)
         return calendar.adding(days: week * 7 + day.rawValue - Weekday(first, calendar: calendar).rawValue, to: first)
     }
+
+    /// The plan's first day: `start` is midnight where the plan was made, so further west it reads as the day before
+    /// its Monday.
+    public static func firstDay(_ start: Date, calendar: Calendar) -> Date {
+        let monday = monday(of: calendar.adding(days: 3, to: start), calendar: calendar)
+        let early = monday.timeIntervalSince(start)
+        return (0..<Self.zones).contains(early) ? monday : calendar.startOfDay(for: start)
+    }
+
+    /// The widest gap between inhabited time zones that keeps a Monday start off the Sunday before it.
+    static let zones: TimeInterval = 22 * 3_600
 
     /// Start of the Monday of `date`'s week; plans start there so their weeks are Mon–Sun.
     public static func monday(of date: Date, calendar: Calendar) -> Date {

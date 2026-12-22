@@ -10,10 +10,41 @@ public struct Loading: Sendable {
         public var sets: [SetLog]
         /// False after a deload, eased or ramp-in session.
         public var mayIncrease: Bool
+        /// The latest sessions loaded another way (with weights, when this one had none), newest first.
+        var others: [Last] = []
 
         public init(sets: [SetLog], mayIncrease: Bool) {
             self.sets = sets
             self.mayIncrease = mayIncrease
+        }
+
+        /// How it was loaded; an edge in an older log could be either kind.
+        var kinds: Set<LoadKind> {
+            guard let set = sets.last else { return [] }
+            if let variant = set.variant { return [variant] }
+            return switch set.load {
+            case .bodyweight: [.bodyweight]
+            case .addedKg: [.addedKg]
+            case .weight: [.weight]
+            case .edge: [.edge, .weightedEdge]
+            case .band: [.band]
+            case .edgeLift: [.edgeLift]
+            }
+        }
+
+        /// The latest session loaded as `kind`, else the latest.
+        func loaded(as kind: LoadKind) -> Last {
+            ([self] + others).first { $0.kinds.contains(kind) } ?? self
+        }
+
+        /// This session as the latest, after `previous`.
+        func following(_ previous: Last?) -> Last {
+            var latest = self
+            var before = previous
+            before?.others = []
+            latest.others = ([before].compactMap(\.self) + (previous?.others ?? []))
+                .filter { $0.kinds.isDisjoint(with: kinds) }
+            return latest
         }
     }
 
@@ -30,6 +61,7 @@ public struct Loading: Sendable {
         logs.sorted { $0.date < $1.date }.reduce(into: [:]) { last, log in
             for id in log.sets.map(\.exerciseID).uniqued() {
                 last[id] = Last(sets: log.sets.filter { $0.exerciseID == id }, mayIncrease: mayIncrease(log))
+                    .following(last[id])
             }
         }
     }
@@ -49,7 +81,8 @@ public struct Loading: Sendable {
         let planned = Planned(dose: item.dose, load: item.load)
         item.planned = planned
         item.stepKg = variant.stepKg
-        guard !exercise.demand.isTissueDosed, let last = last[item.exerciseID],
+        item.variant = variant.load
+        guard !exercise.demand.isTissueDosed, let last = last[item.exerciseID]?.loaded(as: variant.load),
             let done = last.sets.last(where: { !$0.skipped }) ?? last.sets.last, Self.same(done.load, item.load)
         else { return item }
         let logged = SessionBuilder.adapt(done.load, to: variant.load, edges: location.edgesMM)

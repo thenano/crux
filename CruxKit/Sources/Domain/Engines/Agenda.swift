@@ -41,6 +41,14 @@ public struct Slot: Hashable, Sendable {
     }
 }
 
+extension Slot {
+    /// The same entry: an all-day event reads back at midnight, and its id already names its day.
+    func shows(_ other: Slot) -> Bool {
+        guard allDay, other.allDay else { return self == other }
+        return id == other.id && place == other.place
+    }
+}
+
 /// Time taken in another calendar.
 public struct Busy: Hashable, Sendable {
     public let interval: DateInterval
@@ -181,7 +189,9 @@ public struct Agenda: Sendable {
     /// What to save and delete so the Crux calendar holds `want` and nothing else.
     public static func changes(_ want: [Slot], have: [Slot]) -> (save: [Slot], delete: [Session.ID]) {
         let wanted = Set(want.map(\.id))
-        return (want.filter { !have.contains($0) }, have.map(\.id).filter { !wanted.contains($0) })
+        return (
+            want.filter { slot in !have.contains { $0.shows(slot) } }, have.map(\.id).filter { !wanted.contains($0) }
+        )
     }
 
     /// `date`, or the next morning when it falls at night.

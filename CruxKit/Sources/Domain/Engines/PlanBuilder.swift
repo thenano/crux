@@ -11,22 +11,27 @@ public struct PlanBuilder: Sendable {
 
     public var parts: (Plan, [Exercise.ID: Exercise], String, [Tradeoff]) { (plan, library, title, tradeoffs) }
 
-    public static func build(_ setup: Setup, _ programs: [Program], calendar: Calendar) -> PlanBuilder {
+    public static func build(_ setup: Setup, _ programs: [Program], now: Date, calendar: Calendar) -> PlanBuilder {
         let planned = setup.planned.compactMap { goal in
             programs.first { $0.id == goal.programID }.map {
                 var program = Variety(start: setup.start, goal: goal.id).apply(
                     to: $0, available: setup.equipment, swaps: setup.swaps, others: programs)
                 let gated = Set(program.exercises.filter(Self.gate(setup).isSatisfied(by:)).map(\.id))
+                let modes = program.exercises.reduce(into: [:]) { $0[$1.id] = $1.mode }
+                program.editItems { item in
+                    item.alternatives.removeAll(where: gated.contains)
+                    let open = item.alternatives.first { modes[$0] == item.dose.mode }
+                    if gated.contains(item.exerciseID), let open { item.run(as: open) }
+                    item.care = goal.role.isHealth
+                    if goal.role != .rehab { item.sets = VolumeRule.sets(item.sets, offset: setup.sets) }
+                }
                 for p in program.phases.indices {
                     program.phases[p].items.removeAll {
                         setup.removed.contains($0.slot) || gated.contains($0.exerciseID)
                     }
                 }
-                program.editItems { item in
-                    item.care = goal.role.isHealth
-                    if goal.role != .rehab { item.sets = VolumeRule.sets(item.sets, offset: setup.sets) }
-                }
-                return PlannedProgram(program: program, role: goal.role)
+                return PlannedProgram(
+                    program: program, role: goal.role, stage: setup.stage(of: goal, now: now, calendar: calendar))
             }
         }
         let title = planned.sorted { Self.lead($0) < Self.lead($1) }.prefix(1).map(\.program.goal).joined()
@@ -34,12 +39,15 @@ public struct PlanBuilder: Sendable {
         planner.deloadOn =
             setup.profile.cycle?.deloadWeeks(
                 planStart: setup.start, weeks: setup.weeks ?? Setup.weekRange.upperBound, calendar: calendar) ?? []
+        planner.lived = setup.lived
         let schedule = planner.schedule(
             planned, days: setup.profile.days, minutesPerSession: setup.profile.minutesPerSession, start: setup.start,
             conditions: setup.injuredRegions(in: programs), weeks: setup.weeks, cragDays: setup.cragDays,
             places: setup.profile.days.reduce(into: [:]) { $0[$1] = setup.location(on: $1)?.available },
             light: setup.profile.light, lightMinutes: setup.profile.lightMinutes ?? Profile.defaultLightMinutes)
-        var plan = Self.dayEdits(schedule.plan, setup.dayEdits, library: schedule.library)
+        var plan = Self.dayEdits(
+            schedule.plan, setup.dayEdits,
+            library: schedule.library.filter { allows(setup, programs).isSatisfied(by: $0.value) })
         if setup.profile.detrained == true {
             plan = Self.rampIn(plan, library: schedule.library)
         }
@@ -88,6 +96,12 @@ public struct PlanBuilder: Sendable {
     /// Isolated finger work, when the profile holds it back; else nothing.
     public static func gate(_ setup: Setup) -> Specification<Exercise> {
         setup.profile.fingerGate == nil ? Specification { _ in false } : .isolatesFingers
+    }
+
+    /// What a swap may bring in: nothing an injury rules out, nor what the finger gate holds back.
+    public static func allows(_ setup: Setup, _ programs: [Program]) -> Specification<Exercise> {
+        let gate = gate(setup)
+        return .safe(with: setup.injuredRegions(in: programs)) && Specification { !gate.isSatisfied(by: $0) }
     }
 
     static func lead(_ planned: PlannedProgram) -> (Int, Int) {

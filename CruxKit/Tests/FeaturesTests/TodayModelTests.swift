@@ -703,7 +703,8 @@ struct TodayModelTests {
         var s = setup()
         s.locationID = gym.id
         let names = { (s: Setup) in
-            PlanBuilder.build(s, [program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(\.exerciseID)
+            PlanBuilder.build(s, [program], now: s.start, calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(
+                \.exerciseID)
         }
         #expect(names(s) == ["hang", "pull"])
         s.conditions = [Condition(id: UUID(), region: .pull, side: .both, pain: Pain(4))]
@@ -762,8 +763,9 @@ struct TodayModelTests {
         var rehab = setup(goals: [care])
         rehab.sets = -1
         #expect(
-            PlanBuilder.build(rehab, [Self.program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.allSatisfy
-            { $0.sets == 2 })
+            PlanBuilder.build(rehab, [Self.program], now: rehab.start, calendar: Self.calendar).plan.weeks[0].sessions[
+                0
+            ].items.allSatisfy { $0.sets == 2 })
         #expect(FeedbackFlow.sets(-2) == "2 sets fewer on each exercise" && FeedbackFlow.sets(0).hasPrefix("Back"))
         #expect(FeedbackFlow.sets(1) == "1 set more on each exercise")
     }
@@ -949,6 +951,67 @@ struct TodayModelTests {
         }
     }
 
+    @Test func healedEndsTheLimitsAndKeepsTheLastPhaseAsCare() async {
+        let rehab = Goal(id: UUID(), text: "Finger rehab", role: .rehab, programID: Self.program.id)
+        var s = setup(goals: [rehab])
+        s.conditions = [
+            Condition(
+                id: UUID(), region: .fingers, side: .left, pain: Pain(1), phase: .returning, goalID: rehab.id,
+                since: monday)
+        ]
+        let m = await model(s)
+        await m.answer(RehabSuggestion(condition: m.setup.conditions[0], advice: .advance), apply: true)
+        #expect(m.setup.conditions[0].phase == .healed && m.setup.goals[0].role == .maintenance)
+        #expect(m.setup.injuredRegions(in: [Self.program]).isEmpty)
+    }
+
+    @Test func aRebuildKeepsPastDeloadsWhereTheyWere() async {
+        let m = await model(atGym(), at: monday.addingTimeInterval(8 * 86_400))
+        await m.ready(.weak)
+        await m.change(.remove(slot: "pull"))
+        #expect(m.setup.lived == [false, false])
+    }
+
+    @Test func swapsLeaveOutWhatAnInjuryRulesOut() async {
+        var campus = Self.pull
+        campus.id = "campus"
+        campus.name = "Campus"
+        campus.contraindications = [.fingers]
+        var program = Self.program
+        program.exercises.append(campus)
+        program.phases[0].items[1].alternatives = ["campus"]
+        program.phases[0].items[1].rotates = false
+        var s = atGym()
+        s.swaps = ["pull": "pull"]
+        let names = { (setup: Setup) async -> [String] in
+            let m = TodayModel(
+                setup: setup, programs: [program], store: store, logs: logs, usage: usage,
+                now: { [monday] in monday }, calendar: Self.calendar)
+            await m.refresh()
+            return m.today?.plan.rows.flatMap(\.swaps).map(\.name) ?? []
+        }
+        #expect(await names(s) == ["Campus"])
+        s.conditions = [Condition(id: UUID(), region: .fingers, side: .both, pain: Pain(4))]
+        #expect(await names(s) == [])
+        program.phases[0].type = .rehab
+        let m = TodayModel(
+            setup: s, programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        await m.refresh()
+        #expect(m.adviceContext(health: false).block == nil && m.adviceContext(health: true).block == .rehab)
+        s.conditions = []
+        s.profile.experience = .new
+        campus.regions = [.pull]
+        campus.contraindications = []
+        program.exercises[2] = campus
+        program.phases[0].items[0].alternatives = ["wrist"]
+        program.exercises.append(
+            Exercise(id: "wrist", name: "Wrist holds", regions: [.elbows], demand: .strength, mode: .timed))
+        s.swaps = ["hang": "hang"]
+        let plan = PlanBuilder.build(s, [program], now: s.start, calendar: Self.calendar).plan
+        #expect(plan.weeks[0].sessions[0].items.first { $0.slot == "hang" }?.exerciseID == "wrist")
+    }
+
     @Test func clinicianAdviceRendersWithJustOK() async {
         let rehab = Goal(id: UUID(), text: "Finger rehab", role: .rehab, programID: Self.program.id)
         var s = setup(goals: [rehab])
@@ -970,13 +1033,15 @@ struct TodayModelTests {
         var s = setup()
         s.locationID = gym.id
         #expect(
-            PlanBuilder.build(s, [Self.program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(
-                \.exerciseID) == ["hang", "pull"])
+            PlanBuilder.build(s, [Self.program], now: s.start, calendar: Self.calendar).plan.weeks[0].sessions[0].items
+                .map(
+                    \.exerciseID) == ["hang", "pull"])
         #expect(await model(s).fingerNote == nil)
         s.profile.experience = .new
         #expect(
-            PlanBuilder.build(s, [Self.program], calendar: Self.calendar).plan.weeks[0].sessions[0].items.map(
-                \.exerciseID) == ["pull"])
+            PlanBuilder.build(s, [Self.program], now: s.start, calendar: Self.calendar).plan.weeks[0].sessions[0].items
+                .map(
+                    \.exerciseID) == ["pull"])
         let new = await model(s)
         #expect(new.fingerNote?.hasPrefix("Hangboard") == true)
         s.profile.ageBand = .under18
@@ -994,12 +1059,12 @@ struct TodayModelTests {
         var s = setup()
         s.locationID = gym.id
         s.profile.detrained = true
-        let plan = PlanBuilder.build(s, [Self.program], calendar: Self.calendar).plan
+        let plan = PlanBuilder.build(s, [Self.program], now: s.start, calendar: Self.calendar).plan
         #expect(plan.weeks[0].sessions[0].items.map(\.sets) == [1, 1])
         #expect(plan.weeks[0].sessions[0].items[0].targetRPE == RPE(7))
         var long = Self.program
         long.phases[0].weeks = 5
-        let ramped = PlanBuilder.build(s, [long], calendar: Self.calendar).plan
+        let ramped = PlanBuilder.build(s, [long], now: s.start, calendar: Self.calendar).plan
         #expect(ramped.weeks[2].sessions[0].items[0].sets == 1 && ramped.weeks[4].sessions[0].items[0].sets == 2)
     }
 

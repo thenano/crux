@@ -73,6 +73,23 @@ public struct Workout: Equatable, Sendable {
         }
     }
 
+    /// `tick` after time out of the app, when nobody saw or heard the timer: at most the running hold and the rest
+    /// after it end, and timed work that follows waits paused.
+    public mutating func catchUp(_ now: Date) {
+        let before = (index, state)
+        tick(now)
+        if case .resting(let until) = state, until <= now { endRest(at: now) }
+        guard before != (index, state), case .working = state else { return }
+        state = current?.dose.length == nil ? .working(started: now, banked: .zero) : .paused(banked: .zero)
+    }
+
+    /// Ends the session here: steps not reached are dropped.
+    public mutating func end() {
+        steps.removeSubrange(min(index, steps.count)...)
+        state = .finished
+        recoveryUntil = nil
+    }
+
     /// Reps done, or timed work ended early (logs the time held or the timed reps started).
     public mutating func done(_ now: Date) {
         guard case .working = state, let step = current, let elapsed = elapsed(at: now) else { return }
@@ -138,7 +155,7 @@ public struct Workout: Equatable, Sendable {
         logs.append(
             SetLog(
                 exerciseID: step.exerciseID, side: step.side, load: step.load, dose: dose, skipped: skipped,
-                target: step.dose, planned: step.planned))
+                target: step.dose, planned: step.planned, variant: step.variant))
         index += 1
         guard let next = current else {
             state = .finished

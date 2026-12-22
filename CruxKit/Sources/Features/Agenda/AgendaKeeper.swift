@@ -20,7 +20,37 @@ public final class AgendaKeeper {
         self.now = now
     }
 
+    /// One update at a time, in order: two at once could leave a reminder of the older plan behind.
     func update(_ model: TodayModel) async {
+        await inTurn { [weak self, weak model] in if let model { await self?.keep(model) } }
+    }
+
+    /// Everything was erased: no reminder, no Crux calendar.
+    func clear() async {
+        await inTurn { [weak self, notifier, calendars] in
+            await notifier.replace([])
+            await calendars.remove()
+            self?.forget()
+        }
+    }
+
+    var last: Task<Void, Never>?
+
+    func inTurn(_ work: @escaping @MainActor () async -> Void) async {
+        let task = Task { [last] in
+            await last?.value
+            await work()
+        }
+        last = task
+        await task.value
+    }
+
+    func forget() {
+        slots = []
+        busy = []
+    }
+
+    func keep(_ model: TodayModel) async {
         let setup = model.setup
         slots = agenda.slots(
             model.plan, setup: setup, done: model.done, length: { setup.profile.minutes(on: $0.day) }, from: now())

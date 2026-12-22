@@ -200,10 +200,10 @@ struct WorkoutRunnerTests {
         r.feel(4)
         r.amount(.more)
         r.save()
-        #expect(r.closed)
+        await wait { !r.closed }
         await r.pending?.value
         let saved = await logs.saved
-        #expect(saved.count == 2 && saved[1].id == saved[0].id && saved[1].enjoyment == 4 && saved[1].volume == .more)
+        #expect(saved.count == 1 && saved[0].enjoyment == 4 && saved[0].volume == .more && saved[0].unfinished == nil)
         #expect(await usage.events.suffix(3) == [.sessionFeel, .sessionAmount, .sessionSaved])
     }
 
@@ -242,16 +242,88 @@ struct WorkoutRunnerTests {
         #expect(r.screen.label == "Switch" && r.screen.rating == nil)
         advance(10, r)
         advance(10, r)
-        #expect(r.screen.rating == SetRating(set: 1, rpe: nil, pain: nil))
+        #expect(r.screen.rating == SetRating(name: "Max hang", set: 1, rpe: nil, pain: nil))
         r.rate(level: 8)
         r.togglePain()
         #expect(r.askingPain)
         r.reportPain(level: 4)
         #expect(!r.askingPain)
-        #expect(r.screen.rating == SetRating(set: 1, rpe: RPE(8), pain: Pain(4)))
+        #expect(r.screen.rating == SetRating(name: "Max hang", set: 1, rpe: RPE(8), pain: Pain(4)))
         #expect(r.workout.logs.map(\.rpe) == [RPE(8), RPE(8)])
         await r.pending?.value
-        #expect(await usage.events.suffix(2) == [.setRated, .painReported])
+        #expect(await usage.events.suffix(3) == [.setRated, .painToggled, .painReported])
+    }
+
+    @Test func aRestRatesItsMainSetThenWhatRanInIt() async {
+        let mobility = Step(
+            exerciseID: "hips", set: 1, side: .both, dose: .reps(5), load: .bodyweight, recovery: nil, fills: "hang",
+            rated: false)
+        let r = runner([
+            step("hang", recovery: 120), step("press", dose: .reps(5), load: .weight(20), fills: "hang"), mobility,
+            step("hang", set: 2),
+        ])
+        advance(10, r)
+        r.primary()
+        r.primary()
+        #expect(r.screen.ratings == ["Max hang", "press"] && r.screen.rating?.name == "Max hang")
+        r.rate(level: 9)
+        #expect(r.screen.rating?.name == "press" && r.screen.rating?.load == .weight(20))
+        r.rate(level: 7)
+        #expect(r.workout.logs.map(\.rpe) == [RPE(9), RPE(7), nil])
+        r.pick(rating: 0)
+        #expect(r.screen.rating?.name == "Max hang" && r.screen.rating?.rpe == RPE(9))
+        let card = RatingView(rating: r.rating!, names: r.ratingNames, askingPain: false, runner: r)
+        #expect(ImageRenderer(content: card.frame(width: 390)).cgImage != nil)
+        r.skip()
+        advance(10, r)
+        #expect(r.rating == SetRating(name: "Max hang", set: 2, rpe: nil, pain: nil) && r.session != nil)
+        r.rate(level: 10)
+        await r.pending?.value
+        let saved = await logs.saved
+        #expect(saved.count == 1 && saved[0].sets.last?.rpe == RPE(10))
+    }
+
+    @Test func everySetIsSavedAsItIsDone() async {
+        let r = runner([step("hang", recovery: 60), step("hang", set: 2)])
+        advance(10, r)
+        await r.pending?.value
+        var saved = await logs.saved
+        #expect(saved.count == 1 && saved[0].sets.count == 1 && saved[0].unfinished == true)
+        r.close()
+        #expect(r.askingToEnd && !r.closed)
+        r.end()
+        await r.pending?.value
+        saved = await logs.saved
+        #expect(saved.count == 1 && saved[0].unfinished == nil && r.session != nil && !r.askingToEnd)
+        r.close()
+        #expect(r.closed)
+        #expect(await usage.events.contains(.workoutEnded))
+        let fresh = runner([step("hang")])
+        fresh.close()
+        #expect(fresh.closed && !fresh.askingToEnd)
+    }
+
+    @Test func aFailedSaveKeepsTheLastScreenUp() async {
+        let r = WorkoutRunner(
+            sessionID: id, steps: [step("hang", dose: .reps(5))], names: [:], logs: BrokenLogs(), usage: usage,
+            now: { [clock] in clock.now })
+        r.primary()
+        r.save()
+        await wait { !r.unsaved }
+        #expect(!r.closed)
+        let view = WorkoutView(runner: r)
+        #expect(ImageRenderer(content: view.frame(width: 390, height: 844)).cgImage != nil)
+    }
+
+    @Test func timeOutOfTheAppIsNotTrained() {
+        let r = runner([step("hang", recovery: 30), step("hang", set: 2), step("hang", set: 3)])
+        r.leave()
+        clock.now = clock.now.addingTimeInterval(600)
+        r.comeBack()
+        #expect(r.workout.logs.count == 1 && r.screen.primary == .resume)
+        r.primary()
+        advance(10, r)
+        #expect(r.workout.logs.count == 2)
     }
 
     @Test func skippedSetsAreNotRated() {

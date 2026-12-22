@@ -26,8 +26,10 @@ public struct WorkoutScreen: Equatable, Sendable {
     public var resting: Bool
     public var next: Upcoming?
     public var recovery: RecoveryBar?
-    /// The set just done, rateable during its rest.
+    /// A set of this rest, rateable while it lasts.
     public var rating: SetRating?
+    /// Every exercise this rest can rate, when more than one.
+    public var ratings: [String] = []
     /// Time left on what `big` counts down; nil for reps.
     public var left: Duration?
     /// The interval rep running, so each hold and pause gets its own tone.
@@ -48,6 +50,8 @@ public struct WorkoutScreen: Equatable, Sendable {
 }
 
 public struct SetRating: Equatable, Sendable {
+    /// Shown when the rest holds more than one exercise to rate.
+    public var name = ""
     public var set: Int
     public var rpe: RPE?
     public var pain: Pain?
@@ -88,7 +92,6 @@ public final class WorkoutRunner: Identifiable {
     let logs: any SessionLogRepository
     let usage: any UsageCounter
     let now: @Sendable () -> Date
-    let makeID: @Sendable () -> UUID
     let cues: (any CuePlayer)?
     let live: (any LivePresenter)?
     var liveKey = ""
@@ -100,6 +103,17 @@ public final class WorkoutRunner: Identifiable {
     public private(set) var session: SessionLog?
     /// The post-session screen was saved; the app dismisses the workout.
     public private(set) var closed = false
+    /// The last save failed; the post-session screen says so and stays.
+    public private(set) var unsaved = false
+    /// Asking whether to end before the last step.
+    public var askingToEnd = false
+    /// The app is out of sight: time passing isn't training.
+    var away = false
+    /// Which of the rest's exercises the rating card shows, and the rest it was picked in.
+    var picked: (index: Int, set: Int)?
+    /// The sets as last saved.
+    var savedSets: [SetLog] = []
+    let logID: UUID
 
     public init(
         sessionID: Session.ID, steps: [Step], names: [Exercise.ID: String], howTo: [Exercise.ID: HowTo] = [:],
@@ -118,7 +132,7 @@ public final class WorkoutRunner: Identifiable {
         self.logs = logs
         self.usage = usage
         self.now = now
-        self.makeID = makeID
+        logID = makeID()
         self.leadIn = leadIn
         let start = now()
         started = start
@@ -138,11 +152,41 @@ public final class WorkoutRunner: Identifiable {
     }
 
     public func tick() {
-        workout.tick(read())
-        finishIfDone()
+        let t = read()
+        if away { workout.catchUp(t) } else { workout.tick(t) }
+        settle()
         cue()
         showLive()
     }
+
+    /// The app left the screen: from here only the hold or rest that is running can end by itself.
+    public func leave() {
+        tick()
+        away = true
+    }
+
+    public func comeBack() {
+        tick()
+        away = false
+    }
+
+    /// The close button: straight out when nothing was done or all is saved, else ask first.
+    public func close() {
+        if session != nil || !hasSets { closed = true } else { askingToEnd = true }
+        record(.workoutClosed)
+    }
+
+    /// Ends early, keeping the sets done so far; the post-session questions follow.
+    public func end() {
+        askingToEnd = false
+        read()
+        workout.end()
+        record(.workoutEnded)
+        settle()
+    }
+
+    /// A set was done, not only skipped.
+    var hasSets: Bool { workout.logs.contains { !$0.skipped } }
 
     /// Updates the lock screen when the phase changes or the timer stops or starts; it counts down by itself.
     func showLive() {
@@ -189,7 +233,7 @@ public final class WorkoutRunner: Identifiable {
         return (base, screen.resting ? .stop : .go)
     }
 
-    func read() -> Date {
+    @discardableResult func read() -> Date {
         date = now()
         return date
     }
@@ -211,41 +255,47 @@ public final class WorkoutRunner: Identifiable {
             workout.skip(t)
             record(.workoutSkip)
         }
-        finishIfDone()
+        settle()
     }
 
     public func skip() {
         workout.skip(read())
         record(.workoutSkip)
-        finishIfDone()
+        settle()
     }
 
     public func back() {
         workout.back(read())
         record(.workoutBack)
+        settle()
     }
 
-    /// Effort for the set whose rest is running.
+    /// Effort for the set on the card; the card then moves to the rest's next exercise not yet rated.
     public func rate(_ rpe: RPE) {
         guard let set = rateable else { return }
         workout.amend(set: set.set, of: set.exerciseID) { $0.rpe = rpe }
+        let next = rateables.firstIndex { workout.log(set: $0.set, of: $0.exerciseID)?.rpe == nil }
+        if let next { picked = (workout.index, next) }
+        settle()
         record(.setRated)
     }
 
-    /// Pain during the set whose rest is running.
+    /// Pain during the set on the card.
     public func reportPain(_ pain: Pain) {
         askingPain = false
         guard let set = rateable else { return }
         workout.amend(set: set.set, of: set.exerciseID) { $0.pain = pain }
+        settle()
         record(.painReported)
     }
 
-    /// The load the set whose rest is running was really done with, one step up or down; later sets follow.
+    /// The load the set on the card was really done with, one step up or down; later sets follow.
     public func correct(heavier: Bool) {
         guard let set = rateable,
             let load = workout.log(set: set.set, of: set.exerciseID)?.load.stepped(up: heavier, by: set.stepKg)
         else { return }
         workout.correct(load: load, set: set.set, of: set.exerciseID)
+        settle()
         record(.loadCorrected)
     }
 
@@ -262,31 +312,82 @@ public final class WorkoutRunner: Identifiable {
     /// The pain scale replaces the effort row until a level is picked.
     public private(set) var askingPain = false
 
-    public func togglePain() { askingPain.toggle() }
+    public func togglePain() {
+        askingPain.toggle()
+        record(.painToggled)
+    }
+
+    /// Shows another of the rest's exercises on the rating card.
+    public func pick(rating index: Int) {
+        picked = (workout.index, index)
+        askingPain = false
+        record(.ratingPicked)
+    }
 
     public func rate(level: Int) { rate(RPE(Double(level))) }
 
     public func reportPain(level: Int) { reportPain(Pain(level)) }
 
-    /// The main set whose rest is running, unless it was skipped or only one side is done.
-    var rateable: Step? {
-        guard case .resting = workout.state, restOwner?.fills == nil, let main = mainStep,
-            let current = workout.current,
-            current.exerciseID != main.exerciseID || current.set != main.set,
-            let log = workout.log(set: main.set, of: main.exerciseID), !log.skipped
-        else { return nil }
-        return main
+    /// The sets to rate now, in a main rest or after the last step: the main set, then what ran in its rest. Not
+    /// mobility, nor a set skipped or with a side still to go.
+    var rateables: [Step] {
+        switch workout.state {
+        case .resting where restOwner?.fills == nil, .finished: break
+        default: return []
+        }
+        let window = past[(past.lastIndex { $0.fills == nil } ?? 0)...]
+        return window.reversed().reduce(into: [Step]()) { sets, step in
+            let same = { (other: Step) in other.exerciseID == step.exerciseID && other.set == step.set }
+            guard step.rated, !sets.contains(where: same), workout.current.map(same) != true,
+                workout.log(set: step.set, of: step.exerciseID)?.skipped == false
+            else { return }
+            sets.append(step)
+        }.reversed()
     }
 
-    func finishIfDone() {
-        guard workout.state == .finished, session == nil else { return }
-        let log = SessionLog(
-            id: makeID(), sessionID: sessionID, date: date, sets: workout.logs, place: place,
-            minutes: Int(date.timeIntervalSince(started) / 60), readiness: readiness)
-        session = log
-        live?.show(nil)
+    /// The set on the rating card: the one picked in this rest, else its first.
+    var rateable: Step? {
+        let sets = rateables
+        guard let picked, picked.index == workout.index, sets.indices.contains(picked.set) else { return sets.first }
+        return sets[picked.set]
+    }
+
+    /// The card's set as it stands.
+    public var rating: SetRating? {
+        rateable.flatMap { set in
+            workout.log(set: set.set, of: set.exerciseID).map {
+                SetRating(
+                    name: name(of: set.exerciseID), set: set.set, rpe: $0.rpe, pain: $0.pain,
+                    load: $0.load.adjustable ? $0.load : nil)
+            }
+        }
+    }
+
+    /// The exercises the card can switch between; none when there's only one.
+    public var ratingNames: [String] {
+        let sets = rateables
+        return sets.count > 1 ? sets.map { name(of: $0.exerciseID) } : []
+    }
+
+    /// Saves after every change to the sets, so closing or a crash loses none; the end makes the session done.
+    func settle() {
+        if workout.state == .finished, session == nil {
+            session = log(unfinished: nil)
+            live?.show(nil)
+            record(.workoutFinished)
+        } else {
+            guard workout.logs != savedSets, hasSets || !savedSets.isEmpty else { return }
+            session?.sets = workout.logs
+        }
+        savedSets = workout.logs
+        let log = session ?? log(unfinished: true)
         chain { [logs] in try? await logs.save(log) }
-        record(.workoutFinished)
+    }
+
+    func log(unfinished: Bool?) -> SessionLog {
+        SessionLog(
+            id: logID, sessionID: sessionID, date: date, sets: workout.logs, place: place,
+            minutes: Int(date.timeIntervalSince(started) / 60), readiness: readiness, unfinished: unfinished)
     }
 
     /// Whole minutes from start to finish, and sets not skipped.
@@ -310,9 +411,16 @@ public final class WorkoutRunner: Identifiable {
 
     public func save() {
         guard let log = session else { return }
-        chain { [logs] in try? await logs.save(log) }
-        record(.sessionSaved)
-        closed = true
+        chain { [weak self, logs] in
+            let saved = (try? await logs.save(log)) != nil
+            await self?.saved(saved)
+        }
+    }
+
+    func saved(_ ok: Bool) {
+        unsaved = !ok
+        closed = ok
+        if ok { record(.sessionSaved) }
     }
 
     func record(_ event: UsageEvent) {
@@ -346,13 +454,8 @@ public final class WorkoutRunner: Identifiable {
             screen.count(down: switching ? "Switch" : "Rest", left: workout.remaining(at: t)!, of: length)
             if switching { screen.detail = Self.side(step.side) }
             screen.recovery = recoveryBar(for: step, at: t)
-            screen.rating = rateable.flatMap { set in
-                workout.log(set: set.set, of: set.exerciseID).map {
-                    SetRating(
-                        set: set.set, rpe: $0.rpe, pain: $0.pain, load: $0.load.adjustable ? $0.load : nil
-                    )
-                }
-            }
+            screen.rating = rating
+            screen.ratings = ratingNames
             return screen
         }
         if case .reps(let n) = step.dose { screen.big = "\(n)" }

@@ -268,16 +268,28 @@ public final class Onboarding: Identifiable {
         ailments.append(
             Ailment(
                 goal: resolved, region: area.region, side: area.sided ? side : .both, impact: impact, redFlags: flags))
-        cancelTriage()
+        closeTriage()
         record(.onboardingCondition)
     }
 
+    /// The triage's own cancel button.
     public func cancelTriage() {
+        closeTriage()
+        record(.triageCancelled)
+    }
+
+    func closeTriage() {
         area = nil
         question = nil
         resolved = nil
         flags = []
     }
+
+    /// The setup couldn't be saved; the pages stay up to try again.
+    public internal(set) var unsaved = false
+
+    /// Edit plan closed without saving.
+    public func cancelled() { record(.editCancelled) }
 
     public func remove(ailment goal: String) {
         ailments.removeAll { $0.goal == goal }
@@ -399,7 +411,7 @@ public final class Onboarding: Identifiable {
             return place
         }
         let goals = Self.unique((main + cares.map(\.0) + side + base).map(reuse))
-        let conditions = cares.compactMap { goal, condition in condition.map { keep($0, for: goal) } }
+        let conditions = cares.compactMap { goal, condition in condition.map { keep($0, for: goal, now: now) } }
         var profile =
             saved?.profile
             ?? Profile(
@@ -425,22 +437,30 @@ public final class Onboarding: Identifiable {
         let place = saved?.locationID.flatMap { id in locations.first { $0.id == id } } ?? locations.first
         record(isEditing ? .planEdited : .onboardingFinished)
         // Swaps and removals belong to the plan they were made in: a new plan starts without them.
-        let samePlan = saved.flatMap { !restart && $0.goals == goals ? $0 : nil }
-        var setup = Setup(
-            profile: profile, goals: goals, locationID: place?.id,
-            start: samePlan?.start ?? Plan.monday(of: now, calendar: calendar), swaps: samePlan?.swaps ?? [:],
-            removed: samePlan?.removed ?? [],
-            order: climbFirst ? [.climbing, .strength] : [.strength, .climbing], peak: peak,
-            conditions: conditions)
-        if let saved {
-            // Places kept, unless the place itself is gone.
-            let ids = Set(locations.map(\.id))
-            setup.places = saved.places.filter { ids.contains($0.value) }
-            setup.sessionPlaces = (samePlan?.sessionPlaces ?? [:]).filter { ids.contains($0.value) }
-            setup.painChecked = saved.painChecked
-        } else {
-            setup.weekendsAtTheCrag(makeID: makeID)
+        // Everything these pages don't ask (reminders, set offset, check-ins, answers) stays as it was.
+        let samePlan = saved.map { !restart && $0.goals == goals } ?? false
+        let start = Plan.monday(of: now, calendar: calendar)
+        var setup = saved ?? Setup(profile: profile, goals: goals, locationID: nil, start: start)
+        setup.profile = profile
+        setup.goals = goals
+        setup.locationID = place?.id
+        setup.order = climbFirst ? [.climbing, .strength] : [.strength, .climbing]
+        setup.peak = peak
+        setup.conditions = conditions
+        if !samePlan {
+            setup.start = start
+            setup.swaps = [:]
+            setup.removed = []
+            setup.dayEdits = []
+            setup.fits = [:]
+            setup.sessionPlaces = [:]
+            setup.lived = []
         }
+        // Places kept, unless the place itself is gone.
+        let ids = Set(locations.map(\.id))
+        setup.places = setup.places.filter { ids.contains($0.value) }
+        setup.sessionPlaces = setup.sessionPlaces.filter { ids.contains($0.value) }
+        if !isEditing { setup.weekendsAtTheCrag(makeID: makeID) }
         return setup
     }
 
@@ -461,11 +481,16 @@ public final class Onboarding: Identifiable {
     }
 
     /// The saved condition for this goal keeps its id, phase and flare-up state; the answer sets the rest.
-    func keep(_ condition: Condition, for goal: Goal) -> Condition {
+    func keep(_ condition: Condition, for goal: Goal, now: Date) -> Condition {
         guard var old = saved?.conditions.first(where: { $0.goalID == goal.id }) else {
             var condition = condition
             condition.goalID = goal.id
             return condition
+        }
+        if old.phase == .healed {  // hurt again: rehab starts over
+            old.phase = .acute
+            old.phaseSince = now
+            old.followUps = []
         }
         old.region = condition.region
         old.side = condition.side
