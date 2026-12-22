@@ -17,6 +17,9 @@ public enum PlanEdit: Hashable, Sendable {
     /// A slot swapped on some days only.
     case swapOn(slot: Exercise.ID, to: Exercise.ID, Set<Weekday>)
 
+    /// A slot left out on these days only while it runs as this exercise; its other options stay.
+    case removeAs(slot: Exercise.ID, Exercise.ID, Set<Weekday>)
+
     /// The same edit on every day.
     var everywhere: PlanEdit {
         switch self {
@@ -41,8 +44,11 @@ public struct DayEdit: Hashable, Codable, Sendable {
     public var slot: Exercise.ID
     public var to: Exercise.ID?
     public var days: Set<Weekday>
+    /// Only where the slot runs as this exercise (a day's place picks among its options); nil for any.
+    public var only: Exercise.ID?
 
-    public init(slot: Exercise.ID, to: Exercise.ID? = nil, days: Set<Weekday>) {
+    public init(slot: Exercise.ID, to: Exercise.ID? = nil, days: Set<Weekday>, only: Exercise.ID? = nil) {
+        self.only = only
         self.slot = slot
         self.to = to
         self.days = days
@@ -52,7 +58,7 @@ public struct DayEdit: Hashable, Codable, Sendable {
     /// so it only takes an exercise of the same mode.
     func apply(to items: [Prescription], on day: Weekday, library: [Exercise.ID: Exercise]) -> [Prescription] {
         items.compactMap { item in
-            guard item.slot == slot, days.contains(day) else { return item }
+            guard item.slot == slot, days.contains(day), only == nil || item.exerciseID == only else { return item }
             guard let to else { return nil }
             guard library[to]?.mode == item.dose.mode else { return item }
             var swapped = item
@@ -74,6 +80,7 @@ extension Setup {
         case .lacks(let item): lacks(item)
         case .sets(let n): sets = n
         case .removeOn(let slot, let days): dayEdit(DayEdit(slot: slot, days: days))
+        case .removeAs(let slot, let only, let days): dayEdit(DayEdit(slot: slot, days: days, only: only))
         case .swapOn(let slot, let to, let days): dayEdit(DayEdit(slot: slot, to: to, days: days))
         case .place(let day, let name):
             if let place = profile.locations.first(where: { $0.name == name }) {
@@ -82,9 +89,9 @@ extension Setup {
         }
     }
 
-    /// Adds a day edit; one already on the same slot and days gives way.
+    /// Adds a day edit; one already on the same slot, days and exercise gives way.
     mutating func dayEdit(_ edit: DayEdit) {
-        dayEdits.removeAll { $0.slot == edit.slot && $0.days == edit.days }
+        dayEdits.removeAll { $0.slot == edit.slot && $0.days == edit.days && $0.only == edit.only }
         dayEdits.append(edit)
     }
 }

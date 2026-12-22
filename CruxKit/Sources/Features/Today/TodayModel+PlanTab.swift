@@ -14,10 +14,16 @@ extension TodayModel {
         let items = plan.weeks.flatMap(\.sessions).flatMap(\.items).filter {
             !locked.contains($0.slot) && seen.insert($0.slot).inserted
         }
+        let sessions = week.map { plan.weeks[$0.index].sessions } ?? []
         let slots = items.map { item in
-            PlanContext.Slot(
+            let shown = sessions.reduce(into: [Weekday: (id: Exercise.ID, name: String)]()) { names, session in
+                let run = session.items.first { $0.slot == item.slot }
+                names[session.day] = run.flatMap { library[$0.exerciseID].map { ($0.id, $0.name) } }
+            }
+            return PlanContext.Slot(
                 id: item.slot, name: Self.name(item.exerciseID, in: programs),
-                alternatives: options(for: item, at: available).map { ($0, Self.name($0, in: programs)) })
+                alternatives: options(for: item, at: available).map { ($0, Self.name($0, in: programs)) },
+                shown: shown)
         }
         let lines = (week?.days ?? []).compactMap { day in
             // Day and length only: a day's summary can name rehab work, which never leaves.

@@ -167,6 +167,7 @@ struct FeedbackTests {
         #expect(d(.order([.climbing, .strength])) == "Climbing first" && d(.order([.strength])) == "Strength first")
         #expect(d(.lacks("dumbbell")) == "No dumbbell at Gym" && d(.place(.saturday, "Crag")) == "Saturdays at Crag")
         #expect(d(.removeOn(slot: "hang", [.saturday])) == "Remove Max hangs")
+        #expect(d(.removeAs(slot: "hang", "x", [.saturday])) == "Remove x")
         #expect(d(.swapOn(slot: "hang", to: "repeaters", [.saturday])) == "Swap Max hangs for Repeaters")
     }
 

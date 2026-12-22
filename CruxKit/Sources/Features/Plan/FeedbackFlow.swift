@@ -71,7 +71,7 @@ public final class FeedbackFlow: Identifiable {
         let advice =
             (try? await local.advise(words, context: here)) ?? .none
         sent = true
-        review(advice, by: .phone)
+        review(advice, by: .phone, context: here)
         await usage.record(.feedbackOnDevice)
     }
 
@@ -83,7 +83,8 @@ public final class FeedbackFlow: Identifiable {
             stage = .thinking(.claude)
             sent = shared
             do {
-                review(try await claude.advise(words, context: context(shared)), by: .claude)
+                let context = context(shared)
+                review(try await claude.advise(words, context: context), by: .claude, context: context)
             } catch {
                 stage = .failed(
                     AIFailure.reason(
@@ -97,7 +98,8 @@ public final class FeedbackFlow: Identifiable {
         if shared { await usage.record(.healthShared) }
     }
 
-    func review(_ advice: PlanAdvice, by source: Source) {
+    func review(_ advice: PlanAdvice, by source: Source, context: PlanContext) {
+        let advice = advice.scoped(to: words, context: context)
         edits = advice.edits.flatMap(\.perDay).uniqued()
         picked = Set(edits.indices)
         changes = preview(edits, picked)
@@ -115,8 +117,10 @@ public final class FeedbackFlow: Identifiable {
 
     public func paste(_ strings: [String]) {
         do {
+            let context = context(sent ?? false)
             review(
-                try PlanAdvice.decode(strings.joined(separator: "\n"), context: context(sent ?? false)), by: .claude)
+                try PlanAdvice.decode(strings.joined(separator: "\n"), context: context), by: .claude,
+                context: context)
         } catch .tooLong {
             stage = .failed("That reply is too long. Copy only Claude's reply.")
         } catch {
@@ -145,8 +149,9 @@ public final class FeedbackFlow: Identifiable {
     }
 
     /// "Swap Max hangs for Repeaters", "Sessions 1 h 30", "Train Tue, Sat".
-    public static func describe(_ edit: PlanEdit, in context: PlanContext) -> String {
-        let name = { (slot: Exercise.ID) in context.slots.first { $0.id == slot }?.name ?? slot }
+    /// Exercises go by what `day` shows.
+    public static func describe(_ edit: PlanEdit, in context: PlanContext, on day: Weekday? = nil) -> String {
+        let name = { (slot: Exercise.ID) in context.slots.first { $0.id == slot }?.name(on: day) ?? slot }
         switch edit {
         case .remove(let slot): return "Remove \(name(slot))"
         case .swap(let slot, let to):
@@ -159,7 +164,10 @@ public final class FeedbackFlow: Identifiable {
         case .place(let day, let name): return "\(day.name)s at \(name)"
         case .sets(let n): return Self.sets(n)
         case .removeOn(let slot, _): return "Remove \(name(slot))"
-        case .swapOn(let slot, let to, _): return describe(.swap(slot: slot, to: to), in: context)
+        case .removeAs(let slot, let only, _):
+            let shown = context.slots.first { $0.id == slot }?.shown.values.first { $0.id == only }
+            return "Remove \(shown?.name ?? only)"
+        case .swapOn(let slot, let to, _): return describe(.swap(slot: slot, to: to), in: context, on: day)
         }
     }
 

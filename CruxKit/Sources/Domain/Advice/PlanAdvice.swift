@@ -6,11 +6,29 @@ public struct PlanContext: Sendable {
         public let id: Exercise.ID
         public let name: String
         public let alternatives: [(id: Exercise.ID, name: String)]
+        /// What it runs each day of the shown week: a day's place can run another of its options.
+        public let shown: [Weekday: (id: Exercise.ID, name: String)]
 
-        public init(id: Exercise.ID, name: String, alternatives: [(id: Exercise.ID, name: String)]) {
+        public init(
+            id: Exercise.ID, name: String, alternatives: [(id: Exercise.ID, name: String)],
+            shown: [Weekday: (id: Exercise.ID, name: String)] = [:]
+        ) {
             self.id = id
             self.name = name
             self.alternatives = alternatives
+            self.shown = shown
+        }
+
+        /// Its name on `day`, else in general.
+        public func name(on day: Weekday?) -> String { day.flatMap { shown[$0]?.name } ?? name }
+
+        /// Every name the user may know it by.
+        var names: [String] { [name] + shown.values.map(\.name) }
+
+        /// "; shown as Brisk walk on 2": the days it goes by another name.
+        var renamed: String {
+            shown.filter { $0.value.name != name }.sorted { $0.key < $1.key }
+                .map { "; shown as \($0.value.name) on \($0.key.rawValue)" }.joined()
         }
     }
 
@@ -61,7 +79,7 @@ public struct PlanContext: Sendable {
 
     public func allows(_ edit: PlanEdit) -> Bool {
         switch edit {
-        case .remove(let slot): slots.contains { $0.id == slot }
+        case .remove(let slot), .removeAs(let slot, _, _): slots.contains { $0.id == slot }
         case .swap(let slot, let to): slots.first { $0.id == slot }?.alternatives.contains { $0.id == to } == true
         case .minutes(let n): minuteChoices.contains(n)
         case .days(let days): !days.isEmpty
@@ -122,7 +140,10 @@ public struct PlanAdvice: Equatable, Sendable {
         else { throw .unreadable }
         let parsed = raw.edits.prefix(maxEdits).map(edit)
         let kept = context.gate(parsed.compactMap(\.self))
-        let notes = (raw.unsupported ?? []).prefix(maxNotes).map { String($0.prefix(maxNoteLength)) }
+        // A small model can echo the prompt's "<…>" placeholder as a note.
+        let notes = (raw.unsupported ?? []).filter { !($0.hasPrefix("<") && $0.hasSuffix(">")) }.prefix(maxNotes).map {
+            String($0.prefix(maxNoteLength))
+        }
         return PlanAdvice(edits: kept, rejected: raw.edits.count - kept.count, unsupported: notes)
     }
 
@@ -158,7 +179,7 @@ public struct PlanAdvice: Equatable, Sendable {
     /// For the Claude app: the plan in brief, the user's words, and the only edits the app accepts.
     public static func prompt(feedback: String, context: PlanContext) -> String {
         let slots = context.slots.map { slot in
-            "- \(slot.id): \(slot.name)"
+            "- \(slot.id): \(slot.name)\(slot.renamed)"
                 + (slot.alternatives.isEmpty
                     ? "" : "; swaps: " + slot.alternatives.map { "\($0.id) (\($0.name))" }.joined(separator: ", "))
         }
@@ -225,7 +246,7 @@ extension PlanAdvice {
     /// there is a judgement the small model gets wrong (seen: shorter sessions everywhere, made-up slot ids).
     public static func needsJudgement(_ feedback: String, context: PlanContext) -> Bool {
         let text = plain(feedback)
-        let exercises = context.slots.flatMap { [$0.name] + $0.alternatives.map(\.name) }
+        let exercises = context.slots.flatMap { $0.names + $0.alternatives.map(\.name) }
         return namesSessions(text, context: context) && !exercises.contains { names($0, in: text) }
     }
 
@@ -238,6 +259,7 @@ extension PlanAdvice {
         let whole = !Self.namesSessions(text, context: context)
         func says(_ words: [String]) -> Bool { words.contains { text.contains($0) } }
         func named(_ name: String) -> Bool { Self.names(name, in: text) }
+        func named(_ slot: PlanContext.Slot) -> Bool { slot.names.contains(where: named) }
         func day(_ d: Weekday) -> Bool { text.contains(d.name.lowercased()) }
         let slot = { (id: Exercise.ID) in context.slots.first { $0.id == id } }
         let kept = edits.map { whole ? $0.everywhere : $0 }.filter { edit in
@@ -248,12 +270,36 @@ extension PlanAdvice {
             case .place(let d, let name): day(d) || text.contains(name.lowercased())
             case .lacks(let item): text.contains(Equipment.label(item).lowercased())
             case .sets: whole && says(["much", "easy", "hard", "volume", "sets", "tired", "more", "less"])
-            case .remove(let id), .removeOn(let id, _): slot(id).map { named($0.name) } ?? false
+            case .remove(let id), .removeOn(let id, _), .removeAs(let id, _, _): slot(id).map(named) ?? false
             case .swap(let id, let to), .swapOn(let id, let to, _):
-                slot(id).map { named($0.name) || $0.alternatives.contains { $0.id == to && named($0.name) } } ?? false
+                slot(id).map { named($0) || $0.alternatives.contains { $0.id == to && named($0.name) } } ?? false
             }
         }
         return PlanAdvice(edits: kept, rejected: rejected + edits.count - kept.count, unsupported: unsupported)
+    }
+
+    /// Removes only the exercises the feedback names from a slot that runs others on other days, wherever they show
+    /// (seen: "remove brisk walk" → its gym days' wall traverse removed too). On the edit's days when the words name
+    /// some, else on every day.
+    public func scoped(to feedback: String, context: PlanContext) -> PlanAdvice {
+        let text = Self.plain(feedback)
+        let everyDay = !Self.namesSessions(text, context: context)
+        let scoped = edits.flatMap { edit -> [PlanEdit] in
+            let id: Exercise.ID
+            var days = Set(Weekday.allCases)
+            switch edit {
+            case .remove(let slot): id = slot
+            case .removeOn(let slot, let some):
+                id = slot
+                if !everyDay { days = some }
+            default: return [edit]
+            }
+            let shown = context.slots.first { $0.id == id }.map { Array($0.shown.values) } ?? []
+            let named = Set(shown.filter { Self.names($0.name, in: text) }.map(\.id))
+            guard !named.isEmpty, named.count < Set(shown.map(\.id)).count else { return [edit] }
+            return named.sorted().map { .removeAs(slot: id, $0, days) }
+        }
+        return PlanAdvice(edits: scoped.uniqued(), rejected: rejected, unsupported: unsupported)
     }
 }
 

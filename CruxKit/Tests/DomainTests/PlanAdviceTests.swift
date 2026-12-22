@@ -87,6 +87,42 @@ struct PlanAdviceTests {
         #expect(s.profile.days == [.friday] && s.order == [.climbing, .strength] && s.location?.equipment == [])
     }
 
+    @Test func aSlotIsKnownByWhatEachDayShows() throws {
+        let walks = PlanContext(
+            slots: [
+                .init(
+                    id: "traverse", name: "Easy traverse", alternatives: [],
+                    shown: [
+                        .monday: ("traverse", "Easy traverse"), .tuesday: ("walk", "Brisk walk"),
+                        .friday: ("walk", "Brisk walk"),
+                    ])
+            ], minuteChoices: [60], minutes: 60, days: [.monday, .tuesday, .friday], order: [], place: "Gym",
+            equipment: [],
+            week: [])
+        let prompt = PlanAdvice.prompt(feedback: "", context: walks)
+        #expect(prompt.contains("- traverse: Easy traverse; shown as Brisk walk on 2; shown as Brisk walk on 5\n"))
+        let remove = PlanAdvice(edits: [.remove(slot: "traverse")], rejected: 0, unsupported: [])
+        #expect(remove.relevant(to: "Remove brisk walk", context: walks) == remove)
+        #expect(!PlanAdvice.needsJudgement("no brisk walk on Tuesday", context: walks))
+        let edits = { remove.scoped(to: $0, context: walks).edits }
+        let everywhere = [PlanEdit.removeAs(slot: "traverse", "walk", Set(Weekday.allCases))]
+        #expect(edits("Remove brisk walk") == everywhere && edits("Remove brisk walk from all days") == everywhere)
+        let days = PlanAdvice(
+            edits: [.removeOn(slot: "traverse", [.monday, .tuesday, .friday])], rejected: 0, unsupported: [])
+        #expect(days.scoped(to: "remove brisk walk from all days", context: walks).edits == everywhere)
+        #expect(
+            days.scoped(to: "no brisk walk Monday, Tuesday, Friday", context: walks).edits == [
+                .removeAs(slot: "traverse", "walk", [.monday, .tuesday, .friday])
+            ])
+        #expect(walks.allows(everywhere[0]))
+        #expect(edits("Remove easy traverse and brisk walk") == remove.edits && edits("drop cardio") == remove.edits)
+        let other = PlanAdvice(edits: [.minutes(60), .remove(slot: "x")], rejected: 0, unsupported: [])
+        #expect(other.scoped(to: "brisk walk", context: walks) == other)
+        let echoed = try PlanAdvice.decode(
+            "{\"edits\": [], \"unsupported\": [\"<anything else>\", \"yoga\"]}", context: walks)
+        #expect(echoed.unsupported == ["yoga"])
+    }
+
     @Test func scopedEditsKeepTrainingDaysOnly() throws {
         let advice = try PlanAdvice.decode(
             """

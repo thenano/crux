@@ -320,6 +320,65 @@ struct TodayModelTests {
                 && none.adviceContext(health: false).week.isEmpty)
     }
 
+    /// A pain slot that runs as a traverse at the Gym (Monday) and a brisk walk at Home (Wednesday).
+    func walkModel() async -> TodayModel {
+        let traverse = Exercise(
+            id: "traverse", name: "Easy traverse", regions: [.legs], demand: .rehab, mode: .timed,
+            variants: [Variant(equipment: ["pull-up-bar"], load: .bodyweight)])
+        let walk = Exercise(
+            id: "walk", name: "Brisk walk", regions: [.legs], demand: .rehab, mode: .timed,
+            variants: [Variant(equipment: [], load: .bodyweight)])
+        let care = Program(
+            id: UUID(), goal: "Knee care", exercises: [traverse, walk],
+            phases: [
+                ProgramPhase(
+                    name: "Base", type: .base, weeks: 2, sessionsPerWeek: 2,
+                    items: [
+                        Prescription(
+                            exerciseID: "traverse", sets: 1, dose: .time(.seconds(1_200)), load: .bodyweight,
+                            rest: .zero, targetRPE: RPE(3), alternatives: ["walk"], rotates: false)
+                    ])
+            ], claims: [], sources: [])
+        var s = atGym(goals: [Goal(id: UUID(), text: "knee", role: .maintenance, programID: care.id)])
+        s.places[.wednesday] = home.id
+        s.swaps = ["traverse": "traverse"]
+        let m = TodayModel(
+            setup: s, programs: [care], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        await m.refresh()
+        return m
+    }
+
+    @Test func feedbackCallsASlotWhatEachDayShows() async {
+        let m = await walkModel()
+        let lines = m.preview([.remove(slot: "traverse")], picked: [0]).map { $0.lines.map(\.text) }
+        #expect(lines == [["Remove Easy traverse"], ["Remove Brisk walk"]])
+        let slot = m.adviceContext(health: true).slots[0]
+        #expect(slot.shown.mapValues(\.name) == [.monday: "Easy traverse", .wednesday: "Brisk walk"])
+        #expect(m.adviceContext(health: false).slots.isEmpty)
+        let flow = FeedbackFlow(
+            health: true, context: m.adviceContext(health:), apply: m.apply, preview: m.preview, usage: usage,
+            claude: FeedbackTests.Advisor(
+                isAvailable: true, reply: PlanAdvice(edits: [.remove(slot: "traverse")], rejected: 0, unsupported: [])))
+        flow.text = "Remove brisk walk from all days"
+        flow.includeHealth = true
+        await flow.ask()
+        #expect(flow.changes.map(\.title) == ["Wednesday"])
+        #expect(flow.changes.flatMap(\.lines).map(\.text) == ["Remove Brisk walk"])
+        await flow.approve()
+        #expect(m.dayPlan(for: .monday)?.rows.map(\.name) == ["Easy traverse"])
+        #expect(m.setup.removed.isEmpty && m.dayPlan(for: .wednesday)?.rows.isEmpty == true)
+        #expect(m.dayRemoved.map(\.name) == ["Brisk walk"])
+        // It follows the exercise, not the weekday: swapping the days' places keeps the traverse at the Gym.
+        await m.change(.placeEvery(.wednesday, gym.id))
+        await m.change(.placeEvery(.monday, home.id))
+        #expect(
+            m.dayPlan(for: .wednesday)?.rows.map(\.name) == ["Easy traverse"]
+                && m.dayPlan(for: .monday)?.rows.isEmpty == true)
+        await m.change(.restoreDay(m.setup.dayEdits[0]))
+        #expect(m.dayPlan(for: .monday)?.rows.map(\.name) == ["Brisk walk"])
+    }
+
     @Test func feedbackPreviewShowsEachChangeUnderTheDayItTouches() async throws {
         let crag = Location(id: UUID(), name: "Crag", equipment: ["rope", "hangboard"])
         var s = setup()

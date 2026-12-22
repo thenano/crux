@@ -13,10 +13,10 @@ extension TodayModel {
         var elsewhere: [DayChange.Line] = []
         for (index, edit) in edits.enumerated() {
             let alone = days(applying: [edit])
-            let line = DayChange.Line(edit: index, text: FeedbackFlow.describe(edit, in: context))
+            let line = { DayChange.Line(edit: index, text: FeedbackFlow.describe(edit, in: context, on: $0)) }
             let changed = Set(before.keys).union(alone.keys).filter { before[$0] != alone[$0] }
-            if changed.isEmpty { elsewhere.append(line) }
-            for day in changed { lines[day, default: []].append(line) }
+            if changed.isEmpty { elsewhere.append(line(nil)) }
+            for day in changed { lines[day, default: []].append(line(day)) }
         }
         let shown = lines.keys.sorted().map { day in
             DayChange(
@@ -59,7 +59,8 @@ extension TodayModel {
     public var dayRemoved: [(edit: DayEdit, name: String)] {
         setup.dayEdits.map { edit in
             let days = edit.days.sorted().map(\.short).joined(separator: ", ")
-            let name = Self.name(edit.slot, in: programs)
+            let name = Self.name(edit.only ?? edit.slot, in: programs)
+            if edit.only != nil, edit.days.count == Weekday.allCases.count { return (edit, name) }
             return (edit, edit.to.map { "\(name) → \(Self.name($0, in: programs)) · \(days)" } ?? "\(name) · \(days)")
         }
     }
