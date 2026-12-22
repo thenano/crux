@@ -228,7 +228,9 @@ public final class TodayModel {
     /// A done session as logged; any other as it would be built now.
     func shown(_ session: Session) -> TodayPlan? {
         guard let log = logged[session.id] else { return built(session)?.plan }
-        return TodayPlan(logged: log, names: library.mapValues(\.name), kinds: library.mapValues(Self.kind))
+        // Every program's exercises: the plan may have dropped one since.
+        let known = library.merging(programs.flatMap(\.exercises).map { ($0.id, $0) }) { mine, _ in mine }
+        return TodayPlan(logged: log, names: known.mapValues(\.name), kinds: known.mapValues(Self.kind))
     }
 
     /// The last change couldn't be saved: it holds only until Crux closes.
@@ -285,6 +287,13 @@ public final class TodayModel {
         return result
     }
 
+    /// The program's name, unless it's a climbing program and this day has none.
+    func heading(_ items: [Prescription]) -> String {
+        let climbs = { [library] (id: Exercise.ID) in library[id]?.part == .climbing }
+        return library.keys.contains(where: climbs) && !items.contains { climbs($0.exerciseID) }
+            ? PartSections.title(.strength) : title
+    }
+
     /// `items` of a session as the current location can run them.
     func built(_ session: Session, items: [Prescription]) -> Built? {
         let location = setup.location(for: session) ?? Location(id: UUID(), name: "No equipment", equipment: [])
@@ -306,7 +315,7 @@ public final class TodayModel {
             (exercise.variant(with: location.available)?.equipment ?? []).subtracting(Equipment.everyday).sorted()
         }
         var plan = TodayPlan(
-            title: title, location: location.name, steps: steps, names: names,
+            title: heading(items), location: location.name, steps: steps, names: names,
             media: library.compactMapValues(Self.video), cues: library.mapValues(\.cues), swaps: swaps,
             slots: slots, needs: needs, order: items.map(\.exerciseID),
             kinds: library.mapValues(Self.kind).merging(items.filter(\.care).map { ($0.exerciseID, .care) }) { $1 })

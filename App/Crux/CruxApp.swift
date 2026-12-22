@@ -14,6 +14,10 @@ struct CruxApp: App {
     private let taps = ReminderTaps()
 
     init() {
+        let tab = UITabBarItem.appearance()
+        for state in [UIControl.State.normal, .selected] {
+            tab.setTitleTextAttributes([.font: UIFont(name: Face.demi.rawValue, size: 11) as Any], for: state)
+        }
         do {
             let container = try ModelContainer(
                 for: Persistence.schema, configurations: Persistence.configurations(inMemory: false))
@@ -46,32 +50,33 @@ struct CruxApp: App {
             Group {
                 if let today = app.today {
                     TabView(selection: $app.screen) {
-                        Tab("Today", systemImage: "mountain.2.fill", value: AppModel.Screen.today) {
+                        Tab(value: AppModel.Screen.today) {
                             TodayView(
                                 model: today, start: app.start, research: app.open,
                                 researchStatus: app.researchStatus, triage: app.triage)
+                        } label: {
+                            Label { Text("today") } icon: { Image.climber }
                         }
-                        Tab("Plan", systemImage: "calendar", value: AppModel.Screen.plan) {
+                        Tab("plan", systemImage: "calendar", value: AppModel.Screen.plan) {
                             PlanView(model: today, feedback: app.askFeedback, edit: app.edit, calendar: app.openCalendar)
                         }
                         if let settings = app.settings {
-                            Tab("Settings", systemImage: "gearshape", value: AppModel.Screen.settings) {
+                            Tab("settings", systemImage: "gearshape", value: AppModel.Screen.settings) {
                                 SettingsView(settings: settings, key: app.aiKey, today: today)
                             }
                         }
                     }
-                    .tint(Palette.accent)
                     .safeAreaInset(edge: .top) { if today.unsaved { SaveFailed() } }
                 } else if app.unreadable, let settings = app.settings {
                     VStack(spacing: Space.l) {
-                        Text("Your saved plan couldn't be read.").font(.title2.bold()).foregroundStyle(Palette.text)
+                        Text("Your saved plan couldn't be read.").font(.crux(.title2, .demi))
                         Text("Update Crux, or erase it and start again.").foregroundStyle(Palette.muted)
                         SettingsView(settings: settings, key: app.aiKey)
                     }
                 } else if app.loaded {
                     OnboardingView(model: app.onboarding, done: finish)
                 } else {
-                    Palette.bg
+                    Palette.bg.overlay { Wordmark() }
                 }
             }
             .background(Palette.bg)
@@ -105,7 +110,7 @@ struct CruxApp: App {
                 default: break
                 }
             }
-            .preferredColorScheme(.dark)
+            .cruxStyle()
         }
     }
 

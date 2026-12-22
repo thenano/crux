@@ -202,7 +202,6 @@ struct FeedbackTests {
         #expect(FeedbackView.sees(false, here: false).contains("Nothing about pain"))
         #expect(FeedbackView.sees(false, here: true).contains("nothing leaves it"))
         #expect(FeedbackView.apply(1) == "Apply 1 change" && FeedbackView.apply(3) == "Apply 3 changes")
-        #expect(FeedbackView.dim(true) == 1 && FeedbackView.dim(false) == 0.4)
         FeedbackView(flow: phone, done: {}).toggle(0)()
         await wait { phone.picked.contains(0) }
         #expect(!phone.picked.contains(0))

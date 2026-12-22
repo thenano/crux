@@ -22,7 +22,7 @@ struct ExerciseSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
                 Eyebrow(text: "How to")
-                Text(verbatim: howTo.name).font(.title2.bold()).foregroundStyle(Palette.text)
+                Text(verbatim: howTo.name).font(.crux(.title2, .demi)).accessibilityAddTraits(.isHeader)
                 ForEach(howTo.cues, id: \.self) { cue in
                     HStack(alignment: .firstTextBaseline, spacing: Space.m) {
                         Circle().fill(Palette.accent).frame(width: 6, height: 6).accessibilityHidden(true)
@@ -30,13 +30,14 @@ struct ExerciseSheet: View {
                         Text(verbatim: cue).foregroundStyle(Palette.text)
                     }
                 }
-                if howTo.video != nil {
-                    Button("Watch video", systemImage: "play.fill", action: play)
-                        .buttonStyle(.primary)
-                }
             }
             .padding(Space.xl)
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .bottomBar {
+            if howTo.video != nil {
+                Button("Watch video", systemImage: "play.fill", action: play).buttonStyle(.primary)
+            }
         }
         .background(Palette.bg)
         .presentationDetents([.medium, .large])

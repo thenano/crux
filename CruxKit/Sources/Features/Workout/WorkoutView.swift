@@ -34,7 +34,7 @@ public struct WorkoutView: View {
 
     /// Opens the exercise's cues and video when it has any; optional, so it never asks for a tap mid-set.
     @ViewBuilder func title(_ screen: WorkoutScreen) -> some View {
-        let text = Text(screen.title).font(.title2.bold()).foregroundStyle(Palette.text)
+        let text = Text(screen.title).font(.crux(.title2, .demi)).foregroundStyle(Palette.text)
         if screen.howTo != nil {
             Button(action: runner.openHowTo) {
                 HStack(spacing: Space.s) {
@@ -76,11 +76,11 @@ public struct WorkoutView: View {
             title(screen)
             Spacer(minLength: 0)
             Dial(screen: screen, tint: Self.tint(screen))
-            if screen.side != .both {
+            if screen.showsSide {
                 Text(WorkoutRunner.side(screen.side))
-                    .font(.headline).foregroundStyle(Palette.text)
+                    .font(.crux(.headline, .demi)).foregroundStyle(Palette.text)
                     .padding(.horizontal, Space.l).padding(.vertical, Space.s)
-                    .background(Palette.surface2, in: Capsule())
+                    .background(Palette.surface2, in: Capsule()).textCase(.lowercase)
             }
             Spacer(minLength: 0)
             if let rating = screen.rating {
@@ -100,23 +100,39 @@ public struct WorkoutView: View {
     }
 }
 
-/// Ring with the current hold, pause or rest; label and big number centred inside.
+@MainActor extension WorkoutScreen {
+    /// Big between sets and mid-set; inside the dial when a rating needs the room or the dial already names it.
+    var showsSide: Bool { side != .both && rating == nil && detail != WorkoutRunner.side(side) }
+
+    var dialDetail: String {
+        side != .both && rating != nil ? "\(WorkoutRunner.side(side)) · \(detail)" : detail
+    }
+}
+
+/// Ring with the current hold, pause or rest; label and big number centred inside. Smaller when a rating shares the
+/// screen, so the scale is in reach without scrolling.
 struct Dial: View {
     let screen: WorkoutScreen
     let tint: Color
 
+    var size: CGFloat { screen.rating == nil ? 260 : 184 }
+
     var body: some View {
         ZStack {
             Track(shape: Circle().rotation(.degrees(-90)), progress: screen.progress, tint: tint, lineWidth: 14)
+                .shadow(color: tint.opacity(0.3), radius: 18)
+                .padding(7)
             VStack(spacing: Space.xs) {
                 Eyebrow(text: screen.label, tint: tint)
-                Text(screen.big).font(.system(size: 64, weight: .bold).monospacedDigit())
+                Text(screen.big).font(.crux(size: size * 0.29, .demi))
                     .foregroundStyle(Palette.text).contentTransition(.numericText())
                     .lineLimit(1).minimumScaleFactor(0.5)
-                Text(screen.detail).font(.subheadline).foregroundStyle(Palette.muted)
+                Text(screen.dialDetail).font(.crux(.subheadline)).foregroundStyle(Palette.muted)
             }
+            // The ring can't grow with the text, so the text stops where it still fits.
+            .dynamicTypeSize(...(screen.rating == nil ? .accessibility1 : .xxLarge))
         }
-        .frame(minWidth: 180, maxWidth: 260, minHeight: 180, maxHeight: 260).aspectRatio(1, contentMode: .fit)
+        .frame(minWidth: 180, maxWidth: size, minHeight: 180, maxHeight: size).aspectRatio(1, contentMode: .fit)
         .accessibilityElement(children: .combine)
     }
 }
@@ -138,8 +154,9 @@ struct RatingView: View {
                     height: Target.workout, select: runner.pick(rating:))
             }
             HStack {
-                Text(askingPain ? "Pain in set \(rating.set)" : "Set \(rating.set) effort")
-                    .font(.caption.weight(.semibold)).foregroundStyle(askingPain ? Palette.alert : Palette.muted)
+                Eyebrow(
+                    text: askingPain ? "Pain in set \(rating.set)" : "Set \(rating.set) effort",
+                    tint: askingPain ? Palette.alert : Palette.muted)
                 Spacer()
                 Button(action: runner.togglePain) {
                     Image(systemName: askingPain ? "xmark" : "exclamationmark.triangle.fill")
@@ -153,12 +170,12 @@ struct RatingView: View {
             if askingPain {
                 ChoiceRow(
                     options: ChoiceRow.numbers(1...10), selected: rating.pain?.value, tint: Palette.alert, columns: 5,
-                    height: Target.workout, select: runner.reportPain(level:))
+                    height: Target.workout, scale: true, select: runner.reportPain(level:))
             } else {
                 ChoiceRow(
                     options: ChoiceRow.numbers(5...10), selected: rating.rpe.map { Int($0.value) },
                     tint: Palette.accent,
-                    columns: 6, height: Target.workout, select: runner.rate(level:))
+                    columns: 6, height: Target.workout, scale: true, select: runner.rate(level:))
             }
             if let load = rating.load {
                 Adjuster(
@@ -177,8 +194,8 @@ struct Card: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            Text(label.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(Palette.muted)
-            Text(value).font(.headline).foregroundStyle(Palette.text)
+            Eyebrow(text: label, tint: Palette.muted)
+            Text(value).font(.crux(.headline, .demi)).foregroundStyle(Palette.text)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.m)
@@ -194,7 +211,7 @@ struct RecoveryView: View {
             HStack {
                 Text(bar.label).foregroundStyle(Palette.muted)
                 Spacer()
-                Text(bar.left).font(.body.monospaced().bold()).foregroundStyle(Palette.text)
+                Text(bar.left).font(.crux(.body, .bold)).foregroundStyle(Palette.text)
             }
             Track(shape: Bar(width: 6), progress: bar.fraction, tint: Palette.rest, lineWidth: 6).frame(height: 6)
         }
@@ -218,6 +235,7 @@ struct Controls: View {
             ControlButton(symbol: "forward.fill", label: "Skip", size: Target.workout, action: runner.skip)
         }
         .disabled(finished)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     static func symbol(_ p: WorkoutScreen.Primary) -> String {
@@ -271,23 +289,23 @@ struct PostSessionView: View {
         VStack(alignment: .leading, spacing: Space.l) {
             ScrollView { answers }.scrollBounceBehavior(.basedOnSize)
             if runner.unsaved { SaveFailed() }
-            Button("Save", action: runner.save).buttonStyle(.large(enabled: true))
+            Button("Save", action: runner.save).buttonStyle(.primary)
         }
     }
 
     var answers: some View {
         VStack(alignment: .leading, spacing: Space.l) {
             Eyebrow(text: "Done · \(summary.minutes) min")
-            Text("Nice work. \(summary.sets) sets.").font(.title.bold()).foregroundStyle(Palette.text)
+            Text("Nice work. \(summary.sets) sets.").screenTitle()
             if let rating = runner.rating {
                 RatingView(
                     rating: rating, names: runner.ratingNames, askingPain: runner.askingPain, runner: runner)
             }
-            Text("How was it?").font(.headline).foregroundStyle(Palette.muted)
+            Text("How was it?").heading()
             ChoiceRow(
                 options: Self.feelings.enumerated().map { ($0.offset + 1, $0.element) }, selected: session.enjoyment,
-                tint: Palette.accent, columns: 5, height: Target.workout, select: runner.feel)
-            Text("Amount").font(.headline).foregroundStyle(Palette.muted)
+                tint: Palette.accent, columns: 5, height: Target.workout, scale: true, select: runner.feel)
+            Text("Amount").heading()
             ChoiceRow(
                 options: Self.amounts.enumerated().map { ($0.offset, $0.element) },
                 selected: session.volume.flatMap { VolumeFeel.allCases.firstIndex(of: $0) }, tint: Palette.accent,

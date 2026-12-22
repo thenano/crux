@@ -10,6 +10,8 @@ extension TodayView {
         }
     }
 
+    func flipHeavy() { heavy(model.period?.heavy == false) }
+
     /// "Period started" until tapped, asking once it's due; then its day, heavy or not, and undo.
     @ViewBuilder var periodRow: some View {
         if let period = model.period {
@@ -18,37 +20,38 @@ extension TodayView {
                     selection: Binding(get: { period.start }, set: move), in: model.periodRange,
                     displayedComponents: .date
                 ) {
-                    Label("Period started", systemImage: "drop.fill").foregroundStyle(Palette.cycle)
+                    Label("Period started", systemImage: "drop.fill").font(.crux(.body, .demi)).textCase(.lowercase)
+                        .foregroundStyle(Palette.cycle)
                 }
                 .tint(Palette.cycle).target()
                 HStack(spacing: Space.s) {
-                    Toggle("Heavy", isOn: Binding(get: { period.heavy }, set: heavy)).toggleStyle(.button)
-                        .buttonStyle(.bordered)
-                        .tint(Palette.cycle).frame(minHeight: Target.standard)
+                    Button("Heavy", action: flipHeavy)
+                        .buttonStyle(PillStyle.choice(period.heavy, tint: Palette.cycle))
+                        .accessibilityAddTraits(period.heavy ? .isSelected : [])
                     Spacer(minLength: 0)
-                    Button(action: undoPeriod) { Text("Undo").target().contentShape(Rectangle()) }
-                        .foregroundStyle(Palette.muted)
+                    Button("Undo", action: undoPeriod).buttonStyle(.plainPill)
                 }
             }
-            .padding(Space.l)
-            .surface()
+            .panel()
         } else if model.periodDue {
-            card("Did your period come?", icon: "drop") {
-                Button("Yes", action: periodStarted).buttonStyle(FillStyle(fill: Palette.cycle, text: Palette.bg))
-                Button("Not yet", action: periodNotYet).buttonStyle(.secondary)
+            QuestionCard(text: "Did your period come?", icon: "drop", tint: Palette.cycle) {
+                Button("Yes", action: periodStarted).buttonStyle(.pill(Palette.cycle))
+                Button("Not yet", action: periodNotYet).buttonStyle(.plainPill)
             }
         } else {
             Button(action: periodStarted) {
-                VStack(spacing: Space.xs) {
-                    Label("Period started", systemImage: "drop")
-                    if let dates = model.periodDates { note(Self.text(dates)).font(.footnote) }
+                HStack(spacing: Space.m) {
+                    Image(systemName: "drop").foregroundStyle(Palette.cycle)
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Text("Period started").font(.crux(.body, .demi)).textCase(.lowercase)
+                        if let dates = model.periodDates { note(Self.text(dates)).font(.crux(.footnote)) }
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "plus").foregroundStyle(Palette.cycle)
                 }
-                .padding(.vertical, Space.s)
-                .frame(maxWidth: .infinity, minHeight: Target.standard)
-                .contentShape(Rectangle())
+                .panel().contentShape(Rectangle())
             }
-            .foregroundStyle(Palette.cycle)
-            .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.line))
+            .buttonStyle(.plain)
         }
     }
 
@@ -70,14 +73,13 @@ extension TodayView {
     @ViewBuilder var cycleNotes: some View {
         if let cycle = model.setup.profile.cycle, let choice = cycle.choice, let weak = cycle.weak {
             HStack(spacing: Space.s) {
-                Text(Self.text(choice, weak)).font(.subheadline).foregroundStyle(Palette.muted)
+                Text(Self.text(choice, weak)).font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                 Spacer(minLength: 0)
-                Button(action: stopCycleChoice) { Text("Stop").target().contentShape(Rectangle()) }
-                    .foregroundStyle(Palette.muted)
+                Button("Stop", action: stopCycleChoice).buttonStyle(.plainPill)
             }
         }
         if let strong = model.strongStretch {
-            Text("You usually feel strong in \(strong.text).").font(.subheadline).foregroundStyle(Palette.muted)
+            Text("You usually feel strong in \(strong.text).").font(.crux(.subheadline)).foregroundStyle(Palette.muted)
         }
     }
 

@@ -15,10 +15,10 @@ public struct ResearchView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
-                Text("Research").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted)
-                Text(flow.goal.text).font(.title.bold()).foregroundStyle(Palette.text)
+                Eyebrow(text: "Research")
+                Text(flow.goal.text).screenTitle()
                 if let step = flow.step {
-                    Text(Self.step(step)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.accent)
+                    Text(Self.step(step)).font(.crux(.subheadline, .demi)).foregroundStyle(Palette.muted)
                 }
                 stage
             }
@@ -48,7 +48,7 @@ public struct ResearchView: View {
         switch flow.stage {
         case .choose:
             note("No bundled program fits this goal. Crux can research one from cited studies.")
-            note(Self.sees(health: flow.health)).font(.footnote)
+            note(Self.sees(health: flow.health)).font(.crux(.footnote))
             if !flow.mayShare {
                 primaryButton("Share with Claude", run: run(flow.consent))
             } else if flow.canResearchDirectly {
@@ -61,11 +61,11 @@ public struct ResearchView: View {
                 }
             }
             if flow.mayShare { secondaryButton("Ask in the Claude app", run: run(flow.useClaudeApp)) }
-            secondaryButton("Later", run: later)
+            quietButton("Later", run: later)
         case .working:
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity)
             if let progress = flow.progress {
-                Text(ResearchFlow.describe(progress)).font(.subheadline.weight(.semibold)).foregroundStyle(
+                Text(ResearchFlow.describe(progress)).font(.crux(.subheadline, .demi)).foregroundStyle(
                     Palette.accent)
             }
             if let start = flow.startedAt {
@@ -88,11 +88,11 @@ public struct ResearchView: View {
         case .approve(let program):
             summary(program)
             primaryButton("Use this program", run: run(flow.approve))
-            secondaryButton("Discard", run: run(flow.discard))
+            quietButton("Discard", run: run(flow.discard))
         case .failed(let reason):
             Text(reason).foregroundStyle(Palette.alert)
-            secondaryButton("Start again", run: run(flow.discard))
-            secondaryButton("Later", run: later)
+            primaryButton("Start again", run: run(flow.discard))
+            quietButton("Later", run: later)
         case .saved:
             note("Saved. It's in your plan from today.")
             primaryButton("Continue", run: done)
@@ -101,12 +101,12 @@ public struct ResearchView: View {
 
     func summary(_ program: Program) -> some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            Text(program.goal).font(.headline).foregroundStyle(Palette.text)
+            Text(program.goal).heading()
             ForEach(program.exercises) { Text($0.name).foregroundStyle(Palette.text) }
-            Text("Sources").font(.caption.weight(.semibold)).foregroundStyle(Palette.muted).padding(.top, Space.s)
+            Eyebrow(text: "Sources", tint: Palette.muted).padding(.top, Space.s)
             ForEach(program.sources) { source in
                 // Verbatim: a model-written title must not render Markdown links.
-                Text(verbatim: "\(source.title) (\(source.year))").font(.footnote).foregroundStyle(Palette.muted)
+                Text(verbatim: "\(source.title) (\(source.year))").font(.crux(.footnote)).foregroundStyle(Palette.muted)
             }
         }
         .padding(Space.l)

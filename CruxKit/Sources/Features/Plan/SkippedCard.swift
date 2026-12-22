@@ -20,10 +20,13 @@ public struct SkippedGoal: Hashable, Sendable {
         self.items = items
     }
 
+    /// The goal without how it's programmed: "Core strength for climbing, periodised base to strength…" loses its tail.
+    var title: String { String(goal.prefix { $0 != "," }) }
+
     var coverage: Double { Double(scheduled) / Double(total) }
 
     /// "Finger strength, 4 of 6 exercises this week, 2 didn't fit".
-    var spoken: String { "\(goal), \(scheduled) of \(total) exercises this week, \(items.count) didn't fit" }
+    var spoken: String { "\(title), \(scheduled) of \(total) exercises this week, \(items.count) didn't fit" }
 }
 
 /// One goal's card on the Plan tab: coverage and why, collapsed; each skipped exercise and its fix, expanded.
@@ -51,15 +54,14 @@ struct SkippedCard: View {
     var header: some View {
         VStack(alignment: .leading, spacing: Space.s) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                Text(goal.goal).font(.headline).foregroundStyle(Palette.text)
+                Text(goal.title).heading().multilineTextAlignment(.leading)
                 Spacer(minLength: Space.s)
-                Text("\(goal.scheduled) of \(goal.total) this week").font(.subheadline.monospacedDigit())
-                    .foregroundStyle(Palette.muted)
-                Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.subheadline.weight(.semibold))
+                Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.crux(.subheadline, .demi))
                     .foregroundStyle(Palette.muted)
             }
             Track(shape: Bar(width: 6), progress: goal.coverage, tint: Palette.accent, lineWidth: 6).frame(height: 6)
-            Text(goal.summary).font(.footnote).foregroundStyle(Palette.muted)
+            Text("\(goal.scheduled) of \(goal.total) this week · \(goal.summary)").multilineTextAlignment(.leading)
+                .font(.crux(.footnote)).foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity, minHeight: Target.standard, alignment: .leading)
         .contentShape(Rectangle())
@@ -69,12 +71,12 @@ struct SkippedCard: View {
         HStack(spacing: Space.s) {
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text(item.name).foregroundStyle(Palette.text)
-                Text(item.reason).font(.footnote).foregroundStyle(Palette.muted)
+                Text(item.reason).font(.crux(.footnote)).foregroundStyle(Palette.muted)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             if item.need != nil {
-                Button("I have one", action: has(item)).foregroundStyle(Palette.accent).target()
+                Button("I have one", action: has(item)).buttonStyle(.pill())
                     .accessibilityLabel("I have one, for \(item.name): \(item.reason)")
             }
         }

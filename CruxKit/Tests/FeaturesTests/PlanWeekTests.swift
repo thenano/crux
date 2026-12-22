@@ -94,7 +94,7 @@ struct PlanWeekTests {
         #expect(PlanView.icon("Travel kit") == "suitcase" && PlanView.icon("Crag") == "mountain.2")
         #expect(PlanView.icon("Barn") == "mappin")
         #expect(
-            ImageRenderer(content: PlanView.row(day).frame(width: 390)).cgImage != nil)
+            ImageRenderer(content: DayRow(day: day).frame(width: 390)).cgImage != nil)
     }
 
     @Test func stepsToAnyWeekOfThePlan() {
@@ -146,6 +146,8 @@ struct PlanWeekTests {
 
     @Test func longBlockNamesSplitIntoTileAndTheme() {
         #expect(PlanView.split("Block 1: Max hangs") == ("Block 1", "Max hangs"))
+        #expect(PlanView.split("Phase 1 - Calm, isometric") == ("Phase 1", "Calm, isometric"))
+        #expect(PlanView.split("Phase 1 – Calm") == ("Phase 1", "Calm"))
         #expect(PlanView.split("Deload") == ("Deload", "Deload"))
     }
 

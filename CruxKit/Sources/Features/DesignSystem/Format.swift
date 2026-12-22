@@ -23,8 +23,11 @@ public enum Format {
         case .bodyweight: "Bodyweight"
         case .band: "Band"
         case .addedKg(let kg): signed(kg)
+        // Nothing to go on yet: the first set's own pick starts it.
+        case .weight(0): "Pick a weight"
         case .weight(let kg): "\(number(kg)) kg"
         case .edge(let mm, let kg): kg == 0 ? "\(mm) mm" : "\(mm) mm · \(signed(kg))"
+        case .edgeLift(let mm, 0): "\(mm) mm · pick a weight"
         case .edgeLift(let mm, let kg): "\(mm) mm · lift \(number(kg)) kg"
         }
     }

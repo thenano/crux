@@ -125,19 +125,27 @@ extension TodayModel {
         }
         return tradeoffs.filter { $0.week == index }.compactMap { t in goals[t.programID].map { (t, $0) } }
             .flatMap { tradeoff, goal in
-                tradeoff.items.map { item in
-                    let need = need(item, for: tradeoff.reason)
+                let reason = reported(tradeoff.reason)
+                return tradeoff.items.map { item in
+                    let need = need(item, for: reason)
                     let skipped = Skipped(
                         goal: goal, name: Self.name(item.exerciseID, in: programs),
                         reason: need.map { "\($0.place) has no \(Equipment.label($0.item).lowercased())" }
-                            ?? Self.reason(tradeoff.reason, minutes: setup.profile.minutesPerSession),
+                            ?? Self.reason(reason, minutes: setup.profile.minutesPerSession),
                         need: need.map { Skipped.Need(equipment: $0.item, place: $0.id) })
                     return Miss(
                         program: tradeoff.programID, slot: item.slot,
-                        cause: need.map { .lacks($0.item, place: $0.place) } ?? Self.cause(tradeoff.reason),
+                        cause: need.map { .lacks($0.item, place: $0.place) } ?? Self.cause(reason),
                         item: skipped)
                 }
             }
+    }
+
+    /// An injury named as you reported it: golfer's elbow also spares the fingers, but the reason is the elbow.
+    func reported(_ reason: Tradeoff.Reason) -> Tradeoff.Reason {
+        let mine = setup.conditions.filter(\.isActive).map(\.region)
+        guard case .injury(let region) = reason, let first = mine.first, !mine.contains(region) else { return reason }
+        return .injury(first)
     }
 
     static func cause(_ reason: Tradeoff.Reason) -> Cause {

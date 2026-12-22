@@ -10,11 +10,15 @@ struct PlaceMenu: View {
 
     var body: some View {
         Menu(content: items) {
-            Label(plan.location, systemImage: PlanView.icon(plan.location)).font(.footnote.weight(.semibold))
-                .foregroundStyle(plan.outside ? Palette.rehab : Palette.muted)
-                .padding(.horizontal, Space.m).padding(.vertical, Space.xs)
-                .overlay(Capsule().stroke(Palette.line))
-                .frame(minHeight: Target.standard)
+            HStack(spacing: Space.xs) {
+                Image(systemName: PlanView.icon(plan.location))
+                Text(plan.location).textCase(.lowercase)
+                Image(systemName: "chevron.down").imageScale(.small).foregroundStyle(Palette.muted)
+            }
+            .font(.crux(.footnote, .demi)).foregroundStyle(Palette.text)
+            .padding(.horizontal, Space.m).padding(.vertical, Space.xs)
+            .background(Palette.surface2, in: Capsule())
+            .frame(minHeight: Target.standard).contentShape(Rectangle())
         }
         .accessibilityLabel("Place: \(plan.location)")
     }

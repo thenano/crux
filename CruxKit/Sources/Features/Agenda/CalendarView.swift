@@ -18,9 +18,9 @@ public struct CalendarView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
                 HStack {
-                    Text("Next two weeks").font(.title.bold()).foregroundStyle(Palette.text)
+                    Text("Next two weeks").screenTitle()
                     Spacer()
-                    Button("Done", action: close).foregroundStyle(Palette.text).target()
+                    iconButton("Done", "xmark", run: close).foregroundStyle(Palette.muted)
                 }
                 ForEach(keeper.slots, id: \.id, content: row)
                 footer
@@ -33,10 +33,10 @@ public struct CalendarView: View {
     /// Off: what the calendar does and the add button. On: removing it.
     @ViewBuilder var footer: some View {
         if model.setup.alerts.calendar {
-            Button("Remove Crux calendar", action: remove).buttonStyle(.secondary)
+            Button("Remove Crux calendar", action: remove).buttonStyle(.quiet(Palette.alert))
         } else {
             Text("Writes to a “Crux” calendar only. Reads your other calendars on this phone to spot clashes.")
-                .font(.footnote).foregroundStyle(Palette.muted)
+                .font(.crux(.footnote)).foregroundStyle(Palette.muted)
             Button("Add \(keeper.slots.count) to Calendar", action: add).buttonStyle(.primary)
         }
     }
@@ -49,15 +49,15 @@ public struct CalendarView: View {
                 Text(slot.place).foregroundStyle(Palette.muted)
             }
             if let clash = keeper.clash(slot), !model.kept.contains(slot.id) {
-                Text("Clashes with “\(clash.title)”").font(.subheadline).foregroundStyle(Palette.alert)
+                Text("Clashes with “\(clash.title)”").font(.crux(.subheadline)).foregroundStyle(Palette.alert)
                 HStack(spacing: Space.s) {
                     if let free = keeper.free(for: slot) {
                         Button(
                             "Move to \(free.formatted(date: .omitted, time: .shortened))", action: move(slot, to: free)
                         )
-                        .buttonStyle(.secondary)
+                        .buttonStyle(.pill())
                     }
-                    Button("Keep", action: keep(slot)).buttonStyle(.secondary)
+                    Button("Keep", action: keep(slot)).buttonStyle(.plainPill)
                 }
             }
         }
@@ -86,7 +86,7 @@ struct AlertsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            Text("Reminders").font(.headline).foregroundStyle(Palette.text).padding(.top, Space.m)
+            Text("Reminders").heading()
             toggle("Training days", \.sessions)
             toggle("Follow-up questions", \.followUps)
             toggle("Weekly recap", \.recap)
@@ -94,6 +94,7 @@ struct AlertsView: View {
             Toggle("Crux calendar", isOn: Binding(get: { model.setup.alerts.calendar }, set: calendar))
                 .tint(Palette.accent).foregroundStyle(Palette.text).target()
         }
+        .panel()
     }
 
     func toggle(_ title: String, _ alert: WritableKeyPath<Alerts, Bool> & Sendable) -> some View {

@@ -102,11 +102,8 @@ public struct PlanView: View {
         ScrollView {
             content.padding(Space.xl).frame(maxWidth: .infinity, alignment: .topLeading)
         }
-        .safeAreaInset(edge: .bottom) {
-            Button(action: edit) { Label("Edit plan", systemImage: "slider.horizontal.3") }
-                .buttonStyle(.secondary)
-                .padding(Space.xl)
-                .background(Palette.bg)
+        .bottomBar {
+            Button(action: edit) { Label("Edit plan", systemImage: "slider.horizontal.3") }.buttonStyle(.secondary)
         }
         .background(Palette.bg)
         .sheet(isPresented: Binding(get: isOpen, set: dismiss), content: sheet)
@@ -116,14 +113,10 @@ public struct PlanView: View {
         if let week {
             VStack(alignment: .leading, spacing: Space.l) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Plan").font(.largeTitle.bold()).foregroundStyle(Palette.text)
+                    Text("Plan").screenTitle()
                     Spacer()
                     if let calendar {
-                        Button(action: calendar) {
-                            Image(systemName: "calendar.badge.plus").font(.title3).target()
-                        }
-                        .foregroundStyle(Palette.text)
-                        .accessibilityLabel("Calendar")
+                        iconButton("Calendar", "calendar.badge.plus", run: calendar)
                     }
                     Pill(text: "\(week.total) wks", tint: Palette.muted)
                 }
@@ -138,14 +131,14 @@ public struct PlanView: View {
                 .scrollPosition(id: .constant(Self.shown(week)))
                 header(week)
                 if let note {
-                    Label(note, systemImage: "hand.raised").font(.subheadline).foregroundStyle(Palette.muted)
+                    Label(note, systemImage: "hand.raised").font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                 }
                 VStack(spacing: 0) {
                     ForEach(week.days, id: \.weekday) { day in
                         if day.focus != nil {
-                            Button(action: select(day.weekday)) { Self.row(day) }
+                            Button(action: select(day.weekday)) { DayRow(day: day) }
                         } else {
-                            Self.row(day)
+                            DayRow(day: day)
                         }
                     }
                 }
@@ -153,20 +146,21 @@ public struct PlanView: View {
                 .surface()
                 Button(action: feedback) {
                     HStack(spacing: Space.m) {
-                        Image(systemName: "text.bubble").foregroundStyle(Palette.cycle)
+                        Image(systemName: "text.bubble").foregroundStyle(Palette.accent)
                         Text("Tell Crux what's off…").foregroundStyle(Palette.muted)
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal, Space.l)
-                    .frame(minHeight: Target.standard)
-                    .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.line))
+                    .frame(minHeight: Target.action)
+                    .overlay(RoundedRectangle(cornerRadius: Radius.m).strokeBorder(Palette.line))
+                    .contentShape(Rectangle())
                 }
                 skippedRows
                 removedRows
             }
         } else {
             VStack(alignment: .leading, spacing: Space.l) {
-                Text("No plan").font(.title.bold()).foregroundStyle(Palette.text)
+                Text("No plan").screenTitle()
                 Text("Nothing is planned. Edit the plan to add a goal or research one.").foregroundStyle(Palette.muted)
             }
         }
@@ -175,17 +169,14 @@ public struct PlanView: View {
     func header(_ week: PlanWeek) -> some View {
         HStack(spacing: Space.s) {
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text(Self.split(week.block).theme).font(.subheadline.weight(.semibold))
+                Text(Self.split(week.block).theme).font(.crux(.subheadline, .demi)).textCase(.lowercase)
                     .foregroundStyle(week.deload ? Palette.rest : Palette.accent)
-                Text("Week \(week.index + 1) of \(week.total)").font(.title3.bold()).foregroundStyle(Palette.text)
+                Text("Week \(week.index + 1) of \(week.total)").font(.crux(.title3, .demi)).textCase(.lowercase)
             }
             Spacer()
-            Button("Previous week", systemImage: "chevron.left", action: back).disabled(week.index == 0)
-                .target()
-            Button("Next week", systemImage: "chevron.right", action: on).disabled(week.index + 1 == week.total)
-                .target()
+            iconButton("Previous week", "chevron.left", run: back).disabled(week.index == 0)
+            iconButton("Next week", "chevron.right", run: on).disabled(week.index + 1 == week.total)
         }
-        .labelStyle(.iconOnly).foregroundStyle(Palette.text)
     }
 
     @ViewBuilder var skippedRows: some View {
@@ -225,10 +216,10 @@ public struct PlanView: View {
     /// A block: the current one outlined in lime, recovery in blue, the one on screen filled.
     static func tile(_ stage: PlanWeek.Stage) -> some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            Text(split(stage.name).label).font(.subheadline.weight(.semibold)).lineLimit(1)
+            Text(split(stage.name).label).font(.crux(.subheadline, .demi)).textCase(.lowercase).lineLimit(1)
                 .foregroundStyle(stage.deload ? Palette.rest : stage.current ? Palette.accent : Palette.text)
             Text(weeks(stage))
-                .font(.caption.monospacedDigit()).foregroundStyle(Palette.muted)
+                .font(.crux(.caption)).foregroundStyle(Palette.muted)
         }
         .padding(.horizontal, Space.m).padding(.vertical, Space.s)
         .frame(minWidth: 72, minHeight: Target.standard, alignment: .leading)
@@ -246,40 +237,10 @@ public struct PlanView: View {
 
     static func shown(_ week: PlanWeek) -> Int? { week.stages.firstIndex(where: \.shown) }
 
-    /// "Tue  Limit bouldering + max hangs, mobility  105m ›"; rest days ghosted.
-    static func row(_ day: PlanWeek.Day) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-            Text(day.weekday.short).font(.subheadline.weight(.semibold))
-                .foregroundStyle(day.today ? Palette.accent : Palette.muted).frame(width: 40, alignment: .leading)
-            if let focus = day.focus {
-                Text(
-                    "\(Text(focus).foregroundStyle(day.done ? Palette.muted : Palette.text))\(Text(Self.extra(day)).foregroundStyle(Palette.muted))"
-                )
-                .lineLimit(2).multilineTextAlignment(.leading)
-                Spacer(minLength: Space.s)
-                if day.done {
-                    Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
-                }
-                VStack(alignment: .trailing, spacing: Space.xs) {
-                    Text(day.outside ? "open" : "\(day.minutes)m").font(.subheadline.monospacedDigit())
-                        .foregroundStyle(Palette.muted)
-                    Label(day.place, systemImage: Self.icon(day.place)).font(.caption2.weight(.semibold))
-                        .foregroundStyle(day.outside ? Palette.rehab : Palette.muted)
-                }
-            } else {
-                Text("Rest").foregroundStyle(Palette.ghost)
-                Spacer(minLength: 0)
-            }
-        }
-        .padding(.vertical, Space.m)
-        .frame(minHeight: Target.standard)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// "Block 1: Max finger strength" → tile "Block 1", header "Max finger strength"; other names are both.
+    /// "Block 1: Max finger strength" or "Phase 1 - Calm" → a short tile and its theme in the header; other names are both.
     static func split(_ name: String) -> (label: String, theme: String) {
-        guard let colon = name.firstIndex(of: ":") else { return (name, name) }
-        return (String(name[..<colon]), name[name.index(after: colon)...].trimmingCharacters(in: .whitespaces))
+        guard let gap = [": ", " - ", " – "].compactMap({ name.firstRange(of: $0) }).first else { return (name, name) }
+        return (String(name[..<gap.lowerBound]), String(name[gap.upperBound...]))
     }
 
     /// SF Symbol for a place.
@@ -299,32 +260,37 @@ public struct PlanView: View {
 
     /// The opened day: date and block, its focus and minutes, then its parts. Swipe down to close.
     func sheet() -> some View {
-        VStack(alignment: .leading, spacing: Space.s) {
-            if let week, let day = week.days.first(where: { $0.weekday == openDay }) {
+        List {
+            day.listRowBackground(Color.clear).listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: Space.s, leading: 0, bottom: Space.s, trailing: 0))
+        }
+        .crux()
+        .background(Palette.bg)
+        .presentationDragIndicator(.visible)
+    }
+
+    @ViewBuilder var day: some View {
+        if let week, let day = week.days.first(where: { $0.weekday == openDay }) {
+            VStack(alignment: .leading, spacing: Space.s) {
                 Eyebrow(
                     text: day.date.formatted(.dateTime.weekday(.abbreviated).day().month()) + " · "
                         + Self.split(week.block).label, tint: Palette.muted)
-                HStack(alignment: .firstTextBaseline) {
-                    Text(day.focus ?? "").font(.title.bold()).foregroundStyle(Palette.text)
-                    Spacer()
-                    Pill(text: day.outside ? "open" : "\(day.minutes)m", tint: Palette.accent)
+                Text((day.done ? nil : dayPlan?.title) ?? day.focus ?? "").screenTitle()
+                HStack(spacing: Space.s) {
+                    Pill(text: day.outside ? "open" : "\(day.minutes) min", tint: Palette.accent)
+                    if let dayPlan, !dayPlan.done {
+                        PlaceMenu(plan: dayPlan, day: day.weekday, places: places, change: change)
+                    }
                 }
-                if let dayPlan, !dayPlan.done {
-                    PlaceMenu(plan: dayPlan, day: day.weekday, places: places, change: change)
-                }
-            }
-            if let dayPlan, !dayPlan.rows.isEmpty {
-                FitNote(plan: dayPlan, change: change)
-                PartsList(plan: dayPlan, opened: opened, change: change)
-            } else {
-                Text("Nothing here can be done with the equipment ticked for this place.")
-                    .foregroundStyle(Palette.muted)
-                Spacer()
             }
         }
-        .padding(.horizontal, Space.l).padding(.top, Space.xl)
-        .background(Palette.bg)
-        .presentationDragIndicator(.visible)
+        if let dayPlan, !dayPlan.rows.isEmpty {
+            FitNote(plan: dayPlan, change: change)
+            PartSections(plan: dayPlan, opened: opened, change: change)
+        } else {
+            Text("Nothing here can be done with the equipment ticked for this place.")
+                .foregroundStyle(Palette.muted)
+        }
     }
 
     func isOpen() -> Bool { openDay != nil }
@@ -349,9 +315,7 @@ public struct PlanView: View {
         HStack {
             Text(name).foregroundStyle(Palette.muted)
             Spacer(minLength: 0)
-            Button("Restore \(name)", systemImage: "arrow.uturn.backward", action: action)
-                .labelStyle(.iconOnly).foregroundStyle(Palette.accent)
-                .target()
+            iconButton("Restore \(name)", "arrow.uturn.backward", run: action)
         }
     }
 
@@ -361,5 +325,48 @@ public struct PlanView: View {
 
     func restore(_ slot: Exercise.ID) -> () -> Void {
         { change(.restore(slot: slot)) }
+    }
+}
+
+/// "Tue  Limit bouldering + max hangs, mobility  105m"; rest days ghosted. Accessibility text sizes stack it.
+struct DayRow: View {
+    let day: PlanWeek.Day
+    @Environment(\.dynamicTypeSize) var typeSize
+
+    var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout =
+            stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.xs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.m))
+        layout {
+            Text(day.weekday.short).font(.crux(.subheadline, .demi)).textCase(.lowercase)
+                .foregroundStyle(day.today ? Palette.accent : Palette.muted)
+                .frame(minWidth: 40, alignment: .leading)
+            if let focus = day.focus {
+                Text(
+                    "\(Text(focus).foregroundStyle(day.done ? Palette.muted : Palette.text))\(Text(PlanView.extra(day)).foregroundStyle(Palette.muted))"
+                )
+                .lineLimit(stacked ? nil : 2).multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if day.done {
+                    Image(systemName: "checkmark").foregroundStyle(Palette.accent).accessibilityLabel("Done")
+                }
+                VStack(alignment: stacked ? .leading : .trailing, spacing: Space.xs) {
+                    Text(day.outside ? "open" : "\(day.minutes)m").font(.crux(.subheadline))
+                        .foregroundStyle(Palette.muted)
+                    HStack(spacing: Space.xs) {
+                        Image(systemName: PlanView.icon(day.place))
+                        Text(day.place).textCase(.lowercase)
+                    }
+                    .font(.crux(.caption, .demi)).foregroundStyle(day.outside ? Palette.accent : Palette.muted)
+                }
+            } else {
+                Text("rest").foregroundStyle(Palette.muted).frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding(.vertical, Space.m)
+        .frame(minHeight: Target.standard)
+        .accessibilityElement(children: .combine)
     }
 }

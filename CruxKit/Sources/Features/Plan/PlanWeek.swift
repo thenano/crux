@@ -8,7 +8,7 @@ public struct PlanWeek: Equatable, Sendable {
         public let date: Date
         public let today: Bool
         public let done: Bool
-        /// The day's lead: its first climbing exercise, else its first; nil on a rest day.
+        /// The day's lead: its first climbing exercise, else its first strength work; nil on a rest day.
         public let focus: String?
         /// The rest in brief: "max hangs, pull-up, mobility".
         public let extra: String
@@ -74,11 +74,16 @@ public struct PlanWeek: Equatable, Sendable {
         }
     }
 
+    /// What the day is about: its climbing, else its first strength work, else its care.
+    static func lead(_ rows: [TodayPlan.Row]) -> TodayPlan.Row? {
+        rows.first { $0.kind == .climbing } ?? rows.first { $0.kind == .strength } ?? rows.first
+    }
+
     static func summary(_ plan: TodayPlan?) -> (focus: String, extra: String, minutes: Int) {
         if let plan, plan.outside, let climb = plan.parts.last?.rows.first {
             return (climb.name, "\(plan.minutes)m warm-up", plan.minutes)
         }
-        guard let plan, let lead = plan.rows.first(where: { $0.kind == .climbing }) ?? plan.rows.first else {
+        guard let plan, let lead = Self.lead(plan.rows) else {
             return ("Nothing fits here", "", 0)
         }
         let others = plan.rows.filter { $0 != lead }

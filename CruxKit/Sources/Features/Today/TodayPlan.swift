@@ -88,6 +88,7 @@ public struct TodayPlan: Equatable, Sendable {
     /// Turns the plan into a crag day's: the warm-up, then climbing outside with no set length, for the block's focus.
     public mutating func climbOutside(_ focus: (title: String, detail: String) = ("Climb outside", "")) {
         outside = true
+        title = focus.title
         parts.append(
             Part(
                 part: .climbing, minutes: 0,

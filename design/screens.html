@@ -17,8 +17,8 @@
   --cycle:#C58BFF;    /* cycle features */
   --r-s:10px; --r-m:16px; --r-l:28px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
-  --font:-apple-system,"SF Pro Display",system-ui,sans-serif;
-  --mono:"SF Mono",ui-monospace,monospace;
+  --font:"Avenir Next",Avenir,system-ui,sans-serif; /* medium, demi bold, bold */
+  --mono:var(--font); /* its digits are one width */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#050506;color:var(--text);font-family:var(--font);padding:40px;}
@@ -28,7 +28,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .cap{color:var(--muted);font-size:13px;margin-top:10px;text-align:center;width:300px}
 .phone{width:300px;height:620px;background:var(--bg);border-radius:44px;border:2px solid #222;padding:44px 18px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:var(--s3)}
 .phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:26px;background:#000;border-radius:14px}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:600}
+.eyebrow{font-size:11px;text-transform:lowercase;letter-spacing:1.2px;color:var(--muted);font-weight:600}
 .title{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
 .card{background:var(--surface);border-radius:var(--r-m);padding:var(--s4)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}

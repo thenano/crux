@@ -24,7 +24,9 @@ Plan: [PLAN.md](PLAN.md). Designs: [design/screens.html](design/screens.html). L
 ## Design
 - One primary action per screen. Any log ≤ 3 taps; zero-typing path always (prefill, tap, voice, photo).
 - Dark-first, tokens from `design/screens.html` only. Targets ≥ 44pt, ≥ 64pt in workout.
-- Icons: SF Symbols only. No emoji in UI (exception: post-session feel scale). Secondary inputs (mic, camera) = icon buttons.
+- Type: Avenir Next via `Font.crux`. Titles, headings, buttons and chips read lowercase; names, sentences and the user's words don't.
+- Buttons: one lime `.primary` per screen; `.secondary`, `.quiet`, `.pill` for the rest. Teal = rehab, purple = cycle, coral = alert, blue = rest.
+- Icons: SF Symbols only, plus Today's climber (`design/brand/climber.svg`). No emoji in UI (exception: post-session feel scale). Secondary inputs (mic, camera) = icon buttons.
 - Dynamic Type + VoiceOver everywhere.
 - Nutrition, AI, analytics never block a workout. Nothing to tap mid-set.
 - Every new control logs a `UsageEvent` (see PLAN.md › Usage analytics).

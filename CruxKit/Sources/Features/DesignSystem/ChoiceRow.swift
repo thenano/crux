@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// A grid of chips, ≥ 44 pt each and level across a row; `options` pairs a value with its label. One or many may be
+/// A grid of chips, ≥ 44 pt each and level across a row. A pick is outlined in its tint, so it never competes with the
+/// screen's filled button; a scale (effort, pain, feel) fills it.
+/// `options` pairs a value with its label. One or many may be
 /// selected. Accessibility text sizes halve the columns.
 struct ChoiceRow<Value: Hashable>: View {
     let options: [(value: Value, label: String)]
@@ -8,28 +10,30 @@ struct ChoiceRow<Value: Hashable>: View {
     let tint: Color
     let columns: Int
     let height: CGFloat
+    let scale: Bool
     let select: (Value) -> Void
     @Environment(\.dynamicTypeSize) var typeSize
 
     init(
         options: [(value: Value, label: String)], selected: Set<Value>, tint: Color = Palette.accent, columns: Int,
-        height: CGFloat = Target.standard, select: @escaping (Value) -> Void
+        height: CGFloat = Target.standard, scale: Bool = false, select: @escaping (Value) -> Void
     ) {
         self.options = options
         self.selected = selected
         self.tint = tint
         self.columns = columns
         self.height = height
+        self.scale = scale
         self.select = select
     }
 
     init(
         options: [(value: Value, label: String)], selected: Value?, tint: Color = Palette.accent, columns: Int,
-        height: CGFloat = Target.standard, select: @escaping (Value) -> Void
+        height: CGFloat = Target.standard, scale: Bool = false, select: @escaping (Value) -> Void
     ) {
         self.init(
             options: options, selected: Set([selected].compactMap { $0 }), tint: tint, columns: columns,
-            height: height, select: select)
+            height: height, scale: scale, select: select)
     }
 
     var body: some View {
@@ -51,14 +55,26 @@ struct ChoiceRow<Value: Hashable>: View {
     func chip(_ option: (value: Value, label: String)) -> some View {
         let on = selected.contains(option.value)
         return Button(action: action(option.value)) {
-            Text(option.label).font(.headline.monospacedDigit()).multilineTextAlignment(.center)
-                .padding(Space.s)
-                .frame(maxWidth: .infinity, minHeight: height, maxHeight: .infinity)
-                .foregroundStyle(on ? Palette.bg : Palette.text)
-                .background(on ? tint : Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+            Text(option.label).font(.crux(scale ? .title3 : .body, .demi)).textCase(.lowercase).multilineTextAlignment(
+                .center
+            )
+            .padding(Space.s)
+            .frame(maxWidth: .infinity, minHeight: height, maxHeight: .infinity)
+            .foregroundStyle(on ? (scale ? Palette.bg : tint) : Palette.text)
+            .background(fill(on), in: RoundedRectangle(cornerRadius: Radius.m))
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.m)
+                    .strokeBorder(on ? tint : Palette.line, lineWidth: on ? 1.5 : 1)
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    func fill(_ on: Bool) -> Color {
+        guard on else { return Palette.surface }
+        return scale ? tint : tint.opacity(Palette.wash)
     }
 
     func action(_ value: Value) -> () -> Void {

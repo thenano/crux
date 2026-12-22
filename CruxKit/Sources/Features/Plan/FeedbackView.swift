@@ -14,8 +14,8 @@ public struct FeedbackView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
-                Eyebrow(text: "Adjust plan", tint: Palette.cycle)
-                Text("What's off?").font(.title.bold()).foregroundStyle(Palette.text)
+                Eyebrow(text: "Adjust plan")
+                Text("What's off?").screenTitle()
                 stage
             }
             .padding(Space.xl)
@@ -44,9 +44,9 @@ public struct FeedbackView: View {
                     .tint(Palette.accent)
                     .foregroundStyle(Palette.text).frame(minHeight: Target.standard)
             }
-            note(Self.sees(flow.health && flow.includeHealth, here: flow.readsHere)).font(.footnote)
+            note(Self.sees(flow.health && flow.includeHealth, here: flow.readsHere)).font(.crux(.footnote))
             primaryButton(flow.readsHere ? "Suggest changes" : "Ask Claude", run: run(flow.ask))
-                .disabled(!flow.canAsk).opacity(Self.dim(flow.canAsk))
+                .disabled(!flow.canAsk)
         case .thinking(let source):
             ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: Target.standard)
             note(source == .phone ? "Reading it on this phone…" : "Asking Claude…")
@@ -61,7 +61,7 @@ public struct FeedbackView: View {
             review(advice, from: source)
         case .failed(let reason):
             Text(reason).foregroundStyle(Palette.alert)
-            secondaryButton("Start again", run: run(flow.discard))
+            primaryButton("Start again", run: run(flow.discard))
         case .applied:
             note("Applied. Removed exercises can be restored from the Plan tab.")
             primaryButton("Done", run: done)
@@ -78,7 +78,7 @@ public struct FeedbackView: View {
                 Eyebrow(text: day.title, tint: Palette.muted)
                 VStack(alignment: .leading, spacing: 0) {
                     if let before = day.before, let after = day.after, before != after {
-                        Text("\(before) → \(after) min").font(.caption).foregroundStyle(Palette.muted)
+                        Text("\(before) → \(after) min").font(.crux(.caption)).foregroundStyle(Palette.muted)
                             .padding(.top, Space.s)
                     }
                     ForEach(day.lines, id: \.edit) { line in
@@ -90,13 +90,13 @@ public struct FeedbackView: View {
             }
         }
         ForEach(advice.unsupported, id: \.self) { note in
-            Label(note, systemImage: "info.circle").font(.subheadline).foregroundStyle(Palette.muted)
+            Label(note, systemImage: "info.circle").font(.crux(.subheadline)).foregroundStyle(Palette.muted)
         }
         if advice.rejected > 0 {
             note(
                 "\(advice.rejected) suggestion\(advice.rejected == 1 ? "" : "s") left out: not something you could pick."
             )
-            .font(.footnote)
+            .font(.crux(.footnote))
         }
         if !flow.picked.isEmpty {
             primaryButton(Self.apply(flow.picked.count), run: run(flow.approve))
@@ -104,14 +104,14 @@ public struct FeedbackView: View {
         if source == .phone {
             secondaryButton("Ask Claude instead", run: run(flow.askClaude))
         }
-        secondaryButton("Discard", run: run(flow.discard))
+        quietButton("Discard", run: run(flow.discard))
     }
 
     func tick(_ line: DayChange.Line) -> some View {
         let on = flow.picked.contains(line.edit)
         return Button(action: toggle(line.edit)) {
             HStack(spacing: Space.m) {
-                Image(systemName: on ? "checkmark.square.fill" : "square")
+                Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.title3)
                     .foregroundStyle(on ? Palette.accent : Palette.muted)
                 Text(line.text).foregroundStyle(Palette.text).multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
@@ -123,9 +123,6 @@ public struct FeedbackView: View {
     }
 
     func toggle(_ edit: Int) -> () -> Void { run { await flow.toggle(edit) } }
-
-    /// Full strength when it can be tapped.
-    static func dim(_ ready: Bool) -> Double { ready ? 1 : 0.4 }
 
     static func apply(_ n: Int) -> String { n == 1 ? "Apply 1 change" : "Apply \(n) changes" }
 }

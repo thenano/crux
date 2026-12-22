@@ -24,39 +24,50 @@ public struct TodayView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Space.l) {
-            if let today = model.today, today.isToday {
-                session(today)
-            } else if let next = model.today {
-                rest(next)
-            } else {
-                Text("Nothing planned").font(.title.bold()).foregroundStyle(Palette.text)
-                Text(Self.empty(model.needsResearch)).foregroundStyle(Palette.muted)
-                cycle
-                questionRows
-                Spacer()
-            }
+        List {
+            content.listRowBackground(Color.clear).listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: Space.s, leading: 0, bottom: Space.s, trailing: 0))
         }
-        .padding(Space.xl)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .crux()
+        .bottomBar { action }
         .background(Palette.bg)
         .task(model.refresh)
     }
 
+    /// Today's session, else rest and the next one, else what's missing.
+    @ViewBuilder var content: some View {
+        if let today = model.today, today.isToday {
+            session(today)
+        } else if let next = model.today {
+            rest(next)
+        } else {
+            Text("Nothing planned").screenTitle()
+            note(Self.empty(model.needsResearch))
+            cycle
+            questionRows
+        }
+    }
+
+    /// The one action: start, or on a rest day train anyway, which stays second to resting.
+    @ViewBuilder var action: some View {
+        if let next = model.today, !next.isToday, next.canStart {
+            Button("Train anyway", action: anyway(next)).buttonStyle(.secondary)
+        } else if let today = model.today, today.isToday {
+            Button(today.plan.outside ? "Start warm-up" : "Start", action: begin(today))
+                .buttonStyle(.primary)
+                .disabled(!today.canStart)
+        }
+    }
+
     @ViewBuilder func rest(_ next: TodaySession) -> some View {
-        Eyebrow(text: "Today")
-        Text(model.trainedToday ? "Done for today" : "Rest day").font(.title.bold()).foregroundStyle(Palette.text)
-        Text(Self.next(next)).foregroundStyle(Palette.muted)
+        VStack(alignment: .leading, spacing: Space.s) {
+            Eyebrow(text: "Today")
+            Text(model.trainedToday ? "Done for today" : "Rest day").screenTitle()
+            note(Self.next(next))
+        }
+        Mark().padding(.vertical, Space.xl).frame(maxWidth: 220)
         cycle
         questionRows
-        Spacer()
-        if next.canStart {
-            Button(action: anyway(next)) {
-                Text("Train anyway").font(.headline).frame(maxWidth: .infinity, minHeight: Target.standard)
-            }
-            .foregroundStyle(Palette.accent)
-            .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.accent.opacity(0.5)))
-        }
     }
 
     /// "Next: Wednesday · Finger strength, 60 min".
@@ -72,94 +83,84 @@ public struct TodayView: View {
     }
 
     @ViewBuilder func session(_ today: TodaySession) -> some View {
-        Eyebrow(text: "Today")
-        Text(today.plan.title).font(.title.bold()).foregroundStyle(Palette.text)
-        HStack(spacing: Space.s) {
-            Pill(text: "\(today.plan.minutes) min", tint: Palette.accent)
-            PlaceMenu(plan: today.plan, day: today.day, places: model.setup.profile.locations, change: change)
+        VStack(alignment: .leading, spacing: Space.s) {
+            Eyebrow(text: "Today · \(today.date.formatted(.dateTime.weekday(.abbreviated).day().month()))")
+            Text(today.plan.title).screenTitle()
+            HStack(spacing: Space.s) {
+                Pill(text: "\(today.plan.minutes) min", tint: Palette.accent)
+                PlaceMenu(plan: today.plan, day: today.day, places: model.setup.profile.locations, change: change)
+            }
         }
-        Text("How do you feel?").font(.subheadline).foregroundStyle(Palette.muted)
-        ChoiceRow(
-            options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
-            select: ready)
-        cycle
-        FitNote(plan: today.plan, change: change)
-        PartsList(plan: today.plan, opened: model.opened, change: change)
+        VStack(alignment: .leading, spacing: Space.s) {
+            Text("How do you feel?").heading()
+            ChoiceRow(
+                options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
+                select: ready)
+        }
         questionRows
-        Button(today.plan.outside ? "Start warm-up" : "Start", action: begin(today))
-            .buttonStyle(.large(enabled: today.canStart))
-            .disabled(!today.canStart)
+        FitNote(plan: today.plan, change: change)
+        PartSections(plan: today.plan, opened: model.opened, change: change)
+        cycle
     }
 
     /// Rows asking the user something: volume, follow-ups, cycle, rehab steps, new pain, flares, unresearched goals.
     @ViewBuilder var questionRows: some View {
         if case .sets(let n) = model.volume {
-            VStack(alignment: .leading, spacing: Space.s) {
-                Text(Self.why(n, model))
-                    .foregroundStyle(Palette.muted)
-                Text(FeedbackFlow.sets(n)).foregroundStyle(Palette.text)
-                HStack(spacing: Space.s) {
-                    Button("Apply", action: volume(apply: true)).target()
-                    Button("Not now", action: volume(apply: false)).target().foregroundStyle(Palette.muted)
-                }
+            QuestionCard(
+                text: "\(Self.why(n, model)) \(FeedbackFlow.sets(n))?", icon: "slider.horizontal.3",
+                tint: Palette.accent
+            ) {
+                Button("Apply", action: volume(apply: true)).buttonStyle(.pill())
+                Button("Not now", action: volume(apply: false)).buttonStyle(.plainPill)
             }
-            .padding(Space.l)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .surface()
         }
         ForEach(model.followUps) { condition in
-            card("\(TodayModel.area(condition)) since last session?") {
-                ForEach(Trend.allCases, id: \.self) { trend in
-                    Button(Self.label(trend), action: followUp(condition, trend))
-                        .target()
-                }
+            pain("\(TodayModel.area(condition)) since last session?") {
+                TrendAnswers(condition: condition, pick: followUp)
             }
         }
         if model.cycleSuggested, let weak = model.weakStretch {
-            card(
-                "You've felt weak in \(weak.text) in 3 of your last 4 cycles. Plan around it?", icon: "drop"
+            QuestionCard(
+                text: "You've felt weak in \(weak.text) in 3 of your last 4 cycles. Plan around it?", icon: "drop",
+                tint: Palette.cycle
             ) {
-                Button("Move deload", action: choose(.deload))
-                    .target()
-                Button("Ease those days", action: choose(.ease))
-                    .target()
-                Button("Not now", action: choose(nil))
-                    .target().foregroundStyle(Palette.muted)
+                Button("Move deload", action: choose(.deload)).buttonStyle(.pill(Palette.cycle))
+                Button("Ease those days", action: choose(.ease)).buttonStyle(.pill(Palette.cycle))
+                Button("Not now", action: choose(nil)).buttonStyle(.plainPill)
             }
         }
         if !model.cycleFlags.isEmpty {
-            card(Self.text(model.cycleFlags), icon: "stethoscope") {
-                Button("OK", action: answerFlags)
-                    .target()
+            QuestionCard(text: Self.text(model.cycleFlags), icon: "stethoscope", tint: Palette.alert) {
+                Button("OK", action: answerFlags).buttonStyle(.plainPill)
             }
         }
         ForEach(model.rehab) { suggestion in
-            card(Self.text(suggestion)) {
+            pain(Self.text(suggestion)) {
                 if suggestion.advice == .clinician {
-                    Button("OK", action: rehab(suggestion, apply: false))
-                        .target()
+                    Button("OK", action: rehab(suggestion, apply: false)).buttonStyle(.plainPill)
                 } else {
-                    Button("Apply", action: rehab(suggestion, apply: true))
-                        .target()
-                    Button("Not now", action: rehab(suggestion, apply: false))
-                        .target().foregroundStyle(Palette.muted)
+                    Button("Apply", action: rehab(suggestion, apply: true)).buttonStyle(.pill(Palette.rehab))
+                    Button("Not now", action: rehab(suggestion, apply: false)).buttonStyle(.plainPill)
                 }
             }
         }
         ForEach(model.newPains, id: \.self) { region in
-            painRow(
-                "\(TodayModel.area(region)) pain logged. Check it?",
-                yes: ("Check", check(region, dismissed: false)), no: ("Not now", check(region, dismissed: true)))
+            pain("\(TodayModel.area(region)) pain logged. Check it?") {
+                Button("Check", action: check(region, dismissed: false)).buttonStyle(.pill(Palette.rehab))
+                Button("Not now", action: check(region, dismissed: true)).buttonStyle(.plainPill)
+            }
         }
         ForEach(model.flareUps) { condition in
-            painRow(
-                "\(TodayModel.area(condition)) pain logged. Flaring up?",
-                yes: ("Yes", answer(condition, flaring: true)), no: ("No", answer(condition, flaring: false)))
+            pain("\(TodayModel.area(condition)) pain logged. Flaring up?") {
+                Button("Yes", action: answer(condition, flaring: true)).buttonStyle(.pill(Palette.rehab))
+                Button("No", action: answer(condition, flaring: false)).buttonStyle(.plainPill)
+            }
         }
         ForEach(model.flaring) { condition in
-            painRow(
-                "\(TodayModel.area(condition)) flare-up. Settled?",
-                yes: ("Yes", answer(condition, flaring: false)), no: ("No", answer(condition, flaring: true)))
+            pain("\(TodayModel.area(condition)) flare-up. Settled?") {
+                Button("Yes", action: answer(condition, flaring: false)).buttonStyle(.pill(Palette.rehab))
+                Button("No", action: answer(condition, flaring: true)).buttonStyle(.plainPill)
+            }
         }
         ForEach(model.needsResearch) { goal in
             Button(action: pick(goal)) {
@@ -167,34 +168,21 @@ public struct TodayView: View {
                     Image(systemName: "magnifyingglass").foregroundStyle(Palette.accent)
                     VStack(alignment: .leading, spacing: Space.xs) {
                         Text(verbatim: "Research \(goal.text)").foregroundStyle(Palette.text)
-                        if let status = researchStatus(goal) { note(status).font(.footnote) }
+                        if let status = researchStatus(goal) { note(status).font(.crux(.footnote)) }
                     }
                     .multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").foregroundStyle(Palette.muted)
                 }
-                .padding(.horizontal, Space.l)
-                .frame(minHeight: Target.standard)
-                .surface()
+                .panel()
             }
+            .buttonStyle(.plain)
         }
     }
 
-    /// A one-line question about pain: an answer and a muted alternative.
-    func painRow(
-        _ text: String, yes: (title: String, action: () -> Void), no: (title: String, action: () -> Void)
-    ) -> some View {
-        HStack(spacing: Space.s) {
-            Image(systemName: "bandage").foregroundStyle(Palette.rehab)
-            Text(text).foregroundStyle(Palette.text)
-            Spacer(minLength: 0)
-            Button(yes.title, action: yes.action).frame(minWidth: Target.standard)
-            Button(no.title, action: no.action).frame(minWidth: Target.standard)
-                .foregroundStyle(Palette.muted)
-        }
-        .padding(.horizontal, Space.l)
-        .frame(minHeight: Target.standard)
-        .surface()
+    /// A question about a pain.
+    func pain(_ text: String, @ViewBuilder answers: () -> some View) -> some View {
+        QuestionCard(text: text, icon: "bandage", tint: Palette.rehab, answers: answers)
     }
 
     func answer(_ condition: Condition, flaring: Bool) -> () -> Void {
@@ -208,16 +196,6 @@ public struct TodayView: View {
                 if !dismissed { triage?(region) }
             }
         }
-    }
-
-    func card(_ text: String, icon: String = "bandage", @ViewBuilder buttons: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: Space.s) {
-            Label(text, systemImage: icon).foregroundStyle(Palette.text)
-            HStack(spacing: Space.s) { buttons() }
-        }
-        .padding(Space.l)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .surface()
     }
 
     static func label(_ trend: Trend) -> String {
@@ -298,17 +276,6 @@ public struct TodayView: View {
     }
 }
 
-struct Pill: View {
-    let text: String
-    let tint: Color
-
-    var body: some View {
-        Text(text).font(.footnote.weight(.semibold)).foregroundStyle(tint)
-            .padding(.horizontal, Space.m).padding(.vertical, Space.xs)
-            .overlay(Capsule().stroke(tint.opacity(0.5)))
-    }
-}
-
 /// A session over the user's length: what it costs, and trim or keep, kept for that session.
 struct FitNote: View {
     let plan: TodayPlan
@@ -319,25 +286,23 @@ struct FitNote: View {
             VStack(alignment: .leading, spacing: Space.s) {
                 if plan.fit == .trim {
                     HStack {
-                        Text("Trimmed to your \(Profile.label(minutes: limit)).").foregroundStyle(Palette.muted)
+                        note("Trimmed to your \(Profile.label(minutes: limit)).")
                         Spacer()
-                        Button("Keep it all", action: choose(.keep)).foregroundStyle(Palette.accent)
-                            .frame(minHeight: Target.standard)
+                        Button("Keep it all", action: choose(.keep)).buttonStyle(.plainPill)
                     }
                 } else {
-                    Text("\(over) min over your \(Profile.label(minutes: limit)).").font(.headline)
-                        .foregroundStyle(Palette.alert)
-                    Text("Trimming drops sets, biggest first.").font(.subheadline).foregroundStyle(Palette.muted)
+                    Text("\(over) min over your \(Profile.label(minutes: limit)).").font(.crux(.headline, .demi))
+                        .foregroundStyle(Palette.text)
+                    Text("Trimming drops sets, biggest first.").font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                     HStack(spacing: Space.s) {
                         Button("Trim to \(Profile.label(minutes: limit))", action: choose(.trim))
-                            .buttonStyle(FillStyle(fill: Palette.accent, text: Palette.bg, radius: Radius.s))
+                            .buttonStyle(.pill())
                         Button("Keep \(Profile.label(minutes: limit + over))", action: choose(.keep))
-                            .buttonStyle(FillStyle(fill: Palette.surface2, text: Palette.text, radius: Radius.s))
+                            .buttonStyle(.plainPill)
                     }
                 }
             }
-            .padding(Space.m)
-            .surface()
+            .panel()
         }
     }
 
@@ -346,33 +311,44 @@ struct FitNote: View {
     }
 }
 
-/// A session's parts, one after the other, each with its minutes. Swipe a row to remove it; long-press for the rest.
-struct PartsList: View {
+/// How a pain has gone since the last session.
+struct TrendAnswers: View {
+    let condition: Condition
+    let pick: (Condition, Trend) -> () -> Void
+
+    var body: some View {
+        ForEach(Trend.allCases, id: \.self) { trend in
+            Button(TodayView.label(trend), action: pick(condition, trend)).buttonStyle(.pill(Palette.rehab))
+        }
+    }
+}
+
+/// A session's parts as list sections, each with its minutes. Swipe a row to remove it; long-press for the rest.
+struct PartSections: View {
     let plan: TodayPlan
     let opened: (UsageEvent) -> Void
     let change: (TodayPlan.Change) -> Void
 
     var body: some View {
-        List {
-            ForEach(Array(plan.parts.enumerated()), id: \.offset) { k, part in
-                Section {
-                    ForEach(Array(part.rows.enumerated()), id: \.offset) { _, row in
-                        TodayRow(row: row, opened: opened, change: change, place: plan.place).listRowBackground(
-                            Palette.surface)
-                    }
-                } header: {
-                    HStack {
-                        Text("\(k + 1) · " + Self.title(part.part)).tracking(1)
-                        Spacer()
-                        Text(part.minutes > 0 ? "\(part.minutes)m" : plan.outside ? "open" : "").monospacedDigit()
-                    }
-                    .font(.caption.weight(.semibold)).textCase(.uppercase)
-                    .foregroundStyle(part.part == .strength ? Palette.accent : Palette.text)
+        ForEach(Array(plan.parts.enumerated()), id: \.offset) { k, part in
+            Section {
+                ForEach(Array(part.rows.enumerated()), id: \.offset) { _, row in
+                    TodayRow(row: row, opened: opened, change: change, place: plan.place)
+                        .listRowBackground(Palette.surface).listRowSeparatorTint(Palette.line)
+                        .listRowInsets(EdgeInsets(top: 0, leading: Space.l, bottom: 0, trailing: Space.l))
+                }
+            } header: {
+                HStack {
+                    Eyebrow(
+                        text: "\(k + 1) · " + Self.title(part.part),
+                        tint: part.part == .strength ? Palette.accent : Palette.text)
+                    Spacer()
+                    Eyebrow(
+                        text: part.minutes > 0 ? "\(part.minutes) min" : plan.outside ? "open" : "", tint: Palette.muted
+                    )
                 }
             }
         }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
     }
 
     static func title(_ part: SessionPart) -> String {
@@ -380,8 +356,8 @@ struct PartsList: View {
     }
 }
 
-/// One exercise: a dot for what it trains, its name, its dose. Tap for how to do it; every other action is in the
-/// long-press menu; swipe removes.
+/// One exercise: a dot for what it trains (a bandage for care), its name, its dose. Tap for how to do it; every other
+/// action is in the long-press menu; swipe removes.
 struct TodayRow: View {
     let row: TodayPlan.Row
     let opened: (UsageEvent) -> Void
@@ -393,21 +369,27 @@ struct TodayRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-            Circle().fill(Self.tint(row.kind)).frame(width: 8, height: 8)
+            Group {
+                if row.kind == .care {
+                    Image(systemName: "bandage").font(.footnote).foregroundStyle(Palette.rehab)
+                        .accessibilityLabel("Care")
+                } else {
+                    Circle().fill(Self.tint(row.kind)).frame(width: 8, height: 8)
+                }
+            }
+            .frame(width: 20)
             VStack(alignment: .leading, spacing: Space.xs) {
-                HStack(spacing: Space.xs) {
-                    if row.kind == .care {
-                        Image(systemName: "bandage").foregroundStyle(Palette.rehab).accessibilityLabel("Care")
-                    }
-                    Text(row.inRest ? "In rest · \(row.name)" : row.name).foregroundStyle(Palette.text)
+                Text(row.name).foregroundStyle(Palette.text)
+                if row.inRest {
+                    Text("In rest").font(.crux(.footnote)).textCase(.lowercase).foregroundStyle(Palette.muted)
                 }
                 if !row.detail.isEmpty {
-                    Text(row.detail).font(.footnote).foregroundStyle(Palette.muted)
+                    Text(row.detail).font(.crux(.footnote)).foregroundStyle(Palette.muted)
                 }
             }
             Spacer(minLength: Space.s)
             Text([row.dose, row.load].filter { !$0.isEmpty }.joined(separator: " · "))
-                .font(.subheadline.monospacedDigit()).foregroundStyle(Palette.muted)
+                .font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                 .multilineTextAlignment(.trailing)
         }
         .accessibilityElement(children: .combine)
@@ -493,4 +475,16 @@ struct TodayRow: View {
     func player() -> VideoSheet { VideoSheet(url: row.video) }
 
     func sheet() -> ExerciseSheet { ExerciseSheet(howTo: howTo, opened: opened) }
+}
+
+extension View {
+    /// A list on Crux's background, its sections as raised panels.
+    func crux() -> some View {
+        #if os(iOS)
+            listStyle(.insetGrouped).scrollContentBackground(.hidden).listSectionSpacing(Space.l)
+                .contentMargins(.horizontal, Space.xl, for: .scrollContent).scrollIndicators(.hidden)
+        #else
+            scrollContentBackground(.hidden)
+        #endif
+    }
 }

@@ -112,6 +112,7 @@ Modes:
 No fixed library: exercises arrive inside Programs. Bundled seed Programs ship offline. Media links from sources; separate CI link check.
 
 ## Milestones
+- **Look:** the logo's type everywhere (Avenir Next, lowercase titles and buttons), one lime action per screen, a lead climber for Today. Rules: CLAUDE.md › Design.
 - **M0** Packages, CI with coverage gate, tokens, icon, personal team. *Done: package, gate, hook, Xcode Cloud script, tokens, icon. App project (`App/Crux.xcodeproj`, runs in simulator). Personal team + `it.crux.app` in `App/Config/Signing.xcconfig`.*
 - **M1** Domain, Program/Citation/variants, open equipment, Planner, Interleaver, Progression. *Done: Domain models, Specification, Interleaver, Progression, Program/Claim/Source, variants, open equipment, Planner. Outdoor days: crag days, M4.*
 - **M2** Research: Researcher (BYO key + handoff), Keychain, network adapter, source verify + review, safety gate, seed Programs. *Done, including 13 bundled seed Programs. Security review done and fixed.*
@@ -150,7 +151,7 @@ M0–M5 done; M6 left: nutrition. Open todos, most useful first:
 - Move a session (M4 redesign, left).
 - Periodic load retests (Engines › Progression).
 - ~20 rehab videos still on Physitrack (M4 › Videos).
-- Small UI: lift-block hangs read "lift 0 kg"; rehab icon follows the exercise's demand, not whether it's care work; Didn't-fit summary reads "needs pull-up bar" (article undecided).
+- Small UI: rehab icon follows the exercise's demand, not whether it's care work; Didn't-fit summary reads "needs pull-up bar" (article undecided).
 
 ## Later
 Watch app, widgets, plan sharing.

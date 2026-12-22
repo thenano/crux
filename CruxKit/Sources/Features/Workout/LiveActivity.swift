@@ -32,7 +32,6 @@ public struct LiveTimer: View {
                 Text(state.big)
             }
         }
-        .monospacedDigit()
         .multilineTextAlignment(.trailing)
         .foregroundStyle(state.resting ? Palette.rest : Palette.accent)
     }
@@ -48,11 +47,11 @@ public struct LiveActivityView: View {
         HStack(spacing: Space.m) {
             VStack(alignment: .leading, spacing: Space.xs) {
                 Eyebrow(text: state.label, tint: state.resting ? Palette.rest : Palette.accent)
-                Text(state.title).font(.headline).foregroundStyle(Palette.text).lineLimit(1)
-                Text(state.detail).font(.subheadline).foregroundStyle(Palette.muted).lineLimit(1)
+                Text(state.title).font(.crux(.headline, .demi)).foregroundStyle(Palette.text).lineLimit(1)
+                Text(state.detail).font(.crux(.subheadline)).foregroundStyle(Palette.muted).lineLimit(1)
             }
             Spacer(minLength: 0)
-            LiveTimer(state: state).font(.system(size: 40, weight: .bold, design: .rounded))
+            LiveTimer(state: state).font(.crux(size: 40, .demi))
         }
         .padding(Space.m)
         .background(Palette.bg)

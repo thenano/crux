@@ -10,7 +10,7 @@ struct Adjuster: View {
 
     var body: some View {
         HStack(spacing: Space.s) {
-            Text(value).font(.headline).foregroundStyle(Palette.text)
+            Text(value).font(.crux(.headline, .demi)).foregroundStyle(Palette.text)
             Spacer(minLength: 0)
             button("minus", action: down)
             button("plus", action: up)

@@ -21,8 +21,22 @@ public struct SettingsView: View {
 
     var content: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            Text("Settings").font(.title.bold()).foregroundStyle(Palette.text)
-            Text("Your data stays on this phone. Export it or erase it here.").foregroundStyle(Palette.muted)
+            Text("Settings").screenTitle()
+            Text("Your data stays on this phone.").foregroundStyle(Palette.muted)
+            if let today { AlertsView(model: today) }
+            if let key { AIKeyView(key: key) }
+            data
+            Spacer(minLength: 0)
+        }
+        .padding(Space.xl)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(Palette.bg)
+    }
+
+    /// Export, then delete-all, last and behind a second tap.
+    @ViewBuilder var data: some View {
+        VStack(alignment: .leading, spacing: Space.m) {
+            Text("Data").heading()
             ShareLink(item: ExportFile(settings: settings), preview: SharePreview("Crux data")) {
                 Label("Export data", systemImage: "square.and.arrow.up")
             }
@@ -33,26 +47,18 @@ public struct SettingsView: View {
                 )
                 .foregroundStyle(Palette.alert)
                 HStack(spacing: Space.s) {
-                    action("Cancel", tint: Palette.surface2, text: Palette.text, run: run(settings.cancelDelete))
-                    action("Delete", tint: Palette.alert, text: Palette.bg, run: delete)
+                    secondaryButton("Cancel", run: run(settings.cancelDelete))
+                    Button("Delete", action: delete)
+                        .buttonStyle(FillStyle(fill: Palette.alert, text: Palette.bg))
                 }
             } else {
-                action("Delete all data", tint: Palette.surface2, text: Palette.alert, run: run(settings.askToDelete))
+                quietButton("Delete all data", tint: Palette.alert, run: run(settings.askToDelete))
             }
             if settings.failed {
                 Text("Some data couldn't be deleted. Try again.").foregroundStyle(Palette.alert)
             }
-            if let today { AlertsView(model: today) }
-            if let key { AIKeyView(key: key) }
-            Spacer(minLength: 0)
         }
-        .padding(Space.xl)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
-        .background(Palette.bg)
-    }
-
-    func action(_ title: String, tint: Color, text: Color, run: @escaping () -> Void) -> some View {
-        Button(title, action: run).buttonStyle(FillStyle(fill: tint, text: text))
+        .panel()
     }
 
     func delete() {
@@ -76,14 +82,11 @@ struct AIKeyView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            Text("AI").font(.headline).foregroundStyle(Palette.text).padding(.top, Space.m)
+            Text("Claude").heading()
             if key.saved {
                 Text("Your Anthropic key is saved on this phone only. Research runs in the app.")
                     .foregroundStyle(Palette.muted)
-                Button(action: run(key.remove)) {
-                    Text("Remove key").frame(minHeight: Target.standard).contentShape(Rectangle())
-                }
-                .foregroundStyle(Palette.alert)
+                quietButton("Remove key", tint: Palette.alert, run: run(key.remove))
             } else {
                 Text("Optional. With an Anthropic API key, research runs in the app; without one, use the Claude app.")
                     .foregroundStyle(Palette.muted)
@@ -91,15 +94,13 @@ struct AIKeyView: View {
                 SecureField("sk-ant-…", text: $key.draft).submitLabel(.done).onSubmit(run(key.save))
                     .autocorrectionDisabled()
                     .field()
-                Button(action: run(key.save)) {
-                    Text("Save key").frame(minHeight: Target.standard).contentShape(Rectangle())
-                }
-                .foregroundStyle(key.canSave ? Palette.accent : Palette.ghost).disabled(!key.canSave)
+                primaryButton("Save key", run: run(key.save)).disabled(!key.canSave)
             }
             if let problem = key.problem {
-                Text(Self.message(problem)).font(.subheadline).foregroundStyle(Palette.alert)
+                Text(Self.message(problem)).font(.crux(.subheadline)).foregroundStyle(Palette.alert)
             }
         }
+        .panel()
     }
 
     static func message(_ problem: AIKey.Problem) -> String {

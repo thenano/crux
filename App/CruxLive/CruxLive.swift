@@ -14,20 +14,20 @@ struct WorkoutLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Text(context.state.label.uppercased()).font(.caption.weight(.semibold))
+                    Text(context.state.label.lowercased()).font(.crux(.caption, .demi))
                         .foregroundStyle(context.state.resting ? Palette.rest : Palette.accent)
                 }
-                DynamicIslandExpandedRegion(.trailing) { LiveTimer(state: context.state).font(.title2.bold()) }
+                DynamicIslandExpandedRegion(.trailing) { LiveTimer(state: context.state).font(.crux(.title2, .demi)) }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text(context.state.title).font(.headline).lineLimit(1)
+                    Text(context.state.title).font(.crux(.headline, .demi)).lineLimit(1)
                 }
             } compactLeading: {
-                Image(systemName: context.state.resting ? "pause.circle.fill" : "mountain.2.fill")
+                Image.climber.resizable().scaledToFit().frame(height: 22)
                     .foregroundStyle(context.state.resting ? Palette.rest : Palette.accent)
             } compactTrailing: {
-                LiveTimer(state: context.state).frame(maxWidth: 48)
+                LiveTimer(state: context.state).font(.crux(.subheadline, .demi)).frame(maxWidth: 48)
             } minimal: {
-                LiveTimer(state: context.state)
+                LiveTimer(state: context.state).font(.crux(.caption, .demi))
             }
         }
     }

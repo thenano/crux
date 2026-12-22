@@ -22,19 +22,27 @@ public struct OnboardingView: View {
                     iconButton("Previous page", "chevron.left", run: model.back).padding(.leading, -Space.m)
                 } else if let cancel {
                     iconButton("Cancel", "xmark", run: cancel).padding(.leading, -Space.m)
+                } else {
+                    Wordmark().padding(.trailing, Space.m)
                 }
                 ProgressView(value: Double(model.page.rawValue + 1), total: Double(Onboarding.Page.allCases.count))
                     .tint(Palette.accent)
             }
             .frame(minHeight: Target.standard)
             .foregroundStyle(Palette.muted)
-            Text(Self.title(model.page)).font(.title.bold()).foregroundStyle(Palette.text)
+            Text(Self.title(model.page)).screenTitle()
             ScrollView { page.frame(maxWidth: .infinity, alignment: .leading) }.scrollBounceBehavior(.basedOnSize)
+                .scrollIndicators(.hidden)
+                // The goal pages end in a text field; it must stay above the keyboard.
+                .defaultScrollAnchor([.goal, .side].contains(model.page) ? .bottom : nil, for: .sizeChanges)
                 .scrollDismissesKeyboard(.interactively)
             if model.unsaved { SaveFailed() }
-            Button(model.isLast ? (model.isEditing ? "Save" : "Finish") : "Next", action: primary)
-                .buttonStyle(.large(enabled: model.canAdvance))
-                .disabled(!model.canAdvance)
+            // A pain's questions end by themselves; the last answer must not hide behind this.
+            if model.area == nil {
+                Button(model.isLast ? (model.isEditing ? "Save" : "Finish") : "Next", action: primary)
+                    .buttonStyle(.primary)
+                    .disabled(!model.canAdvance)
+            }
         }
         .padding(Space.xl)
         .background(Palette.bg)
@@ -53,11 +61,11 @@ public struct OnboardingView: View {
                 ChoiceRow(
                     options: model.broadChoices.map { ($0, $0.title) }, selected: model.broad, columns: 1,
                     select: model.pick)
-                TextField("Something else", text: $model.goalText)
+                TextField("something else", text: $model.goalText)
                     .field()
                 if !model.goalText.isEmpty {
                     if model.suggestions.isEmpty {
-                        Text("Nothing bundled fits; Crux will research it.").font(.subheadline)
+                        Text("Nothing bundled fits; Crux will research it.").font(.crux(.subheadline))
                             .foregroundStyle(Palette.muted)
                     } else {
                         ChoiceRow(
@@ -68,7 +76,7 @@ public struct OnboardingView: View {
             }
         case .side:
             VStack(alignment: .leading, spacing: Space.l) {
-                Text("Optional. Added around the main goal.").font(.subheadline).foregroundStyle(Palette.muted)
+                Text("Optional. Added around the main goal.").font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                 ChoiceRow(
                     options: model.sideChoices.map { ($0, $0.title) }, selected: model.sides, columns: 1,
                     select: model.toggle(side:))
@@ -78,16 +86,16 @@ public struct OnboardingView: View {
                         VStack(alignment: .leading, spacing: Space.s) {
                             Text("Sounds like a pain. Add it to pains so training works around it.")
                                 .foregroundStyle(Palette.rehab)
-                            secondaryButton("Add to pains", run: move(text))
+                            Button("Add to pains", action: move(text)).buttonStyle(.pill(Palette.rehab))
                         }
                     }
                 }
                 HStack(spacing: Space.s) {
-                    TextField("Something else, like surf pop-ups", text: $model.sideText)
+                    TextField("something else, like surf pop-ups", text: $model.sideText)
                         .onSubmit(model.addSide)
                         .field()
                     iconButton("Add side goal", "plus.circle.fill", run: model.addSide)
-                        .font(.title2).foregroundStyle(Palette.accent)
+                        .foregroundStyle(Palette.accent)
                 }
             }
         case .conditions:
@@ -146,14 +154,14 @@ public struct OnboardingView: View {
                         in: model.peakRange, displayedComponents: .date
                     )
                     .datePickerStyle(.graphical).tint(Palette.accent)
-                    Text("The plan's blocks stretch or shrink to peak then.").font(.subheadline)
+                    Text("The plan's blocks stretch or shrink to peak then.").font(.crux(.subheadline))
                         .foregroundStyle(Palette.muted)
                 }
             }
         case .places:
             VStack(alignment: .leading, spacing: Space.l) {
                 Text("The first is where sessions are built for; change it any time on Today.")
-                    .font(.subheadline).foregroundStyle(Palette.muted)
+                    .font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                 ChoiceRow(
                     options: model.placeOptions.map { ($0, $0) }, selected: Set(model.places), columns: 2,
                     select: model.toggle(place:))
@@ -161,7 +169,7 @@ public struct OnboardingView: View {
         case .equipment:
             VStack(alignment: .leading, spacing: Space.xl) {
                 Text("Tick what each place has. Household items are assumed. Change it any time with Edit plan.")
-                    .font(.subheadline).foregroundStyle(Palette.muted)
+                    .font(.crux(.subheadline)).foregroundStyle(Palette.muted)
                 ForEach(model.places, id: \.self) { place in
                     section(place) {
                         ChoiceRow(
@@ -196,13 +204,15 @@ public struct OnboardingView: View {
                 footnote: "Optional. Stays on this phone, never sent to AI. Flags reasons to see a clinician."
             ) {
                 ChoiceRow(
-                    options: [(false, "No"), (true, "Yes")], selected: model.cycle != nil, columns: 2,
+                    options: [(false, "No"), (true, "Yes")], selected: model.cycle != nil,
+                    tint: Palette.cycle, columns: 2,
                     select: model.track(cycle:))
             }
             if let hormonal = model.cycle {
                 section("Hormonal contraception?") {
                     ChoiceRow(
-                        options: [(false, "No"), (true, "Yes")], selected: hormonal, columns: 2,
+                        options: [(false, "No"), (true, "Yes")], selected: hormonal, tint: Palette.cycle,
+                        columns: 2,
                         select: model.choose(cycle:))
                 }
             }
@@ -226,7 +236,8 @@ public struct OnboardingView: View {
         section("When did your last period start?", footnote: "With a day, Crux asks about the next one when it's due.")
         {
             ChoiceRow(
-                options: [(false, "Not sure"), (true, "Pick a day")], selected: model.lastPeriod != nil, columns: 2,
+                options: [(false, "Not sure"), (true, "Pick a day")], selected: model.lastPeriod != nil,
+                tint: Palette.cycle, columns: 2,
                 select: model.choose(knowsLastPeriod:))
             if let day = model.lastPeriod {
                 DatePicker(
@@ -241,9 +252,9 @@ public struct OnboardingView: View {
     /// A question or group: its title and note sit close to its answers, groups sit apart.
     func section(_ title: String, footnote: String? = nil, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            Text(title).font(.headline).foregroundStyle(Palette.muted)
+            Text(title).heading()
             content()
-            if let footnote { note(footnote).font(.footnote) }
+            if let footnote { note(footnote).font(.crux(.footnote)) }
         }
     }
 
@@ -258,7 +269,7 @@ public struct OnboardingView: View {
             }
             if let area = model.area {
                 HStack {
-                    Text(area.title).font(.headline).foregroundStyle(Palette.text)
+                    Text(area.title).heading()
                     Spacer()
                     iconButton("Cancel", "xmark", run: model.cancelTriage).foregroundStyle(Palette.muted)
                 }
@@ -269,7 +280,7 @@ public struct OnboardingView: View {
                             .onSubmit(model.describePain)
                             .field()
                         iconButton("Add pain", "plus.circle.fill", run: model.describePain)
-                            .font(.title2).foregroundStyle(Palette.rehab)
+                            .foregroundStyle(Palette.rehab)
                     }
                 } else if case .ask(let text, let answers) = model.question {
                     Text(text).foregroundStyle(Palette.muted)
@@ -283,17 +294,17 @@ public struct OnboardingView: View {
                             options: Side.allCases.map { ($0, $0.rawValue.capitalized) }, selected: model.side,
                             tint: Palette.rehab, columns: 3, select: model.choose(side:))
                     }
-                    Text("Any of these?").foregroundStyle(Palette.muted)
+                    Text("Any of these?").heading()
                     ChoiceRow(
                         options: area.redFlags.map { ($0, $0.title) }, selected: model.flags, tint: Palette.alert,
-                        columns: 1, select: model.toggle(flag:))
-                    Text("How does it affect training?").foregroundStyle(Palette.muted)
+                        columns: 2, select: model.toggle(flag:))
+                    Text("How does it affect training?").heading()
                     ChoiceRow(
                         options: PainImpact.allCases.map { ($0, $0.title) }, selected: nil, tint: Palette.rehab,
                         columns: 1, select: model.choose(impact:))
                 }
             } else {
-                Text(model.ailments.isEmpty ? "Tap where, or skip." : "Anything else?").font(.subheadline)
+                Text(model.ailments.isEmpty ? "Tap where, or skip." : "Anything else?").font(.crux(.subheadline))
                     .foregroundStyle(Palette.muted)
                 ChoiceRow(
                     options: BodyArea.allCases.map { ($0, $0.title) }, selected: nil, tint: Palette.rehab,
@@ -305,13 +316,15 @@ public struct OnboardingView: View {
     /// A picked item with its detail line and an icon button that removes it.
     func removable(_ title: String, detail: String, alert: Bool = false, remove: @escaping () -> Void) -> some View {
         HStack {
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 Text(title).foregroundStyle(Palette.text)
-                Text(detail).font(.subheadline).foregroundStyle(alert ? Palette.alert : Palette.muted)
+                Text(detail).font(.crux(.subheadline)).foregroundStyle(alert ? Palette.alert : Palette.muted)
             }
             Spacer()
             iconButton("Remove \(title)", "xmark", run: remove).foregroundStyle(Palette.muted)
         }
+        .padding(.leading, Space.l).padding(.vertical, Space.s)
+        .surface()
     }
 
     /// "Left · Long-term, I train around it".

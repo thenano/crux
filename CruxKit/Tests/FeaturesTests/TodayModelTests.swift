@@ -536,6 +536,45 @@ struct TodayModelTests {
         #expect(ImageRenderer(content: running.frame(width: 390, height: 844)).cgImage != nil)
     }
 
+    @Test func aLoggedExerciseKeepsItsNameOncePlanDropsIt() async throws {
+        var s = setup()
+        s.goals = []
+        let m = await model(s)
+        let session = Session(id: UUID(), day: .monday, items: [])
+        await logs.save(
+            SessionLog(
+                id: UUID(), sessionID: session.id, date: monday,
+                sets: [SetLog(exerciseID: "hang", load: .bodyweight, dose: .time(.seconds(10)))]))
+        await m.refresh()
+        #expect(m.library["hang"] == nil)
+        #expect(m.shown(session)?.rows.map(\.name) == ["Max hang"])
+    }
+
+    @Test func aHeldBackExerciseNamesTheInjuryYouReported() async {
+        var s = setup()
+        #expect(await model(s).reported(.injury(.fingers)) == .injury(.fingers))
+        s.conditions = [Condition(id: UUID(), region: .elbows, side: .both, pain: Pain(3))]
+        let m = await model(s)
+        #expect(m.reported(.injury(.fingers)) == .injury(.elbows) && m.reported(.injury(.elbows)) == .injury(.elbows))
+        #expect(m.reported(.time) == .time)
+    }
+
+    @Test func aClimbingProgramsDayWithoutClimbingIsNamedForItsWork() async {
+        var program = Self.program
+        let boulder = Exercise(
+            id: "boulder", name: "Limit bouldering", regions: [.fingers], demand: .strength, mode: .timed,
+            variants: [Variant(equipment: ["bouldering-wall"], load: .bodyweight)])
+        program.exercises.append(boulder)
+        let m = TodayModel(
+            setup: setup(), programs: [program], store: store, logs: logs, usage: usage, now: { [monday] in monday },
+            calendar: Self.calendar)
+        let climb = Prescription(
+            exerciseID: "boulder", sets: 1, dose: .time(.seconds(600)), load: .bodyweight, rest: .seconds(0),
+            targetRPE: RPE(8))
+        #expect(m.heading(program.phases[0].items) == "Strength & mobility")
+        #expect(m.heading([climb]) == "Finger strength")
+    }
+
     @Test func afterThePlanEndsNothingIsScheduled() async {
         let m = await model(setup(), at: monday.addingTimeInterval(30 * 86_400))
         #expect(m.today == nil && m.needsResearch.isEmpty)
@@ -788,7 +827,7 @@ struct TodayModelTests {
         await m.periodStarted()
         #expect(m.setup.profile.cycle?.periods.count == 1)
         _ = render(m)
-        view.heavy(true)
+        view.flipHeavy()
         await wait { m.period?.heavy != true }
         #expect(m.cycleFlags == [.heavy])
         _ = render(m)
@@ -1152,6 +1191,8 @@ struct TodayModelTests {
                 == "2 need more time · 1 needs bands at Home · 1 needs another training day · "
                 + "1 held back for your finger · 2 can't be done where planned")
         #expect(await model(atGym()).skippedGoals.isEmpty)
+        let long = SkippedGoal(goal: "Core for climbing, base to peak", scheduled: 1, total: 2, summary: "", items: [])
+        #expect(long.title == "Core for climbing")
         #expect(await model(setup(goals: [])).skippedGoals.isEmpty)
         #expect(TodayModel.reason(.equipment(.monday), minutes: 60) == "Can't be done where its days train")
     }

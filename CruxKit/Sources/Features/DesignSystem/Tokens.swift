@@ -14,6 +14,8 @@ public enum Palette {
     public static let rehab = Color(hex: 0x3DD6C6)
     public static let alert = Color(hex: 0xFF6B4A)
     public static let cycle = Color(hex: 0xC58BFF)
+    /// How much of a tint sits behind its own text.
+    static let wash = 0.18
 }
 
 public enum Space {
@@ -34,6 +36,8 @@ public enum Radius {
 public enum Target {
     public static let standard: CGFloat = 44
     public static let workout: CGFloat = 64
+    /// Full-width buttons.
+    public static let action: CGFloat = 56
 }
 
 extension Color {
