@@ -43,6 +43,16 @@ struct ProgressionTests {
         #expect(result.decision == .increase && result.prescription.load == .addedKg(12))
     }
 
+    @Test func oneHardSetHolds() {
+        // Averages 6.75, over a point below 8, but the last set was past target.
+        let logs = [6, 6, 6, 9].map { log(rpe: $0) }
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: logs).decision == .hold)
+    }
+
+    @Test func unratedSetsDontStopAnIncrease() {
+        #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: nil), log(rpe: 7)]).decision == .increase)
+    }
+
     @Test func hardOrMissedDecreases() {
         // (70 + 10) × 7.5% = 6 kg.
         #expect(strategy.next(after: rx(.addedKg(10)), logs: [log(rpe: 9.5)]).prescription.load == .addedKg(4))

@@ -14,7 +14,8 @@ public protocol ProgressionStrategy: Sendable {
     func next(after prescription: Prescription, logs: [SetLog]) -> Progression
 }
 
-/// RPE autoregulation: easy → harder, on target → hold, missed or RPE ≥ 9.5 → easier, pain → freeze.
+/// RPE autoregulation, judged by the hardest rated set: easy (a point or more under target) → harder, on target → hold,
+/// missed or RPE ≥ 9.5 → easier, pain → freeze.
 /// Edge hangs change added kg; without weights, the next available edge; with none left, the hang time.
 public struct RPEProgression: ProgressionStrategy {
     public var bodyweightKg: Double?
@@ -59,11 +60,10 @@ public struct RPEProgression: ProgressionStrategy {
     func decide(_ rx: Prescription, _ logs: [SetLog]) -> ProgressionDecision {
         guard !logs.isEmpty else { return .hold }
         if logs.contains(where: { !($0.pain?.isAcceptable ?? true) }) { return .freeze }
-        let rpes = logs.compactMap(\.rpe?.value)
-        let missed = logs.contains { $0.skipped || Self.short($0.dose, of: rx.dose) }
-        if missed || rpes.contains(where: { $0 >= 9.5 }) { return .decrease }
-        guard !rpes.isEmpty, rpes.reduce(0, +) / Double(rpes.count) <= rx.targetRPE.value - 1 else { return .hold }
-        return .increase
+        if logs.contains(where: { $0.skipped || Self.short($0.dose, of: rx.dose) }) { return .decrease }
+        guard let hardest = logs.compactMap(\.rpe?.value).max() else { return .hold }
+        if hardest >= 9.5 { return .decrease }
+        return hardest <= rx.targetRPE.value - 1 ? .increase : .hold
     }
 
     static func short(_ done: Dose, of target: Dose) -> Bool {
