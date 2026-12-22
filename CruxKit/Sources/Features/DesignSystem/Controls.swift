@@ -67,6 +67,13 @@ struct Eyebrow: View {
     Button(title, action: run).buttonStyle(.secondary)
 }
 
+/// An icon-only button whose whole target takes taps; `title` is for VoiceOver.
+@MainActor func iconButton(_ title: String, _ icon: String, run: @escaping () -> Void) -> some View {
+    Button(action: run) {
+        Label(title, systemImage: icon).labelStyle(.iconOnly).target().contentShape(Rectangle())
+    }
+}
+
 /// Muted guidance text.
 func note(_ text: String) -> Text {
     Text(text).foregroundStyle(Palette.muted)

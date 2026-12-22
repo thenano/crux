@@ -25,6 +25,8 @@ public struct Cycle: Hashable, Codable, Sendable {
     public var weak: Stretch?
     /// When she last answered the suggestion; asked again only after a new period.
     public var asked: Date
+    /// When she last said the due period hasn't come; asked again the next day.
+    public var waited: Date
 
     public enum Choice: String, Codable, Sendable {
         /// The deload lands on the week holding the stretch (after 2–4 hard weeks).
@@ -38,9 +40,10 @@ public struct Cycle: Hashable, Codable, Sendable {
         self.periods = periods
         self.answered = answered
         asked = .distantPast
+        waited = .distantPast
     }
 
-    enum CodingKeys: String, CodingKey { case hormonal, periods, answered, choice, weak, asked }
+    enum CodingKeys: String, CodingKey { case hormonal, periods, answered, choice, weak, asked, waited }
 
     /// Logs saved before choices existed decode without it.
     public init(from decoder: any Decoder) throws {
@@ -51,6 +54,7 @@ public struct Cycle: Hashable, Codable, Sendable {
         choice = try c.decodeIfPresent(Choice.self, forKey: .choice)
         weak = try c.decodeIfPresent(Stretch.self, forKey: .weak)
         asked = try c.decode(Date.self, forKey: .asked, default: .distantPast)
+        waited = try c.decode(Date.self, forKey: .waited, default: .distantPast)
     }
 }
 
@@ -80,6 +84,46 @@ extension Cycle {
     /// The period logged in the last `sameDays` days, if any.
     public func recent(now: Date, calendar: Calendar) -> Period? {
         periods.last.flatMap { calendar.days(from: $0.start, to: now) < Self.sameDays ? $0 : nil }
+    }
+
+    /// A cycle's length until her own are logged.
+    public static let usualDays = 28
+    /// Lengths that count as one cycle (FIGO 2018: 24–38 days); outside it a log was probably missed or early.
+    static let plausibleDays = 24...38
+    /// Days from the expected one that remind her, and the last one that asks on Today (our assumption).
+    static let reminderDays = [0, 1, 3, 7]
+
+    /// The day the next period is expected: the mean of her last `cycles` plausible lengths, else `usualDays`, after
+    /// the last start. Nil on hormonal contraception (bleeds can be absent) or before any period.
+    public func expected(calendar: Calendar) -> Date? {
+        guard !hormonal, let last = periods.last else { return nil }
+        let lengths = zip(periods, periods.dropFirst()).map { calendar.days(from: $0.start, to: $1.start) }
+            .filter(Self.plausibleDays.contains).suffix(Self.cycles)
+        let mean = Double(lengths.reduce(0, +)) / Double(max(1, lengths.count))
+        let days = lengths.isEmpty ? Self.usualDays : Int(mean.rounded())
+        return calendar.adding(days: days, to: calendar.startOfDay(for: last.start))
+    }
+
+    /// Ask whether it came: from the expected day for a week, once a day.
+    public func asksIfStarted(now: Date, calendar: Calendar) -> Bool {
+        guard let expected = expected(calendar: calendar) else { return false }
+        let late = calendar.days(from: expected, to: now)
+        return (0...Self.reminderDays.last!).contains(late) && !calendar.isDate(waited, inSameDayAs: now)
+    }
+
+    /// The days to remind her, minus one she already answered.
+    public func reminders(calendar: Calendar) -> [Date] {
+        guard let expected = expected(calendar: calendar) else { return [] }
+        return Self.reminderDays.map { calendar.adding(days: $0, to: expected) }
+            .filter { !calendar.isDate(waited, inSameDayAs: $0) }
+    }
+
+    /// The days the last period may be moved to: after the one before it, up to today.
+    public func movable(now: Date, calendar: Calendar) -> ClosedRange<Date> {
+        let first =
+            periods.dropLast().last.map { calendar.adding(days: Self.sameDays, to: $0.start) }
+            ?? calendar.adding(days: -Self.missedDays, to: now)
+        return min(calendar.startOfDay(for: first), now)...now
     }
 
     /// Stretch length: a week, from her report and Lattice's advice (practitioner); our assumption.

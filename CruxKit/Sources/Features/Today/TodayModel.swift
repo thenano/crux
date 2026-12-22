@@ -113,6 +113,11 @@ public final class TodayModel {
     public internal(set) var weakStretch: Stretch?
     public internal(set) var strongStretch: Stretch?
 
+    /// The next period is due: ask whether it came. Set on refresh, so a new day asks again.
+    public internal(set) var periodDue = false
+    /// When she last logged or moved a period: it stays on screen that day, however far back it was moved.
+    var periodTouched: Date?
+
     /// The plan again after a change it depends on.
     func reschedule() {
         (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, calendar: calendar).parts
@@ -169,6 +174,7 @@ public final class TodayModel {
             reschedule()
             try? await store.save(setup)  // not `save()`: that refreshes, and this is the refresh
         }
+        periodDue = setup.profile.cycle?.asksIfStarted(now: now(), calendar: calendar) ?? false
         // After the cycle may have moved deloads, so eased weeks are this plan's.
         last = Loading.last(in: all) { [plan, setup, calendar] in
             Loading.mayIncrease(after: $0, in: plan, detrained: setup.profile.detrained == true, calendar: calendar)

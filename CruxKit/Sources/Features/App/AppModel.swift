@@ -77,6 +77,9 @@ public final class AppModel {
     var flows: [Goal.ID: ResearchFlow] = [:]
     /// Results already on screen once; they don't reopen by themselves.
     var reviewed: Set<Program.ID> = []
+    public enum Screen: Hashable, Sendable { case today, plan, settings }
+    /// The tab on screen.
+    public var screen = Screen.today
     /// The calendar screen, from the Plan tab.
     public var calendarOpen = false
     public let keeper: AgendaKeeper
@@ -211,8 +214,9 @@ public final class AppModel {
         guard let setup = today?.setup else { return }
         let flow = ResearchFlow(
             goal: goal, health: setup.isHealth(goal), request: setup.researchRequest(for: goal),
-            injured: setup.injuredRegions(in: programs), direct: services.researcher(), handoff: services.handoff(),
-            usage: services.usage, now: services.now, background: services.background, approved: adopt)
+            injured: setup.injuredRegions(in: programs), direct: self.services.researcher(), key: aiKey,
+            handoff: services.handoff(), usage: services.usage, now: services.now, background: services.background,
+            approved: adopt)
         flows[goal.id] = flow
         research = flow
     }
@@ -223,8 +227,13 @@ public final class AppModel {
         research = nil
     }
 
-    /// Crux is back in the foreground: a result that finished out of sight opens for review, once.
+    /// A tapped reminder: what it asks is on Today.
+    public func openToday() { screen = .today }
+
+    /// Crux is back in the foreground: Today catches up with the date, and a result that finished out of sight opens
+    /// for review, once.
     public func returned() {
+        if runner == nil { Task { await today?.refresh() } }
         guard research == nil, runner == nil, editing == nil else { return }
         research = flows.values.first { Self.result($0).map { !reviewed.contains($0) } ?? false }
         if let id = research.flatMap(Self.result) { reviewed.insert(id) }

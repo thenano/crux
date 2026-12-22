@@ -11,10 +11,11 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
     case researchDirect, researchHandoff, researchApproved, researchDiscarded, researchLater, researchBackground
     case planEdited
     case feedbackAsked, feedbackApplied, feedbackDiscarded, feedbackOnDevice, feedbackChangeToggled
-    case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared, aiKeySaved, aiKeyRemoved, painChecked,
+    case onboardingSideGoal, onboardingTriage, flareUp, notFlaring, healthShared, aiKeySaved, aiKeyRemoved, aiKeyOpened,
+        painChecked,
         painDismissed, volumeApplied, volumeDismissed, readinessWeak,
         readinessNormal, readinessStrong, rehabFollowUp, rehabAdvanced, rehabSteppedBack, rehabDismissed,
-        periodLogged, periodHeavy, periodUndone, cycleFlagAnswered, onboardingCycle,
+        periodLogged, periodHeavy, periodUndone, periodMoved, periodNotYet, cycleFlagAnswered, onboardingCycle,
         cycleEaseApplied, cycleEaseDismissed, cycleEaseStopped, cycleDeloadChosen,
         onboardingAnswer, planEditOpened, deleteAsked, deleteCancelled, workoutClosed,
         notificationsAsked, notificationsAllowed, alertToggled, calendarOpened, calendarAdded, calendarDenied,

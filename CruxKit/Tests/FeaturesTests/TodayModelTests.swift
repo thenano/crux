@@ -803,6 +803,39 @@ struct TodayModelTests {
         #expect(TodayView.text([.missed]).hasPrefix("No period logged for 3 months"))
     }
 
+    @Test func aDuePeriodAsksOnARestDayAndCanBeMoved() async throws {
+        func ago(_ n: Int) -> Date { Self.calendar.date(byAdding: .day, value: -n, to: monday)! }
+        var tracked = setup()
+        tracked.profile.days = [.tuesday]
+        tracked.profile.cycle = Cycle(hormonal: false, periods: [.init(start: ago(28))])
+        let m = await model(tracked)
+        #expect(m.today?.isToday == false && m.periodDue && m.period == nil)
+        let view = render(m)
+        view.periodNotYet()
+        await wait { m.periodDue }
+        #expect(m.setup.profile.cycle?.waited == monday)
+        let dates = try #require(m.periodDates)
+        #expect(dates.last == ago(28) && dates.next == Self.calendar.startOfDay(for: monday))
+        #expect(TodayView.text(dates).contains("next around") && !TodayView.text((monday, nil)).contains("next"))
+        _ = render(m)
+        view.periodStarted()
+        await wait { m.period == nil }
+        // Further back than a fresh period shows: still on screen today, to correct or undo.
+        #expect(m.periodRange.contains(ago(12)))
+        view.move(to: ago(12))
+        await wait { m.period?.start != ago(12) }
+        #expect(m.setup.profile.cycle?.periods.map(\.start) == [ago(28), ago(12)])
+        _ = render(m)
+        view.undoPeriod()
+        await wait { m.period != nil }
+        #expect(m.setup.profile.cycle?.periods.count == 1)
+        let events = await usage.events
+        #expect([.periodMoved, .periodNotYet].allSatisfy(events.contains))
+        let off = await model(setup())
+        await off.movePeriod(to: monday)
+        #expect(off.periodDates == nil && off.periodRange == monday...monday)
+    }
+
     @Test func herWeakStretchIsOfferedThenEasedOrGivenTheDeload() async throws {
         func day(_ n: Int) -> Date { Self.calendar.date(byAdding: .day, value: n - 134, to: monday)! }
         var tracked = setup()

@@ -121,6 +121,29 @@ struct OnboardingTests {
         #expect(await usage.events.contains(.onboardingCycle))
     }
 
+    @Test func theLastPeriodStartsTheCycleUnlessOneIsLogged() throws {
+        let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let o = Onboarding(programs: Self.seeds, usage: usage, now: { now })
+        o.pick(.endurance)
+        o.page = .you
+        #expect(!o.asksLastPeriod)
+        o.track(cycle: true)
+        #expect(o.asksLastPeriod && render(o))
+        o.choose(knowsLastPeriod: true)
+        #expect(o.lastPeriod == now && render(o))
+        let day = now.addingTimeInterval(-12 * 86_400)
+        #expect(o.lastPeriodRange.contains(day))
+        o.choose(lastPeriod: day)
+        let s = o.finish(now: now)
+        #expect(s.profile.cycle?.periods == [.init(start: day)])
+        #expect(!Onboarding(editing: s, programs: Self.seeds, usage: usage).asksLastPeriod)
+        o.choose(cycle: true)
+        #expect(!o.asksLastPeriod && o.finish(now: now).profile.cycle?.periods == [])
+        o.choose(cycle: false)
+        o.choose(knowsLastPeriod: false)
+        #expect(o.lastPeriod == nil && o.finish(now: now).profile.cycle?.periods == [])
+    }
+
     @Test func aPainRowOpensThePainPageOnItsArea() throws {
         let o = Onboarding(programs: Self.seeds, usage: usage)
         o.pick(.endurance)

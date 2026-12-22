@@ -60,6 +60,8 @@ public final class Onboarding: Identifiable {
     public var weightKg: Double?
     /// Period tracking: nil off; else whether on hormonal contraception.
     public var cycle: Bool?
+    /// The last period's first day, when she remembers it.
+    public private(set) var lastPeriod: Date?
     /// The date to peak by, if any; it sets the plan's length.
     public private(set) var peak: Date?
     /// In the order picked; the first is where sessions are built for.
@@ -306,6 +308,26 @@ public final class Onboarding: Identifiable {
         record(.onboardingCycle)
     }
 
+    /// Only until a period is logged; hormonal contraception predicts nothing, so it isn't asked.
+    public var asksLastPeriod: Bool {
+        cycle == false && saved?.profile.cycle?.periods.isEmpty != false
+    }
+
+    public func choose(knowsLastPeriod: Bool) {
+        lastPeriod = knowsLastPeriod ? lastPeriod ?? now() : nil
+        record(.onboardingCycle)
+    }
+
+    public func choose(lastPeriod: Date) {
+        self.lastPeriod = lastPeriod
+        record(.onboardingCycle)
+    }
+
+    /// The last `Cycle.missedDays` days.
+    public var lastPeriodRange: ClosedRange<Date> {
+        now().addingTimeInterval(-Double(Cycle.missedDays) * 86_400)...now()
+    }
+
     /// A peak date starts 12 weeks out.
     public func choose(peaking: Bool) {
         answer {
@@ -391,6 +413,7 @@ public final class Onboarding: Identifiable {
         profile.cycle = cycle.map { hormonal in
             var kept = profile.cycle ?? Cycle(hormonal: hormonal)
             kept.hormonal = hormonal
+            if asksLastPeriod, let lastPeriod { kept.periods = [Cycle.Period(start: lastPeriod)] }
             return kept
         }
         profile.days = days

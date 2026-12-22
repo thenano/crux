@@ -132,6 +132,25 @@ struct ResearchFlowTests {
         #expect(await usage.events == [.researchDirect, .researchApproved])
     }
 
+    @Test func aKeyAddedOnTheScreenLetsResearchRunThere() async {
+        let keys = FakeKeys()
+        let key = AIKey(keys: keys, usage: usage)
+        let f = ResearchFlow(
+            goal: goal, request: request, injured: [],
+            direct: keys.key == nil ? nil : StubResearcher(program: program), key: key,
+            handoff: StubHandoff(program: program), usage: usage, approved: { _, _ in true })
+        let view = ResearchView(flow: f) {}
+        #expect(!f.canResearchDirectly && !f.addingKey && ImageRenderer(content: view.stage).cgImage != nil)
+        await f.addKey()
+        #expect(f.addingKey && ImageRenderer(content: view.stage).cgImage != nil)
+        key.draft = "sk-ant-api03-abcdefghijklmnop"
+        await key.save()
+        #expect(f.canResearchDirectly && ImageRenderer(content: view.stage).cgImage != nil)
+        await f.researchDirectly()
+        #expect(f.stage == .approve(program))
+        #expect(await usage.events == [.aiKeyOpened, .aiKeySaved, .researchDirect])
+    }
+
     @Test func withoutAKeyTheClaudeAppDoesItInTwoPastes() async {
         let f = flow(direct: nil)
         #expect(!f.canResearchDirectly)

@@ -1,12 +1,14 @@
 import SwiftUI
 
-/// A grid of chips, ≥ 44 pt each; `options` pairs a value with its label. One or many may be selected.
+/// A grid of chips, ≥ 44 pt each and level across a row; `options` pairs a value with its label. One or many may be
+/// selected. Accessibility text sizes halve the columns.
 struct ChoiceRow<Value: Hashable>: View {
     let options: [(value: Value, label: String)]
     let selected: Set<Value>
     let tint: Color
     let columns: Int
     let select: (Value) -> Void
+    @Environment(\.dynamicTypeSize) var typeSize
 
     init(
         options: [(value: Value, label: String)], selected: Set<Value>, tint: Color = Palette.accent, columns: Int,
@@ -28,21 +30,32 @@ struct ChoiceRow<Value: Hashable>: View {
     }
 
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s), count: columns), spacing: Space.s)
-        {
-            ForEach(options, id: \.value) { option in
-                let on = selected.contains(option.value)
-                Button(action: action(option.value)) {
-                    Text(option.label).font(.headline.monospacedDigit()).multilineTextAlignment(.center)
-                        .padding(.horizontal, Space.s)
-                        .frame(maxWidth: .infinity, minHeight: Target.standard)
-                        .foregroundStyle(on ? Palette.bg : Palette.text)
-                        .background(on ? tint : Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+        let across = typeSize.isAccessibilitySize ? max(1, columns / 2) : columns
+        Grid(horizontalSpacing: Space.s, verticalSpacing: Space.s) {
+            ForEach(Array(stride(from: 0, to: options.count, by: across)), id: \.self) { start in
+                GridRow {
+                    ForEach(options[start..<min(start + across, options.count)], id: \.value, content: chip)
+                    // Keeps a short last row's chips the width of the others.
+                    ForEach(options.count..<max(options.count, start + across), id: \.self) { _ in
+                        Color.clear.frame(height: 0)
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    func chip(_ option: (value: Value, label: String)) -> some View {
+        let on = selected.contains(option.value)
+        return Button(action: action(option.value)) {
+            Text(option.label).font(.headline.monospacedDigit()).multilineTextAlignment(.center)
+                .padding(Space.s)
+                .frame(maxWidth: .infinity, minHeight: Target.standard, maxHeight: .infinity)
+                .foregroundStyle(on ? Palette.bg : Palette.text)
+                .background(on ? tint : Palette.surface2, in: RoundedRectangle(cornerRadius: Radius.s))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     func action(_ value: Value) -> () -> Void {

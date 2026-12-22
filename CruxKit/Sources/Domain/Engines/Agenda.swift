@@ -5,9 +5,23 @@ public struct Alerts: Hashable, Codable, Sendable {
     public var sessions = true
     public var followUps = true
     public var recap = true
+    /// Asks whether a due period came; only with period tracking on.
+    public var period = true
     public var calendar = false
 
     public init() {}
+
+    enum CodingKeys: String, CodingKey { case sessions, followUps, recap, period, calendar }
+
+    /// Switches saved before the period one decode with it on.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        sessions = try c.decode(Bool.self, forKey: .sessions)
+        followUps = try c.decode(Bool.self, forKey: .followUps)
+        recap = try c.decode(Bool.self, forKey: .recap)
+        period = try c.decode(Bool.self, forKey: .period, default: true)
+        calendar = try c.decode(Bool.self, forKey: .calendar)
+    }
 }
 
 /// A planned session placed in time. A crag day takes the whole day.
@@ -40,7 +54,7 @@ public struct Busy: Hashable, Sendable {
 
 /// A local notification. Text stays generic: lock screens show it, so never pain, conditions, cycle or exercises.
 public struct Reminder: Hashable, Sendable {
-    public enum Kind: String, Sendable { case session, followUp, recap }
+    public enum Kind: String, Sendable { case session, followUp, recap, period }
     public let kind: Kind
     public let at: Date
     public let title: String
@@ -114,8 +128,11 @@ public struct Agenda: Sendable {
             .min { abs($0.minutes - usual) < abs($1.minutes - usual) }?.start
     }
 
-    /// What to notify, after `now` and within `days`: session starts, a due follow-up, the Sunday recap.
-    public func reminders(_ slots: [Slot], alerts: Alerts, followUp: Date?, now: Date) -> [Reminder] {
+    /// What to notify, after `now` and within `days`: session starts, a due follow-up, the Sunday recap. Days to ask
+    /// about a due period reach further, as she may not open Crux before then.
+    public func reminders(
+        _ slots: [Slot], alerts: Alerts, followUp: Date?, cycle: Cycle? = nil, now: Date
+    ) -> [Reminder] {
         var all: [Reminder] = []
         if alerts.sessions {
             all += slots.map { slot in
@@ -144,7 +161,15 @@ public struct Agenda: Sendable {
                         title: "Your week", body: "See how it went.")
                 }
         }
-        return all.filter { $0.at > now && $0.at < window.end }.sorted { $0.at < $1.at }
+        all = all.filter { $0.at < window.end }
+        if alerts.period, let cycle {
+            all += cycle.reminders(calendar: calendar).map { day in
+                Reminder(
+                    kind: .period, at: calendar.date(minutes: Self.morning, on: day), title: "Did it come?",
+                    body: "Tap to log it.")
+            }
+        }
+        return all.filter { $0.at > now }.sorted { $0.at < $1.at }
     }
 
     /// The days the calendar and reminders cover, from `now`'s.

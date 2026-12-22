@@ -74,7 +74,9 @@ struct AgendaKeeperTests {
     }
 
     @Test func settingsHoldTheSwitches() async {
-        let m = await model(base.atGym())
+        var tracked = base.atGym()
+        tracked.profile.cycle = Cycle(hormonal: false)
+        let m = await model(tracked)
         let settings = DataSettings(
             setups: base.store, logs: base.logs, programs: FakePrograms(), usage: base.usage, keys: FakeKeys(),
             erased: {})

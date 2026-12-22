@@ -22,7 +22,7 @@ struct WorkoutLiveActivity: Widget {
                     Text(context.state.title).font(.headline).lineLimit(1)
                 }
             } compactLeading: {
-                Image(systemName: context.state.resting ? "pause.circle.fill" : "figure.climbing")
+                Image(systemName: context.state.resting ? "pause.circle.fill" : "mountain.2.fill")
                     .foregroundStyle(context.state.resting ? Palette.rest : Palette.accent)
             } compactTrailing: {
                 LiveTimer(state: context.state).frame(maxWidth: 48)

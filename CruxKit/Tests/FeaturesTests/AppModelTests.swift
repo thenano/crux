@@ -56,6 +56,13 @@ struct AppModelTests {
             goals: goals, locationID: nil, start: Date(timeIntervalSinceReferenceDate: 9 * 3_600))
     }
 
+    @Test func aTappedReminderOpensToday() {
+        let app = app()
+        app.screen = .plan
+        app.openToday()
+        #expect(app.screen == .today)
+    }
+
     @Test func firstLaunchOnboardsThenSavingOpensToday() async throws {
         let app = app()
         await app.load()

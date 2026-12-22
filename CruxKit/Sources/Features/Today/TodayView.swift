@@ -32,6 +32,7 @@ public struct TodayView: View {
             } else {
                 Text("Nothing planned").font(.title.bold()).foregroundStyle(Palette.text)
                 Text(Self.empty(model.needsResearch)).foregroundStyle(Palette.muted)
+                cycle
                 questionRows
                 Spacer()
             }
@@ -46,6 +47,7 @@ public struct TodayView: View {
         Eyebrow(text: "Today")
         Text(model.trainedToday ? "Done for today" : "Rest day").font(.title.bold()).foregroundStyle(Palette.text)
         Text(Self.next(next)).foregroundStyle(Palette.muted)
+        cycle
         questionRows
         Spacer()
         if next.canStart {
@@ -80,10 +82,7 @@ public struct TodayView: View {
         ChoiceRow(
             options: Readiness.allCases.map { ($0, Self.label($0)) }, selected: today.readiness, columns: 3,
             select: ready)
-        if model.tracksCycle {
-            periodRow
-            cycleNotes
-        }
+        cycle
         FitNote(plan: today.plan, change: change)
         PartsList(plan: today.plan, opened: model.opened, change: change)
         questionRows
@@ -255,58 +254,6 @@ public struct TodayView: View {
 
     func volume(apply: Bool) -> () -> Void {
         { Task { await model.answerVolume(apply: apply) } }
-    }
-
-    /// "Period started" until tapped; then heavy or not, and undo.
-    @ViewBuilder var periodRow: some View {
-        if let period = model.period {
-            HStack(spacing: Space.s) {
-                Label("Period logged", systemImage: "drop.fill").foregroundStyle(Palette.cycle)
-                Spacer(minLength: 0)
-                Toggle("Heavy", isOn: Binding(get: { period.heavy }, set: heavy)).toggleStyle(.button)
-                    .frame(minHeight: Target.standard)
-                Button("Undo", action: undoPeriod)
-                    .target().foregroundStyle(Palette.muted)
-            }
-        } else {
-            Button(action: periodStarted) {
-                Label("Period started", systemImage: "drop").frame(maxWidth: .infinity, minHeight: Target.standard)
-            }
-            .foregroundStyle(Palette.cycle)
-            .overlay(RoundedRectangle(cornerRadius: Radius.m).stroke(Palette.line))
-        }
-    }
-
-    func periodStarted() { Task { await model.periodStarted() } }
-    func undoPeriod() { Task { await model.undoPeriod() } }
-    func answerFlags() { Task { await model.answerCycleFlags() } }
-    func stopCycleChoice() { Task { await model.stopCycleChoice() } }
-    func choose(_ choice: Cycle.Choice?) -> () -> Void { { Task { await model.choose(choice) } } }
-
-    /// What her cycle pattern changes, and her strong stretch, shown under the period row.
-    @ViewBuilder var cycleNotes: some View {
-        if let cycle = model.setup.profile.cycle, let choice = cycle.choice, let weak = cycle.weak {
-            HStack(spacing: Space.s) {
-                Text(Self.text(choice, weak)).font(.subheadline).foregroundStyle(Palette.muted)
-                Spacer(minLength: 0)
-                Button("Stop", action: stopCycleChoice).target()
-                    .foregroundStyle(Palette.muted)
-            }
-        }
-        if let strong = model.strongStretch {
-            Text("You usually feel strong in \(strong.text).").font(.subheadline).foregroundStyle(Palette.muted)
-        }
-    }
-
-    static func text(_ choice: Cycle.Choice, _ weak: Stretch) -> String {
-        switch choice {
-        case .deload: "Deloads move to \(weak.text)."
-        case .ease: "Lighter in \(weak.text)."
-        }
-    }
-
-    func heavy(_ heavy: Bool) {
-        Task { await model.period(heavy: heavy) }
     }
 
     static func text(_ flags: [CycleFlag]) -> String {

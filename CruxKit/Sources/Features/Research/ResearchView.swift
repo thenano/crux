@@ -53,6 +53,12 @@ public struct ResearchView: View {
                 primaryButton("Share with Claude", run: run(flow.consent))
             } else if flow.canResearchDirectly {
                 primaryButton("Research now", run: run(flow.researchDirectly))
+            } else if let key = flow.key {
+                if flow.addingKey {
+                    AIKeyView(key: key)
+                } else {
+                    primaryButton("Add Claude API key", run: run(flow.addKey))
+                }
             }
             if flow.mayShare { secondaryButton("Ask in the Claude app", run: run(flow.useClaudeApp)) }
             secondaryButton("Later", run: later)

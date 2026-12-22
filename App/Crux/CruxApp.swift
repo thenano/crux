@@ -4,12 +4,14 @@ import Platform
 import SwiftData
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// Composition root: builds adapters and injects them into Features; `AppModel` runs the flow.
 @main
 struct CruxApp: App {
     @State private var app: AppModel
     @Environment(\.scenePhase) private var phase
+    private let taps = ReminderTaps()
 
     init() {
         do {
@@ -30,7 +32,10 @@ struct CruxApp: App {
                 cues: { ToneCues() }, live: { LiveActivities() },
                 background: ResearchBackground(bundleID: Bundle.main.bundleIdentifier ?? "crux"),
                 leadIn: .seconds(5), now: Date.init, calendar: .current)
-            _app = State(initialValue: AppModel(services: services))
+            let app = AppModel(services: services)
+            _app = State(initialValue: app)
+            taps.opened = app.openToday
+            UNUserNotificationCenter.current().delegate = taps
         } catch {
             fatalError("Store or bundled seeds failed to open: \(error)")
         }
@@ -40,17 +45,17 @@ struct CruxApp: App {
         WindowGroup {
             Group {
                 if let today = app.today {
-                    TabView {
-                        Tab("Today", systemImage: "figure.climbing") {
+                    TabView(selection: $app.screen) {
+                        Tab("Today", systemImage: "mountain.2.fill", value: AppModel.Screen.today) {
                             TodayView(
                                 model: today, start: app.start, research: app.open,
                                 researchStatus: app.researchStatus, triage: app.triage)
                         }
-                        Tab("Plan", systemImage: "calendar") {
+                        Tab("Plan", systemImage: "calendar", value: AppModel.Screen.plan) {
                             PlanView(model: today, feedback: app.askFeedback, edit: app.edit, calendar: app.openCalendar)
                         }
                         if let settings = app.settings {
-                            Tab("Settings", systemImage: "gearshape") {
+                            Tab("Settings", systemImage: "gearshape", value: AppModel.Screen.settings) {
                                 SettingsView(settings: settings, key: app.aiKey, today: today)
                             }
                         }

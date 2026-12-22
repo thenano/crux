@@ -90,6 +90,7 @@ struct AlertsView: View {
             toggle("Training days", \.sessions)
             toggle("Follow-up questions", \.followUps)
             toggle("Weekly recap", \.recap)
+            if model.tracksCycle { toggle("Period check-in", \.period) }
             Toggle("Crux calendar", isOn: Binding(get: { model.setup.alerts.calendar }, set: calendar))
                 .tint(Palette.accent).foregroundStyle(Palette.text).target()
         }

@@ -24,7 +24,10 @@ public final class AgendaKeeper {
         let setup = model.setup
         slots = agenda.slots(
             model.plan, setup: setup, done: model.done, length: { setup.profile.minutes(on: $0.day) }, from: now())
-        await notifier.replace(agenda.reminders(slots, alerts: setup.alerts, followUp: model.followUpDue, now: now()))
+        await notifier.replace(
+            agenda.reminders(
+                slots, alerts: setup.alerts, followUp: model.followUpDue,
+                cycle: setup.profile.cycle, now: now()))
         guard setup.alerts.calendar else {
             busy = []
             return

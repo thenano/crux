@@ -38,6 +38,42 @@ struct CycleTests {
         #expect(c.recent(now: day(9), calendar: calendar)?.start == day0)
         #expect(c.recent(now: day(10), calendar: calendar) == nil)
     }
+
+    @Test func theNextPeriodIsExpectedFromHerOwnLengthsElse28Days() {
+        func expected(_ starts: [Int], hormonal: Bool = false) -> Int? {
+            Cycle(hormonal: hormonal, periods: starts.map { .init(start: day($0)) }).expected(calendar: calendar)
+                .map { calendar.days(from: day0, to: $0) }
+        }
+        #expect(expected([]) == nil && expected([0], hormonal: true) == nil)
+        #expect(expected([0]) == 28)
+        #expect(expected([0, 30, 62]) == 93)
+        // A missed log reads as a 60-day cycle and doesn't count.
+        #expect(expected([0, 60, 90]) == 120)
+    }
+
+    @Test func aDuePeriodIsAskedAboutDailyForAWeek() {
+        var c = Cycle(hormonal: false, periods: [.init(start: day0)])
+        func asks(_ n: Int) -> Bool { c.asksIfStarted(now: day(n), calendar: calendar) }
+        #expect(!asks(27) && asks(28) && asks(35) && !asks(36))
+        #expect(!Cycle(hormonal: false).asksIfStarted(now: day0, calendar: calendar))
+        func reminded() -> [Int] { c.reminders(calendar: calendar).map { calendar.days(from: day0, to: $0) } }
+        #expect(reminded() == [28, 29, 31, 35])
+        c.waited = day(28)
+        #expect(!asks(28) && asks(29) && reminded() == [29, 31, 35])
+        #expect(Cycle(hormonal: true, periods: c.periods).reminders(calendar: calendar).isEmpty)
+    }
+
+    @Test func aPeriodMovesNoFurtherBackThanTheOneBefore() {
+        var c = Cycle(hormonal: false, periods: [.init(start: day0)])
+        #expect(c.movable(now: day(3), calendar: calendar) == calendar.startOfDay(for: day(-87))...day(3))
+        c.periods.append(.init(start: day(30)))
+        #expect(c.movable(now: day(31), calendar: calendar) == calendar.startOfDay(for: day(10))...day(31))
+    }
+
+    @Test func cyclesSavedBeforeWaitingDecode() throws {
+        let old = #"{"hormonal":false,"periods":[],"answered":0}"#
+        #expect(try JSONDecoder().decode(Cycle.self, from: Data(old.utf8)).waited == .distantPast)
+    }
 }
 
 struct CyclePatternTests {

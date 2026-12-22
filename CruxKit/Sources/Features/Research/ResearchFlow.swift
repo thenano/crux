@@ -23,7 +23,11 @@ public final class ResearchFlow: Identifiable {
     let request: ResearchRequest
     /// Never sent: results are checked against it here.
     let injured: Set<Region>
-    let direct: (any Researcher)?
+    /// Asked each time: a key added on this screen makes one.
+    let direct: () -> (any Researcher)?
+    /// Where a key can be added without leaving; nil hides that.
+    let key: AIKey?
+    public private(set) var addingKey = false
     let handoff: any ResearchHandoff
     let usage: any UsageCounter
     /// Saves the Program and attaches it to the goal; false if it couldn't.
@@ -41,8 +45,9 @@ public final class ResearchFlow: Identifiable {
     var waiting: (any PastedResearch)?
 
     public init(
-        goal: Goal, health: Bool = false, request: ResearchRequest, injured: Set<Region>, direct: (any Researcher)?,
-        handoff: any ResearchHandoff, usage: any UsageCounter, now: @escaping () -> Date = Date.init,
+        goal: Goal, health: Bool = false, request: ResearchRequest, injured: Set<Region>,
+        direct: @autoclosure @escaping () -> (any Researcher)?, key: AIKey? = nil, handoff: any ResearchHandoff,
+        usage: any UsageCounter, now: @escaping () -> Date = Date.init,
         background: (any Backgrounding)? = nil, approved: @escaping (Goal, Program) async -> Bool
     ) {
         self.now = now
@@ -52,6 +57,7 @@ public final class ResearchFlow: Identifiable {
         self.request = request
         self.injured = injured
         self.direct = direct
+        self.key = key
         self.handoff = handoff
         self.usage = usage
         self.approved = approved
@@ -60,7 +66,16 @@ public final class ResearchFlow: Identifiable {
     /// One flow per goal, so the app can present it as a sheet.
     public nonisolated var id: Goal.ID { goal.id }
 
-    public var canResearchDirectly: Bool { direct != nil }
+    public var canResearchDirectly: Bool {
+        // Read so the screen updates once a key is saved.
+        _ = key?.saved
+        return direct() != nil
+    }
+
+    public func addKey() async {
+        addingKey = true
+        await usage.record(.aiKeyOpened)
+    }
 
     /// Which of the Claude app's two rounds is on screen: 1 writes the program, 2 checks its sources.
     public var step: Int? {
@@ -80,7 +95,7 @@ public final class ResearchFlow: Identifiable {
     }
 
     public func researchDirectly() async {
-        guard let direct, mayShare else { return }
+        guard let direct = direct(), mayShare else { return }
         await usage.record(.researchDirect)
         stage = .working
         startedAt = now()

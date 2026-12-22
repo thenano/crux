@@ -87,6 +87,20 @@ struct AgendaTests {
         #expect(Agenda(calendar: calendar).time(at(0, 18)).isEmpty == false)
     }
 
+    @Test func aDuePeriodRemindsPastTheWindowWithoutNamingIt() throws {
+        let cycle = Cycle(hormonal: false, periods: [.init(start: at(0, 8))])
+        let all = agenda.reminders([], alerts: Alerts(), followUp: nil, cycle: cycle, now: at(0, 12))
+        let period = all.filter { $0.kind == .period }
+        #expect(period.map(\.at) == [at(28, 9), at(29, 9), at(31, 9), at(35, 9)])
+        #expect(period.allSatisfy { $0.title == "Did it come?" && $0.body == "Tap to log it." })
+        // Saved before the switch existed: on. Off: none.
+        let old = #"{"sessions":false,"followUps":false,"recap":false,"calendar":false}"#
+        var alerts = try JSONDecoder().decode(Alerts.self, from: Data(old.utf8))
+        #expect(agenda.reminders([], alerts: alerts, followUp: nil, cycle: cycle, now: at(29, 12)).count == 2)
+        alerts.period = false
+        #expect(agenda.reminders([], alerts: alerts, followUp: nil, cycle: cycle, now: at(0, 12)).isEmpty)
+    }
+
     @Test func theCalendarChangesOnlyWhatMoved() {
         let kept = Slot(id: UUID(), start: at(0, 18), end: at(0, 19), allDay: false, place: "Gym")
         var moved = Slot(id: UUID(), start: at(1, 18), end: at(1, 19), allDay: false, place: "Gym")
