@@ -14,6 +14,8 @@ public struct SystemNotifier: Notifier {
     public func replace(_ reminders: [Reminder]) async {
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
+        // Shown ones too: answered, out of date or erased by now, and Today asks what still stands.
+        center.removeAllDeliveredNotifications()
         for reminder in reminders {
             let content = UNMutableNotificationContent()
             content.title = reminder.title

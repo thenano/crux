@@ -4,7 +4,7 @@ import Foundation
 public protocol Notifier: Sendable {
     /// Asks the user once; true when allowed.
     func authorize() async -> Bool
-    /// Replaces every pending reminder with `reminders`.
+    /// Replaces every reminder, waiting or shown, with `reminders`.
     func replace(_ reminders: [Reminder]) async
 }
 
