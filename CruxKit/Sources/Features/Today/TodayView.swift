@@ -294,7 +294,7 @@ struct FitNote: View {
                     Text("\(over) min over your \(Profile.label(minutes: limit)).").font(.crux(.headline, .demi))
                         .foregroundStyle(Palette.text)
                     Text("Trimming drops sets, biggest first.").font(.crux(.subheadline)).foregroundStyle(Palette.muted)
-                    HStack(spacing: Space.s) {
+                    Answers {
                         Button("Trim to \(Profile.label(minutes: limit))", action: choose(.trim))
                             .buttonStyle(.pill())
                         Button("Keep \(Profile.label(minutes: limit + over))", action: choose(.keep))

@@ -151,7 +151,7 @@ struct RatingView: View {
                 ChoiceRow(
                     options: names.enumerated().map { ($0.offset, $0.element) },
                     selected: names.firstIndex(of: rating.name), tint: Palette.text, columns: names.count,
-                    height: Target.workout, select: runner.pick(rating:))
+                    height: Target.workout, verbatim: true, select: runner.pick(rating:))
             }
             HStack {
                 Eyebrow(

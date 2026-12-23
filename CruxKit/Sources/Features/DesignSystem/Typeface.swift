@@ -42,14 +42,15 @@ extension View {
     }
 
     /// The screen's title: large, light and lowercase like the wordmark. Only what's shown is lowercase; exercise
-    /// names, sentences and the user's words elsewhere stay as written.
-    func screenTitle() -> some View {
-        font(.crux(.title)).textCase(.lowercase).foregroundStyle(Palette.text).accessibilityAddTraits(.isHeader)
+    /// names, sentences and the user's words stay as written: those are `verbatim`.
+    func screenTitle(verbatim: Bool = false) -> some View {
+        font(.crux(.title)).textCase(verbatim ? nil : .lowercase).foregroundStyle(Palette.text).accessibilityAddTraits(
+            .isHeader)
     }
 
     /// A group's title inside a screen.
-    func heading() -> some View {
-        font(.crux(.headline, .demi)).textCase(.lowercase).foregroundStyle(Palette.text)
+    func heading(verbatim: Bool = false) -> some View {
+        font(.crux(.headline, .demi)).textCase(verbatim ? nil : .lowercase).foregroundStyle(Palette.text)
             .accessibilityAddTraits(.isHeader)
     }
 }

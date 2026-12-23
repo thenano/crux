@@ -70,11 +70,11 @@ struct Pill: View {
 }
 
 /// A question or note on Today: a tinted icon, its text, then its answers, side by side or stacked when they don't fit.
-struct QuestionCard<Answers: View>: View {
+struct QuestionCard<Buttons: View>: View {
     let text: String
     let icon: String
     let tint: Color
-    @ViewBuilder let answers: Answers
+    @ViewBuilder let answers: Buttons
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.m) {
@@ -83,12 +83,21 @@ struct QuestionCard<Answers: View>: View {
             } icon: {
                 Image(systemName: icon).foregroundStyle(tint)
             }
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Space.s) { answers }
-                VStack(alignment: .leading, spacing: Space.s) { answers }
-            }
+            Answers { answers }
         }
         .panel()
+    }
+}
+
+/// Answers side by side, stacked when they don't fit.
+struct Answers<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Space.s) { content }
+            VStack(alignment: .leading, spacing: Space.s) { content }
+        }
     }
 }
 

@@ -34,11 +34,24 @@ struct PillStyle: ButtonStyle {
     var fill: Color
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.crux(.subheadline, .demi)).lineLimit(1)
-            .padding(.horizontal, Space.l)
-            .frame(minWidth: Target.standard, minHeight: Target.standard)
-            .foregroundStyle(tint).background(fill, in: Capsule())
-            .pressable(configuration.isPressed)
+        Pill(configuration: configuration, tint: tint, fill: fill)
+    }
+
+    struct Pill: View {
+        let configuration: Configuration
+        let tint: Color
+        let fill: Color
+        @Environment(\.dynamicTypeSize) var typeSize
+
+        var body: some View {
+            // Large text wraps rather than losing the words that tell the answers apart.
+            configuration.label.font(.crux(.subheadline, .demi)).lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Space.l)
+                .frame(minWidth: Target.standard, minHeight: Target.standard)
+                .foregroundStyle(tint).background(fill, in: Capsule())
+                .pressable(configuration.isPressed)
+        }
     }
 }
 

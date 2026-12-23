@@ -16,7 +16,7 @@ public struct ResearchView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
                 Eyebrow(text: "Research")
-                Text(flow.goal.text).screenTitle()
+                Text(flow.goal.text).screenTitle(verbatim: true)
                 if let step = flow.step {
                     Text(Self.step(step)).font(.crux(.subheadline, .demi)).foregroundStyle(Palette.muted)
                 }
@@ -101,7 +101,7 @@ public struct ResearchView: View {
 
     func summary(_ program: Program) -> some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            Text(program.goal).heading()
+            Text(program.goal).heading(verbatim: true)
             ForEach(program.exercises) { Text($0.name).foregroundStyle(Palette.text) }
             Eyebrow(text: "Sources", tint: Palette.muted).padding(.top, Space.s)
             ForEach(program.sources) { source in
