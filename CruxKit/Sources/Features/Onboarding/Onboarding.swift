@@ -411,7 +411,9 @@ public final class Onboarding: Identifiable {
             return place
         }
         let goals = Self.unique((main + cares.map(\.0) + side + base).map(reuse))
-        let conditions = cares.compactMap { goal, condition in condition.map { keep($0, for: goal, now: now) } }
+        let conditions = cares.compactMap { goal, condition in
+            condition.map { keep($0, for: goal, now: now) } ?? healed(for: goal)
+        }
         var profile =
             saved?.profile
             ?? Profile(
@@ -478,6 +480,11 @@ public final class Onboarding: Identifiable {
             goal.role = best[key(goal)]!
             return goal
         }
+    }
+
+    /// A healed injury stays with its care goal: it holds the Program on its last phase.
+    func healed(for goal: Goal) -> Condition? {
+        saved?.conditions.first { $0.goalID == goal.id && $0.phase == .healed }
     }
 
     /// The saved condition for this goal keeps its id, phase and flare-up state; the answer sets the rest.

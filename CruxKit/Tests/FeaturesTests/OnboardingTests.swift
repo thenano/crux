@@ -400,6 +400,22 @@ struct OnboardingTests {
         #expect(await usage.events.suffix(2) == [.triageCancelled, .editCancelled])
     }
 
+    @Test func anEditKeepsAHealedInjurySoItsCareStaysOnTheLastPhase() {
+        let first = onboarding()
+        addElbow(first, .limits)
+        first.goalText = "x"
+        var setup = first.finish(now: .now)
+        setup.conditions[0].phase = .healed
+        setup.goals = setup.goals.map { goal in
+            var goal = goal
+            if goal.role == .rehab { goal.role = .maintenance }
+            return goal
+        }
+        let o = editing(setup)
+        o.minutes = 90
+        #expect(o.finish(now: .now).conditions == setup.conditions)
+    }
+
     @Test func changedGoalsRestartThePlanFromThisMonday() {
         let before = saved()
         let o = editing(before)
