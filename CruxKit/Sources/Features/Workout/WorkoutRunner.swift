@@ -84,6 +84,8 @@ public final class WorkoutRunner: Identifiable {
     let sessionID: Session.ID
     let place: String?
     let readiness: Readiness?
+    /// Exercises on an area in rehab: their sets ask about pain first, mobility too.
+    let rehab: Set<Exercise.ID>
     let names: [Exercise.ID: String]
     /// Each exercise's cues and video.
     let howTo: [Exercise.ID: HowTo]
@@ -120,8 +122,10 @@ public final class WorkoutRunner: Identifiable {
         logs: any SessionLogRepository,
         usage: any UsageCounter, now: @escaping @Sendable () -> Date,
         makeID: @escaping @Sendable () -> UUID = UUID.init, cues: (any CuePlayer)? = nil,
-        live: (any LivePresenter)? = nil, leadIn: Duration = .zero, place: String? = nil, readiness: Readiness? = nil
+        live: (any LivePresenter)? = nil, leadIn: Duration = .zero, place: String? = nil, readiness: Readiness? = nil,
+        rehab: Set<Exercise.ID> = []
     ) {
+        self.rehab = rehab
         self.readiness = readiness
         self.place = place
         self.cues = cues
@@ -282,8 +286,8 @@ public final class WorkoutRunner: Identifiable {
 
     /// Pain during the set on the card.
     public func reportPain(_ pain: Pain) {
-        askingPain = false
         guard let set = rateable else { return }
+        painShown = nil
         workout.amend(set: set.set, of: set.exerciseID) { $0.pain = pain }
         settle()
         record(.painReported)
@@ -309,18 +313,25 @@ public final class WorkoutRunner: Identifiable {
         record(.cuesOpened)
     }
 
-    /// The pain scale replaces the effort row until a level is picked.
-    public private(set) var askingPain = false
+    /// The pain scale replaces the effort row until a level is picked: by itself for an area in rehab, else on request.
+    public var askingPain: Bool {
+        guard let set = rateable else { return false }
+        if let painShown, painShown.of == set { return painShown.on }
+        return rehab.contains(set.exerciseID) && workout.log(set: set.set, of: set.exerciseID)?.pain == nil
+    }
+
+    /// The pain scale opened or closed by hand, for one set.
+    var painShown: (of: Step, on: Bool)?
 
     public func togglePain() {
-        askingPain.toggle()
+        painShown = rateable.map { ($0, !askingPain) }
         record(.painToggled)
     }
 
     /// Shows another of the rest's exercises on the rating card.
     public func pick(rating index: Int) {
         picked = (workout.index, index)
-        askingPain = false
+        painShown = nil
         record(.ratingPicked)
     }
 
@@ -329,7 +340,7 @@ public final class WorkoutRunner: Identifiable {
     public func reportPain(level: Int) { reportPain(Pain(level)) }
 
     /// The sets to rate now, in a main rest or after the last step: the main set, then what ran in its rest. Not
-    /// mobility, nor a set skipped or with a side still to go.
+    /// mobility outside rehab, nor a set skipped or with a side still to go.
     var rateables: [Step] {
         switch workout.state {
         case .resting where restOwner?.fills == nil, .finished: break
@@ -338,7 +349,8 @@ public final class WorkoutRunner: Identifiable {
         let window = past[(past.lastIndex { $0.fills == nil } ?? 0)...]
         return window.reversed().reduce(into: [Step]()) { sets, step in
             let same = { (other: Step) in other.exerciseID == step.exerciseID && other.set == step.set }
-            guard step.rated, !sets.contains(where: same), workout.current.map(same) != true,
+            guard step.rated || rehab.contains(step.exerciseID), !sets.contains(where: same),
+                workout.current.map(same) != true,
                 workout.log(set: step.set, of: step.exerciseID)?.skipped == false
             else { return }
             sets.append(step)

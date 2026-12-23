@@ -254,6 +254,26 @@ struct WorkoutRunnerTests {
         #expect(await usage.events.suffix(3) == [.setRated, .painToggled, .painReported])
     }
 
+    @Test func aSetOnAnInjuredAreaAsksAboutPainFirst() async {
+        let hips = Step(
+            exerciseID: "hips", set: 1, side: .both, dose: .reps(5), load: .bodyweight, recovery: .seconds(60),
+            fills: nil, rated: false)
+        let r = WorkoutRunner(
+            sessionID: id, steps: [hips, step("hang", recovery: 60), step("hang", set: 2)], names: [:], logs: logs,
+            usage: usage, now: { [clock] in clock.now }, rehab: ["hips"])
+        #expect(!r.askingPain)
+        r.primary()
+        #expect(r.askingPain && r.rating?.name == "hips")
+        r.togglePain()
+        #expect(!r.askingPain)
+        r.togglePain()
+        r.reportPain(level: 0)
+        #expect(!r.askingPain && r.workout.logs[0].pain == Pain(0))
+        r.skip()
+        advance(10, r)
+        #expect(r.rating?.name == "hang" && !r.askingPain)
+    }
+
     @Test func aRestRatesItsMainSetThenWhatRanInIt() async {
         let mobility = Step(
             exerciseID: "hips", set: 1, side: .both, dose: .reps(5), load: .bodyweight, recovery: nil, fills: "hang",

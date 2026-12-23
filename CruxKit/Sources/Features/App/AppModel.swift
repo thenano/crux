@@ -196,11 +196,13 @@ public final class AppModel {
     }
 
     public func start(_ session: TodaySession) {
+        guard let today else { return }
         runner = WorkoutRunner(
             sessionID: session.sessionID, steps: session.steps, names: session.names, howTo: session.howTo,
             logs: services.logs,
             usage: services.usage, now: services.now, cues: services.cues(), live: services.live(),
-            leadIn: services.leadIn, place: session.plan.location, readiness: session.readiness)
+            leadIn: services.leadIn, place: session.plan.location, readiness: session.readiness,
+            rehab: today.setup.rehabExercises(in: today.library))
     }
 
     /// The workout cover went away, closed or finished: its Live Activity ends and Today picks up the new log.

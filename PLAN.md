@@ -90,6 +90,7 @@ Modes:
 - Sided exercises → separate left/right steps.
 - Every set saves as it's done (`SessionLog.unfinished` until the end); closing early asks, then keeps the sets.
 - Out of the app: at most the running hold and its rest end; the next hold waits paused.
+- On an area in rehab the card asks pain (0–10) before effort, mobility included; an unrated session never moves a phase on.
 - Effort, pain and load can be given for every non-mobility set of a rest, and for the last set after the session.
 - No videos mid-workout; they live on Today and Plan (learn before, not during).
 - 5 s "Get ready" count-in before the first step (skippable).

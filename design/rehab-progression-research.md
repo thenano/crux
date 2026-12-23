@@ -64,7 +64,7 @@ Inputs per condition: `S` = max set pain on its region this session (0–10); `F
 | See a clinician | any red flag; or 3 `worse` in 14 d; or no `better` after 12 wk in loading | Finucane 2020 **Cons**; 12 wk **Assump** |
 | Step back one phase | `S ≥ 6`; or 2 `worse` in a row | Silbernagel 2007 **RCT** (threshold mapping **Assump**) |
 | Hold | `S` 4–5; or a `worse`; or below floor | Silbernagel 2007; **Assump** |
-| Suggest advance | last 3 sessions green, no `worse`, ≥1 `better` or all `same` at `S ≤ 2`; and `T ≥` floor | Malliaras 2015 **NR** (criteria-based); counts **Assump** |
+| Suggest advance | last 3 rated sessions green, no `worse` in the last 3 answers, ≥1 `better` or all `same` at `S ≤ 2`; and `T ≥` floor | Malliaras 2015 **NR** (criteria-based); counts **Assump** |
 Floors: acute 3 d · protected 7 d · loading 21 d · returning 21 d. **Assump** (Silbernagel re-tiers every 3–4 wk)
 
 **Pulley / finger ligament** (A2 etc.)
@@ -73,7 +73,7 @@ Floors: acute 3 d · protected 7 d · loading 21 d · returning 21 d. **Assump**
 | See a clinician | pop + swelling/bruising, bowstringing, can't fully bend/straighten, or any red flag (before starting); `S ≥ 6`; 2 `worse` in a row | Schöffl 2003; **Prac** |
 | Step back | `S` 4–5; or one `worse` | stricter than tendon: ligament, not pain-model tissue. **Assump** |
 | Hold | `S` 1–3; or below floor | **Assump** |
-| Suggest advance | last 3 sessions `S ≤ 1`, no `worse`, `T ≥` floor | **Assump** |
+| Suggest advance | last 3 rated sessions `S ≤ 1`, no `worse` in the last 3 answers, `T ≥` floor | **Assump** |
 Floors (grade unknown in-app → assume II; pop history → assume III): acute 10 d (III 14 d) · protected to day 28 · loading to wk 6 (III wk 8; easy climbing starts here) · returning to wk 8 (III ~wk 12; full climbing) · tape advice 3 mo (III 6 mo). Schöffl 2003 / Larsson 2022 **Obs/SR, very low**.
 
 **OA / low back** (chronic, dormant ↔ active)

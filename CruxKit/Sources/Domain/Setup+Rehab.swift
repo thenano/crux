@@ -20,13 +20,20 @@ extension Setup {
     /// In rehab: tendon and pulley conditions that progress through phases.
     var rehabbing: [Condition] { conditions.filter { $0.isActive && !$0.chronic } }
 
-    /// Sessions since `condition`'s phase began that trained its region: date and highest pain there.
+    /// The exercises that train an area in rehab: the workout asks about pain on their sets.
+    public func rehabExercises(in exercises: [Exercise.ID: Exercise]) -> Set<Exercise.ID> {
+        let regions = Set(rehabbing.map(\.region))
+        return Set(exercises.values.filter { !regions.isDisjoint(with: $0.regions) }.map(\.id))
+    }
+
+    /// Sessions since `condition`'s phase began that trained its region: date and highest pain there, nil when none
+    /// was given.
     func sessions(for condition: Condition, in logs: [SessionLog], exercises: [Exercise.ID: Exercise]) -> [(
-        date: Date, pain: Int
+        date: Date, pain: Int?
     )] {
         logs.filter { $0.date > condition.phaseStart }.sorted { $0.date < $1.date }.compactMap { log in
             let sets = log.sets.filter { exercises[$0.exerciseID]?.regions.contains(condition.region) == true }
-            return sets.isEmpty ? nil : (log.date, sets.map { $0.pain?.value ?? 0 }.max()!)
+            return sets.isEmpty ? nil : (log.date, sets.compactMap(\.pain?.value).max())
         }
     }
 

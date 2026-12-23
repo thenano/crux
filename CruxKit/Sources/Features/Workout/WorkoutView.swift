@@ -169,7 +169,7 @@ struct RatingView: View {
             }
             if askingPain {
                 ChoiceRow(
-                    options: ChoiceRow.numbers(1...10), selected: rating.pain?.value, tint: Palette.alert, columns: 5,
+                    options: ChoiceRow.numbers(0...10), selected: rating.pain?.value, tint: Palette.alert, columns: 6,
                     height: Target.workout, scale: true, select: runner.reportPain(level:))
             } else {
                 ChoiceRow(

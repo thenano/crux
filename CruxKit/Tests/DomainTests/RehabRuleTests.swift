@@ -14,7 +14,7 @@ struct RehabRuleTests {
     }
 
     func advise(
-        _ c: Condition, _ sessions: [Int], _ followUps: [Trend] = [], days: Int = 60, worse: Int = 0
+        _ c: Condition, _ sessions: [Int?], _ followUps: [Trend] = [], days: Int = 60, worse: Int = 0
     ) -> RehabAdvice? {
         rule.advise(c, sessions: sessions, followUps: followUps, days: days, recentWorse: worse)
     }
@@ -29,6 +29,20 @@ struct RehabRuleTests {
         #expect(advise(c, [2, 2, 2], days: 20) == nil)
         #expect(advise(c, [2, 2, 2], [.worse, .better]) == nil)
         #expect(advise(c, [2, 2, 4]) == nil)
+    }
+
+    @Test func anOldWorseStopsBlockingAfterThreeAnswers() {
+        #expect(advise(condition(), [2, 2, 2], [.worse, .better, .same]) == nil)
+        #expect(advise(condition(), [2, 2, 2], [.worse, .better, .same, .same]) == .advance)
+    }
+
+    @Test func unratedSessionsDontCountTowardsMovingOn() {
+        #expect(advise(condition(), [nil, nil, nil], [.better]) == nil)
+        #expect(advise(condition(), [2, 2, nil]) == nil)
+        #expect(advise(condition(), [2, 2, 2, nil]) == nil)
+        #expect(advise(condition(), [2, 2, nil, 2]) == .advance)
+        #expect(advise(condition(tissue: .pulley), [0, 0, nil]) == nil)
+        #expect(advise(condition(), [nil], [.worse, .worse]) == .stepBack)
     }
 
     @Test func tendonStepsBackOrRefers() {
@@ -90,6 +104,7 @@ struct RehabRuleTests {
                 ])
         }
         let logs = [log(2, pain: 1), log(4, pain: 2), log(6, pain: 1)]
+        #expect(s.rehabExercises(in: ex) == ["curl"])
         let now = start.addingTimeInterval(10 * 86_400)
         #expect(s.followUpsDue(in: [logs[2]], exercises: ex, now: start.addingTimeInterval(6.2 * 86_400)).isEmpty)
         #expect(s.followUpDue(in: logs, exercises: ex) == logs[0].date.addingTimeInterval(12 * 3_600))

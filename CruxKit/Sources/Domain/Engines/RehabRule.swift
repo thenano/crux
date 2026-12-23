@@ -40,16 +40,19 @@ public struct RehabRule: Sendable {
         }
     }
 
-    /// `sessions`: the highest pain on the region in each session since the phase began, oldest first.
+    /// `sessions`: the highest pain on the region in each session since the phase began, oldest first; nil
+    /// when none was given, which never counts as pain-free. Moving on looks at the last three rated sessions and answers
+    /// (our assumption).
     public func advise(
-        _ condition: Condition, sessions: [Int], followUps: [Trend], days: Int, recentWorse: Int
+        _ condition: Condition, sessions: [Int?], followUps: [Trend], days: Int, recentWorse: Int
     ) -> RehabAdvice? {
-        guard condition.isActive, !condition.chronic, let last = sessions.last else { return nil }
+        guard condition.isActive, !condition.chronic, let latest = sessions.last else { return nil }
+        let last = latest ?? 0
         let tissue = condition.tissue ?? .tendon
         let worseTwice = followUps.suffix(2) == [.worse, .worse]
         let floor = Self.floor(condition.phase, tissue: tissue, popped: condition.redFlags.contains(.popHeard))
-        let recent = sessions.suffix(3)
-        let clean = recent.count == 3 && !followUps.contains(.worse) && days >= floor
+        let recent = sessions.compactMap(\.self).suffix(3)
+        let clean = latest != nil && recent.count == 3 && !followUps.suffix(3).contains(.worse) && days >= floor
         switch tissue {
         case .tendon:
             if recentWorse >= 3 { return .clinician }
