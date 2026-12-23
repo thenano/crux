@@ -20,8 +20,11 @@ public struct SkippedGoal: Hashable, Sendable {
         self.items = items
     }
 
-    /// The goal without how it's programmed: "Core strength for climbing, periodised base to strength…" loses its tail.
-    var title: String { String(goal.prefix { $0 != "," }) }
+    /// The goal without how a bundled one is programmed: "Core strength for climbing, periodised base to strength…" loses
+    /// its tail; a typed goal keeps its commas.
+    var title: String {
+        [", periodised", ": dynamic"].reduce(goal) { $0.components(separatedBy: $1)[0] }
+    }
 
     var coverage: Double { Double(scheduled) / Double(total) }
 
@@ -54,7 +57,7 @@ struct SkippedCard: View {
     var header: some View {
         VStack(alignment: .leading, spacing: Space.s) {
             HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                Text(goal.title).heading().multilineTextAlignment(.leading)
+                Text(goal.title).heading(verbatim: true).multilineTextAlignment(.leading)
                 Spacer(minLength: Space.s)
                 Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.crux(.subheadline, .demi))
                     .foregroundStyle(Palette.muted)

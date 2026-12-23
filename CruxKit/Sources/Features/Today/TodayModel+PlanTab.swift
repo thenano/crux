@@ -143,9 +143,18 @@ extension TodayModel {
 
     /// An injury named as you reported it: golfer's elbow also spares the fingers, but the reason is the elbow.
     func reported(_ reason: Tradeoff.Reason) -> Tradeoff.Reason {
-        let mine = setup.conditions.filter(\.isActive).map(\.region)
-        guard case .injury(let region) = reason, let first = mine.first, !mine.contains(region) else { return reason }
-        return .injury(first)
+        let mine = setup.conditions.filter(\.isActive)
+        guard case .injury(let region) = reason, !mine.contains(where: { $0.region == region }),
+            let cause = mine.first(where: { spares(region, for: $0) })
+        else { return reason }
+        return .injury(cause.region)
+    }
+
+    /// `condition`'s rehab works `region`, so other goals leave it alone.
+    func spares(_ region: Region, for condition: Condition) -> Bool {
+        let program = setup.goals.first { $0.id == condition.goalID }?.programID
+        return programs.first { $0.id == program }?.exercises
+            .contains { $0.demand == .rehab && $0.regions.contains(region) } ?? false
     }
 
     static func cause(_ reason: Tradeoff.Reason) -> Cause {

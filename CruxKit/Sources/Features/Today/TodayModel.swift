@@ -289,8 +289,8 @@ public final class TodayModel {
 
     /// The program's name, unless it's a climbing program and this day has none.
     func heading(_ items: [Prescription]) -> String {
-        let climbs = { [library] (id: Exercise.ID) in library[id]?.part == .climbing }
-        return library.keys.contains(where: climbs) && !items.contains { climbs($0.exerciseID) }
+        let climbing = programs.contains { $0.goal == title && $0.exercises.contains { $0.part == .climbing } }
+        return climbing && !items.contains { library[$0.exerciseID]?.part == .climbing }
             ? PartSections.title(.strength) : title
     }
 

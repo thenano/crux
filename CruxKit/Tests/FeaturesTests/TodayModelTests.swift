@@ -550,13 +550,44 @@ struct TodayModelTests {
         #expect(m.shown(session)?.rows.map(\.name) == ["Max hang"])
     }
 
-    @Test func aHeldBackExerciseNamesTheInjuryYouReported() async {
+    @Test func aHeldBackExerciseKeepsItsAreaWhenNoRehabExplainsIt() async {
         var s = setup()
         #expect(await model(s).reported(.injury(.fingers)) == .injury(.fingers))
         s.conditions = [Condition(id: UUID(), region: .elbows, side: .both, pain: Pain(3))]
         let m = await model(s)
-        #expect(m.reported(.injury(.fingers)) == .injury(.elbows) && m.reported(.injury(.elbows)) == .injury(.elbows))
+        #expect(m.reported(.injury(.fingers)) == .injury(.fingers) && m.reported(.injury(.elbows)) == .injury(.elbows))
         #expect(m.reported(.time) == .time)
+    }
+
+    @Test func aHeldBackExerciseNamesTheInjuryWhoseRehabCoversIt() async {
+        let curl = Exercise(
+            id: "curl", name: "Curl", regions: [.elbows, .fingers], demand: .rehab, mode: .reps, variants: [])
+        let elbow = Program(id: UUID(), goal: "elbow", exercises: [curl], phases: [], claims: [], sources: [])
+        var s = setup()
+        let goal = Goal(id: UUID(), text: "elbow", role: .rehab, programID: elbow.id)
+        s.goals.append(goal)
+        s.conditions = [
+            Condition(id: UUID(), region: .legs, side: .both, pain: Pain(3)),
+            Condition(id: UUID(), region: .elbows, side: .both, pain: Pain(3), goalID: goal.id),
+        ]
+        let m = TodayModel(
+            setup: s, programs: [Self.program, elbow], store: store, logs: logs, usage: usage,
+            now: { [monday] in monday }, calendar: Self.calendar)
+        #expect(m.reported(.injury(.fingers)) == .injury(.elbows))
+        #expect(m.reported(.injury(.shoulders)) == .injury(.shoulders))
+    }
+
+    @Test func anotherGoalsClimbingDoesntRenameTheLeadProgramsDay() async {
+        let boulder = Exercise(
+            id: "boulder", name: "Limit bouldering", regions: [.fingers], demand: .strength, mode: .timed,
+            variants: [Variant(equipment: ["bouldering-wall"], load: .bodyweight)])
+        let side = Program(id: UUID(), goal: "side", exercises: [boulder], phases: [], claims: [], sources: [])
+        var s = setup()
+        s.goals.append(Goal(id: UUID(), text: "side", role: .secondary, programID: side.id))
+        let m = TodayModel(
+            setup: s, programs: [Self.program, side], store: store, logs: logs, usage: usage,
+            now: { [monday] in monday }, calendar: Self.calendar)
+        #expect(m.heading(Self.program.phases[0].items) == "Finger strength")
     }
 
     @Test func aClimbingProgramsDayWithoutClimbingIsNamedForItsWork() async {
@@ -1191,8 +1222,12 @@ struct TodayModelTests {
                 == "2 need more time · 1 needs bands at Home · 1 needs another training day · "
                 + "1 held back for your finger · 2 can't be done where planned")
         #expect(await model(atGym()).skippedGoals.isEmpty)
-        let long = SkippedGoal(goal: "Core for climbing, base to peak", scheduled: 1, total: 2, summary: "", items: [])
-        #expect(long.title == "Core for climbing")
+        func title(_ goal: String) -> String {
+            SkippedGoal(goal: goal, scheduled: 1, total: 2, summary: "", items: []).title
+        }
+        #expect(title("Core for climbing, periodised base to peak") == "Core for climbing")
+        #expect(title("Mobility for climbers: dynamic before climbing, static after") == "Mobility for climbers")
+        #expect(title("Front lever, one-arm hang") == "Front lever, one-arm hang")
         #expect(await model(setup(goals: [])).skippedGoals.isEmpty)
         #expect(TodayModel.reason(.equipment(.monday), minutes: 60) == "Can't be done where its days train")
     }
