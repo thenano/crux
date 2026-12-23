@@ -26,6 +26,8 @@ struct ProgramDraft: Codable, Sendable {
         let weeks, sessionsPerWeek: Int
         let exitCriteria: String?
         let deload: Bool
+        /// Optional: replies and seeds from before phases were tagged.
+        let healing: String?
         let items: [ItemDraft]
     }
 
@@ -75,7 +77,8 @@ struct ProgramDraft: Codable, Sendable {
             mapped.append(
                 ProgramPhase(
                     name: p.name, type: p.type, weeks: p.weeks, sessionsPerWeek: p.sessionsPerWeek, items: items,
-                    exitCriteria: p.exitCriteria.flatMap { $0.isEmpty ? nil : $0 }, deload: p.deload
+                    exitCriteria: p.exitCriteria.flatMap { $0.isEmpty ? nil : $0 }, deload: p.deload,
+                    healing: RehabPhase.allCases.first { $0 < .healed && "\($0)" == p.healing }
                 )
             )
         }

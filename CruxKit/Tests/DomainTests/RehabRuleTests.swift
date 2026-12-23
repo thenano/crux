@@ -83,6 +83,39 @@ struct RehabRuleTests {
         #expect(RehabPhase.acute.previous == .acute && RehabPhase.loading.previous == .protected)
     }
 
+    /// A locked-up back whose research labelled its exercise "pull", or a rib strain with no area at all.
+    @Test(arguments: [Region.core, nil]) func anInjurysOwnProgramCountsWhateverItsLabels(region: Region?) {
+        let start = Date(timeIntervalSinceReferenceDate: 0)
+        let program = UUID()
+        let goal = Goal(id: UUID(), text: "locked back", role: .rehab, programID: program)
+        let c = Condition(id: UUID(), region: region, side: .both, pain: Pain(0), goalID: goal.id, since: start)
+        var s = Setup(
+            profile: Profile(
+                ageBand: .adult, experience: .intermediate, days: [.monday], minutesPerSession: 60, locations: []),
+            goals: [goal], locationID: nil, start: start, conditions: [c])
+        let row = Exercise(id: "row", name: "Row", regions: [.pull], demand: .rehab, mode: .reps)
+        let ex = ["row": row]
+        let members = [program: Set(["row"])]
+        func log(_ day: Double, pain: Int) -> SessionLog {
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: start.addingTimeInterval(day * 86_400),
+                sets: [SetLog(exerciseID: "row", load: .bodyweight, dose: .reps(10), pain: Pain(pain))])
+        }
+        let logs = [log(1, pain: 1), log(3, pain: 0), log(5, pain: 0)]
+        let now = start.addingTimeInterval(6 * 86_400)
+        #expect(s.rehabExercises(in: ex).isEmpty && s.rehabExercises(in: ex, members: members) == ["row"])
+        #expect(s.followUpsDue(in: logs, exercises: ex, members: members, now: now) == [c])
+        #expect(s.rehabAdvice(in: logs, exercises: ex, members: members, now: now).map(\.advice) == [.advance])
+        let newPain = s.newPains(in: [log(1, pain: 5)], exercises: ex, members: members)
+        #expect(newPain == (region == nil ? [] : [.pull]))
+        s.heal(c.id, now: now)
+        #expect(s.conditions[0].phase == .healed && s.goals[0].role == .maintenance && !s.limited)
+        s.heal(UUID(), now: now)
+        s.goals = []
+        s.heal(c.id, now: now)
+        #expect(s.conditions[0].phase == .healed)
+    }
+
     @Test func setupTracksFollowUpsAndPhaseAnswers() {
         let start = Date(timeIntervalSinceReferenceDate: 0)
         var c = condition(.protected)

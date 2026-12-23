@@ -9,7 +9,12 @@ public struct PlanBuilder: Sendable {
     public let title: String
     public let tradeoffs: [Tradeoff]
 
-    public var parts: (Plan, [Exercise.ID: Exercise], String, [Tradeoff]) { (plan, library, title, tradeoffs) }
+    /// Each Program's exercises, by the library's ids.
+    public let members: [Program.ID: Set<Exercise.ID>]
+
+    public var parts: (Plan, [Exercise.ID: Exercise], String, [Tradeoff], [Program.ID: Set<Exercise.ID>]) {
+        (plan, library, title, tradeoffs, members)
+    }
 
     public static func build(_ setup: Setup, _ programs: [Program], now: Date, calendar: Calendar) -> PlanBuilder {
         let planned = setup.planned.compactMap { goal in
@@ -53,7 +58,7 @@ public struct PlanBuilder: Sendable {
         }
         return PlanBuilder(
             plan: plan.keyed(), library: Self.withCrag(schedule.library), title: title,
-            tradeoffs: schedule.tradeoffs)
+            tradeoffs: schedule.tradeoffs, members: schedule.members)
     }
 
     /// After time off, the first `rampWeeks` train as a weak day would (⅔ sets, RPE −1 on hard work). Length is our

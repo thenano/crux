@@ -214,7 +214,7 @@ public enum PainImpact: String, CaseIterable, Codable, Sendable {
 }
 
 /// One answered pain: what it resolved to and how it affects training. `region` is nil for a pain typed somewhere
-/// not listed (research decides what it loads) and for care with no condition, kept from a saved setup.
+/// not listed (its Program decides what trains it) and for care with no condition, kept from a saved setup.
 public struct Ailment: Hashable, Sendable {
     public var goal: String
     public var region: Region?
@@ -240,7 +240,7 @@ public struct Ailment: Hashable, Sendable {
         let goal = Goal(
             id: makeID(), text: self.goal, role: impact == .limits ? .rehab : .maintenance,
             programID: programs.first { $0.goal == self.goal }?.id)
-        guard impact != .improve, let region else { return (goal, nil) }
+        guard impact != .improve else { return (goal, nil) }
         var condition = Condition(
             id: makeID(), region: region, side: side, pain: Pain(0), redFlags: redFlags, goalID: goal.id,
             chronic: impact == .chronic, since: now)

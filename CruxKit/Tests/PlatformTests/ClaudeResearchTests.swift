@@ -100,6 +100,14 @@ struct ClaudeResearchTests {
         #expect(try Prompts.review(program).contains(#""url":"https:\/\/lattice.com\/x""#))
     }
 
+    @Test(arguments: [("loading", RehabPhase.loading), ("", nil), ("healed", nil)])
+    func aPhaseSaysWhichStageOfHealingItIsFor(tag: String, phase: RehabPhase?) throws {
+        let json = AIFixture.programJSON.replacingOccurrences(
+            of: #""deload":false,"#, with: #""deload":false,"healing":"\#(tag)","#)
+        #expect(try Handoff.draft(fromPasted: json, id: Self.id).phases[0].healing == phase)
+        #expect(try Handoff.draft(fromPasted: AIFixture.programJSON, id: Self.id).phases[0].healing == nil)
+    }
+
     @Test func emptyAndZeroMeanNone() throws {
         let json = AIFixture.programJSON
             .replacingOccurrences(of: #""exit_criteria":"Pain ≤ 2/10""#, with: #""exit_criteria":"""#)

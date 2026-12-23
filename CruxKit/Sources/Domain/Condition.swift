@@ -31,7 +31,8 @@ public enum RedFlag: String, CaseIterable, Codable, Sendable {
 /// condition (OA, back pain) is served by a care goal and limits nothing until it flares up.
 public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public let id: UUID
-    public var region: Region
+    /// Nil for a pain typed somewhere not listed: only its Program says what trains it.
+    public var region: Region?
     public var side: Side
     public var pain: Pain
     public var redFlags: Set<RedFlag>
@@ -52,7 +53,7 @@ public struct Condition: Identifiable, Hashable, Codable, Sendable {
     public var advised: Date?
 
     public init(
-        id: UUID, region: Region, side: Side, pain: Pain, redFlags: Set<RedFlag> = [],
+        id: UUID, region: Region?, side: Side, pain: Pain, redFlags: Set<RedFlag> = [],
         phase: RehabPhase = .acute, goalID: Goal.ID? = nil, chronic: Bool = false,
         flaring: Bool = false, since: Date = .distantPast
     ) {

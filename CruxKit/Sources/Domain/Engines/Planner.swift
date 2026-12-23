@@ -38,6 +38,8 @@ public struct Schedule: Hashable, Sendable {
     public let tradeoffs: [Tradeoff]
     /// Every exercise the plan uses, keyed by the ids its sessions reference (merged and de-clashed).
     public let library: [Exercise.ID: Exercise]
+    /// Each Program's exercises, by the same ids.
+    public var members: [Program.ID: Set<Exercise.ID>] = [:]
 }
 
 /// Lays any number of Programs onto the user's week by goal role. The primary (else highest role) sets the blocks; all
@@ -100,7 +102,8 @@ public struct Planner: Sendable {
 
         return Schedule(
             plan: Plan(start: start, blocks: Self.blocks(specs, built)), tradeoffs: tradeoffs,
-            library: library)
+            library: library,
+            members: programs.reduce(into: [:]) { $0[$1.program.id] = Set($1.program.exercises.map(\.id)) })
     }
 
     /// One Program's share of a plan week.
@@ -185,7 +188,7 @@ public struct Planner: Sendable {
     static func staged(_ planned: PlannedProgram, at index: Int) -> WeekSpec? {
         let phases = planned.program.phases.filter { !$0.deload }
         guard let stage = planned.stage, !phases.isEmpty else { return nil }
-        return week(of: phases[stage.phase(at: index, weeks: phases.map(\.weeks))])
+        return week(of: phases[stage.phase(at: index, in: phases)])
     }
 
     /// Stretches or squeezes the hard phases in proportion, then nudges the longest so the plan, recovery weeks

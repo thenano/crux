@@ -20,7 +20,7 @@ public struct ResearchRequest: Hashable, Codable, Sendable {
 }
 
 public struct ConditionSummary: Hashable, Codable, Sendable {
-    public var region: Region
+    public var region: Region?
     public var side: Side
     public var pain: Pain
     public var phase: RehabPhase

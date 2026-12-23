@@ -24,10 +24,12 @@ public struct ProgramPhase: Hashable, Codable, Sendable {
     public var exitCriteria: String?
     /// A recovery week. Mid-Program ones give way to the Planner's shared grid; a final deload or taper stays.
     public var deload: Bool
+    /// The rehab phase this one is for, when research said so.
+    public var healing: RehabPhase?
 
     public init(
         name: String, type: PhaseType, weeks: Int, sessionsPerWeek: Int, items: [Prescription],
-        exitCriteria: String? = nil, deload: Bool = false
+        exitCriteria: String? = nil, deload: Bool = false, healing: RehabPhase? = nil
     ) {
         self.name = name
         self.type = type
@@ -36,6 +38,7 @@ public struct ProgramPhase: Hashable, Codable, Sendable {
         self.items = items
         self.exitCriteria = exitCriteria
         self.deload = deload
+        self.healing = healing
     }
 }
 

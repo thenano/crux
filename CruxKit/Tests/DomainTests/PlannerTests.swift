@@ -288,6 +288,40 @@ struct PlannerTests {
         #expect(s.plan.blocks.map(\.deload).prefix(2) == [false, true] && s.plan.blocks[0].weeks.count == 1)
     }
 
+    @Test func aProgramsOwnHealingTagsBeatTheEvenSplit() {
+        func run(_ tags: [RehabPhase?], _ now: RehabPhase) -> String {
+            let phases = tags.enumerated().map { k, tag in
+                var p = phase("\(k)", weeks: 1)
+                p.healing = tag
+                return p
+            }
+            let stage = RehabStage(phase: now, since: 0, now: 0)
+            return Planner.staged(PlannedProgram(program: program(phases), role: .rehab, stage: stage), at: 0)?.name
+                ?? "-"
+        }
+        let neck: [RehabPhase?] = [.acute, .loading, .loading, .returning]
+        #expect(RehabPhase.allCases.map { run(neck, $0) } == ["0", "0", "1", "3", "3"])
+        #expect(run([.protected, .protected, .loading], .acute) == "0")
+        // Untagged, out of order or all alike: the even split.
+        #expect(run([.acute, nil, .loading, .returning], .protected) == "1")
+        #expect(run([.returning, .loading, .protected, .acute], .protected) == "1")
+        #expect(run([.loading, .loading, .loading, .loading], .protected) == "1")
+    }
+
+    @Test func aProgramsExercisesAreKnownByTheirLibraryIDs() {
+        func one(_ region: Region) -> Program {
+            Program(
+                id: UUID(), goal: "g",
+                exercises: [Exercise(id: "hold", name: "Hold", regions: [region], demand: .rehab, mode: .reps)],
+                phases: [phase("X", weeks: 1)], claims: [], sources: [])
+        }
+        let (neck, back) = (one(.neck), one(.core))
+        let s = planner.schedule(
+            [PlannedProgram(program: neck, role: .primary), PlannedProgram(program: back, role: .secondary)],
+            days: [.monday], minutesPerSession: 60, start: .distantPast)
+        #expect(s.members == [neck.id: ["hold"], back.id: ["hold-2"]])
+    }
+
     @Test func anInjurysPhaseSetsItsWeeksAndHoldsUntilItMoves() {
         let phases = ["A", "P", "L", "R"].map { phase($0, weeks: 1) } + [phase("D", weeks: 1, deload: true)]
         let rehab = program(phases)

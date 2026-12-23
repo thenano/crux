@@ -202,7 +202,7 @@ public final class AppModel {
             logs: services.logs,
             usage: services.usage, now: services.now, cues: services.cues(), live: services.live(),
             leadIn: services.leadIn, place: session.plan.location, readiness: session.readiness,
-            rehab: today.setup.rehabExercises(in: today.library))
+            rehab: today.setup.rehabExercises(in: today.library, members: today.members))
     }
 
     /// The workout cover went away, closed or finished: its Live Activity ends and Today picks up the new log.

@@ -188,7 +188,7 @@ public struct Setup: Hashable, Codable, Sendable {
         return Set(
             programs.filter { rehab.contains($0.id) }.flatMap(\.exercises).filter { $0.demand == .rehab }
                 .flatMap(\.regions)
-        ).union(conditions.filter(\.isActive).map(\.region))
+        ).union(conditions.filter(\.isActive).compactMap(\.region))
     }
 
     /// Each pain answer as onboarding shows it: care goals and rehab goals, with their conditions.

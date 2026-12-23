@@ -20,7 +20,8 @@ public enum UsageEvent: String, CaseIterable, Codable, Sendable {
         onboardingAnswer, planEditOpened, deleteAsked, deleteCancelled, workoutClosed,
         notificationsAsked, notificationsAllowed, alertToggled, calendarOpened, calendarAdded, calendarDenied,
         calendarRemoved, clashMoved, clashKept, equipmentAdded, workoutEnded, painToggled, ratingPicked, healthIncluded,
-        triageCancelled, editCancelled, replyReady, loadCorrected, planSkippedToggled, sideMovedToPains
+        triageCancelled, editCancelled, replyReady, loadCorrected, planSkippedToggled, sideMovedToPains, healAsked,
+        healConfirmed, healCancelled
 }
 
 /// On-device counters. They leave only through the user's own share.

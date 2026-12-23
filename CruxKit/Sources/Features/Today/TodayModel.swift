@@ -72,6 +72,10 @@ public final class TodayModel {
     var last: [Exercise.ID: Loading.Last] = [:]
     /// The lead goal's Program names the session: the primary goal, as the Planner leads with it, else the most urgent.
     var title: String
+    /// Each Program's exercises, by the library's ids: what an injury's Program runs counts as training it.
+    var members: [Program.ID: Set<Exercise.ID>]
+    /// The injury being called healed, until confirmed.
+    var healing: Condition.ID?
     let store: any SetupRepository
     let logs: any SessionLogRepository
     let usage: any UsageCounter
@@ -89,7 +93,8 @@ public final class TodayModel {
         self.usage = usage
         self.now = now
         self.calendar = calendar
-        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, now: now(), calendar: calendar).parts
+        (plan, library, title, tradeoffs, members) =
+            PlanBuilder.build(setup, programs, now: now(), calendar: calendar).parts
         builtWeek = plan.position(at: now(), calendar: calendar)?.index
     }
 
@@ -128,7 +133,8 @@ public final class TodayModel {
             setup.lived = plan.blocks.flatMap { b in b.weeks.map { _ in b.deload } }.prefix(week + 1).map(\.self)
         }
         builtWeek = week
-        (plan, library, title, tradeoffs) = PlanBuilder.build(setup, programs, now: now(), calendar: calendar).parts
+        (plan, library, title, tradeoffs, members) =
+            PlanBuilder.build(setup, programs, now: now(), calendar: calendar).parts
     }
 
     /// One user change: edit the setup, rebuild the plan unless it can't change, count the control, save (which
@@ -152,9 +158,9 @@ public final class TodayModel {
         await commit(event, reschedule: false) { $0.readiness[id] = readiness }
     }
 
-    /// Where a condition is, as the user named it.
-    public static func area(_ condition: Condition) -> String {
-        area(condition.region)
+    /// Where a condition is, else the pain as the user typed it.
+    public func area(of condition: Condition) -> String {
+        condition.region.map(Self.area) ?? setup.goals.first { $0.id == condition.goalID }?.text ?? "Injury"
     }
 
     public static func area(_ region: Region) -> String {
@@ -174,8 +180,8 @@ public final class TodayModel {
         if plan.position(at: now(), calendar: calendar)?.index != builtWeek { reschedule() }
         let all = (try? await logs.logs()) ?? []
         logged = all.filter { $0.unfinished != true }.reduce(into: [:]) { $0[$1.sessionID] = $1 }
-        flareUps = setup.flareUps(in: all, exercises: library)
-        newPains = setup.newPains(in: all, exercises: library)
+        flareUps = setup.flareUps(in: all, exercises: library, members: members)
+        newPains = setup.newPains(in: all, exercises: library, members: members)
         weakStretch = setup.profile.cycle?.pattern(.weak, in: all, calendar: calendar)
         strongStretch = setup.profile.cycle?.pattern(.strong, in: all, calendar: calendar)
         if let cycle = setup.profile.cycle, cycle.choice != nil, cycle.weak != weakStretch {
@@ -188,9 +194,9 @@ public final class TodayModel {
         last = Loading.last(in: all) { [plan, setup, calendar] in
             Loading.mayIncrease(after: $0, in: plan, detrained: setup.profile.detrained == true, calendar: calendar)
         }
-        followUps = setup.followUpsDue(in: all, exercises: library, now: now())
-        followUpDue = setup.followUpDue(in: all, exercises: library)
-        rehab = setup.rehabAdvice(in: all, exercises: library, now: now()).map(RehabSuggestion.init)
+        followUps = setup.followUpsDue(in: all, exercises: library, members: members, now: now())
+        followUpDue = setup.followUpDue(in: all, exercises: library, members: members)
+        rehab = setup.rehabAdvice(in: all, exercises: library, members: members, now: now()).map(RehabSuggestion.init)
         volume = VolumeRule().suggest(all, since: setup.volumeAsked, offset: setup.sets)
         spikes = []
         if volume == nil, setup.sets > -VolumeRule.limit, let at = plan.position(at: now(), calendar: calendar) {

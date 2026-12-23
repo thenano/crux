@@ -77,7 +77,8 @@ struct TriageTests {
         let (better, none) = Ailment(goal: "Hip", region: .hips, impact: .improve).resolve(
             in: [], makeID: next, now: now)
         #expect(better.role == .maintenance && none == nil)
-        #expect(Ailment(goal: "x", region: nil, impact: .chronic).resolve(in: [], makeID: next, now: now).1 == nil)
+        let typed = Ailment(goal: "x", region: nil, impact: .chronic).resolve(in: [], makeID: UUID.init, now: now).1
+        #expect(typed?.isDormant == true && typed?.region == nil)
         #expect(Ailment(goal: "x", region: nil, impact: .limits, redFlags: [.popHeard]).needsProfessional)
     }
 

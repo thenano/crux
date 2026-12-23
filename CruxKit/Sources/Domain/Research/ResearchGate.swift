@@ -41,7 +41,7 @@ public enum ResearchGate {
             c.grade = min(grade, ceiling)
             return c
         }
-        return try spare(result, injured: Set(request.conditions.filter(\.isActive).map(\.region)))
+        return try spare(result, injured: Set(request.conditions.filter(\.isActive).compactMap(\.region)))
     }
 
     /// Highest grade a source of this kind can support.

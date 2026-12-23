@@ -147,7 +147,7 @@ extension TodayModel {
         guard case .injury(let region) = reason, !mine.contains(where: { $0.region == region }),
             let cause = mine.first(where: { spares(region, for: $0) })
         else { return reason }
-        return .injury(cause.region)
+        return cause.region.map(Tradeoff.Reason.injury) ?? reason
     }
 
     /// `condition`'s rehab works `region`, so other goals leave it alone.

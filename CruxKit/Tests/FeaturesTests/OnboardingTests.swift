@@ -555,7 +555,8 @@ struct OnboardingTests {
         o.toggle(place: "Gym")
         let setup = o.finish(now: .now)
         #expect(setup.goals.contains { $0.text == "stiff jaw" && $0.role == .rehab && $0.programID == nil })
-        #expect(setup.conditions.isEmpty)
+        #expect(setup.conditions.map(\.region) == [nil] && setup.conditions[0].isActive)
+        #expect(setup.injuredRegions(in: Self.seeds).isEmpty && setup.ailments.map(\.impact) == [.limits])
     }
 
     @Test func aSideGoalThatReadsAsAPainMovesToPainsWithItsAreaPicked() async {

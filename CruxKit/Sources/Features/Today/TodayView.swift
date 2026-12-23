@@ -115,8 +115,16 @@ public struct TodayView: View {
             }
         }
         ForEach(model.followUps) { condition in
-            pain("\(TodayModel.area(condition)) since last session?") {
-                TrendAnswers(condition: condition, pick: followUp)
+            if model.healing == condition.id {
+                pain("\(model.area(of: condition)) healed? Its limits end and light care stays.") {
+                    Button("Yes, healed", action: healed(condition, sure: true)).buttonStyle(.pill(Palette.rehab))
+                    Button("Not yet", action: healed(condition, sure: false)).buttonStyle(.plainPill)
+                }
+            } else {
+                pain("\(model.area(of: condition)) since last session?") {
+                    TrendAnswers(condition: condition, pick: followUp)
+                    Button("Healed", action: askHealed(condition)).buttonStyle(.plainPill)
+                }
             }
         }
         if model.cycleSuggested, let weak = model.weakStretch {
@@ -135,7 +143,7 @@ public struct TodayView: View {
             }
         }
         ForEach(model.rehab) { suggestion in
-            pain(Self.text(suggestion)) {
+            pain(Self.text(suggestion.advice, area: model.area(of: suggestion.condition))) {
                 if suggestion.advice == .clinician {
                     Button("OK", action: rehab(suggestion, apply: false)).buttonStyle(.plainPill)
                 } else {
@@ -151,13 +159,13 @@ public struct TodayView: View {
             }
         }
         ForEach(model.flareUps) { condition in
-            pain("\(TodayModel.area(condition)) pain logged. Flaring up?") {
+            pain("\(model.area(of: condition)) pain logged. Flaring up?") {
                 Button("Yes", action: answer(condition, flaring: true)).buttonStyle(.pill(Palette.rehab))
                 Button("No", action: answer(condition, flaring: false)).buttonStyle(.plainPill)
             }
         }
         ForEach(model.flaring) { condition in
-            pain("\(TodayModel.area(condition)) flare-up. Settled?") {
+            pain("\(model.area(of: condition)) flare-up. Settled?") {
                 Button("Yes", action: answer(condition, flaring: false)).buttonStyle(.pill(Palette.rehab))
                 Button("No", action: answer(condition, flaring: true)).buttonStyle(.plainPill)
             }
@@ -206,13 +214,20 @@ public struct TodayView: View {
         }
     }
 
-    static func text(_ suggestion: RehabSuggestion) -> String {
-        let area = TodayModel.area(suggestion.condition)
-        return switch suggestion.advice {
+    static func text(_ advice: RehabAdvice, area: String) -> String {
+        switch advice {
         case .advance: "\(area) rehab is going well. Move to the next phase?"
         case .stepBack: "\(area) pain is up. Step back a phase?"
         case .clinician: "\(area) isn't settling. See a physio or doctor before loading it more."
         }
+    }
+
+    func askHealed(_ condition: Condition) -> () -> Void {
+        { Task { await model.askHealed(condition.id) } }
+    }
+
+    func healed(_ condition: Condition, sure: Bool) -> () -> Void {
+        { Task { await model.healed(condition.id, sure: sure) } }
     }
 
     func followUp(_ condition: Condition, _ trend: Trend) -> () -> Void {

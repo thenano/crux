@@ -90,6 +90,7 @@ Modes:
 - Sided exercises → separate left/right steps.
 - Every set saves as it's done (`SessionLog.unfinished` until the end); closing early asks, then keeps the sets.
 - Out of the app: at most the running hold and its rest end; the next hold waits paused.
+- An injury counts the exercises on its area and all its own Program runs. Research tags each phase with its stage of healing; untagged, the four rehab phases split a Program evenly (assumption). "Healed" on the follow-up ends rehab early, after a confirm.
 - On an area in rehab the card asks pain (0–10) before effort, mobility included; an unrated session never moves a phase on.
 - Effort, pain and load can be given for every non-mobility set of a rest, and for the last set after the session.
 - No videos mid-workout; they live on Today and Plan (learn before, not during).
@@ -107,7 +108,7 @@ Modes:
 ## Onboarding
 ~2 min, chips not typing: goal, grade, date, side goals (a typed one that reads as a pain offers "Add to pains"), pains, days/hours, equipment, opt-ins, AI provider → plan preview → add to calendar.
 - **Side goals:** "Anything else to work on?" — core, mobility, another sport, look after a body area, free text.
-- **Pains:** area (finger, wrist, elbow, shoulder, neck, back, hip, knee, foot and ankle, or "Somewhere else", typed: researched, caps nothing until research says what it loads) → triage (Domain › Triage; splits checked against Schöffl 2023 wrist series and climbing-physio sources) → red flags (shared, plus wrist: scaphoid, tendon rupture; neck: cord signs) → "Stops/limits training" (active condition) · "Long-term, I train around it" (care goal + dormant condition) · "Fine, just want it better" (care goal).
+- **Pains:** area (finger, wrist, elbow, shoulder, neck, back, hip, knee, foot and ankle, or "Somewhere else", typed: researched; once researched its own Program's exercises ask about pain and move its phases) → triage (Domain › Triage; splits checked against Schöffl 2023 wrist series and climbing-physio sources) → red flags (shared, plus wrist: scaphoid, tendon rupture; neck: cord signs) → "Stops/limits training" (active condition) · "Long-term, I train around it" (care goal + dormant condition) · "Fine, just want it better" (care goal).
 
 ## Exercise library
 No fixed library: exercises arrive inside Programs. Bundled seed Programs ship offline. Media links from sources; separate CI link check.

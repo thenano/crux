@@ -25,6 +25,19 @@ extension TodayModel {
         await commit(.rehabFollowUp, reschedule: false) { [now] in $0.followUp(condition, trend, now: now()) }
     }
 
+    /// "Healed" on the follow-up asks first: it ends every limit at once.
+    public func askHealed(_ condition: Condition.ID) async {
+        healing = condition
+        await usage.record(.healAsked)
+    }
+
+    /// Yes ends rehab and keeps its last phase as care; no brings the follow-up back.
+    public func healed(_ condition: Condition.ID, sure: Bool) async {
+        healing = nil
+        guard sure else { return await usage.record(.healCancelled) }
+        await commit(.healConfirmed) { [now] in $0.heal(condition, now: now()) }
+    }
+
     /// A phase suggestion: applied moves the phase and rebuilds the plan; not now waits for the next session.
     public func answer(_ suggestion: RehabSuggestion, apply: Bool) async {
         rehab.removeAll { $0.id == suggestion.id }

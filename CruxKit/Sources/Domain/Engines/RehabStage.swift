@@ -12,18 +12,35 @@ public struct RehabStage: Hashable, Sendable {
         self.now = now
     }
 
-    /// Which of a Program's phases (`weeks` long each) plan week `index` runs. The four rehab phases split the Program's
-    /// evenly (our assumption): with three, settling covers acute and protected. Healed keeps the last.
-    func phase(at index: Int, weeks: [Int]) -> Int {
-        let n = weeks.count
-        let step = RehabPhase.healed.rawValue
-        let first = min(n - 1, phase.rawValue * n / step)
+    /// Which of a Program's `phases` plan week `index` runs.
+    func phase(at index: Int, in phases: [ProgramPhase]) -> Int {
+        let n = phases.count
+        let weeks = phases.map(\.weeks)
+        let current = tagged(phases.map(\.healing)) ?? split(n)
+        let (first, end) = (current.lowerBound, current.upperBound)
         guard index >= since else { return max(0, first - 1) }
-        let end = max(first + 1, min(n, (phase.rawValue + 1) * n / step))
         let held = max(weeks[first..<end].reduce(0, +), now - since + 1)
         let into = index - since
         return into < held
             ? Self.walk(into, first..<end, weeks) : Self.walk(into - held, min(end, n - 1)..<n, weeks)
+    }
+
+    /// The four rehab phases split a Program's `n` evenly (our assumption): with three, settling covers acute and
+    /// protected. Healed keeps the last.
+    func split(_ n: Int) -> Range<Int> {
+        let step = RehabPhase.healed.rawValue
+        let first = min(n - 1, phase.rawValue * n / step)
+        return first..<max(first + 1, min(n, (phase.rawValue + 1) * n / step))
+    }
+
+    /// The Program's phases for this one, as research tagged them: with none for it, the last ones before it, else only
+    /// the first. Nil unless every phase is tagged, in order, with more than one tag.
+    func tagged(_ healing: [RehabPhase?]) -> Range<Int>? {
+        let tags = healing.compactMap(\.self)
+        guard tags.count == healing.count, tags == tags.sorted(), tags.first != tags.last else { return nil }
+        guard phase < .healed else { return tags.count - 1..<tags.count }
+        guard let tag = tags.last(where: { $0 <= phase }) else { return 0..<1 }
+        return tags.firstIndex(of: tag)!..<tags.lastIndex(of: tag)! + 1
     }
 
     /// The phase `offset` weeks into `phases`; the last one goes on.

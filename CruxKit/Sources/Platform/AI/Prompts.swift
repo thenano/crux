@@ -20,7 +20,12 @@ enum Prompts {
         says it does not apply. Use short lowercase equipment names. Prefer variants the user has.
         Timed reps with a set rest (repeaters 7:3, Abrahangs 10:10) are dose_kind intervals, not separate sets: \
         e.g. 6 sets of 6 × 7 s on / 3 s off with 120 s rest between sets. Use reps only for untimed work.
-        Dose conservatively for rehab: pain ≤ 3/10 during and settled by next morning. Do not diagnose. \
+        Dose conservatively for rehab: pain ≤ 3/10 during and settled by next morning. Do not diagnose.
+        For an injury that heals, build the phases as stages of healing, not training blocks: type rehab, in order, each \
+        with healing set (acute: settle it; protected: gentle movement and light load; loading: rebuild strength; \
+        returning: back to full climbing), as many as its evidence supports, one stage may span several phases, and \
+        lengths that match how long this injury usually takes. The user moves on by symptoms, so give exit criteria. \
+        A lasting condition such as osteoarthritis has no healing stages: progressive blocks, healing empty.
         Build a library larger than one plan uses, so plans can vary: give each prescription slot 2-6 alternatives \
         (other listed exercises of the same movement pattern, e.g. anti-extension core with anti-extension core, never \
         a side plank for a front-on core move; same mode as the slot's dose_kind: reps with reps, timed with \

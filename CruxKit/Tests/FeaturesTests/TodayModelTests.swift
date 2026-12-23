@@ -575,6 +575,11 @@ struct TodayModelTests {
             now: { [monday] in monday }, calendar: Self.calendar)
         #expect(m.reported(.injury(.fingers)) == .injury(.elbows))
         #expect(m.reported(.injury(.shoulders)) == .injury(.shoulders))
+        s.conditions = [Condition(id: UUID(), region: nil, side: .both, pain: Pain(3), goalID: goal.id)]
+        let typed = TodayModel(
+            setup: s, programs: [Self.program, elbow], store: store, logs: logs, usage: usage,
+            now: { [monday] in monday }, calendar: Self.calendar)
+        #expect(typed.reported(.injury(.fingers)) == .injury(.fingers))
     }
 
     @Test func anotherGoalsClimbingDoesntRenameTheLeadProgramsDay() async {
@@ -742,7 +747,7 @@ struct TodayModelTests {
         let knee = Condition(id: UUID(), region: .fingers, side: .both, pain: Pain(0), goalID: care.id, chronic: true)
         s.conditions = [knee]
         let m = await model(s)
-        #expect(m.flareUps.isEmpty && m.flaring.isEmpty && TodayModel.area(knee) == "Finger")
+        #expect(m.flareUps.isEmpty && m.flaring.isEmpty && m.area(of: knee) == "Finger")
         await logs.save(
             SessionLog(
                 id: UUID(), sessionID: UUID(), date: monday,
@@ -760,9 +765,12 @@ struct TodayModelTests {
         let events = await usage.events
         #expect(events.contains(.flareUp) && events.contains(.notFlaring))
         let back = Condition(id: UUID(), region: .core, side: .both, pain: Pain(0))
-        #expect(TodayModel.area(back) == "Back")
+        #expect(m.area(of: back) == "Back")
         let other = Condition(id: UUID(), region: .pull, side: .both, pain: Pain(0))
-        #expect(TodayModel.area(other) == "Pull")
+        #expect(m.area(of: other) == "Pull")
+        let typed = Condition(id: UUID(), region: nil, side: .both, pain: Pain(0), goalID: care.id)
+        let lost = Condition(id: UUID(), region: nil, side: .both, pain: Pain(0))
+        #expect(m.area(of: typed) == "Finger care" && m.area(of: lost) == "Injury")
     }
 
     @Test func anActiveConditionLimitsThePlan() {
@@ -1017,7 +1025,7 @@ struct TodayModelTests {
             [.rehabFollowUp, .rehabAdvanced, .rehabSteppedBack, .rehabDismissed].allSatisfy { events.contains($0) })
         #expect(Trend.allCases.map(TodayView.label) == ["Better", "Same", "Worse"])
         for advice in [RehabAdvice.advance, .stepBack, .clinician] {
-            #expect(TodayView.text(RehabSuggestion(condition: finger, advice: advice)).hasPrefix("Finger"))
+            #expect(TodayView.text(advice, area: m.area(of: finger)).hasPrefix("Finger"))
         }
     }
 
@@ -1033,6 +1041,34 @@ struct TodayModelTests {
         await m.answer(RehabSuggestion(condition: m.setup.conditions[0], advice: .advance), apply: true)
         #expect(m.setup.conditions[0].phase == .healed && m.setup.goals[0].role == .maintenance)
         #expect(m.setup.injuredRegions(in: [Self.program]).isEmpty)
+    }
+
+    @Test func sayingItsHealedAsksOnceThenEndsTheLimits() async {
+        let rehab = Goal(id: UUID(), text: "Rib strain", role: .rehab, programID: Self.program.id)
+        var s = setup(goals: [rehab])
+        let rib = Condition(
+            id: UUID(), region: nil, side: .both, pain: Pain(1), goalID: rehab.id,
+            since: monday.addingTimeInterval(-9 * 86_400))
+        s.conditions = [rib]
+        await logs.save(
+            SessionLog(
+                id: UUID(), sessionID: UUID(), date: monday.addingTimeInterval(-86_400),
+                sets: [SetLog(exerciseID: "hang", load: .bodyweight, dose: .reps(1), pain: Pain(1))]))
+        let m = await model(s)
+        await m.refresh()
+        #expect(m.followUps == [rib])
+        let view = render(m)
+        view.askHealed(rib)()
+        await wait { m.healing == nil }
+        #expect(m.healing == rib.id)
+        #expect(ImageRenderer(content: VStack { render(m).questionRows }.frame(width: 390)).cgImage != nil)
+        view.healed(rib, sure: false)()
+        await wait { m.healing != nil }
+        #expect(m.healing == nil && m.setup.limited && m.followUps == [rib])
+        await m.healed(rib.id, sure: true)
+        #expect(!m.setup.limited && m.followUps.isEmpty && m.setup.goals[0].role == .maintenance)
+        let events = await usage.events
+        #expect([.healAsked, .healCancelled, .healConfirmed].allSatisfy { events.contains($0) })
     }
 
     @Test func aRebuildKeepsPastDeloadsWhereTheyWere() async {
