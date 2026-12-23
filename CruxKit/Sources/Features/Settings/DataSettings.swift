@@ -8,6 +8,8 @@ public struct Export: Codable, Sendable {
     public var sessions: [SessionLog]
     public var programs: [Program]
     public var usage: [String: Int]
+    /// Sessions and Programs this version can't read, as stored.
+    public var unread: [String]
 }
 
 /// Settings: export and delete-all over every store (setup, session logs, researched Programs, usage counts).
@@ -40,7 +42,8 @@ public final class DataSettings {
         let counts = await usage.counts()
         let export = Export(
             setup: try await setups.setup(), sessions: try await logs.logs(), programs: try await programs.programs(),
-            usage: Dictionary(uniqueKeysWithValues: counts.map { ($0.key.rawValue, $0.value) }))
+            usage: Dictionary(uniqueKeysWithValues: counts.map { ($0.key.rawValue, $0.value) }),
+            unread: try await logs.unread() + programs.unread())
         await usage.record(.dataExported)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]

@@ -11,6 +11,9 @@ actor FakeLogs: SessionLogRepository {
         if let k = saved.firstIndex(where: { $0.id == log.id }) { saved[k] = log } else { saved.append(log) }
     }
     func logs() -> [SessionLog] { saved }
+    var broken: [String] = []
+    func set(broken: [String]) { self.broken = broken }
+    func unread() -> [String] { broken }
     func deleteAll() { saved = [] }
 }
 
@@ -46,12 +49,14 @@ actor BrokenLogs: SessionLogRepository {
     struct Broken: Error {}
     func save(_ log: SessionLog) throws { throw Broken() }
     func logs() throws -> [SessionLog] { throw Broken() }
+    func unread() throws -> [String] { throw Broken() }
     func deleteAll() throws { throw Broken() }
 }
 
 actor FakePrograms: ProgramRepository {
     var stored: [Program] = []
     func programs() -> [Program] { stored }
+    func unread() -> [String] { [] }
     func save(_ program: Program) { stored.removeAll { $0.id == program.id }; stored.append(program) }
     func deleteAll() { stored = [] }
 }

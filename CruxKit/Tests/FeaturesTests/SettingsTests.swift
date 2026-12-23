@@ -26,13 +26,14 @@ struct SettingsTests {
         await logs.save(SessionLog(id: UUID(), sessionID: UUID(), date: setup.start))
         await usage.record(.workoutDone)
         await programs.save(Program(id: UUID(), goal: "surf", exercises: [], phases: [], claims: [], sources: []))
+        await logs.set(broken: ["{old"])
         let data = try await settings().export()
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let export = try decoder.decode(Export.self, from: data)
         #expect(
             export.setup == setup && export.sessions.count == 1 && export.programs.map(\.goal) == ["surf"]
-                && export.usage == ["workoutDone": 1])
+                && export.usage == ["workoutDone": 1] && export.unread == ["{old"])
         #expect(await usage.events.last == .dataExported)
     }
 

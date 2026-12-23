@@ -26,6 +26,7 @@ actor FlakySetups: SetupRepository {
 
 actor BrokenPrograms: ProgramRepository {
     func programs() throws -> [Program] { throw FakeKeys.Broken() }
+    func unread() throws -> [String] { throw FakeKeys.Broken() }
     func save(_ program: Program) throws { throw FakeKeys.Broken() }
     func deleteAll() {}
 }

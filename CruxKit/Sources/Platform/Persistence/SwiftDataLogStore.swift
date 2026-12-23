@@ -45,6 +45,10 @@ public actor SwiftDataLogStore: SessionLogRepository {
         }
     }
 
+    public func unread() throws -> [String] {
+        try modelContext.fetch(FetchDescriptor<StoredSessionLog>()).map(\.payload).unread(as: SessionLog.self)
+    }
+
     public func deleteAll() throws {
         try modelContext.delete(model: StoredSessionLog.self)
         try modelContext.save()

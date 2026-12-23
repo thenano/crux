@@ -36,6 +36,7 @@ struct SwiftDataProgramStoreTests {
         try await store.save(program("knee"))
         try await store.insert(raw: Data(#"{"goal":"old shape"}"#.utf8))
         #expect(try await store.programs().map(\.goal) == ["knee"])
+        #expect(try await store.unread() == [#"{"goal":"old shape"}"#])
     }
 
     @Test func researchedProgramsNeverSync() {

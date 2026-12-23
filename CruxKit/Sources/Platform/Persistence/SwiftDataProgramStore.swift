@@ -27,6 +27,10 @@ public actor SwiftDataProgramStore: ProgramRepository {
         }
     }
 
+    public func unread() throws -> [String] {
+        try modelContext.fetch(FetchDescriptor<StoredProgram>()).map(\.payload).unread(as: Program.self)
+    }
+
     /// Saving a Program already stored replaces it.
     public func save(_ program: Program) throws {
         let id = program.id

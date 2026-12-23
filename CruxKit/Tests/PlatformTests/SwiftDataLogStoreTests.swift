@@ -42,6 +42,7 @@ struct SwiftDataLogStoreTests {
         context.insert(StoredSessionLog(id: UUID(), date: .now, payload: Data("{".utf8)))
         try context.save()
         #expect(try await store.logs() == [log(1, day: 1)])
+        #expect(try await store.unread() == ["{"])
     }
 
     @Test func deleteAllEmptiesTheStore() async throws {
